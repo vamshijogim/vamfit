@@ -169,7 +169,16 @@ const saveDone = (t, a) => { try { localStorage.setItem("done" + key(t), JSON.st
 
 const PLAN_START = Date.UTC(2026, 10, 2);
 const GYM_DAYS = [0, 1, 2, 3, 4];
-const dayData = t => DATA.weeks[(weekOf(t) - 1) % 8 + 1][DAYS[dow(t)]];
+// Step 6: build any week from the pools. Main lifts (e=4) change every 4-week block; the rest weekly. Week 4 of a block = deload.
+const dayData = t => {
+  const wk = weekOf(t), D = DATA.plan[DAYS[dow(t)]], deload = (wk - 1) % 4 === 3;
+  const pick = s => s.p[((s.e === 4 ? Math.floor((wk - 1) / 4) : wk - 1) + s.o) % s.p.length];
+  const mv = i => { const m = DATA.lib[i]; if (!deload || !(m.t === "Anchor" || m.t === "New")) return m;
+    const x = /^(\d+) x (.*)$/.exec(m.s); if (!x || +x[1] < 2) return m;
+    return { ...m, s: (x[1] - 1) + " x " + x[2], w: /^\d/.test(m.w) ? m.w + " (deload: ~20% less)" : m.w }; };
+  return { title: D.title + (deload ? " - DELOAD WEEK" : ""), when: D.when, job: D.job,
+    sections: D.sections.map(s => ({ name: s.name, moves: s.slots.flatMap(sl => pick(sl)).map(mv) })) };
+};
 const countMoves = w => w.sections.reduce((a, s) => a + s.moves.length, 0);
 const loadGym = t => { try { return localStorage.getItem("gym" + key(t)) === "1"; } catch (e) { return false; } };
 const saveGym = (t, on) => { try { if (on) localStorage.setItem("gym" + key(t), "1"); else localStorage.removeItem("gym" + key(t)); } catch (e) {} };

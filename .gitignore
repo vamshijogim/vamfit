@@ -8,3 +8,5 @@ docs/.netlify/
 site/
 docs/_test.json
 __pycache__/
+*.before-step*.py
+Old-Tracker-2026-09/

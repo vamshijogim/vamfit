@@ -109,137 +109,183 @@ INCL = M("Incline Treadmill Walk", "10 min", "-", "Incline 6-10, 2.8-3.2 mph, co
          "incline treadmill walk beginner form", "Fixed")
 STRETCH = M("Cool-down stretch", "3-5 min", "-", "Chest, lats, hips, hamstrings - 30 s each, slow breathing.", "post workout stretch 5 minutes", "Fixed")
 
-# Each day: list of sections (title, [moves]).  ROT = slot variants for weeks 1-3 (week 4 = week 1 moves, deload).
-def day_plan(day, wk):
-    """Week wk of the plan (Week 1 = week of Oct 26, 2026). 4-week cycles: weeks 1-3 rotate every non-anchor
-    move, week 4 = deload (week-1 moves, one set fewer). Odd cycles (weeks 5-8, 13-16, ...) use CYCLE2 anchors."""
-    title, secs = _fixed_plan(day, wk)
-    cycle2 = ((wk - 1) // 4) % 2 == 1
-    deload = (wk - 1) % 4 == 3
-    out = []
-    for sec, moves in secs:
-        new = []
-        for m in moves:
-            if cycle2 and m["tag"] == "Anchor" and m["name"] in CYCLE2:
-                m = CYCLE2[m["name"]]
-            if deload and m["tag"] in ("Anchor", "New") and m["sets"][:1].isdigit() and " x " in m["sets"]:
-                n, rest = m["sets"].split(" x ", 1)
-                if n.isdigit() and int(n) > 1:
-                    m = dict(m, sets=f"{int(n) - 1} x {rest}", cue=m["cue"] + " DELOAD week: ~20% lighter.")
-            new.append(m)
-        out.append((sec, new))
-    if deload:
-        title += " - DELOAD WEEK"
-    return title, out
+# ---- Planned variation (step 6, 2026-11-29) ---------------------------------------------------------------
+# A day = sections; a section = slots; a slot = a pool of choices (each choice = one or more moves).
+#   F(...)  fixed            W(...)  new choice every week          G([..],[..])  weekly, groups of moves
+#   B(...)  new choice every 4-week block (main lifts: hold long enough to add weight)
+# o= offsets the rotation so slots don't all turn over together. Week 1 = week of Oct 26, 2026.
+def F(*moves): return dict(e=1, o=0, p=[list(moves)])
+def W(*moves, o=0): return dict(e=1, o=o, p=[[m] for m in moves])
+def G(*groups, o=0): return dict(e=1, o=o, p=[list(g) for g in groups])
+def B(*moves, o=0): return dict(e=4, o=o, p=[[m] for m in moves])
 
+def pick_slot(slot, wk):
+    i = ((wk - 1) // 4 if slot["e"] == 4 else wk - 1) + slot["o"]
+    return slot["p"][i % len(slot["p"])]
 
-CYCLE2 = {
-    "Machine Chest Press": M("Plate-Loaded Chest Press (Hammer Strength)", "3 x 10-12", "90 s", "Handles at mid-chest, press out, 2-sec return. Exhale as you push.", tag="Anchor"),
-    "Seated Cable Row": M("Chest-Supported Machine Row", "3 x 10-12", "90 s", "Chest on the pad, pull handles to ribs, squeeze shoulder blades.", tag="Anchor"),
-    "Leg Press": M("Hack Squat Machine (light-moderate)", "3 x 10-12", "90 s", "Back flat on the pad, lower to ~90 deg knees, push through heels. Exhale up.", tag="Anchor"),
-    "Goblet Squat to Bench": M("Smith Machine Box Squat (light)", "3 x 10", "90 s", "Bar on upper back, sit back to the bench, stand tall. Exhale up, never hold breath.", tag="Anchor"),
-    "Machine Shoulder Press": M("Seated Dumbbell Shoulder Press", "3 x 10", "90 s", "Back supported, press DBs up from ear height, don't arch. Exhale up.", tag="Anchor"),
-    "Assisted Pull-Up (machine)": M("Lat Pulldown (underhand grip)", "3 x 10-12", "90 s", "Palms facing you, shoulder width, pull to upper chest.", tag="Anchor"),
-    "Dumbbell Romanian Deadlift": M("Dumbbell Sumo Deadlift (light)", "3 x 10", "90 s", "Wide stance, toes out, one DB between legs, hips back, stand tall. Exhale up.", tag="Anchor"),
-    "Hip Thrust (bench)": M("Glute Bridge Machine / Barbell Glute Bridge", "3 x 12", "75 s", "Drive hips up to a straight line, squeeze 1 s, slow lower.", tag="Anchor"),
-}
-
+A = lambda *a, **k: M(*a, tag="Anchor", **k)
+POWER = " Power: lift FAST, lower slow (3 s), light weight; breathe out on the lift."
 
 WALK = M("Walk after dinner", "10 min minimum", "-", "Straight out after dinner, shoes by the door. Stay out longer if you feel like it. Dark Nov-Feb: lit route + LED clip, or indoors.",
          "10 minute walk after eating blood sugar", "Home")
+BIKE = M("Bike Intervals", "10 min", "-", "30 s brisk / 60 s easy x 6, then easy spin. Brisk = breathing hard but can talk.", "stationary bike interval beginner", "Fixed")
+ROW = M("Rower: easy + 5 pushes", "10 min", "-", "Easy rowing, every 2 min row 20 s harder. Legs-then-arms, tall back.", "rowing machine technique beginner", "Fixed")
+STAIR = M("Stair Climber (easy-moderate)", "8-10 min", "-", "Slow steady steps, light hands on rails, stand tall.", "stair climber proper form", "Fixed")
+ELLIP = M("Elliptical Intervals", "10 min", "-", "1 min moderate / 1 min easy x 5. Moderate = short sentences only.", "elliptical interval workout beginner", "Fixed")
+HIIT = M("Incline Walk 4x4-lite", "12 min", "-", "3 rounds: 2 min brisk uphill (incline 8-10, short sentences only) + 2 min easy flat. Based on the Norwegian 4x4 heart study, made gentle.",
+         "norwegian 4x4 interval treadmill walking", "Fixed")
 
 
 def _yoga(day):
     return dict(M("Yoga: " + YOGA[day][0], "30 min", "-", YOGA_RULES, tag="Home"), link=YOGA[day][1])
 
 
-def _fixed_plan(day, wk):
-    """The original 5-day split at the original times (Vamshi 2026-11-01: "at least 5 days a week", "keep the same time"),
-    plus a 10-min walk as the last tick of every day. Sat/Sun stay recovery + yoga."""
-    after = ("After dinner", [WALK])
+def day_spec(day):
+    """(title, [(section, [slots])]) for a day, before choosing moves for a week."""
+    after = ("After dinner", [F(WALK)])
     if day == "Saturday":
-        return ("RECOVERY - yoga, easy walk, BP wall squat", [("5:05 AM", [_yoga(day)]),
-                ("8:00 AM", [M("Easy walk", "45-60 min", "-", "Conversational pace.", "easy walking pace benefits", "Home"), WALL]), after])
+        return ("RECOVERY - yoga, easy walk, BP wall squat", [("5:05 AM", [F(_yoga(day))]),
+                ("8:00 AM", [F(M("Easy walk", "45-60 min", "-", "Conversational pace.", "easy walking pace benefits", "Home"), WALL)]), after])
     if day == "Sunday":
-        return ("REST DAY - yoga + walk", [("5:05 AM", [_yoga(day)]), after])
-    title, secs = _day_plan(day, wk)
-    morning = [("5:05 AM (bonus)", [_yoga(day)])] if day in YOGA else []
+        return ("REST DAY - yoga + walk", [("5:05 AM", [F(_yoga(day))]), after])
+    title, secs = _gym_spec(day)
+    morning = [("5:05 AM (bonus)", [F(_yoga(day))])] if day in YOGA else []
     return title, morning + secs + [after]
 
 
-def _day_plan(day, wk):
-    """Move library: the original 5-day split. _fixed_plan picks from it."""
-    w = (wk - 1) % 4          # 0,1,2,3
-    v = 0 if w == 3 else w    # week 4 deload repeats week-1 moves
-    pick = lambda opts: opts[v]
+def day_plan(day, wk):
+    """Moves for week wk. Week 4 of every block = deload: one set fewer on gym moves, ~20% lighter."""
+    title, secs = day_spec(day)
+    deload = (wk - 1) % 4 == 3
+    out = []
+    for sec, slots in secs:
+        moves = [m for sl in slots for m in pick_slot(sl, wk)]
+        if deload:
+            moves = [deload_move(m) for m in moves]
+        out.append((sec, moves))
+    return (title + " - DELOAD WEEK" if deload else title), out
+
+
+def deload_move(m):
+    if m["tag"] in ("Anchor", "New") and " x " in m["sets"]:
+        n, rest = m["sets"].split(" x ", 1)
+        if n.isdigit() and int(n) > 1:
+            return dict(m, sets=f"{int(n) - 1} x {rest}", cue=m["cue"] + " DELOAD week: ~20% lighter.")
+    return m
+
+
+def _gym_spec(day):
     if day == "Monday":
         return ("UPPER A - chest, back, shoulders, arms + ABS (flexion) + BP wall squat", [
-          ("1) Warm-up (5 min)", [WARM]),
+          ("1) Warm-up (5 min)", [F(WARM)]),
           ("2) Upper body (~40 min)", [
-            M("Machine Chest Press", "3 x 10-12", "90 s", "Handles at mid-chest, press out, 2-sec return. Exhale as you push.", tag="Anchor"),
-            M("Seated Cable Row", "3 x 10-12", "90 s", "Sit tall, pull handle to belly button, squeeze shoulder blades, no rocking.", tag="Anchor"),
-            pick([M("Incline Dumbbell Press", "3 x 10", "75 s", "Bench at 30 deg, press over upper chest, control down."),
-                  M("Incline Chest Press Machine", "3 x 10-12", "75 s", "Seat so handles start at upper chest, press up and out."),
-                  M("Flat Dumbbell Press (neutral grip)", "3 x 10", "75 s", "Palms facing each other, elbows ~45 deg, slow lower.")]),
-            pick([M("Lat Pulldown (neutral grip)", "3 x 10-12", "75 s", "V-handle, pull to upper chest, elbows down to ribs."),
-                  M("Half-Kneeling Single-Arm Cable Pulldown", "3 x 10/arm", "60 s", "Kneel side-on, pull elbow down to your hip, stretch up."),
-                  M("Wide-Grip Lat Pulldown", "3 x 10-12", "75 s", "Grip wider than shoulders, pull bar to collarbone, no leaning back.")]),
-            pick([M("Dumbbell Lateral Raise", "2 x 12-15", "45 s", "Light weight, slight elbow bend, raise to shoulder height, 2-s lower."),
-                  M("Single-Arm Cable Lateral Raise", "2 x 12/side", "45 s", "Cable at lowest setting, raise arm out to shoulder height, 2-s lower."),
-                  M("Machine Lateral Raise", "2 x 12-15", "45 s", "Pads on outer arms, raise to shoulder height, slow return.")]),
-            pick([M("Superset: DB Hammer Curl + Rope Pushdown", "2 x 12 each", "60 s", "Curl with palms facing in; then rope pushdown, elbows pinned."),
-                  M("Superset: Cable Bar Curl + Overhead DB Triceps Ext.", "2 x 12 each", "60 s", "Elbows still on the curl; one DB overhead, lower behind head."),
-                  M("Superset: Incline DB Curl + DB Kickback", "2 x 12 each", "60 s", "Lie back at 60 deg for curls; hinge, upper arm still for kickbacks.")]),
+            B(A("Machine Chest Press", "3 x 10-12", "90 s", "Handles at mid-chest, press out, 2-sec return. Exhale as you push."),
+              A("Plate-Loaded Chest Press (Hammer Strength)", "3 x 10-12", "90 s", "Handles at mid-chest, press out, 2-sec return. Exhale as you push."),
+              A("Dumbbell Bench Press", "3 x 8-10", "90 s", "Flat bench, DBs over chest, elbows ~45 deg, 2-sec lower. Exhale up."),
+              A("Smith Machine Incline Press (light)", "3 x 8-10", "90 s", "Bench at 30 deg, bar to upper chest, smooth press. Exhale up.")),
+            B(A("Seated Cable Row", "3 x 10-12", "90 s", "Sit tall, pull handle to belly button, squeeze shoulder blades, no rocking."),
+              A("Chest-Supported Machine Row", "3 x 10-12", "90 s", "Chest on the pad, pull handles to ribs, squeeze shoulder blades."),
+              A("Low Row Machine (Hammer Strength)", "3 x 10-12", "90 s", "Chest on pad, one or both arms, elbows close to the body."),
+              A("Chest-Supported T-Bar Row", "3 x 8-10", "90 s", "Chest on the pad, pull handles to lower ribs, slow lower.")),
+            W(M("Incline Dumbbell Press", "3 x 10", "75 s", "Bench at 30 deg, press over upper chest, control down."),
+              M("Incline Chest Press Machine", "3 x 10-12", "75 s", "Seat so handles start at upper chest, press up and out."),
+              M("Flat Dumbbell Press (neutral grip)", "3 x 10", "75 s", "Palms facing each other, elbows ~45 deg, slow lower."),
+              M("Half-Kneeling Landmine Press", "3 x 10/arm", "60 s", "Bar end at shoulder, press up and forward, ribs down."),
+              M("Standing Cable Chest Press", "3 x 12", "60 s", "Staggered stance, cables at chest height, press forward, slow back."),
+              M("Single-Arm Dumbbell Bench Press", "3 x 10/arm", "60 s", "One DB, the other hand on your belly, don't let the body roll.")),
+            W(M("Lat Pulldown (neutral grip)", "3 x 10-12", "75 s", "V-handle, pull to upper chest, elbows down to ribs."),
+              M("Half-Kneeling Single-Arm Cable Pulldown", "3 x 10/arm", "60 s", "Kneel side-on, pull elbow down to your hip, stretch up."),
+              M("Wide-Grip Lat Pulldown", "3 x 10-12", "75 s", "Grip wider than shoulders, pull bar to collarbone, no leaning back."),
+              M("Straight-Arm Cable Pulldown", "3 x 12", "60 s", "Rope or bar, arms nearly straight, sweep down to thighs."),
+              M("Machine High Row (Hammer Strength)", "3 x 10-12", "75 s", "Pull handles down and back to the chest, squeeze."),
+              M("Lat Pulldown (close underhand grip)", "3 x 10-12", "75 s", "Palms facing you, hands close, pull to upper chest."), o=1),
+            W(M("Dumbbell Lateral Raise", "2 x 12-15", "45 s", "Light weight, slight elbow bend, raise to shoulder height, 2-s lower."),
+              M("Single-Arm Cable Lateral Raise", "2 x 12/side", "45 s", "Cable at lowest setting, raise arm out to shoulder height, 2-s lower."),
+              M("Machine Lateral Raise", "2 x 12-15", "45 s", "Pads on outer arms, raise to shoulder height, slow return."),
+              M("Lean-Away Dumbbell Lateral Raise", "2 x 12/side", "45 s", "Hold a post, lean away, raise the DB to shoulder height."),
+              M("Cable Y-Raise", "2 x 12", "45 s", "Low cables crossed, raise arms up and out to a Y, thumbs up."),
+              M("Seated Dumbbell Lateral Raise", "2 x 12-15", "45 s", "Seated tall, no swinging, 2-s lower."), o=2),
+            W(M("Superset: DB Hammer Curl + Rope Pushdown", "2 x 12 each", "60 s", "Curl with palms facing in; then rope pushdown, elbows pinned."),
+              M("Superset: Cable Bar Curl + Overhead DB Triceps Ext.", "2 x 12 each", "60 s", "Elbows still on the curl; one DB overhead, lower behind head."),
+              M("Superset: Incline DB Curl + DB Kickback", "2 x 12 each", "60 s", "Lie back at 60 deg for curls; hinge, upper arm still for kickbacks."),
+              M("Superset: EZ-Bar Curl + Cable Overhead Triceps Ext.", "2 x 10-12 each", "60 s", "Elbows by your sides on curls; face away, rope overhead."),
+              M("Superset: Rope Hammer Curl + Single-Arm Overhead DB Ext.", "2 x 12 each", "60 s", "Rope on a low cable, palms in; one DB overhead, elbow up.")),
           ]),
-          ("3) Abs - flexion (~8 min)", pick([
+          ("3) Abs - flexion (~8 min)", [G(
             [M("Bicycle Crunch (slow)", "3 x 12/side", "45 s", "Elbow toward opposite knee, shoulder blade off floor, exhale on each twist."),
              M("Reverse Crunch", "3 x 12", "45 s", "Knees bent 90 deg, curl hips off the floor toward ribs, lower slowly.")],
             [M("Stability-Ball Crunch", "3 x 12-15", "45 s", "Lower back on the ball, curl ribs toward hips a few inches, exhale up."),
              M("Toe-Touch Crunch", "3 x 12", "45 s", "Legs straight up, reach hands toward toes, exhale as you reach.")],
             [M("Tuck V-Up (bent knee)", "3 x 10", "45 s", "Sit on the floor, lean back, pull knees and chest together, exhale."),
              M("Heel Taps (obliques)", "3 x 12/side", "45 s", "Knees bent, shoulders up, reach side to side to touch heels.")],
-          ])),
-          ("4) BP finisher (14 min)", [WALL]),
-          ("5) Cool-down", [STRETCH]),
+            [M("Kneeling Cable Crunch", "3 x 12", "45 s", "Rope by your head, curl ribs to hips, hips stay still, exhale down."),
+             M("Bent-Knee Lying Leg Raise", "3 x 10", "45 s", "Low back pressed down, lift bent knees over hips, slow lower.")],
+            [M("Ab Crunch Machine", "3 x 12", "45 s", "Light weight, curl forward from the ribs, exhale, slow return."),
+             M("Dead Bug", "3 x 8/side", "45 s", "Low back pressed down, extend opposite arm + leg slowly, breathe out.")],
+            [M("Weighted Crunch (light plate)", "3 x 12", "45 s", "Plate on chest, small curl up, exhale, slow down."),
+             M("Seated Knee Tuck (bench edge)", "3 x 12", "45 s", "Sit on the bench edge, lean back, pull knees in, exhale.")], o=3)]),
+          ("4) BP finisher (14 min)", [F(WALL)]),
+          ("5) Cool-down", [F(STRETCH)]),
         ])
     if day == "Tuesday":
         return ("LOWER A - quads, glutes, calves + ABS (anti-extension)", [
-          ("1) Warm-up (7 min)", [WARM, pick([M("Banded Side Walks", "2 x 15 steps/side", "30 s", "Mini-band above knees, quarter squat, keep band tight."),
-                                             M("Bodyweight Box Squat", "2 x 10", "30 s", "Sit back to a bench, stand up tall, slow and smooth."),
-                                             M("Glute Bridge (bodyweight)", "2 x 12", "30 s", "Feet flat, drive hips up, squeeze glutes 1 s.")])]),
+          ("1) Warm-up (7 min)", [F(WARM), W(
+              M("Banded Side Walks", "2 x 15 steps/side", "30 s", "Mini-band above knees, quarter squat, keep band tight."),
+              M("Bodyweight Box Squat", "2 x 10", "30 s", "Sit back to a bench, stand up tall, slow and smooth."),
+              M("Glute Bridge (bodyweight)", "2 x 12", "30 s", "Feet flat, drive hips up, squeeze glutes 1 s."),
+              M("Bodyweight Good Morning", "2 x 10", "30 s", "Hands on hips, push hips back with a flat back, stand tall."),
+              M("Spiderman Lunge Stretch", "2 x 5/side", "30 s", "Lunge forward, elbow to the inside of the front foot, breathe."))]),
           ("2) Legs (~38 min)", [
-            M("Leg Press", "3 x 10-12", "90 s", "Feet shoulder-width, lower to ~90 deg knees, push through heels. Exhale on the push - never hold breath.", tag="Anchor"),
-            M("Goblet Squat to Bench", "3 x 10", "90 s", "Dumbbell at chest, sit back to touch the bench, stand tall.", tag="Anchor"),
-            pick([M("Dumbbell Reverse Lunge", "2 x 10/leg", "60 s", "Step back, lower back knee toward the floor, push through front heel."),
-                  M("Split Squat (static, bodyweight/light DB)", "2 x 10/leg", "60 s", "Long stance, drop straight down, hold a rail if needed."),
-                  M("Walking Lunge (bodyweight)", "2 x 10/leg", "60 s", "Long steps, tall chest, soft knee touch-down.")]),
-            pick([M("Leg Extension", "2 x 12-15", "60 s", "Pad on lower shin, straighten knees, 1-sec squeeze, 2-sec lower."),
-                  M("Lateral Step-Down (low box)", "2 x 10/leg", "60 s", "Stand on a low step, slowly tap the other heel to the floor, knee over toes."),
-                  M("Leg Extension (3-sec lower)", "2 x 12", "60 s", "Same machine, lighter weight, slow 3-second lowering.")]),
-            pick([M("Hip Abduction Machine", "2 x 15", "45 s", "Sit tall, press knees out, 1-sec hold, slow return."),
-                  M("Cable Hip Abduction", "2 x 12/side", "45 s", "Ankle strap, stand side-on, sweep leg out, don't lean."),
-                  M("Side-Lying Band Abduction", "2 x 15/side", "45 s", "Band above knees, lie on side, lift top knee/leg slowly.")]),
-            pick([M("Standing Calf Raise", "3 x 15", "45 s", "Rise onto the balls of your feet, pause, lower slowly."),
-                  M("Leg-Press Calf Raise", "3 x 15", "45 s", "Balls of feet on the platform edge, push through toes, slow return."),
-                  M("Single-Leg DB Calf Raise", "2 x 12/leg", "45 s", "Hold a rail + dumbbell, full range, slow.")]),
+            B(A("Leg Press", "3 x 10-12", "90 s", "Feet shoulder-width, lower to ~90 deg knees, push through heels. Exhale on the push - never hold breath."),
+              A("Hack Squat Machine (light-moderate)", "3 x 10-12", "90 s", "Back flat on the pad, lower to ~90 deg knees, push through heels. Exhale up."),
+              A("Single-Leg Leg Press", "3 x 10/leg", "75 s", "Light weight, one foot centered, lower slowly, knee in line with toes."),
+              A("Leg Press (feet high and wide)", "3 x 10-12", "90 s", "Feet high on the platform for glutes, lower slowly, exhale on the push.")),
+            B(A("Goblet Squat to Bench", "3 x 10", "90 s", "Dumbbell at chest, sit back to touch the bench, stand tall."),
+              A("Smith Machine Box Squat (light)", "3 x 10", "90 s", "Bar on upper back, sit back to the bench, stand tall. Exhale up, never hold breath."),
+              A("Heels-Elevated Goblet Squat", "3 x 10", "90 s", "Heels on a small plate, DB at chest, sit straight down, stand tall."),
+              A("Landmine Squat", "3 x 10", "90 s", "Hold the bar end at your chest, sit down between your heels, stand tall.")),
+            W(M("Dumbbell Reverse Lunge", "2 x 10/leg", "60 s", "Step back, lower back knee toward the floor, push through front heel."),
+              M("Split Squat (static, bodyweight/light DB)", "2 x 10/leg", "60 s", "Long stance, drop straight down, hold a rail if needed."),
+              M("Walking Lunge (bodyweight)", "2 x 10/leg", "60 s", "Long steps, tall chest, soft knee touch-down."),
+              M("Lateral Lunge (bodyweight or light DB)", "2 x 8/side", "60 s", "Big step sideways, sit back into that hip, other leg straight."),
+              M("Smith Machine Split Squat", "2 x 10/leg", "60 s", "Bar on upper back, long stance, drop straight down."),
+              M("Goblet Reverse Lunge", "2 x 8/leg", "60 s", "DB at chest, step back, tall chest, push through the front heel.")),
+            W(M("Leg Extension", "2 x 12-15", "60 s", "Pad on lower shin, straighten knees, 1-sec squeeze, 2-sec lower."),
+              M("Lateral Step-Down (low box)", "2 x 10/leg", "60 s", "Stand on a low step, slowly tap the other heel to the floor, knee over toes."),
+              M("Leg Extension (3-sec lower)", "2 x 12", "60 s", "Same machine, lighter weight, slow 3-second lowering."),
+              M("Single-Leg Leg Extension", "2 x 10/leg", "60 s", "One leg at a time, light, squeeze at the top."),
+              M("Cyclist Squat (heels raised, bodyweight)", "2 x 12", "60 s", "Heels on a plate, feet close, sit straight down, knees forward.")),
+            W(M("Hip Abduction Machine", "2 x 15", "45 s", "Sit tall, press knees out, 1-sec hold, slow return."),
+              M("Cable Hip Abduction", "2 x 12/side", "45 s", "Ankle strap, stand side-on, sweep leg out, don't lean."),
+              M("Side-Lying Band Abduction", "2 x 15/side", "45 s", "Band above knees, lie on side, lift top knee/leg slowly."),
+              M("Hip Adduction Machine", "2 x 15", "45 s", "Squeeze knees together, slow return, light weight."),
+              M("Banded Clamshell", "2 x 15/side", "45 s", "On your side, knees bent, open the top knee, hips still."),
+              M("Short Copenhagen Plank (knee on bench)", "2 x 15 s/side", "45 s", "Top knee on the bench, lift hips, breathe the whole time."), o=1),
+            W(M("Standing Calf Raise", "3 x 15", "45 s", "Rise onto the balls of your feet, pause, lower slowly."),
+              M("Leg-Press Calf Raise", "3 x 15", "45 s", "Balls of feet on the platform edge, push through toes, slow return."),
+              M("Single-Leg DB Calf Raise", "2 x 12/leg", "45 s", "Hold a rail + dumbbell, full range, slow."),
+              M("Seated Calf Raise", "3 x 15", "45 s", "Pad on knees, full range, pause at the top."),
+              M("Tibialis Raise (back to wall)", "2 x 15", "45 s", "Heels forward, lean on the wall, lift toes up high, slow down."),
+              M("Smith Machine Calf Raise", "3 x 12", "45 s", "Toes on a plate, bar on back, full range, pause at top."), o=2),
           ]),
-          ("3) Abs - anti-extension (~8 min)", pick([
+          ("3) Abs - anti-extension (~8 min)", [G(
             [M("Kneeling Ab Rollout (wheel or ball)", "3 x 8", "60 s", "From knees, roll out only as far as your back stays flat, exhale coming back."),
              M("Dead Bug", "3 x 8/side", "45 s", "Low back pressed down, extend opposite arm + leg slowly, breathe out.")],
             [M("Stability-Ball Stir-the-Pot (from knees)", "3 x 6 circles/dir", "60 s", "Forearms on ball, small circles, hips still, keep breathing."),
              M("Hollow Tuck Hold", "3 x 20 s", "45 s", "Knees bent, low back down, arms by ears - breathe the whole time.")],
             [M("Long-Lever Plank", "3 x 20 s", "45 s", "Elbows a little ahead of shoulders, squeeze glutes, breathe."),
              M("Band Dead Bug", "3 x 8/side", "45 s", "Hold a band anchored behind you, arms straight, lower opposite leg slowly.")],
-          ])),
-          ("4) Finisher", [pick([INCL,
-                                 M("Bike Intervals", "10 min", "-", "30 s brisk / 60 s easy x 6, then easy spin. Brisk = breathing hard but can talk.", "stationary bike interval beginner", "Fixed"),
-                                 INCL])]),
-          ("5) Cool-down", [STRETCH]),
+            [M("Bear Plank Hold", "3 x 20 s", "45 s", "On hands and toes, knees 2 inches off the floor, back flat, breathe."),
+             M("Dead Bug with Ball Squeeze", "3 x 8/side", "45 s", "Squeeze a ball between hand and opposite knee, extend the other side.")],
+            [M("Stability-Ball Rollout", "3 x 8", "60 s", "Forearms on the ball, roll forward a little, back flat, exhale back."),
+             M("Plank (hard squeeze)", "3 x 15 s", "45 s", "Squeeze glutes, fists and quads hard, short breaths, never hold breath.")], o=1)]),
+          ("4) Finisher", [W(INCL, BIKE, HIIT, ROW, INCL, ELLIP)]),
+          ("5) Cool-down", [F(STRETCH)]),
         ])
     if day == "Wednesday":
         return ("ATHLETIC DAY - agility + full-body circuit + ABS (anti-rotation) + BP wall squat", [
-          ("1) Warm-up (5 min)", [WARM]),
-          ("2) Agility (~12 min, walk-jog pace)", pick([
+          ("1) Warm-up (5 min)", [F(WARM)]),
+          ("2) Agility (~12 min, walk-jog pace)", [G(
             [M("Agility Ladder Lateral In-In-Out-Out", "3 x 1 min", "30 s", "Side-on to the ladder, both feet in, both out, move along. Walk it first."),
              M("5-10-5 Shuttle (walk-jog)", "3 rounds", "45 s", "Cones 5 yd apart: start middle, 5 right, 10 left, 5 back. Bend knees to turn."),
              M("Carioca (grapevine)", "3 x 20 s/dir", "30 s", "Sideways, trailing foot crosses behind then in front, hips rotate.")],
@@ -249,8 +295,13 @@ def _day_plan(day, wk):
             [M("Agility Ladder One-Foot Run", "3 x 1 min", "30 s", "One foot in each box, quick light steps, arms pumping."),
              M("Cone Box Drill", "3 rounds", "45 s", "4 cones in a 5-yd square: forward, shuffle, backpedal, shuffle."),
              M("Low-Impact Speed Skaters", "3 x 20 s", "30 s", "Step wide side to side, land soft, tap the other foot behind. Step, don't jump.")],
-          ])),
-          ("3) Full-body circuit (3 rounds, 60 s rest between rounds, ~15 min)", pick([
+            [M("Agility Ladder Two-In Forward", "3 x 1 min", "30 s", "Both feet in each box, quick small steps, eyes up."),
+             M("Drop Step + Shuffle", "3 x 20 s/side", "30 s", "Open the hip back at 45 deg, then shuffle 3 steps, reset."),
+             M("Backpedal to Forward Walk-Jog", "3 x 15 yd", "45 s", "Backpedal slowly, plant, turn, brisk walk/jog back.")],
+            [M("Agility Ladder Side Shuffle (two in)", "3 x 1 min", "30 s", "Sideways, both feet in each box, stay low."),
+             M("Mirror Drill (shuffle to a target)", "3 x 20 s", "30 s", "Shuffle left or right to touch cones in random order, quick feet."),
+             M("Lateral Step-and-Stick", "3 x 6/side", "30 s", "Big step sideways, land soft on one leg, hold 2 s for balance.")])]),
+          ("3) Full-body circuit (3 rounds, 60 s rest between rounds, ~15 min)", [G(
             [M("Incline Push-Up (bench)", "10", "-", "Hands on a bench, body straight, chest to bench, exhale up."),
              M("Cable Face Pull", "15", "-", "Rope at eye height, pull to forehead, elbows high."),
              M("Bodyweight Step-Up", "10/leg", "-", "Knee-height box, drive through front heel, step down slowly."),
@@ -263,8 +314,15 @@ def _day_plan(day, wk):
              M("Inverted Row (high Smith bar)", "8-10", "-", "Bar at waist height, body straight, pull chest to bar."),
              M("Reverse Lunge (bodyweight)", "8/leg", "-", "Step back, lower, push through the front heel."),
              M("Farmer's Carry (heavier)", "30 s", "-", "Slightly heavier than week 1, tall posture, keep breathing.")],
-          ])),
-          ("4) Abs - anti-rotation + side (~8 min)", pick([
+            [M("Med-Ball Chest Pass (to wall)", "8", "-", "Light ball, step and push it hard at the wall, catch soft." + POWER),
+             M("Single-Arm Cable Row", "10/arm", "-", "Pull elbow back past the ribs, slow return."),
+             M("Kettlebell Deadlift", "10", "-", "Bell between feet, hips back, flat back, stand tall. Exhale up."),
+             M("Med-Ball Slam (light)", "8", "-", "Ball overhead, slam down in front, squat to pick up." + POWER)],
+            [M("Half-Kneeling Landmine Press", "8/arm", "-", "Press up and forward, ribs down."),
+             M("TRX or Cable High Row", "12", "-", "Pull hands to face level, elbows high, squeeze."),
+             M("Dumbbell Step-Up (fast up)", "8/leg", "-", "Light DBs, drive up quickly, step down slowly." + POWER),
+             M("Goblet Carry", "30 s", "-", "One DB held at chest, walk tall, breathe.")], o=1)]),
+          ("4) Abs - anti-rotation + side (~8 min)", [G(
             [M("Cable Pallof Press", "3 x 10/side", "45 s", "Side-on to a chest-height cable, press straight out, resist the twist, exhale."),
              M("Side Plank (knees or feet)", "2 x 25 s/side", "45 s", "Straight line, hips up, breathe."),
              M("Bird Dog", "2 x 8/side", "30 s", "Opposite arm + leg long, 2-s hold, hips level.")],
@@ -274,78 +332,129 @@ def _day_plan(day, wk):
             [M("Pallof Press Walk-Out", "3 x 5 steps/side", "45 s", "Hold the press, step sideways away from the cable and back."),
              M("Suitcase March", "2 x 30 s/side", "45 s", "One DB at your side, march in place, don't lean."),
              M("Bird Dog Row", "2 x 8/side", "30 s", "On a bench, one hand on bench, row a light DB, keep hips square.")],
-          ])),
-          ("5) BP finisher (14 min)", [WALL]),
-          ("6) Cool-down", [STRETCH]),
+            [M("Bear Crawl (slow)", "3 x 10 yd", "45 s", "Knees 2 inches off the floor, opposite hand and foot together, back flat."),
+             M("Side Plank (feet staggered)", "2 x 20 s/side", "45 s", "Hips high, straight line, breathe."),
+             M("Pallof Press with Overhead Reach", "2 x 8/side", "45 s", "Press out, then raise arms overhead, hips still.")],
+            [M("Single-Arm Farmer's Carry", "3 x 30 s/side", "45 s", "Heavy-ish DB in one hand, walk tall, don't lean."),
+             M("Half-Kneeling Pallof Press", "2 x 10/side", "45 s", "Kneel side-on, press out, resist the twist."),
+             M("Quadruped Shoulder Taps", "2 x 10/side", "30 s", "On hands and knees, lift knees an inch, tap opposite shoulder slowly.")], o=2)]),
+          ("5) BP finisher (14 min)", [F(WALL)]),
+          ("6) Cool-down", [F(STRETCH)]),
         ])
     if day == "Thursday":
         return ("UPPER B - shoulders, back, chest, arms + ABS (lower abs)", [
-          ("1) Warm-up (5 min)", [WARM]),
+          ("1) Warm-up (5 min)", [F(WARM)]),
           ("2) Upper body (~40 min)", [
-            M("Machine Shoulder Press", "3 x 10-12", "90 s", "Handles at shoulder height, press up, don't arch lower back. Exhale up.", tag="Anchor"),
-            M("Assisted Pull-Up (machine)", "3 x 6-8", "90 s", "Enough assist for clean reps, chin over bar, slow lower.", tag="Anchor"),
-            pick([M("One-Arm Dumbbell Row", "3 x 10/arm", "60 s", "Hand + knee on bench, pull DB to hip, flat back."),
-                  M("Chest-Supported Dumbbell Row", "3 x 10-12", "60 s", "Chest on a 30-45 deg bench, row DBs to hips."),
-                  M("Single-Arm Cable Row", "3 x 10/arm", "60 s", "Low cable, pull elbow back past ribs, slight twist allowed.")]),
-            pick([M("Machine Pec Fly", "2 x 12-15", "60 s", "Slight elbow bend, bring handles together, slow return."),
-                  M("Cable Crossover (high to low)", "2 x 12-15", "60 s", "Pulleys high, sweep hands down and together."),
-                  M("Cable Fly (low to high)", "2 x 12-15", "60 s", "Pulleys low, sweep up and together to chest height.")]),
-            pick([M("Reverse Pec Deck (rear delts)", "2 x 15", "45 s", "Face the pad, arms out wide to a T, squeeze, slow return."),
-                  M("Cable Rear Delt Fly", "2 x 12-15", "45 s", "Cables crossed at shoulder height, pull out wide."),
-                  M("Cable Face Pull", "2 x 15", "45 s", "Rope to forehead, elbows high, squeeze.")]),
-            pick([M("Superset: Cable Bar Curl + Overhead Cable Triceps Ext.", "2 x 12 each", "60 s", "Elbows pinned on curls; face away, rope overhead, straighten arms."),
-                  M("Superset: Incline DB Curl + Close-Grip Bench Push-Up", "2 x 10-12 each", "60 s", "Arms hang straight on curls; hands close on a bench, elbows in."),
-                  M("Superset: Preacher Curl Machine + Single-Arm Cable Pushdown", "2 x 12 each", "60 s", "Upper arm on pad; one arm at a time on the pushdown.")]),
+            B(A("Machine Shoulder Press", "3 x 10-12", "90 s", "Handles at shoulder height, press up, don't arch lower back. Exhale up."),
+              A("Seated Dumbbell Shoulder Press", "3 x 10", "90 s", "Back supported, press DBs up from ear height, don't arch. Exhale up."),
+              A("Seated Arnold Press (light)", "3 x 10", "90 s", "Start palms facing you, rotate out as you press up. Exhale up."),
+              A("Half-Kneeling Single-Arm DB Press", "3 x 8/arm", "75 s", "Kneel, squeeze glute of the down knee, press straight up, ribs down.")),
+            B(A("Assisted Pull-Up (machine)", "3 x 6-8", "90 s", "Enough assist for clean reps, chin over bar, slow lower."),
+              A("Lat Pulldown (underhand grip)", "3 x 10-12", "90 s", "Palms facing you, shoulder width, pull to upper chest."),
+              A("Assisted Chin-Up (machine)", "3 x 6-8", "90 s", "Palms facing you, enough assist for clean reps, slow lower."),
+              A("Lat Pulldown (wide, 3-sec lower)", "3 x 8-10", "90 s", "Wide grip, pull to collarbone, 3 seconds up.")),
+            W(M("One-Arm Dumbbell Row", "3 x 10/arm", "60 s", "Hand + knee on bench, pull DB to hip, flat back."),
+              M("Chest-Supported Dumbbell Row", "3 x 10-12", "60 s", "Chest on a 30-45 deg bench, row DBs to hips."),
+              M("Single-Arm Cable Row", "3 x 10/arm", "60 s", "Low cable, pull elbow back past ribs, slight twist allowed."),
+              M("Seated Row Machine (wide grip)", "3 x 10-12", "60 s", "Elbows out, pull to upper chest, squeeze upper back."),
+              M("Inverted Row (Smith bar)", "3 x 8-10", "60 s", "Bar at waist height, body straight, pull chest to the bar."),
+              M("Single-Arm Machine Row", "3 x 10/arm", "60 s", "One handle at a time, chest on the pad, elbow close.")),
+            W(M("Machine Pec Fly", "2 x 12-15", "60 s", "Slight elbow bend, bring handles together, slow return."),
+              M("Cable Crossover (high to low)", "2 x 12-15", "60 s", "Pulleys high, sweep hands down and together."),
+              M("Cable Fly (low to high)", "2 x 12-15", "60 s", "Pulleys low, sweep up and together to chest height."),
+              M("Flat Dumbbell Fly (light)", "2 x 12", "60 s", "Soft elbows, open wide only to a comfortable stretch, hug back up."),
+              M("Single-Arm Cable Fly", "2 x 12/side", "60 s", "Side-on to the cable, sweep one arm across the chest."),
+              M("Push-Up Plus (hands on bench)", "2 x 10", "60 s", "Push-up, then push the floor away at the top to spread the shoulder blades."), o=1),
+            W(M("Reverse Pec Deck (rear delts)", "2 x 15", "45 s", "Face the pad, arms out wide to a T, squeeze, slow return."),
+              M("Cable Rear Delt Fly", "2 x 12-15", "45 s", "Cables crossed at shoulder height, pull out wide."),
+              M("Cable Face Pull", "2 x 15", "45 s", "Rope to forehead, elbows high, squeeze."),
+              M("Prone Y-T Raise (incline bench)", "2 x 8 each", "45 s", "Chest on a 30 deg bench, very light DBs, raise to a Y then a T."),
+              M("Band Pull-Apart", "2 x 15", "45 s", "Arms straight at chest height, pull the band to your chest."),
+              M("Bent-Over Dumbbell Reverse Fly", "2 x 12", "45 s", "Hinge forward, flat back, raise light DBs out wide."), o=2),
+            W(M("Superset: Cable Bar Curl + Overhead Cable Triceps Ext.", "2 x 12 each", "60 s", "Elbows pinned on curls; face away, rope overhead, straighten arms."),
+              M("Superset: Incline DB Curl + Close-Grip Bench Push-Up", "2 x 10-12 each", "60 s", "Arms hang straight on curls; hands close on a bench, elbows in."),
+              M("Superset: Preacher Curl Machine + Single-Arm Cable Pushdown", "2 x 12 each", "60 s", "Upper arm on pad; one arm at a time on the pushdown."),
+              M("Superset: Spider Curl + Cable Kickback", "2 x 12 each", "60 s", "Chest on an incline bench, curl straight down; cable kickback, upper arm still."),
+              M("Superset: Concentration Curl + Triceps Pushdown (V-bar)", "2 x 12 each", "60 s", "Elbow on inner thigh; elbows pinned on the pushdown."), o=3),
           ]),
-          ("3) Abs - lower abs (~8 min)", pick([
+          ("3) Abs - lower abs (~8 min)", [G(
             [M("Captain's Chair Knee Raise", "3 x 10", "45 s", "Back on the pad, lift knees to hip height, slow down, no swinging."),
              M("Bent-Knee Leg Lowers", "2 x 10", "45 s", "On your back, knees bent, lower heels to tap the floor, low back down.")],
             [M("Bench Reverse Crunch", "3 x 12", "45 s", "Hold the bench behind your head, curl hips up, lower slowly."),
              M("Flutter Kicks (small)", "3 x 20 s", "30 s", "Low back pressed down, small fast kicks, breathe.")],
             [M("Captain's Chair Knee Raise with Twist", "3 x 8/side", "45 s", "Lift knees toward one shoulder, then the other."),
              M("Dead Bug Leg Lowers", "2 x 8/side", "45 s", "Arms up, lower one straight leg at a time, low back down.")],
-          ])),
-          ("4) Finisher", [INCL]),
-          ("5) Cool-down", [STRETCH]),
+            [M("Stability-Ball Knee Tuck (hands on bench)", "3 x 10", "45 s", "Shins on the ball, roll knees toward chest, back flat."),
+             M("Bent-Knee Lying Leg Raise", "2 x 12", "45 s", "Low back down, lift bent knees over hips, slow lower.")],
+            [M("Slow Mountain Climber (hands on bench)", "3 x 10/side", "45 s", "Hands on a bench, drive one knee to chest at a time, slow."),
+             M("Hip Lift (legs up)", "3 x 10", "45 s", "Legs straight up, lift hips an inch off the floor, exhale.")],
+            [M("Hanging Knee Tuck (captain's chair, 2-s hold)", "3 x 8", "45 s", "Knees up, hold 2 s, slow down. Breathe out on the lift."),
+             M("Reverse Crunch", "2 x 12", "45 s", "Curl hips toward ribs, lower slowly.")], o=4)]),
+          ("4) Finisher", [W(INCL, ROW, STAIR, BIKE, INCL, HIIT, o=2)]),
+          ("5) Cool-down", [F(STRETCH)]),
         ])
     if day == "Friday":
         return ("LOWER B - hamstrings, glutes, calves + ABS (rotation + carry) + agility finisher", [
-          ("1) Warm-up (7 min)", [WARM, M("Glute Bridge (bodyweight)", "2 x 12", "30 s", "Feet flat, drive hips up, squeeze 1 s.", tag="Fixed")]),
+          ("1) Warm-up (7 min)", [F(WARM, M("Glute Bridge (bodyweight)", "2 x 12", "30 s", "Feet flat, drive hips up, squeeze 1 s.", tag="Fixed"))]),
           ("2) Legs (~38 min)", [
-            M("Dumbbell Romanian Deadlift", "3 x 10", "90 s", "Soft knees, push hips BACK, DBs to mid-shin, flat back. Exhale coming up.", tag="Anchor"),
-            M("Hip Thrust (bench)", "3 x 12", "75 s", "Upper back on a bench, DB on hips (or none), drive up to a straight line, squeeze.", tag="Anchor"),
-            pick([M("Seated Leg Curl", "3 x 10-12", "60 s", "Knee in line with the pivot, curl, pause, lower slowly."),
-                  M("Lying Leg Curl", "3 x 10-12", "60 s", "Hips down on the pad, curl heels to glutes, slow lower."),
-                  M("Stability-Ball Hamstring Curl", "3 x 10", "60 s", "Heels on ball, hips up, roll the ball in and out.")]),
-            pick([M("Dumbbell Step-Up", "2 x 10/leg", "60 s", "Knee-height box, whole foot on box, drive through the heel."),
-                  M("Bulgarian Split Squat (bodyweight)", "2 x 8/leg", "60 s", "Rear foot on a bench, drop straight down, hold a rail if needed."),
-                  M("Single-Leg RDL (bodyweight, hold rail)", "2 x 8/side", "45 s", "Hinge on one leg, back leg long, hips square.")]),
-            pick([M("Cable Pull-Through", "2 x 12", "60 s", "Face away from a low cable, hinge hips back, stand tall squeezing glutes."),
-                  M("45-Degree Back Extension", "2 x 12", "60 s", "Hips on the pad, hinge down with flat back, rise to a straight line."),
-                  M("Cable Glute Kickback", "2 x 12/side", "45 s", "Ankle strap, kick leg back without arching your back.")]),
-            pick([M("Seated Calf Raise", "3 x 15", "45 s", "Pad on knees, full range, pause at the top."),
-                  M("Standing Calf Raise", "3 x 15", "45 s", "Rise onto the balls of your feet, pause, lower slowly."),
-                  M("Leg-Press Calf Raise", "3 x 15", "45 s", "Balls of feet on the platform edge, slow.")]),
+            B(A("Dumbbell Romanian Deadlift", "3 x 10", "90 s", "Soft knees, push hips BACK, DBs to mid-shin, flat back. Exhale coming up."),
+              A("Dumbbell Sumo Deadlift (light)", "3 x 10", "90 s", "Wide stance, toes out, one DB between legs, hips back, stand tall. Exhale up."),
+              A("Trap-Bar Deadlift (light-moderate)", "3 x 8", "90 s", "Stand in the middle, hips back, flat back, push the floor away. No trap bar: DB RDL."),
+              A("Kettlebell Romanian Deadlift", "3 x 10", "90 s", "Bell at thighs, hips back, flat back, squeeze glutes at the top.")),
+            B(A("Hip Thrust (bench)", "3 x 12", "75 s", "Upper back on a bench, DB on hips (or none), drive up to a straight line, squeeze."),
+              A("Glute Bridge Machine / Barbell Glute Bridge", "3 x 12", "75 s", "Drive hips up to a straight line, squeeze 1 s, slow lower."),
+              A("Smith Machine Hip Thrust", "3 x 10", "75 s", "Pad on the bar, upper back on the bench, drive up, chin tucked."),
+              A("Single-Leg Hip Thrust (bodyweight)", "3 x 10/leg", "60 s", "One foot planted, other knee up, drive the hips up level.")),
+            W(M("Seated Leg Curl", "3 x 10-12", "60 s", "Knee in line with the pivot, curl, pause, lower slowly."),
+              M("Lying Leg Curl", "3 x 10-12", "60 s", "Hips down on the pad, curl heels to glutes, slow lower."),
+              M("Stability-Ball Hamstring Curl", "3 x 10", "60 s", "Heels on ball, hips up, roll the ball in and out."),
+              M("Single-Leg Lying Leg Curl", "3 x 8/leg", "60 s", "One leg at a time, light, 3-sec lower."),
+              M("Slider Hamstring Curl", "3 x 8", "60 s", "Heels on sliders or towels, hips up, slide out slowly, pull back in."),
+              M("Seated Leg Curl (3-sec lower)", "3 x 10", "60 s", "Lighter weight, 3 seconds back up.")),
+            W(M("Dumbbell Step-Up", "2 x 10/leg", "60 s", "Knee-height box, whole foot on box, drive through the heel."),
+              M("Bulgarian Split Squat (bodyweight)", "2 x 8/leg", "60 s", "Rear foot on a bench, drop straight down, hold a rail if needed."),
+              M("Single-Leg RDL (bodyweight, hold rail)", "2 x 8/side", "45 s", "Hinge on one leg, back leg long, hips square."),
+              M("Reverse Lunge from Low Step", "2 x 8/leg", "60 s", "Stand on a 4-inch step, step back and down, push through the front heel."),
+              M("Skater Squat to Bench (hold rail)", "2 x 6/leg", "60 s", "One leg, lower the back knee toward a pad, stand tall."),
+              M("Kickstand RDL (light DB)", "2 x 10/side", "45 s", "Back toes down for balance, hinge on the front leg, flat back."), o=1),
+            W(M("Cable Pull-Through", "2 x 12", "60 s", "Face away from a low cable, hinge hips back, stand tall squeezing glutes."),
+              M("45-Degree Back Extension", "2 x 12", "60 s", "Hips on the pad, hinge down with flat back, rise to a straight line."),
+              M("Cable Glute Kickback", "2 x 12/side", "45 s", "Ankle strap, kick leg back without arching your back."),
+              M("Kettlebell Swing (light, hip hinge)", "2 x 12", "60 s", "Hinge, snap hips forward, bell floats to chest height, arms relaxed." + POWER),
+              M("Reverse Hyper on Bench", "2 x 12", "45 s", "Lie face-down on a bench, hips at the edge, lift straight legs to level."),
+              M("Banded Good Morning", "2 x 12", "45 s", "Band under feet and behind neck, hips back, flat back, stand tall."), o=2),
+            W(M("Seated Calf Raise", "3 x 15", "45 s", "Pad on knees, full range, pause at the top."),
+              M("Standing Calf Raise", "3 x 15", "45 s", "Rise onto the balls of your feet, pause, lower slowly."),
+              M("Leg-Press Calf Raise", "3 x 15", "45 s", "Balls of feet on the platform edge, slow."),
+              M("Tibialis Raise (back to wall)", "2 x 15", "45 s", "Heels forward, lean on the wall, lift toes up high, slow down."),
+              M("Calf Raise on Step (slow)", "3 x 12", "45 s", "Heels hang off a step, 3-sec lower, pause at the top."), o=3),
           ]),
-          ("3) Abs - rotation + carry (~7 min)", pick([
+          ("3) Abs - rotation + carry (~7 min)", [G(
             [M("Cable Woodchop (high to low)", "2 x 10/side", "45 s", "Side-on to a high cable, pull diagonally down across the body, pivot back foot."),
              M("Plank Shoulder Taps (hands on bench)", "2 x 10/side", "45 s", "Hands on a bench, tap opposite shoulder, hips still.")],
             [M("Cable Woodchop (low to high)", "2 x 10/side", "45 s", "Low cable, pull up and across, exhale."),
              M("Suitcase Carry", "2 x 30 s/side", "45 s", "One DB, walk tall without leaning.")],
             [M("Half-Kneeling Pallof Press", "2 x 10/side", "45 s", "Kneel side-on, press out, resist the twist."),
              M("Side Plank Hip Dips", "2 x 8/side", "45 s", "From side plank, lower hip a few inches and lift.")],
-          ])),
-          ("4) Agility finisher (~8 min)", pick([
+            [M("Landmine Rotation (light)", "2 x 8/side", "45 s", "Arms long, swing the bar end side to side, pivot the feet, slow."),
+             M("Waiter's Carry (light)", "2 x 30 s/side", "45 s", "Light DB held overhead, arm locked, walk tall.")],
+            [M("Seated Medicine-Ball Twist (feet down)", "2 x 10/side", "45 s", "Feet on the floor, lean back a little, turn the ball side to side, exhale."),
+             M("Farmer's Carry (heavy-ish)", "2 x 40 s", "45 s", "Heavy DB in each hand, short quick steps, tall posture.")], o=1)]),
+          ("4) Agility finisher (~8 min)", [G(
             [M("Low-Impact Speed Skaters", "3 x 20 s", "30 s", "Step wide side to side, land soft. Step, don't jump."),
              M("Lateral Shuffle", "3 x 20 s", "30 s", "Low athletic stance, quick side steps, don't cross feet.")],
             [M("Side-to-Side Line Hops (low)", "3 x 20 s", "30 s", "Tiny quick hops over a floor line, or step over if knees complain."),
              M("Agility Ladder Lateral Steps", "3 x 1 min", "30 s", "Sideways, both feet in each box.")],
             [M("Cone Weave (walk-jog)", "3 rounds", "30 s", "5 cones in a line, weave through forward, then backward slowly."),
              M("Backpedal + Sprint-Walk", "3 x 20 yd", "30 s", "Backpedal 10 yd, turn and brisk walk/jog back.")],
-          ])),
-          ("5) Cool-down", [STRETCH]),
+            [M("Quick Feet in Place", "3 x 15 s", "30 s", "Fast tiny steps on the balls of your feet, arms pumping."),
+             M("Single-Leg Balance Reach", "2 x 5/side", "30 s", "Stand on one leg, reach the other foot forward, side, back.")],
+            [M("Agility Ladder Hopscotch (step version)", "3 x 1 min", "30 s", "Two feet in, one foot out each side, step not jump."),
+             M("Shuttle Walk-Jog (10 yd)", "3 rounds", "45 s", "Touch a line 10 yd away and back, turn low.")], o=2)]),
+          ("5) Cool-down", [F(STRETCH)]),
         ])
     raise KeyError(day)
+
 
 YOGA = {
     "Tuesday":  ("Hips + hamstrings (Boho Beautiful, 30 min)", "https://youtu.be/w2TfswY2_rg"),
