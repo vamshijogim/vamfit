@@ -1,3 +1,4 @@
+import re
 # -*- coding: utf-8 -*-
 """RESTART plan (2026-10-22) - single source for tracker block, calendar text and SKILL.md."""
 from urllib.parse import quote_plus
@@ -148,7 +149,7 @@ def day_spec(day):
                 ("8:00 AM", [F(M("Easy walk", "45-60 min", "-", "Conversational pace.", "easy walking pace benefits", "Home"), WALL)]), after])
     if day == "Sunday":
         return ("REST DAY - yoga + walk", [("5:05 AM", [F(_yoga(day))]), after])
-    title, secs = _gym_spec(day)
+    title, secs = _focus(day, *_gym_spec(day))
     morning = [("5:05 AM (bonus)", [F(_yoga(day))])] if day in YOGA else []
     return title, morning + secs + [after]
 
@@ -172,6 +173,43 @@ def deload_move(m):
         if n.isdigit() and int(n) > 1:
             return dict(m, sets=f"{int(n) - 1} x {rest}", cue=m["cue"] + " DELOAD week: ~20% lighter.")
     return m
+
+
+# Step 7: focus on impact. (slot that becomes a 3rd main lift, slot dropped) in each "2)" section.
+FOCUS = {"Monday": (3, 5), "Tuesday": (2, 4), "Thursday": (2, 5), "Friday": (2, 4)}
+DAY_I = {"Monday": 0, "Tuesday": 1, "Wednesday": 2, "Thursday": 3, "Friday": 4}
+
+
+def _to_main(sl):
+    return dict(e=4, o=sl["o"], p=[[dict(m, tag="Anchor") for m in ch] for ch in sl["p"]])
+
+
+def _singles(sl, o):
+    seen, moves = set(), []
+    for ch in sl["p"]:
+        for m in ch:
+            if m["name"] not in seen:
+                seen.add(m["name"]); moves.append(m)
+    return dict(e=1, o=o, p=[[m] for m in moves])
+
+
+def _focus(day, title, secs):
+    title = title.replace(", arms", "").replace("agility finisher", "cardio finisher")
+    out = []
+    for name, slots in secs:
+        if name.startswith("2)") and day in FOCUS:
+            a, d = FOCUS[day]
+            slots = [(_to_main(sl) if i == a else sl) for i, sl in enumerate(slots) if i != d]
+        elif "Abs" in name:
+            slots = [_singles(slots[0], DAY_I[day] * 2)]
+            name = re.sub(r"\(~\d+ min\)", "(1 move, ~4 min)", name)
+        elif name.startswith("2) Agility"):
+            slots = [dict(slots[0], p=[ch[:2] for ch in slots[0]["p"]])]
+            name = "2) Agility (~8 min, walk-jog pace)"
+        elif name.startswith("4) Agility finisher"):
+            name, slots = "4) Finisher (cardio for belly fat + glucose)", [W(HIIT, BIKE, ROW, ELLIP, INCL, o=1)]
+        out.append((name, slots))
+    return title, out
 
 
 def _gym_spec(day):

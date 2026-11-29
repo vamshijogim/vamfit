@@ -60,6 +60,9 @@ li.mv .tag.anchor { color: var(--anchor); background: var(--anchor-soft) }
 li.mv .tag.new { color: var(--accent); background: var(--accent-soft) }
 li.mv .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px }
 li.mv .sets { font-family: var(--mono); font-weight: 600; font-size: .95rem }
+li.mv .log { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px }
+li.mv .log .hint { flex-basis: 100%; font-size: .8rem; opacity: .85 }
+li.mv .log input { width: 4.6em; font: inherit; font-size: .9rem; padding: 4px 6px; border: 1px solid currentColor; border-radius: 6px; background: transparent; color: inherit; opacity: .9 }
 li.mv .wt { font-family: var(--mono); font-weight: 600; font-size: .92rem; color: var(--accent); background: var(--accent-soft); padding: 1px 7px; border-radius: 6px }
 li.mv .rest { font-family: var(--mono); font-size: .82rem; color: var(--muted) }
 .tick { width: 48px; height: 48px; border-radius: 50%; font-size: 1.3rem; border: 2px solid var(--line); background: var(--panel); color: transparent }
@@ -516,7 +519,7 @@ function workoutCard(t) {
       const wt = m.w && m.w !== "-" ? `<span class="wt">${esc(m.w)}</span>` : "";
       body += `<li class="mv${done.has(n) ? " done" : ""}" data-n="${n}"><span class="n">${n}</span>
         <div><div class="name"><a href="${esc(m.l)}" target="_blank" rel="noopener">${esc(m.n)}</a>${tag}</div>
-        <div class="row"><span class="sets">${esc(m.s)}</span>${wt}${restTxt}</div></div>
+        <div class="row"><span class="sets">${esc(m.s)}</span>${wt}${restTxt}</div>${m.t === "Anchor" ? liftHtml(m, key(t)) : ""}</div>
         <button class="tick" aria-label="Mark ${esc(m.n)} done" aria-pressed="${done.has(n)}">✓</button></li>`;
     }
     body += `</ol>`;
@@ -629,6 +632,33 @@ document.getElementById("main").addEventListener("change", e => {
   render();
 });
 document.getElementById("main").addEventListener("toggle", e => { if (e.target.id === "guideD") try { localStorage.setItem("guideOpen", e.target.open ? "1" : "0"); } catch (err) {} }, true);
+// Step 7: weight log for main lifts (kept on this device). Hit the top of the rep range on the last set -> add weight next time.
+const LIFT = n => { try { return JSON.parse(localStorage.getItem("lift:" + n) || "[]"); } catch (e) { return []; } };
+function liftHint(m, d) {
+  const prev = LIFT(m.n).filter(x => x.d < d).pop();
+  if (!prev) return "First time: pick a weight where the last 2 reps are hard, then log it below.";
+  const top = Math.max(...(((m.s.split(" x ")[1] || "").match(/\d+/g)) || ["0"]).map(Number));
+  const step = /Leg Press|Hack|Deadlift|Hip Thrust|Squat|Glute Bridge/i.test(m.n) ? 10 : 5;
+  const when = `${+prev.d.slice(4, 6)}/${+prev.d.slice(6)}`;
+  return prev.r >= top ? `Last time (${when}): ${prev.lb} lb x ${prev.r}. Today try ${prev.lb + step} lb.`
+                       : `Last time (${when}): ${prev.lb} lb x ${prev.r}. Today: same ${prev.lb} lb, beat ${prev.r} reps.`;
+}
+function liftHtml(m, d) {
+  const c = LIFT(m.n).find(x => x.d === d) || {};
+  return `<div class="log" data-k="${esc(m.n)}" data-d="${d}"><span class="hint">${esc(liftHint(m, d))}</span>
+    <input class="lift" data-f="lb" inputmode="decimal" placeholder="lb" aria-label="Weight used, lb" value="${c.lb ?? ""}">
+    <input class="lift" data-f="r" inputmode="numeric" placeholder="reps" aria-label="Reps on the last set" value="${c.r ?? ""}">
+    <span class="hint" style="flex-basis:auto">reps on last set</span></div>`;
+}
+document.getElementById("main").addEventListener("change", e => {
+  const el = e.target; if (!el.classList || !el.classList.contains("lift")) return;
+  const box = el.closest(".log"), k = box.dataset.k, d = box.dataset.d;
+  const lb = parseFloat(box.querySelector('[data-f="lb"]').value), r = parseInt(box.querySelector('[data-f="r"]').value, 10);
+  let hist = LIFT(k).filter(x => x.d !== d);
+  if (lb > 0 && r > 0) hist.push({ d, lb, r });
+  hist.sort((a, b) => (a.d < b.d ? -1 : 1));
+  try { localStorage.setItem("lift:" + k, JSON.stringify(hist.slice(-40))); } catch (err) {}
+});
 loadWx();
 window.addEventListener("hashchange", () => { const h = fromHash(); if (h !== null && h !== cur) { cur = h; render(); } });
 // Auto-sync: settings.enc.json is published next to the page (AES-GCM). A newer "rev" replaces this device's settings.
