@@ -174,8 +174,8 @@ const PLAN_START = Date.UTC(2026, 10, 2);
 const GYM_DAYS = [0, 1, 2, 3, 4];
 // Step 6: build any week from the pools. Main lifts (e=4) change every 4-week block; the rest weekly. Week 4 of a block = deload.
 const dayData = t => {
-  const wk = weekOf(t), D = DATA.plan[DAYS[dow(t)]], deload = (wk - 1) % 4 === 3;
-  const pick = s => s.p[((s.e === 4 ? Math.floor((wk - 1) / 4) : wk - 1) + s.o) % s.p.length];
+  const wk = weekOf(t), D = DATA.plan[DAYS[dow(t)]], deload = ((wk - 6) % 4 + 4) % 4 === 3;
+  const pick = s => s.p[(((s.e === 4 ? Math.floor((wk - 6) / 4) + 2 : wk - 1) + s.o) % s.p.length + s.p.length) % s.p.length];
   const mv = i => { const m = DATA.lib[i]; if (!deload || !(m.t === "Anchor" || m.t === "New")) return m;
     const x = /^(\d+) x (.*)$/.exec(m.s); if (!x || +x[1] < 2) return m;
     return { ...m, s: (x[1] - 1) + " x " + x[2], w: /^\d/.test(m.w) ? m.w + " (deload: ~20% less)" : m.w }; };
@@ -503,7 +503,7 @@ function rulesCard() {
 }
 
 function workoutCard(t) {
-  const wk = weekOf(t), cyc = (wk - 1) % 4 + 1, w = dayData(t), isGym = GYM_DAYS.includes(dow(t));
+  const wk = weekOf(t), cyc = ((wk - 6) % 4 + 4) % 4 + 1, w = dayData(t), isGym = GYM_DAYS.includes(dow(t));
   const parts = w.title.split(" - "), head = parts[0], focus = parts.slice(1).join(" - ");
   const R = S.routine, gs = toMin(R.gymStart);
   const job = isGym ? `TV off. No couch. Eat in the kitchen, gym clothes on, keys in hand at ${t12(gs - 15)}. TV is your reward after.` : w.job;
@@ -555,7 +555,7 @@ function updateProgress() {
 function render() {
   const wk = weekOf(cur), di = dow(cur), monday = cur - di * DAY;
   document.getElementById("dateText").textContent = fmt(cur, { weekday: "short", month: "short", day: "numeric" });
-  document.getElementById("weekChip").textContent = `${cur === TODAY ? "Today · " : ""}Week ${wk} · cycle ${(wk - 1) % 4 + 1}/4`;
+  document.getElementById("weekChip").textContent = `${cur === TODAY ? "Today · " : ""}Week ${wk} · cycle ${((wk - 6) % 4 + 4) % 4 + 1}/4`;
   document.getElementById("days").innerHTML = DAYS.map((d, i) => {
     const t = monday + i * DAY;
     return `<button data-t="${t}" ${t === cur ? 'aria-current="date"' : ""} class="${t === TODAY ? "today" : ""}${moved(t) ? " moved" : ""}" aria-label="${d}"><b>${SHORT[i]}</b><span>${new Date(t).getUTCDate()}</span></button>`;

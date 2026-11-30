@@ -118,10 +118,10 @@ STRETCH = M("Cool-down stretch", "3-5 min", "-", "Chest, lats, hips, hamstrings 
 def F(*moves): return dict(e=1, o=0, p=[list(moves)])
 def W(*moves, o=0): return dict(e=1, o=o, p=[[m] for m in moves])
 def G(*groups, o=0): return dict(e=1, o=o, p=[list(g) for g in groups])
-def B(*moves, o=0): return dict(e=4, o=o, p=[[m] for m in moves])
+def B(*moves, o=0): return dict(e=4, o=o, p=[[m] for m in moves if not re.search(r"bodyweight", m["name"], re.I)])
 
 def pick_slot(slot, wk):
-    i = ((wk - 1) // 4 if slot["e"] == 4 else wk - 1) + slot["o"]
+    i = ((wk - 6) // 4 + 2 if slot["e"] == 4 else wk - 1) + slot["o"]  # fresh start 11/30: blocks begin week 6, unseen main lifts
     return slot["p"][i % len(slot["p"])]
 
 A = lambda *a, **k: M(*a, tag="Anchor", **k)
@@ -157,7 +157,7 @@ def day_spec(day):
 def day_plan(day, wk):
     """Moves for week wk. Week 4 of every block = deload: one set fewer on gym moves, ~20% lighter."""
     title, secs = day_spec(day)
-    deload = (wk - 1) % 4 == 3
+    deload = (wk - 6) % 4 == 3
     out = []
     for sec, slots in secs:
         moves = [m for sl in slots for m in pick_slot(sl, wk)]
@@ -181,7 +181,9 @@ DAY_I = {"Monday": 0, "Tuesday": 1, "Wednesday": 2, "Thursday": 3, "Friday": 4}
 
 
 def _to_main(sl):
-    return dict(e=4, o=sl["o"], p=[[dict(m, tag="Anchor") for m in ch] for ch in sl["p"]])
+    # main lifts must be loadable (the weight log adds lb), so no bodyweight / ball / isolation picks
+    ok = [ch for ch in sl["p"] if not re.search(r"Bodyweight|Ball|Straight-Arm|Half-Kneeling|Step-Down|Cyclist|Slider|Walking Lunge", ch[0]["name"], re.I)]
+    return dict(e=4, o=sl["o"], p=[[dict(m, tag="Anchor") for m in ch] for ch in ok])
 
 
 def _singles(sl, o):
