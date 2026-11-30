@@ -5,8 +5,6 @@ in place by event id, never recreated: Mon-Fri = the 5-day split, 4:30-5:45 PM.
 Re-run after a plan_library.py change, then update_event each id with notificationLevel NONE."""
 import sys, os, datetime as dt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from plan_library import day_plan, WALK
-from start_weights import start_for
 from cal_text import CARD
 
 LINK = f"📱 GYM CARD (tap): {CARD}"
@@ -22,21 +20,17 @@ IDS = {  # week -> Mon, Tue, Wed, Thu, Fri series id
     10: "aon2l3rrf6e6u7m6hamv1aaips ooi0mmc7kped8liu77hkqss2mk 759o76fn6omtvothqpji888ovo o7dgnjisje745cj8hf7odb2mfk gdgh7k52ja0978fdjhfu5k985s",
 }
 LEAVE = "Leave 4:15 · gym 4:30-5:45 · whey 5:45"
-SHORT = {"Monday": "Upper A + abs + wall squat", "Tuesday": "Lower A + abs", "Wednesday": "Athletic day: agility + circuit + abs + wall squat",
-         "Thursday": "Upper B + lower abs", "Friday": "Lower B + abs + agility"}
+SHORT = {"Monday": "Upper A + abs + wall squat", "Tuesday": "Lower A + abs + cardio", "Wednesday": "Athletic: agility + power circuit + wall squat",
+         "Thursday": "Upper B + abs + cardio", "Friday": "Lower B + abs + cardio"}
 
 
 def gym(day, wk):
-    """(title, description) for a gym day of week wk."""
-    cyc, cycle_no = (wk - 1) % 4 + 1, (wk - 1) // 4 % 2 + 1
-    title, secs = day_plan(day, wk)
-    label = title.split(" - ")[0].title()
-    moves = [m for sec, ms in secs for m in ms if m["name"] != WALK["name"] and not sec.startswith("5:05")]
-    anchors = " · ".join(f"{m['name']} {start_for(m['name'])}" for m in moves if m["tag"] == "Anchor")
-    tail = "DELOAD week" if cyc == 4 else ("🆕 new moves this week" if cyc in (2, 3) else "beat last time by 1 rep")
-    desc = [LINK, f"💪 {label} · cycle {cycle_no} · week {cyc}/4 · {len(moves)} exercises" + (" · DELOAD: 1 set fewer, ~20% lighter" if cyc == 4 else ""),
-            f"⚓ {anchors}" if anchors else "", LEAVE]
-    return f"💪 {SHORT[day]} · 4:30 PM · {tail}", "\n".join(x for x in desc if x)
+    """(title, description). Since 2026-11-30 the calendar lists NO exercises: they change weekly in the app.
+    Series week wk repeats every 8 weeks; easy (deload) weeks are (wk - 6) % 4 == 3, i.e. series 5 and 9."""
+    easy = (wk - 6) % 4 == 3
+    desc = [f"📱 Today's workout (tap): {CARD}", "The app shows today's exercises (they change every week) and the weight to lift.",
+            "EASY WEEK: one set fewer, ~20% lighter." if easy else "", LEAVE]
+    return f"💪 {SHORT[day]} · 4:30 PM" + (" · easy week" if easy else ""), "\n".join(x for x in desc if x)
 
 
 if __name__ == "__main__":
