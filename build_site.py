@@ -28,13 +28,19 @@ head = """<!doctype html>
 <style>body { padding-bottom: 96px !important }</style>
 """
 sw = """<script>
-if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+if ("serviceWorker" in navigator) {
+  // A new version took over: reload once so it shows right away (no second close/reopen needed).
+  const had = !!navigator.serviceWorker.controller; let done = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (had && !done) { done = true; location.reload(); } });
+  addEventListener("load", () => navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => {}));
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(() => {}); });
+}
 </script>
 """
 open(page, "w", encoding="utf-8").write(head + body + sw)
 
 open(os.path.join(out, "sw.js"), "w", encoding="utf-8").write("""// Offline copy for the gym: network first, cached copy when there's no signal.
-const C = "vamfit-v17";
+const C = "vamfit-v18";
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(["./", "index.html", "icon.svg"].map(u => new Request(u, { cache: "reload" }))))); });
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {
