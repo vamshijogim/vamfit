@@ -3,7 +3,8 @@
 Re-run + republish (Artifact, same file path) whenever plan_library.py / start_weights.py / meals.py change."""
 import sys, os, json, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from plan_library import MEALS, meal_totals, day_spec, YOGA, YT
+from plan_library import day_spec, YOGA, YT
+from food_library import page_data
 from start_weights import START
 
 DAYS7 = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
@@ -28,15 +29,8 @@ plan = {}
 for d in DAYS7:
     title, secs = day_spec(d)
     plan[d] = {"title": title, **META[d], "sections": [{"name": sec, "slots": [{"e": sl["e"], "o": sl["o"], "p": [[mid(m) for m in ch] for ch in sl["p"]]} for sl in slots]} for sec, slots in secs]}
-meals = {}
-for d, m in MEALS.items():
-    t = meal_totals(d)
-    meals[d] = {"type": m["type"], "snack": m["snack"][0], "snackKcal": round(t["snack"][0]), "snackP": round(t["snack"][1]),
-                "whey": m["whey"], "dish": m["dish"], "plate": m["plate"], "recipe": YT(m["recipe"]),
-                "dinKcal": round(t["dinner"][0]), "dinP": round(t["dinner"][1]), "kcal": round(t["cal"]), "p": round(t["pro"]),
-                "prep": m["prep"].split(": ", 1)[-1]}
 yoga = {d: {"name": v[0], "url": v[1]} for d, v in YOGA.items()}
-data = json.dumps({"lib": lib, "plan": plan, "meals": meals, "yoga": yoga}, ensure_ascii=False, separators=(",", ":"))
+data = json.dumps({"lib": lib, "plan": plan, "food": page_data(), "yoga": yoga}, ensure_ascii=False, separators=(",", ":"))
 tpl = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gym_card_template.html"), encoding="utf-8").read()
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "gym_card.html")
 open(out, "w", encoding="utf-8").write(tpl.replace("/*__DATA__*/null", data))

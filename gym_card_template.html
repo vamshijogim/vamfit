@@ -26,9 +26,9 @@ a { color: var(--accent) }
 .wrap { max-width: 640px; margin: 0 auto; display: grid; gap: 12px }
 /* Only the date bar stays pinned while scrolling; the day strip, score and office line scroll with the page. */
 header { display: grid; gap: 8px }
-.bar { display: flex; align-items: center; gap: 8px; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 8px }
+.bar { min-width: 0; display: flex; align-items: center; gap: 8px; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 8px }
 .bar h1 { font-family: var(--display); font-weight: 700; font-size: clamp(1.25rem, 6vw, 1.7rem); margin: 0; flex: 1; min-width: 0; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
-.bar h1 small { display: block; font-family: var(--mono); font-size: .72rem; font-weight: 500; color: var(--muted) }
+.bar h1 small { display: block; overflow: hidden; text-overflow: ellipsis; font-family: var(--mono); font-size: .72rem; font-weight: 500; color: var(--muted) }
 button { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; cursor: pointer }
 button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
 .nav { width: 44px; height: 44px; font-size: 1.4rem }
@@ -63,6 +63,9 @@ li.mv .sets { font-family: var(--mono); font-weight: 600; font-size: .95rem }
 li.mv .log { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px }
 li.mv .log .hint { flex-basis: 100%; font-size: .8rem; opacity: .85 }
 li.mv .log input { width: 4.6em; font: inherit; font-size: .9rem; padding: 4px 6px; border: 1px solid currentColor; border-radius: 6px; background: transparent; color: inherit; opacity: .9 }
+button.swap { font: inherit; font-size: .78rem; padding: 2px 8px; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; opacity: .8; cursor: pointer }
+.src { opacity: .75; font-size: .85rem }
+details.sub { margin-top: 8px } details.sub > summary { font-size: .92rem } ul.news { padding-left: 1.1em; margin: 6px 0 } ul.news li { margin: 6px 0 }
 li.mv .wt { font-family: var(--mono); font-weight: 600; font-size: .92rem; color: var(--accent); background: var(--accent-soft); padding: 1px 7px; border-radius: 6px }
 li.mv .rest { font-family: var(--mono); font-size: .82rem; color: var(--muted) }
 .tick { width: 48px; height: 48px; border-radius: 50%; font-size: 1.3rem; border: 2px solid var(--line); background: var(--panel); color: transparent }
@@ -247,7 +250,7 @@ const DEFAULTS = {
   office: { minDays: 12, rule: "pickup", weekdays: [], arrive: "", leave: "14:30" },
   deadlines: "",
   location: { label: "Dallas area", lat: 32.78, lon: -96.8 },
-  routine: { leaveHome: "06:30", wake: "05:00", yoga: "05:05", gymStart: "16:30", gymEnd: "17:45", snack: "15:30", dinner: "18:10",
+  routine: { leaveHome: "06:30", wake: "05:00", yoga: "05:05", gymStart: "16:30", gymEnd: "17:45", breakfast: "08:30", lunch: "12:30", snack: "15:30", dinner: "18:10",
              walk: "18:45", walkMin: 10, screensOff: "21:00", bed: "21:30" }
 };
 const merge = (d, s) => { const o = {}; for (const k in d) o[k] = (d[k] && typeof d[k] === "object" && !Array.isArray(d[k])) ? merge(d[k], (s || {})[k]) : ((s || {})[k] ?? d[k]); return o; };
@@ -329,9 +332,36 @@ function walkAdvice(t, mins) {
   if (!tips.length && h) tips.push(`${h.temp}°F, good for outside`);
   return tips.join(" · ");
 }
+// ---------------- Food (step 9): each date picks its own breakfast, lunch and dinner from the five channels' pools
+let FOOD = { dead: [], new: [], checked: "" };
+try { FOOD = { ...FOOD, ...JSON.parse(localStorage.getItem("foodCache") || "{}") }; } catch (e) {}
+const swapKey = (t, slot) => `swap${key(t)}${slot}`;
+const swapOf = (t, slot) => { try { return +(localStorage.getItem(swapKey(t, slot)) || 0); } catch (e) { return 0; } };
+function foodPick(pool, n, t, slot) {
+  const P = DATA.food.pools[pool], L = P.length; let i = (((n + swapOf(t, slot)) % L) + L) % L;
+  for (let k = 0; k < L && FOOD.dead.includes(P[i][0]); k++) i = (i + 1) % L; // a removed video is skipped
+  const [id, ch, name, kind] = P[i], K = DATA.food.kind[kind];
+  return { id, ch: DATA.food.ch[ch], name, kind, plate: K.plate, prep: K.prep, buy: K.buy, n: K.n, url: `https://www.youtube.com/watch?v=${id}` };
+}
+function foodDay(t) {
+  const n = Math.round(t / DAY), w = weekOf(t), i = dow(t), pool = DATA.food.dinner[i];
+  const turn = pool === "veg" ? w * 3 + (i === 0 ? 0 : i === 3 ? 1 : 2) : pool === "chicken" ? w * 2 + (i === 4 ? 0 : 1) : w;
+  const b = foodPick("breakfast", n, t, "b"), l = foodPick("lunch", n, t, "l"), d = foodPick(pool, turn, t, "d");
+  const s = DATA.food.snacks[((n % 3) + 3) % 3], sum = k => DATA.food.fixed[k] + b.n[k] + l.n[k] + d.n[k] + s.n[k];
+  return { b, l, d, s, kcal: Math.round(sum(0)), p: Math.round(sum(1)), type: { veg: "Veg", paneer: "Veg (paneer)", egg: "Egg", chicken: "Chicken" }[pool] };
+}
+function shopList(t) { const set = new Set(); for (let k = 0; k < 7; k++) { const f = foodDay(t + k * DAY); for (const x of [f.b, f.l, f.d]) x.buy.split(", ").forEach(y => set.add(y.trim().replace(/^./, c => c.toUpperCase()))); } return [...set].sort(); }
+function loadFood() {
+  fetch("food.json?t=" + Math.floor(Date.now() / 3600e3), { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => {
+    if (!j || !Array.isArray(j.dead)) return;
+    const was = JSON.stringify(FOOD); FOOD = { dead: j.dead, new: j.new || [], checked: j.checked || "" };
+    try { localStorage.setItem("foodCache", JSON.stringify(FOOD)); } catch (e) {}
+    if (JSON.stringify(FOOD) !== was && view === "day") render();
+  }).catch(() => {});
+}
 // ---------------- Hour-by-hour guide
 function guideItems(t) {
-  const R = S.routine, i = dow(t), d = DAYS[i], sd = schoolDay(t), k1 = S.kid1, k2 = S.kid2, items = [], m = DATA.meals[d];
+  const R = S.routine, i = dow(t), d = DAYS[i], sd = schoolDay(t), k1 = S.kid1, k2 = S.kid2, items = [], m = foodDay(t);
   const w = dayData(t), title = w.title.split(" - ")[0];
   const add = (mins, label, type, note) => { if (mins != null && !isNaN(mins)) items.push({ m: mins, label, type, note }); };
   const at = hm => toMin(hm);
@@ -339,6 +369,8 @@ function guideItems(t) {
   if (i === 4) add(at(R.wake) + 10, "Optional weigh-in", "rest");
   if (DATA.yoga[d]) add(at(R.yoga), `Yoga: ${esc(DATA.yoga[d].name)}`, "fit", "End with 3 min slow breathing. Late start? Do it whenever you're up.");
   add(at(R.wake) + 40, "Ragi ganji + saunf water", "food");
+  add(at(R.breakfast), `Breakfast: ${esc(m.b.name)}`, "food", i < 5 ? "Pack it if you're at the office." : "");
+  add(at(R.lunch), `Lunch: ${esc(m.l.name)}`, "food", i < 5 ? "Pack it if you're at the office." : "");
   if (sd === "A") {
     add(at(R.leaveHome), "Leave for the office", "work");
     if (S.office.arrive) add(at(S.office.arrive), "At the office", "work");
@@ -363,17 +395,17 @@ function guideItems(t) {
   for (const x of deadlinesOn(t)) add(at(R.wake) + 1, `📌 Deadline: ${esc(x)}`, "dl");
   if (i < 5) {
     const gs = at(R.gymStart);
-    add(at(R.snack), `Snack: ${esc(m.snack.split(":")[0])}`, "food", "Eat it in the kitchen. TV stays off until the workout's done.");
+    add(at(R.snack), `Snack: ${esc(m.s.t)}`, "food", "Eat it in the kitchen. TV stays off until the workout's done.");
     add(gs - 40, "Gym clothes on · don't sit down", "fit");
     add(gs - 15, "Keys in hand, leave for the gym", "fit");
     add(gs, `Gym: ${esc(title)} (${t12(gs)}–${T(R.gymEnd)})`, "fit", "Tired? Short version today: warm-up + the anchor moves counts.");
     add(at(R.gymEnd), "Whey, 1 scoop", "food");
   } else {
     if (i === 5) add(at("08:00"), "Easy walk 45–60 min, then the wall squat", "fit", "Missed a weekday workout? Do it now instead of the walk.");
-    add(at(R.snack), `Snack: ${esc(m.snack.split(":")[0])}`, "food");
+    add(at(R.snack), `Snack: ${esc(m.s.t)}`, "food");
     add(at("17:15"), "Whey, 1 scoop", "food");
   }
-  add(at(R.dinner), `Dinner: ${esc(m.dish)}`, "food", `Today ≈ ${m.kcal.toLocaleString()} kcal / ${m.p} g protein · ${esc(m.type)} · low salt · kitchen closes after`);
+  add(at(R.dinner), `Dinner: ${esc(m.d.name)}`, "food", `Today ≈ ${m.kcal.toLocaleString()} kcal / ${m.p} g protein · ${esc(m.type)} · low salt · kitchen closes after`);
   const wm = at(R.walk);
   add(wm, `Walk ${R.walkMin}+ min`, "fit", walkAdvice(t, wm));
   add(wm + (+R.walkMin || 10), i < 5 ? "Free time · TV is fine now if the workout's done" : "Free time with the family", "rest");
@@ -447,6 +479,7 @@ function settingsHtml() {
       <div class="grid2">${time("routine.wake", "Wake")}${time("routine.yoga", "Yoga")}</div>
       ${time("routine.leaveHome", "Leave home for the office")}
       <div class="grid2">${time("routine.gymStart", "Gym starts")}${time("routine.gymEnd", "Gym ends")}</div>
+      <div class="grid2">${time("routine.breakfast", "Breakfast")}${time("routine.lunch", "Lunch")}</div>
       <div class="grid2">${time("routine.snack", "Snack")}${time("routine.dinner", "Dinner")}</div>
       <div class="grid2">${time("routine.walk", "Walk")}<label>Walk minutes<input type="number" min="5" max="90" data-p="routine.walkMin" value="${v("routine.walkMin")}"></label></div>
       <div class="grid2">${time("routine.screensOff", "TV and screens off")}${time("routine.bed", "Bed")}</div>
@@ -535,15 +568,28 @@ function workoutCard(t) {
 }
 
 function foodCard(t, open) {
-  const i = dow(t), d = DAYS[i], m = DATA.meals[d], isGym = GYM_DAYS.includes(i), next = DAYS[(i + 1) % 7];
-  return `<section class="card"><details${open ? " open" : ""}><summary>Food · ${m.kcal.toLocaleString()} kcal / ${m.p} g</summary><table><tbody>
-    ${d === "Friday" ? `<tr><td>5:10 AM</td><td>Optional weigh-in</td></tr>` : ""}
+  const i = dow(t), m = foodDay(t), isGym = GYM_DAYS.includes(i), x = foodDay(t + DAY), R = S.routine;
+  const row = (when, label, slot, f) => `<tr><td>${when}</td><td><b>${label}: <a href="${f.url}" target="_blank" rel="noopener">${esc(f.name)}</a></b><br>
+    <span class="src">▶ ${esc(f.ch)}</span> · your plate: ${esc(f.plate)} <button type="button" class="swap" data-t="${t}" data-slot="${slot}" aria-label="Swap ${label.toLowerCase()} for another dish">↻ swap</button></td></tr>`;
+  const news = FOOD.new.slice(0, 8).map(v => `<li><a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">${esc(v.t)}</a><br><span class="src">${esc(DATA.food.ch[v.ch] || "")} · ${esc(v.meal)} · ${esc(v.days)}</span></li>`).join("");
+  return `<section class="card"><details${open ? " open" : ""}><summary>Food · ${esc(m.type)} · ~${m.kcal.toLocaleString()} kcal / ${m.p} g</summary><table><tbody>
+    ${i === 4 ? `<tr><td>5:10 AM</td><td>Optional weigh-in</td></tr>` : ""}
     <tr><td>5:40 AM</td><td>Ragi ganji + saunf water</td></tr>
-    <tr><td>${T(S.routine.snack)}</td><td><b>Snack:</b> ${esc(m.snack)}</td></tr>
-    <tr><td>${isGym ? T(S.routine.gymEnd) : "5:15 PM"}</td><td>Whey, 1 scoop</td></tr>
-    <tr><td>${T(S.routine.dinner)}</td><td><b><a href="${esc(m.recipe)}" target="_blank" rel="noopener">${esc(m.dish)}</a></b><br>Your plate: ${esc(m.plate)}</td></tr>
-    <tr><td>Tonight</td><td>Prep for ${next}: ${esc(DATA.meals[next].prep)}</td></tr></tbody></table></details></section>`;
+    ${row(T(R.breakfast), "Breakfast", "b", m.b)}${row(T(R.lunch), "Lunch", "l", m.l)}
+    <tr><td>${T(R.snack)}</td><td><b>Snack:</b> ${esc(m.s.t)}</td></tr>
+    <tr><td>${isGym ? T(R.gymEnd) : "5:15 PM"}</td><td>Whey, 1 scoop</td></tr>
+    ${row(T(R.dinner), "Dinner", "d", m.d)}
+    <tr><td>Tonight</td><td>For tomorrow: <b>${esc(x.b.name)}</b> (${esc(x.b.prep)}) · <b>${esc(x.l.name)}</b> (${esc(x.l.prep)}) · <b>${esc(x.d.name)}</b> (${esc(x.d.prep)})</td></tr></tbody></table>
+    <p class="note">1 tsp oil per dish, half the salt, no sugar or jaggery, whatever the video uses. Skip eggs and meat on veg days.</p>
+    <details class="sub"><summary>Shopping for the next 7 days</summary><p>${esc(shopList(t).join(" · "))}</p><p class="note">Every week: Greek yogurt, whey, ragi flour, buttermilk, saunf, onions, tomatoes, curry leaves, lemons, 7 fruits.</p></details>
+    ${news ? `<details class="sub"><summary>New on the five channels</summary><ul class="news">${news}</ul><p class="note">Matched by title only: check the recipe before cooking.${FOOD.checked ? " Checked " + esc(FOOD.checked) + "." : ""}</p></details>` : ""}
+    </details></section>`;
 }
+document.getElementById("main").addEventListener("click", e => {
+  const el = e.target.closest && e.target.closest("button.swap"); if (!el) return;
+  const k = swapKey(+el.dataset.t, el.dataset.slot); let n = 0; try { n = +(localStorage.getItem(k) || 0); localStorage.setItem(k, n + 1); } catch (err) {}
+  const y = scrollY; render(); const fc = [...document.querySelectorAll("#main details")].find(q => /^Food/.test((q.querySelector("summary") || {}).textContent || "")); if (fc) fc.open = true; scrollTo(0, y);
+});
 
 function updateProgress() {
   const all = document.querySelectorAll("li.mv").length, d = document.querySelectorAll("li.mv.done").length;
@@ -660,6 +706,8 @@ document.getElementById("main").addEventListener("change", e => {
   try { localStorage.setItem("lift:" + k, JSON.stringify(hist.slice(-40))); } catch (err) {}
 });
 loadWx();
+loadFood();
+document.addEventListener("visibilitychange", () => { if (!document.hidden) loadFood(); });
 window.addEventListener("hashchange", () => { const h = fromHash(); if (h !== null && h !== cur) { cur = h; render(); } });
 // Auto-sync: settings.enc.json is published next to the page (AES-GCM). A newer "rev" replaces this device's settings.
 async function syncSettings() {
