@@ -175,15 +175,36 @@ const saveDone = (t, a) => { try { localStorage.setItem("done" + key(t), JSON.st
 
 const PLAN_START = Date.UTC(2026, 10, 2);
 const GYM_DAYS = [0, 1, 2, 3, 4];
-// Step 6: build any week from the pools. Main lifts (e=4) change every 4-week block; the rest weekly. Week 4 of a block = deload.
+let FOOD = { dead: [], new: [], checked: "" };
+try { FOOD = { ...FOOD, ...JSON.parse(localStorage.getItem("foodCache") || "{}") }; } catch (e) {}
+// Step 10: build any week, for ever. Main lifts (e=4) change every 4-week block, the rest weekly; week 4 of a block = easy.
+// Each slot uses its whole pool, then starts again in a new order (seeded, the same on every device).
+const easyWeek = t => ((weekOf(t) - 6) % 4 + 4) % 4 === 3;
+const rng = str => { let h = 2166136261; for (const c of str) h = Math.imul(h ^ c.charCodeAt(0), 16777619); let a = h >>> 0;
+  return () => { a = (a + 0x6D2B79F5) | 0; let x = Math.imul(a ^ (a >>> 15), 1 | a); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; };
+const shuffled = (arr, r) => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const PASSES = {};
+function poolIndex(s, wk, id) {
+  const L = s.p.length; if (L < 2) return 0;
+  const n = s.e === 4 ? Math.floor((wk - 6) / 4) : wk - 6, first = k => (((s.e === 4 ? k + 2 : k + 5) + s.o) % L + L) % L;
+  if (n < L) return first(n);
+  const P = PASSES[id] || (PASSES[id] = [[...Array(L).keys()].map(first)]), c = Math.floor(n / L), keep = Math.floor(L / 2);
+  while (P.length <= c) { // open each pass with moves NOT used in the second half of the last one
+    const prev = P[P.length - 1], r = rng(id + ":" + P.length), old = shuffled(prev.slice(0, L - keep), r), head = old.slice(0, keep);
+    P.push([...head, ...shuffled([...old.slice(keep), ...prev.slice(L - keep)], r)]);
+  }
+  return P[c][n % L];
+}
 const dayData = t => {
-  const wk = weekOf(t), D = DATA.plan[DAYS[dow(t)]], deload = ((wk - 6) % 4 + 4) % 4 === 3;
-  const pick = s => s.p[(((s.e === 4 ? Math.floor((wk - 6) / 4) + 2 : wk - 1) + s.o) % s.p.length + s.p.length) % s.p.length];
+  const wk = weekOf(t), D = DATA.plan[DAYS[dow(t)]], deload = easyWeek(t);
+  const pick = (s, id) => { const L = s.p.length; let i = poolIndex(s, wk, id);
+    for (let k = 0; k < L && s.p[i].some(m => FOOD.dead.some(v => DATA.lib[m].l.endsWith("/" + v))); k++) i = (i + 1) % L; // a removed yoga video is skipped
+    return s.p[i]; };
   const mv = i => { const m = DATA.lib[i]; if (!deload || !(m.t === "Anchor" || m.t === "New")) return m;
     const x = /^(\d+) x (.*)$/.exec(m.s); if (!x || +x[1] < 2) return m;
     return { ...m, s: (x[1] - 1) + " x " + x[2], w: /^\d/.test(m.w) ? m.w + " (deload: ~20% less)" : m.w }; };
   return { title: D.title + (deload ? " - DELOAD WEEK" : ""), when: D.when, job: D.job,
-    sections: D.sections.map(s => ({ name: s.name, moves: s.slots.flatMap(sl => pick(sl)).map(mv) })) };
+    sections: D.sections.map((s, z) => ({ name: s.name, moves: s.slots.flatMap((sl, q) => pick(sl, `${dow(t)}.${z}.${q}`)).map(mv) })) };
 };
 const countMoves = w => w.sections.reduce((a, s) => a + s.moves.length, 0);
 const loadGym = t => { try { return localStorage.getItem("gym" + key(t)) === "1"; } catch (e) { return false; } };
@@ -333,8 +354,6 @@ function walkAdvice(t, mins) {
   return tips.join(" · ");
 }
 // ---------------- Food (step 9): each date picks its own breakfast, lunch and dinner from the five channels' pools
-let FOOD = { dead: [], new: [], checked: "" };
-try { FOOD = { ...FOOD, ...JSON.parse(localStorage.getItem("foodCache") || "{}") }; } catch (e) {}
 const swapKey = (t, slot) => `swap${key(t)}${slot}`;
 const swapOf = (t, slot) => { try { return +(localStorage.getItem(swapKey(t, slot)) || 0); } catch (e) { return 0; } };
 function foodPick(pool, n, t, slot) {
@@ -367,7 +386,8 @@ function guideItems(t) {
   const at = hm => toMin(hm);
   add(at(R.wake), "Wake up · phone is across the room, stand up", "rest");
   if (i === 4) add(at(R.wake) + 10, "Optional weigh-in", "rest");
-  if (DATA.yoga[d]) add(at(R.yoga), `Yoga: ${esc(DATA.yoga[d].name)}`, "fit", "End with 3 min slow breathing. Late start? Do it whenever you're up.");
+  const yg = w.sections.flatMap(x => x.moves).find(x => x.n.startsWith("Yoga: "));
+  if (yg) add(at(R.yoga), esc(yg.n), "fit", "End with 3 min slow breathing. Late start? Do it whenever you're up.");
   add(at(R.wake) + 40, "Ragi ganji + saunf water", "food");
   add(at(R.breakfast), `Breakfast: ${esc(m.b.name)}`, "food", i < 5 ? "Pack it if you're at the office." : "");
   add(at(R.lunch), `Lunch: ${esc(m.l.name)}`, "food", i < 5 ? "Pack it if you're at the office." : "");
@@ -680,19 +700,23 @@ document.getElementById("main").addEventListener("change", e => {
 document.getElementById("main").addEventListener("toggle", e => { if (e.target.id === "guideD") try { localStorage.setItem("guideOpen", e.target.open ? "1" : "0"); } catch (err) {} }, true);
 // Step 7: weight log for main lifts (kept on this device). Hit the top of the rep range on the last set -> add weight next time.
 const LIFT = n => { try { return JSON.parse(localStorage.getItem("lift:" + n) || "[]"); } catch (e) { return []; } };
+const keyTime = d => Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6));
 function liftHint(m, d) {
-  const prev = LIFT(m.n).filter(x => x.d < d).pop();
-  if (!prev) return "First time: pick a weight where the last 2 reps are hard, then log it below.";
+  const prev = LIFT(m.n).filter(x => x.d < d && !x.e).pop(), assist = /Assisted/i.test(m.n), unit = assist ? "lb assist" : "lb";
+  if (!prev) return assist ? "First time: set the assist so the last 2 reps are hard, then log the assist lb. Less assist = stronger."
+                           : "First time: pick a weight where the last 2 reps are hard, then log it below.";
   const top = Math.max(...(((m.s.split(" x ")[1] || "").match(/\d+/g)) || ["0"]).map(Number));
-  const step = /Leg Press|Hack|Deadlift|Hip Thrust|Squat|Glute Bridge/i.test(m.n) ? 10 : 5;
-  const when = `${+prev.d.slice(4, 6)}/${+prev.d.slice(6)}`;
-  return prev.r >= top ? `Last time (${when}): ${prev.lb} lb x ${prev.r}. Today try ${prev.lb + step} lb.`
-                       : `Last time (${when}): ${prev.lb} lb x ${prev.r}. Today: same ${prev.lb} lb, beat ${prev.r} reps.`;
+  const step = assist || /Leg Press|Hack|Deadlift|Hip Thrust|Squat|Glute Bridge/i.test(m.n) ? 10 : 5;
+  const when = `${+prev.d.slice(4, 6)}/${+prev.d.slice(6, 8)}/${prev.d.slice(2, 4)}`, last = `Last time (${when}): ${prev.lb} ${unit} x ${prev.r}.`;
+  if (easyWeek(keyTime(d))) return assist ? `${last} Easy week: about ${prev.lb + 20} lb assist.` : `${last} Easy week: about ${Math.round(prev.lb * 0.8 / 5) * 5} lb.`;
+  if (keyTime(d) - keyTime(prev.d) > 70 * DAY) return `${last} It's been a while: start ${assist ? "with 10-20 lb more assist" : "about 10% lighter"} and build up.`;
+  if (prev.r >= top) return `${last} Today try ${assist ? Math.max(0, prev.lb - step) : prev.lb + step} ${unit}.`;
+  return `${last} Today: same ${prev.lb} ${unit}, beat ${prev.r} reps.`;
 }
 function liftHtml(m, d) {
   const c = LIFT(m.n).find(x => x.d === d) || {};
   return `<div class="log" data-k="${esc(m.n)}" data-d="${d}"><span class="hint">${esc(liftHint(m, d))}</span>
-    <input class="lift" data-f="lb" inputmode="decimal" placeholder="lb" aria-label="Weight used, lb" value="${c.lb ?? ""}">
+    <input class="lift" data-f="lb" inputmode="decimal" placeholder="${/Assisted/i.test(m.n) ? "assist" : "lb"}" aria-label="${/Assisted/i.test(m.n) ? "Assist used, lb" : "Weight used, lb"}" value="${c.lb ?? ""}">
     <input class="lift" data-f="r" inputmode="numeric" placeholder="reps" aria-label="Reps on the last set" value="${c.r ?? ""}">
     <span class="hint" style="flex-basis:auto">reps on last set</span></div>`;
 }
@@ -701,7 +725,7 @@ document.getElementById("main").addEventListener("change", e => {
   const box = el.closest(".log"), k = box.dataset.k, d = box.dataset.d;
   const lb = parseFloat(box.querySelector('[data-f="lb"]').value), r = parseInt(box.querySelector('[data-f="r"]').value, 10);
   let hist = LIFT(k).filter(x => x.d !== d);
-  if (lb > 0 && r > 0) hist.push({ d, lb, r });
+  if ((lb > 0 || (lb === 0 && /Assisted/i.test(k))) && r > 0) hist.push(easyWeek(keyTime(d)) ? { d, lb, r, e: 1 } : { d, lb, r });
   hist.sort((a, b) => (a.d < b.d ? -1 : 1));
   try { localStorage.setItem("lift:" + k, JSON.stringify(hist.slice(-40))); } catch (err) {}
 });

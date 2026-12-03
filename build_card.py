@@ -16,6 +16,7 @@ GEAR = re.compile(r"Cable|Machine|Dumbbell|\bDB|Barbell|Smith|Kettlebell|Landmin
 def weight(m):
     if m["tag"] == "Home": return "-"
     if m["name"] in START: return START[m["name"]]
+    if m["tag"] == "Fixed": return "Bodyweight"
     if GEAR.search(m["name"]) and not re.search(r"Bodyweight|Push-Up|Inverted|Plank|Bug|Bird|Crawl|Taps", m["name"], re.I):
         return "Pick a weight: last 2 reps hard"
     return "Bodyweight"
@@ -29,8 +30,7 @@ plan = {}
 for d in DAYS7:
     title, secs = day_spec(d)
     plan[d] = {"title": title, **META[d], "sections": [{"name": sec, "slots": [{"e": sl["e"], "o": sl["o"], "p": [[mid(m) for m in ch] for ch in sl["p"]]} for sl in slots]} for sec, slots in secs]}
-yoga = {d: {"name": v[0], "url": v[1]} for d, v in YOGA.items()}
-data = json.dumps({"lib": lib, "plan": plan, "food": page_data(), "yoga": yoga}, ensure_ascii=False, separators=(",", ":"))
+data = json.dumps({"lib": lib, "plan": plan, "food": page_data()}, ensure_ascii=False, separators=(",", ":"))
 tpl = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gym_card_template.html"), encoding="utf-8").read()
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "gym_card.html")
 open(out, "w", encoding="utf-8").write(tpl.replace("/*__DATA__*/null", data))

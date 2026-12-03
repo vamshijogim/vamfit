@@ -1,5 +1,5 @@
 // Offline copy for the gym: network first, cached copy when there's no signal.
-const C = "vamfit-v19";
+const C = "vamfit-v20";
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(["./", "index.html", "icon.svg"].map(u => new Request(u, { cache: "reload" }))))); });
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {

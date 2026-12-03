@@ -3,10 +3,13 @@
 1) Checks every menu video still exists; one missing two runs in a row goes on the "dead" list and the page skips it.
 2) Reads the 5 channels' public feeds and lists new dishes that pass the health and veg/egg/chicken rules.
 Writes docs/food.json. If YouTube can't be reached, the last good list is kept."""
-import datetime as dt, json, os, re, sys, urllib.error, urllib.parse, urllib.request
+import datetime as dt, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 import concurrent.futures as cf
 import xml.etree.ElementTree as ET
 from food_library import CH, ids
+from plan_library import YOGA_POOL
+
+ALL = ids() + [v for p in YOGA_POOL.values() for _, v in p]
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs", "food.json")
 UA = {"User-Agent": "Mozilla/5.0"}
@@ -48,11 +51,23 @@ def classify(title):
     return ("Lunch or dinner", "any day")
 
 
+def get(u, tries=3):
+    for k in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30) as r:
+                return r.status, r.read()
+        except urllib.error.HTTPError:
+            raise
+        except Exception:
+            if k == tries - 1:
+                raise
+            time.sleep(4 * (k + 1))
+
+
 def status(v):
     u = "https://www.youtube.com/oembed?format=json&url=" + urllib.parse.quote("https://www.youtube.com/watch?v=" + v, safe="")
     try:
-        with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30) as r:
-            return v, r.status
+        return v, get(u)[0]
     except urllib.error.HTTPError as e:
         return v, e.code
     except Exception:
@@ -63,8 +78,7 @@ def feed(ch):
     u = "https://www.youtube.com/feeds/videos.xml?channel_id=" + CH[ch][1]
     out = []
     try:
-        with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30) as r:
-            root = ET.fromstring(r.read())
+        root = ET.fromstring(get(u)[1])
         for e in root.findall("a:entry", NS):
             link = e.find("a:link", NS).get("href", "")
             vid, title, when = (e.find(k, NS).text or "" for k in ("yt:videoId", "a:title", "a:published"))
@@ -85,8 +99,9 @@ def main():
     except Exception:
         old = {}
     with cf.ThreadPoolExecutor(6) as ex:
-        st = dict(ex.map(status, ids()))
+        st = dict(ex.map(status, ALL))
         feeds = list(ex.map(feed, CH))
+    print("not 200:", {v: c for v, c in st.items() if c != 200})
     gone = sorted(v for v, c in st.items() if c in (400, 403, 404))
     good = sum(c == 200 for c in st.values())
     if good < len(st) * 0.75:  # blocked or offline: trust nothing from this run

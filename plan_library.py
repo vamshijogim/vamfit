@@ -110,6 +110,23 @@ INCL = M("Incline Treadmill Walk", "10 min", "-", "Incline 6-10, 2.8-3.2 mph, co
          "incline treadmill walk beginner form", "Fixed")
 STRETCH = M("Cool-down stretch", "3-5 min", "-", "Chest, lats, hips, hamstrings - 30 s each, slow breathing.", "post workout stretch 5 minutes", "Fixed")
 
+def _fx(name, dose, cue, q): return M(name, dose, "-", cue, q, "Fixed")
+WARMS = [WARM,
+    _fx("Elliptical warm-up + arm circles", "5 min easy", "Easy pace; 10 arm circles each way.", "elliptical warm up beginner form"),
+    _fx("Treadmill walk warm-up + leg swings", "5 min easy", "Brisk easy walk, then 10 small leg swings each side holding the rail.", "treadmill walking warm up leg swings"),
+    _fx("Rowing-machine warm-up + shoulder rolls", "5 min easy", "Light pulls, tall chest; 10 shoulder rolls each way.", "rowing machine beginner technique"),
+    _fx("Stair-climber warm-up (slow) + hip circles", "4 min easy", "Slow steps, hands light; 10 hip circles each way.", "stairmaster beginner form")]
+COOLS = [STRETCH,
+    _fx("Cool-down: hips + hamstrings", "3-5 min", "Figure-4, half-kneeling hip flexor, seated hamstring - 30 s each, slow breathing.", "hip and hamstring cool down stretch 5 minutes"),
+    _fx("Cool-down: chest + shoulders", "3-5 min", "Doorway chest, cross-body shoulder, triceps - 30 s each, slow breathing.", "upper body cool down stretch 5 minutes"),
+    _fx("Cool-down: back + neck", "3-5 min", "Cat-cow, child's pose (head up), neck side stretch - 30 s each, slow breathing.", "back and neck cool down stretch 5 minutes"),
+    _fx("Cool-down: calves + quads", "3-5 min", "Wall calf, standing quad, ankle circles - 30 s each, slow breathing.", "calf and quad cool down stretch 5 minutes")]
+GLUTES = [_fx("Glute Bridge (bodyweight)", "2 x 12", "Feet flat, drive hips up, squeeze 1 s.", "glute bridge bodyweight proper form"),
+    _fx("Bodyweight good morning (warm-up)", "2 x 10", "Hands on hips, push hips back, flat back, stand tall.", "bodyweight good morning form"),
+    _fx("Side-lying clamshell (warm-up)", "2 x 12/side", "Feet together, open the top knee, hips still.", "clamshell exercise form"),
+    _fx("Standing hip abduction (warm-up)", "2 x 12/side", "Hold a rail, leg straight out to the side, no leaning.", "standing hip abduction form"),
+    _fx("Bodyweight box squat (warm-up)", "2 x 10", "Sit back to a bench, stand up, exhale up.", "bodyweight box squat form")]
+
 # ---- Planned variation (step 6, 2026-11-29) ---------------------------------------------------------------
 # A day = sections; a section = slots; a slot = a pool of choices (each choice = one or more moves).
 #   F(...)  fixed            W(...)  new choice every week          G([..],[..])  weekly, groups of moves
@@ -138,19 +155,19 @@ HIIT = M("Incline Walk 4x4-lite", "12 min", "-", "3 rounds: 2 min brisk uphill (
 
 
 def _yoga(day):
-    return dict(M("Yoga: " + YOGA[day][0], "30 min", "-", YOGA_RULES, tag="Home"), link=YOGA[day][1])
+    return [dict(M("Yoga: " + n, "30 min", "-", YOGA_RULES, tag="Home"), link="https://youtu.be/" + v) for n, v in YOGA_POOL[day]]
 
 
 def day_spec(day):
     """(title, [(section, [slots])]) for a day, before choosing moves for a week."""
     after = ("After dinner", [F(WALK)])
     if day == "Saturday":
-        return ("RECOVERY - yoga, easy walk, BP wall squat", [("5:05 AM", [F(_yoga(day))]),
+        return ("RECOVERY - yoga, easy walk, BP wall squat", [("5:05 AM", [W(*_yoga(day), o=0)]),
                 ("8:00 AM", [F(M("Easy walk", "45-60 min", "-", "Conversational pace.", "easy walking pace benefits", "Home"), WALL)]), after])
     if day == "Sunday":
-        return ("REST DAY - yoga + walk", [("5:05 AM", [F(_yoga(day))]), after])
+        return ("REST DAY - yoga + walk", [("5:05 AM", [W(*_yoga(day), o=0)]), after])
     title, secs = _focus(day, *_gym_spec(day))
-    morning = [("5:05 AM (bonus)", [F(_yoga(day))])] if day in YOGA else []
+    morning = [("5:05 AM (bonus)", [W(*_yoga(day), o=0)])] if day in YOGA else []
     return title, morning + secs + [after]
 
 
@@ -217,7 +234,7 @@ def _focus(day, title, secs):
 def _gym_spec(day):
     if day == "Monday":
         return ("UPPER A - chest, back, shoulders, arms + ABS (flexion) + BP wall squat", [
-          ("1) Warm-up (5 min)", [F(WARM)]),
+          ("1) Warm-up (5 min)", [W(*WARMS, o=0)]),
           ("2) Upper body (~40 min)", [
             B(A("Machine Chest Press", "3 x 10-12", "90 s", "Handles at mid-chest, press out, 2-sec return. Exhale as you push."),
               A("Plate-Loaded Chest Press (Hammer Strength)", "3 x 10-12", "90 s", "Handles at mid-chest, press out, 2-sec return. Exhale as you push."),
@@ -265,11 +282,11 @@ def _gym_spec(day):
             [M("Weighted Crunch (light plate)", "3 x 12", "45 s", "Plate on chest, small curl up, exhale, slow down."),
              M("Seated Knee Tuck (bench edge)", "3 x 12", "45 s", "Sit on the bench edge, lean back, pull knees in, exhale.")], o=3)]),
           ("4) BP finisher (14 min)", [F(WALL)]),
-          ("5) Cool-down", [F(STRETCH)]),
+          ("5) Cool-down", [W(*COOLS, o=0)]),
         ])
     if day == "Tuesday":
         return ("LOWER A - quads, glutes, calves + ABS (anti-extension)", [
-          ("1) Warm-up (7 min)", [F(WARM), W(
+          ("1) Warm-up (7 min)", [W(*WARMS, o=1), W(
               M("Banded Side Walks", "2 x 15 steps/side", "30 s", "Mini-band above knees, quarter squat, keep band tight."),
               M("Bodyweight Box Squat", "2 x 10", "30 s", "Sit back to a bench, stand up tall, slow and smooth."),
               M("Glute Bridge (bodyweight)", "2 x 12", "30 s", "Feet flat, drive hips up, squeeze glutes 1 s."),
@@ -319,12 +336,12 @@ def _gym_spec(day):
              M("Dead Bug with Ball Squeeze", "3 x 8/side", "45 s", "Squeeze a ball between hand and opposite knee, extend the other side.")],
             [M("Stability-Ball Rollout", "3 x 8", "60 s", "Forearms on the ball, roll forward a little, back flat, exhale back."),
              M("Plank (hard squeeze)", "3 x 15 s", "45 s", "Squeeze glutes, fists and quads hard, short breaths, never hold breath.")], o=1)]),
-          ("4) Finisher", [W(INCL, BIKE, HIIT, ROW, INCL, ELLIP)]),
-          ("5) Cool-down", [F(STRETCH)]),
+          ("4) Finisher", [W(INCL, BIKE, HIIT, ROW, STAIR, ELLIP)]),
+          ("5) Cool-down", [W(*COOLS, o=1)]),
         ])
     if day == "Wednesday":
         return ("ATHLETIC DAY - agility + full-body circuit + ABS (anti-rotation) + BP wall squat", [
-          ("1) Warm-up (5 min)", [F(WARM)]),
+          ("1) Warm-up (5 min)", [W(*WARMS, o=2)]),
           ("2) Agility (~12 min, walk-jog pace)", [G(
             [M("Agility Ladder Lateral In-In-Out-Out", "3 x 1 min", "30 s", "Side-on to the ladder, both feet in, both out, move along. Walk it first."),
              M("5-10-5 Shuttle (walk-jog)", "3 rounds", "45 s", "Cones 5 yd apart: start middle, 5 right, 10 left, 5 back. Bend knees to turn."),
@@ -379,16 +396,16 @@ def _gym_spec(day):
              M("Half-Kneeling Pallof Press", "2 x 10/side", "45 s", "Kneel side-on, press out, resist the twist."),
              M("Quadruped Shoulder Taps", "2 x 10/side", "30 s", "On hands and knees, lift knees an inch, tap opposite shoulder slowly.")], o=2)]),
           ("5) BP finisher (14 min)", [F(WALL)]),
-          ("6) Cool-down", [F(STRETCH)]),
+          ("6) Cool-down", [W(*COOLS, o=2)]),
         ])
     if day == "Thursday":
         return ("UPPER B - shoulders, back, chest, arms + ABS (lower abs)", [
-          ("1) Warm-up (5 min)", [F(WARM)]),
+          ("1) Warm-up (5 min)", [W(*WARMS, o=3)]),
           ("2) Upper body (~40 min)", [
             B(A("Machine Shoulder Press", "3 x 10-12", "90 s", "Handles at shoulder height, press up, don't arch lower back. Exhale up."),
               A("Seated Dumbbell Shoulder Press", "3 x 10", "90 s", "Back supported, press DBs up from ear height, don't arch. Exhale up."),
               A("Seated Arnold Press (light)", "3 x 10", "90 s", "Start palms facing you, rotate out as you press up. Exhale up."),
-              A("Half-Kneeling Single-Arm DB Press", "3 x 8/arm", "75 s", "Kneel, squeeze glute of the down knee, press straight up, ribs down.")),
+              A("Smith Machine Seated Shoulder Press (light)", "3 x 10", "90 s", "Back supported, bar to chin height, press up, don't arch. Exhale up.")),
             B(A("Assisted Pull-Up (machine)", "3 x 6-8", "90 s", "Enough assist for clean reps, chin over bar, slow lower."),
               A("Lat Pulldown (underhand grip)", "3 x 10-12", "90 s", "Palms facing you, shoulder width, pull to upper chest."),
               A("Assisted Chin-Up (machine)", "3 x 6-8", "90 s", "Palms facing you, enough assist for clean reps, slow lower."),
@@ -397,7 +414,7 @@ def _gym_spec(day):
               M("Chest-Supported Dumbbell Row", "3 x 10-12", "60 s", "Chest on a 30-45 deg bench, row DBs to hips."),
               M("Single-Arm Cable Row", "3 x 10/arm", "60 s", "Low cable, pull elbow back past ribs, slight twist allowed."),
               M("Seated Row Machine (wide grip)", "3 x 10-12", "60 s", "Elbows out, pull to upper chest, squeeze upper back."),
-              M("Inverted Row (Smith bar)", "3 x 8-10", "60 s", "Bar at waist height, body straight, pull chest to the bar."),
+              M("Seated Row Machine (neutral grip)", "3 x 8-10", "60 s", "Chest on the pad, elbows close, pull to the ribs, slow return."),
               M("Single-Arm Machine Row", "3 x 10/arm", "60 s", "One handle at a time, chest on the pad, elbow close.")),
             W(M("Machine Pec Fly", "2 x 12-15", "60 s", "Slight elbow bend, bring handles together, slow return."),
               M("Cable Crossover (high to low)", "2 x 12-15", "60 s", "Pulleys high, sweep hands down and together."),
@@ -430,12 +447,12 @@ def _gym_spec(day):
              M("Hip Lift (legs up)", "3 x 10", "45 s", "Legs straight up, lift hips an inch off the floor, exhale.")],
             [M("Hanging Knee Tuck (captain's chair, 2-s hold)", "3 x 8", "45 s", "Knees up, hold 2 s, slow down. Breathe out on the lift."),
              M("Reverse Crunch", "2 x 12", "45 s", "Curl hips toward ribs, lower slowly.")], o=4)]),
-          ("4) Finisher", [W(INCL, ROW, STAIR, BIKE, INCL, HIIT, o=2)]),
-          ("5) Cool-down", [F(STRETCH)]),
+          ("4) Finisher", [W(INCL, ROW, STAIR, BIKE, ELLIP, HIIT, o=2)]),
+          ("5) Cool-down", [W(*COOLS, o=3)]),
         ])
     if day == "Friday":
         return ("LOWER B - hamstrings, glutes, calves + ABS (rotation + carry) + agility finisher", [
-          ("1) Warm-up (7 min)", [F(WARM, M("Glute Bridge (bodyweight)", "2 x 12", "30 s", "Feet flat, drive hips up, squeeze 1 s.", tag="Fixed"))]),
+          ("1) Warm-up (7 min)", [W(*WARMS, o=4), W(*GLUTES)]),
           ("2) Legs (~38 min)", [
             B(A("Dumbbell Romanian Deadlift", "3 x 10", "90 s", "Soft knees, push hips BACK, DBs to mid-shin, flat back. Exhale coming up."),
               A("Dumbbell Sumo Deadlift (light)", "3 x 10", "90 s", "Wide stance, toes out, one DB between legs, hips back, stand tall. Exhale up."),
@@ -491,17 +508,27 @@ def _gym_spec(day):
              M("Single-Leg Balance Reach", "2 x 5/side", "30 s", "Stand on one leg, reach the other foot forward, side, back.")],
             [M("Agility Ladder Hopscotch (step version)", "3 x 1 min", "30 s", "Two feet in, one foot out each side, step not jump."),
              M("Shuttle Walk-Jog (10 yd)", "3 rounds", "45 s", "Touch a line 10 yd away and back, turn low.")], o=2)]),
-          ("5) Cool-down", [F(STRETCH)]),
+          ("5) Cool-down", [W(*COOLS, o=4)]),
         ])
     raise KeyError(day)
 
 
-YOGA = {
-    "Tuesday":  ("Hips + hamstrings (Boho Beautiful, 30 min)", "https://youtu.be/w2TfswY2_rg"),
-    "Thursday": ("Neck + shoulders + upper back (Idan Kirshner, 30 min)", "https://youtu.be/1BvRgpLC2vU"),
-    "Saturday": ("Full-body morning flow (Charlie Follows, 30 min)", "https://youtu.be/o347AwF9IDs"),
-    "Sunday":   ("Yoga for high blood pressure (BodyWisdom, 30 min)", "https://youtu.be/F4u2AO60gzw"),
+YOGA_POOL = {
+    "Tuesday": [("Hips + hamstrings (Boho Beautiful)", "w2TfswY2_rg"), ("Hips + hamstrings, slow flow (Kassandra)", "lQ7xA9dzwcA"),
+        ("Low back + hamstrings (Adriene)", "2xF_teT2_V0"), ("Release hip tension (Charlie Follows)", "34ppQHbaHI8"), ("Sore legs, hips, lower back (Boho Beautiful)", "RFk9SDvhpHM"),
+        ("Hips + lower back, beginner (Kassandra)", "ybgqdffxrQE"), ("Hips + spine (Charlie Follows)", "gk5DqDFbOBQ"), ("Yin, tight hips (Boho Beautiful)", "DYQHo7OboEM"),
+        ("Tired legs, gentle (Kassandra)", "44HtKnUI5dU")],
+    "Thursday": [("Neck + shoulders + upper back (Idan Kirshner)", "1BvRgpLC2vU"), ("Neck, shoulders, upper back (Jessica Richburg)", "gnVIx5z9-Fk"),
+        ("Tension relief (Adriene)", "aKsu112bzHE"), ("Text neck (Adriene)", "JUP_YdYyfQw"), ("Chest, shoulders, back stretches (Kassandra)", "Jhh2WX-Ki7I"),
+        ("Shoulders + spine (Charlie Follows)", "xpxnMbYoC5g"), ("Yin, neck + shoulders (Kassandra)", "uQQiFsm_qZI"), ("Better posture (Adriene)", "eQeNhnAHXP4")],
+    "Saturday": [("Full-body morning flow (Charlie Follows)", "o347AwF9IDs"), ("Gentle flow for everyone (Jessica Richburg)", "YGkFlq-g_4Y"),
+        ("Morning full-body stretch (Jessica Richburg)", "C9etpDm7f3c"), ("Morning yoga (Kassandra)", "hHhxKkskHDg"), ("Gentle full body, beginner (Charlie Follows)", "QcsvuCQd53k"),
+        ("Morning yoga (Adriene)", "Is8tMCpv4F8"), ("Beginner full-body stretch (Boho Beautiful)", "Ex6Nv5gIa9Y"), ("Gentle beginner flow (Jessica Richburg)", "zA5oxYvIx0c")],
+    "Sunday": [("Yoga for high blood pressure (BodyWisdom)", "F4u2AO60gzw"), ("Anxiety + stress (Adriene)", "hJbRpHZr_d0"), ("Gentle seated yoga (Jessica Richburg)", "nQwKKCqkJxg"),
+        ("Yin for the nervous system (Kassandra)", "sVqH6qPDdh0"), ("Gentle + slow flow (Jessica Richburg)", "A9F2jdMvk0s"), ("Restorative, stress relief (Jessica Richburg)", "40bPxbFUCj4"),
+        ("Yoga for diabetes (Adriene)", "fmh58tykgpo"), ("Restorative, relaxation (Yoga with Bird)", "tV2FuUq2tBQ")],
 }
+YOGA = {d: (v[0][0], "https://youtu.be/" + v[0][1]) for d, v in YOGA_POOL.items()}
 YOGA_RULES = ("Home, 5:05-5:35 AM. Finish with 3 min slow breathing (in 4 s, out 6 s). No headstand / shoulder stand / "
               "handstand, never hold the breath, come up from forward folds slowly. Spare core class: https://youtu.be/oMOgnSMcfM0")
 
