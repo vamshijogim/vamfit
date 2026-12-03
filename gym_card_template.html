@@ -360,7 +360,7 @@ function foodPick(pool, n, t, slot) {
   const P = DATA.food.pools[pool], L = P.length; let i = (((n + swapOf(t, slot)) % L) + L) % L;
   for (let k = 0; k < L && FOOD.dead.includes(P[i][0]); k++) i = (i + 1) % L; // a removed video is skipped
   const [id, ch, name, kind] = P[i], K = DATA.food.kind[kind];
-  return { id, ch: DATA.food.ch[ch], name, kind, plate: K.plate, prep: K.prep, buy: K.buy, n: K.n, url: `https://www.youtube.com/watch?v=${id}` };
+  return { id, note: DATA.food.note[id] || "", ch: DATA.food.ch[ch], name, kind, plate: K.plate, prep: K.prep, buy: K.buy, n: K.n, url: `https://www.youtube.com/watch?v=${id}` };
 }
 function foodDay(t) {
   const n = Math.round(t / DAY), w = weekOf(t), i = dow(t), pool = DATA.food.dinner[i];
@@ -590,7 +590,7 @@ function workoutCard(t) {
 function foodCard(t, open) {
   const i = dow(t), m = foodDay(t), isGym = GYM_DAYS.includes(i), x = foodDay(t + DAY), R = S.routine;
   const row = (when, label, slot, f) => `<tr><td>${when}</td><td><b>${label}: <a href="${f.url}" target="_blank" rel="noopener">${esc(f.name)}</a></b><br>
-    <span class="src">▶ ${esc(f.ch)}</span> · your plate: ${esc(f.plate)} <button type="button" class="swap" data-t="${t}" data-slot="${slot}" aria-label="Swap ${label.toLowerCase()} for another dish">↻ swap</button></td></tr>`;
+    <span class="src">▶ ${esc(f.ch)}</span> · your plate: ${esc(f.plate)}${f.note ? `<br><b>Change:</b> ${esc(f.note)}.` : ""} <button type="button" class="swap" data-t="${t}" data-slot="${slot}" aria-label="Swap ${label.toLowerCase()} for another dish">↻ swap</button></td></tr>`;
   const news = FOOD.new.slice(0, 8).map(v => `<li><a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">${esc(v.t)}</a><br><span class="src">${esc(DATA.food.ch[v.ch] || "")} · ${esc(v.meal)} · ${esc(v.days)}</span></li>`).join("");
   return `<section class="card"><details${open ? " open" : ""}><summary>Food · ${esc(m.type)} · ~${m.kcal.toLocaleString()} kcal / ${m.p} g</summary><table><tbody>
     ${i === 4 ? `<tr><td>5:10 AM</td><td>Optional weigh-in</td></tr>` : ""}

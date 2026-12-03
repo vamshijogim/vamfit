@@ -517,16 +517,16 @@ YOGA_POOL = {
     "Tuesday": [("Hips + hamstrings (Boho Beautiful)", "w2TfswY2_rg"), ("Hips + hamstrings, slow flow (Kassandra)", "lQ7xA9dzwcA"),
         ("Low back + hamstrings (Adriene)", "2xF_teT2_V0"), ("Release hip tension (Charlie Follows)", "34ppQHbaHI8"), ("Sore legs, hips, lower back (Boho Beautiful)", "RFk9SDvhpHM"),
         ("Hips + lower back, beginner (Kassandra)", "ybgqdffxrQE"), ("Hips + spine (Charlie Follows)", "gk5DqDFbOBQ"), ("Yin, tight hips (Boho Beautiful)", "DYQHo7OboEM"),
-        ("Tired legs, gentle (Kassandra)", "44HtKnUI5dU")],
-    "Thursday": [("Neck + shoulders + upper back (Idan Kirshner)", "1BvRgpLC2vU"), ("Neck, shoulders, upper back (Jessica Richburg)", "gnVIx5z9-Fk"),
+        ("Gentle flexibility (Kassandra)", "S6PQeVpmSfY")],
+    "Thursday": [("Yin, upper back (Kassandra)", "94hMk05dTws"), ("Neck, shoulders, upper back (Jessica Richburg)", "gnVIx5z9-Fk"),
         ("Tension relief (Adriene)", "aKsu112bzHE"), ("Text neck (Adriene)", "JUP_YdYyfQw"), ("Chest, shoulders, back stretches (Kassandra)", "Jhh2WX-Ki7I"),
-        ("Shoulders + spine (Charlie Follows)", "xpxnMbYoC5g"), ("Yin, neck + shoulders (Kassandra)", "uQQiFsm_qZI"), ("Better posture (Adriene)", "eQeNhnAHXP4")],
+        ("Neck + upper spine posture (Adriene)", "n1E8aTKJmVg"), ("Yin, neck + shoulders (Kassandra)", "uQQiFsm_qZI"), ("Better posture (Adriene)", "eQeNhnAHXP4")],
     "Saturday": [("Full-body morning flow (Charlie Follows)", "o347AwF9IDs"), ("Gentle flow for everyone (Jessica Richburg)", "YGkFlq-g_4Y"),
         ("Morning full-body stretch (Jessica Richburg)", "C9etpDm7f3c"), ("Morning yoga (Kassandra)", "hHhxKkskHDg"), ("Gentle full body, beginner (Charlie Follows)", "QcsvuCQd53k"),
-        ("Morning yoga (Adriene)", "Is8tMCpv4F8"), ("Beginner full-body stretch (Boho Beautiful)", "Ex6Nv5gIa9Y"), ("Gentle beginner flow (Jessica Richburg)", "zA5oxYvIx0c")],
-    "Sunday": [("Yoga for high blood pressure (BodyWisdom)", "F4u2AO60gzw"), ("Anxiety + stress (Adriene)", "hJbRpHZr_d0"), ("Gentle seated yoga (Jessica Richburg)", "nQwKKCqkJxg"),
-        ("Yin for the nervous system (Kassandra)", "sVqH6qPDdh0"), ("Gentle + slow flow (Jessica Richburg)", "A9F2jdMvk0s"), ("Restorative, stress relief (Jessica Richburg)", "40bPxbFUCj4"),
-        ("Yoga for diabetes (Adriene)", "fmh58tykgpo"), ("Restorative, relaxation (Yoga with Bird)", "tV2FuUq2tBQ")],
+        ("Calm gentle morning, beginner (Kassandra)", "8aamtgabSP0"), ("Beginner full-body stretch (Boho Beautiful)", "Ex6Nv5gIa9Y"), ("Gentle beginner flow (Jessica Richburg)", "zA5oxYvIx0c")],
+    "Sunday": [("Yoga for high blood pressure (BodyWisdom)", "F4u2AO60gzw"), ("Gentle seated yoga (Kassandra)", "O_26cYivi-M"), ("Gentle seated yoga (Jessica Richburg)", "nQwKKCqkJxg"),
+        ("Restorative (Yoga with Bird)", "ptQZ77P8OTg"), ("Gentle + slow flow (Jessica Richburg)", "A9F2jdMvk0s"), ("Restorative, stress relief (Jessica Richburg)", "40bPxbFUCj4"),
+        ("Slow and gentle (Adriene)", "kFhG-ZzLNN4"), ("Restorative, relaxation (Yoga with Bird)", "tV2FuUq2tBQ")],
 }
 YOGA = {d: (v[0][0], "https://youtu.be/" + v[0][1]) for d, v in YOGA_POOL.items()}
 YOGA_RULES = ("Home, 5:05-5:35 AM. Finish with 3 min slow breathing (in 4 s, out 6 s). No headstand / shoulder stand / "
