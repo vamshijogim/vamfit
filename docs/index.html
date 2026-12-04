@@ -150,6 +150,8 @@ ol.guide li.t-rest { border-left-color: var(--muted) } ol.guide li.t-dl { border
 ol.guide li.now { outline: 2px solid var(--accent) }
 ol.guide small { display: block; color: var(--muted); font-size: .82rem }
 .card ul.plain { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: .95rem }
+.guide.cut li.past,.guide.cut li.late{display:none} .gfull{display:block;width:100%;margin:8px 0 0;padding:10px;border:1px solid currentColor;border-radius:10px;background:transparent;color:inherit;font:inherit;opacity:.85;cursor:pointer} .name a,td b a{display:inline-block;padding:8px 0} button.swap{padding:8px 12px}
+@media (min-width:1100px){.wrap{max-width:1240px}#main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:repeat(8,auto) 1fr;gap:0 20px;align-items:start}#main>*{grid-column:1;margin-bottom:12px}#main>#gymTog{grid-column:1/-1}#main>section:has(.name){grid-column:2;grid-row:2/-1}}
 </style>
 
 <div class="wrap">
@@ -455,9 +457,10 @@ function guideHtml(t) {
   let open = true; try { open = localStorage.getItem("guideOpen") !== "0"; } catch (e) {}
   const nowM = t === TODAY ? (() => { const p = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date()); return +p.find(x => x.type === "hour").value * 60 + +p.find(x => x.type === "minute").value; })() : -1;
   let nowIdx = -1; items.forEach((x, k) => { if (x.m <= nowM) nowIdx = k; });
+  const cut = t === TODAY && items.length > 8;
   const wx = dw ? `☀ ${t12(dw.rise)} · 🌙 ${t12(dw.set)} · ${dw.hi}°/${dw.lo}°F · rain ${dw.rain}% · ${esc(S.location.label)}` : (WX ? "No forecast for this date (forecasts cover the next 16 days)." : "Weather loading…");
   return `<section class="card" id="guide"><details${open ? " open" : ""} id="guideD"><summary>Hour by hour <small>${fmt(t, { weekday: "short", month: "short", day: "numeric" })}</small></summary>
-    <p class="wx">${wx}</p><ol class="guide">${items.map((x, k) => `<li class="t-${x.type}${k === nowIdx ? " now" : ""}"><span class="gt">${t12(x.m)}</span><span>${x.label}${x.note ? `<small>${x.note}</small>` : ""}</span></li>`).join("")}</ol></details></section>`;
+    <p class="wx">${wx}</p><ol class="guide${cut ? " cut" : ""}" id="guideL">${items.map((x, k) => `<li class="t-${x.type}${k === nowIdx ? " now" : ""}${cut && k < nowIdx - 1 ? " past" : ""}${cut && k > Math.max(nowIdx, 0) + 5 ? " late" : ""}"><span class="gt">${t12(x.m)}</span><span>${x.label}${x.note ? `<small>${x.note}</small>` : ""}</span></li>`).join("")}</ol>${cut ? `<button type="button" class="gfull" onclick="this.previousElementSibling.classList.remove('cut');this.remove()">Show full day (${items.length})</button>` : ""}</details></section>`;
 }
 function gymToggleHtml(t) {
   const on = loadGym(t);
