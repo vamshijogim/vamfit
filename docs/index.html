@@ -181,7 +181,7 @@ function chicagoToday() {
   const [y, m, d] = p.split("-").map(Number); return Date.UTC(y, m - 1, d);
 }
 const TODAY = chicagoToday();
-const MANA = (() => { const ok = /^[\w-]{40,90}$/; let v = (/^#m=([\w-]+)$/.exec(location.hash || "") || [])[1]; try { if (v && ok.test(v)) localStorage.setItem("manaId", v); else v = localStorage.getItem("manaId"); } catch (e) {} return v && ok.test(v) ? "https://script.google.com/macros/s/" + v + "/exec" : ""; })();
+const MANA = (() => { const ok = /^[\w-]{40,90}$/; let v = (/^#m=([\w-]+)$/.exec(location.hash || "") || [])[1]; try { if (v && ok.test(v)) localStorage.setItem("manaId", v); else v = localStorage.getItem("manaId"); } catch (e) {} return v && ok.test(v) ? "https://vamshijogim.github.io/mana-illu/" : ""; })();
 const fromHash = () => { const m = /^#d(\d{4})(\d{2})(\d{2})$/.exec(location.hash || ""); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : null; };
 let cur = fromHash() ?? TODAY;
 const dow = t => (new Date(t).getUTCDay() + 6) % 7;
