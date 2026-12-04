@@ -5,7 +5,6 @@ from urllib.parse import quote_plus
 from meals import DB, tot  # same folder
 
 YT = lambda s: "https://www.youtube.com/results?search_query=" + quote_plus(s)
-GYM = "LA Fitness, 6345 Custer Bridges Rd, Frisco, TX 75035"
 
 # ---------------------------------------------------------------- MEALS
 DB.update({
