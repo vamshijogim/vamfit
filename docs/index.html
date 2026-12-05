@@ -408,8 +408,8 @@ function guideItems(t) {
   const yg = w.sections.flatMap(x => x.moves).find(x => x.n.startsWith("Yoga: "));
   if (yg) add(at(R.yoga), esc(yg.n), "fit", "End with 3 min slow breathing. Late start? Do it whenever you're up.");
   add(at(R.wake) + 40, "Ragi ganji + saunf water", "food");
-  add(at(R.breakfast), `Breakfast: ${esc(m.b.name)}`, "food", i < 5 ? "Pack it if you're at the office." : "");
-  add(at(R.lunch), `Lunch: ${esc(m.l.name)}`, "food", i < 5 ? "Pack it if you're at the office." : "");
+  add(at(R.breakfast), `Breakfast: <a href="${m.b.url}" target="_blank" rel="noopener">${esc(m.b.name)}</a> <span class="src">▶ ${esc(m.b.ch)}</span>`, "food", i < 5 ? "Pack it if you're at the office." : "");
+  add(at(R.lunch), `Lunch: <a href="${m.l.url}" target="_blank" rel="noopener">${esc(m.l.name)}</a> <span class="src">▶ ${esc(m.l.ch)}</span>`, "food", i < 5 ? "Pack it if you're at the office." : "");
   if (sd === "A") {
     add(at(R.leaveHome), "Leave for the office", "work");
     if (S.office.arrive) add(at(S.office.arrive), "At the office", "work");
@@ -444,7 +444,7 @@ function guideItems(t) {
     add(at(R.snack), `Snack: ${esc(m.s.t)}`, "food");
     add(at("17:15"), "Whey, 1 scoop", "food");
   }
-  add(at(R.dinner), `Dinner: ${esc(m.d.name)}`, "food", `Today ≈ ${m.kcal.toLocaleString()} kcal / ${m.p} g protein · ${esc(m.type)} · low salt · kitchen closes after`);
+  add(at(R.dinner), `Dinner: <a href="${m.d.url}" target="_blank" rel="noopener">${esc(m.d.name)}</a> <span class="src">▶ ${esc(m.d.ch)}</span>`, "food", `Today ≈ ${m.kcal.toLocaleString()} kcal / ${m.p} g protein · ${esc(m.type)} · low salt · kitchen closes after`);
   const wm = at(R.walk);
   add(wm, `Walk ${R.walkMin}+ min`, "fit", walkAdvice(t, wm));
   add(wm + (+R.walkMin || 10), i < 5 ? "Free time · TV is fine now if the workout's done" : "Free time with the family", "rest");
