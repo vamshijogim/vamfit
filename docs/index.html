@@ -10,7 +10,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
-<style>body { padding-bottom: 96px !important }</style>
+<style>body { padding-bottom: 96px !important }.guide a.jump{color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}.card.flash{outline:3px solid #60a5fa;outline-offset:2px;transition:outline .3s}
+</style>
 <title>VamFit Gym Card</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -406,8 +407,8 @@ function guideItems(t) {
   add(at(R.wake), "Wake up · phone is across the room, stand up", "rest");
   if (i === 4) add(at(R.wake) + 10, "Optional weigh-in", "rest");
   const yg = w.sections.flatMap(x => x.moves).find(x => x.n.startsWith("Yoga: "));
-  if (yg) add(at(R.yoga), esc(yg.n), "fit", "End with 3 min slow breathing. Late start? Do it whenever you're up.");
-  add(at(R.wake) + 40, "Ragi ganji + saunf water", "food");
+  if (yg) add(at(R.yoga), `<a href="${esc(yg.l)}" target="_blank" rel="noopener">${esc(yg.n)}</a>`, "fit", "End with 3 min slow breathing. Late start? Do it whenever you're up.");
+  add(at(R.wake) + 40, `<a href="#" class="jump" data-jump="food">Ragi ganji + saunf water</a>`, "food");
   add(at(R.breakfast), `Breakfast: <a href="${m.b.url}" target="_blank" rel="noopener">${esc(m.b.name)}</a> <span class="src">▶ ${esc(m.b.ch)}</span>`, "food", i < 5 ? "Pack it if you're at the office." : "");
   add(at(R.lunch), `Lunch: <a href="${m.l.url}" target="_blank" rel="noopener">${esc(m.l.name)}</a> <span class="src">▶ ${esc(m.l.ch)}</span>`, "food", i < 5 ? "Pack it if you're at the office." : "");
   if (sd === "A") {
@@ -434,19 +435,19 @@ function guideItems(t) {
   for (const x of deadlinesOn(t)) add(at(R.wake) + 1, `📌 Deadline: ${esc(x)}`, "dl");
   if (i < 5) {
     const gs = at(R.gymStart);
-    add(at(R.snack), `Snack: ${esc(m.s.t)}`, "food", "Eat it in the kitchen. TV stays off until the workout's done.");
-    add(gs - 40, "Gym clothes on · don't sit down", "fit");
-    add(gs - 15, "Keys in hand, leave for the gym", "fit");
-    add(gs, `Gym: ${esc(title)} (${t12(gs)}–${T(R.gymEnd)})`, "fit", "Tired? Short version today: warm-up + the anchor moves counts.");
-    add(at(R.gymEnd), "Whey, 1 scoop", "food");
+    add(at(R.snack), `<a href="#" class="jump" data-jump="food">Snack: ${esc(m.s.t)}</a>`, "food", "Eat it in the kitchen. TV stays off until the workout's done.");
+    add(gs - 40, `<a href="#" class="jump" data-jump="workout">Gym clothes on · don't sit down</a>`, "fit");
+    add(gs - 15, `<a href="#" class="jump" data-jump="workout">Keys in hand, leave for the gym</a>`, "fit");
+    add(gs, `<a href="#" class="jump" data-jump="workout">Gym: ${esc(title)}</a> (${t12(gs)}–${T(R.gymEnd)})`, "fit", "Tired? Short version today: warm-up + the anchor moves counts.");
+    add(at(R.gymEnd), `<a href="#" class="jump" data-jump="food">Whey, 1 scoop</a>`, "food");
   } else {
-    if (i === 5) add(at("08:00"), "Easy walk 45–60 min, then the wall squat", "fit", "Missed a weekday workout? Do it now instead of the walk.");
-    add(at(R.snack), `Snack: ${esc(m.s.t)}`, "food");
-    add(at("17:15"), "Whey, 1 scoop", "food");
+    if (i === 5) add(at("08:00"), `<a href="#" class="jump" data-jump="workout">Easy walk 45–60 min, then the wall squat</a>`, "fit", "Missed a weekday workout? Do it now instead of the walk.");
+    add(at(R.snack), `<a href="#" class="jump" data-jump="food">Snack: ${esc(m.s.t)}</a>`, "food");
+    add(at("17:15"), `<a href="#" class="jump" data-jump="food">Whey, 1 scoop</a>`, "food");
   }
   add(at(R.dinner), `Dinner: <a href="${m.d.url}" target="_blank" rel="noopener">${esc(m.d.name)}</a> <span class="src">▶ ${esc(m.d.ch)}</span>`, "food", `Today ≈ ${m.kcal.toLocaleString()} kcal / ${m.p} g protein · ${esc(m.type)} · low salt · kitchen closes after`);
   const wm = at(R.walk);
-  add(wm, `Walk ${R.walkMin}+ min`, "fit", walkAdvice(t, wm));
+  add(wm, `Walk ${R.walkMin}+ min · <a href="https://vamshijogim.github.io/learn-hub/#drive" target="_blank" rel="noopener">🎧 listen while you walk</a>`, "fit", walkAdvice(t, wm));
   add(wm + (+R.walkMin || 10), i < 5 ? "Free time · TV is fine now if the workout's done" : "Free time with the family", "rest");
   add(at(R.screensOff), "Screens off · TV off", "rest");
   add(at(R.bed), "Bed", "rest");
@@ -597,7 +598,7 @@ function workoutCard(t) {
     }
     body += `</ol>`;
   }
-  return `<section class="card"><h2>${esc(head)}</h2><p class="focus">${esc(focus)}</p>
+  return `<section class="card" id="workoutC"><h2>${esc(head)}</h2><p class="focus">${esc(focus)}</p>
     ${alarmHtml(t)}${runHtml(t)}<div class="job">${esc(job)}</div>
     <div class="chips"><span class="chip">${esc(when)}</span>${isGym ? `<span class="chip">Week ${wk} · ${cyc}/4${cyc === 4 ? " · DELOAD" : ""}</span><span class="chip">Effort 7/10</span>` : ""}</div>
     <div class="bp">BP ≥160/100 → walk + stretch only · ≥180/120 or chest pain → stop</div>
@@ -612,20 +613,21 @@ function foodCard(t, open) {
   const row = (when, label, slot, f) => `<tr><td>${when}</td><td><b>${label}: <a href="${f.url}" target="_blank" rel="noopener">${esc(f.name)}</a></b><br>
     <span class="src">▶ ${esc(f.ch)}</span> · your plate: ${esc(f.plate)}${f.note ? `<br><b>Change:</b> ${esc(f.note)}.` : ""} <button type="button" class="swap" data-t="${t}" data-slot="${slot}" aria-label="Swap ${label.toLowerCase()} for another dish">↻ swap</button></td></tr>`;
   const news = FOOD.new.slice(0, 8).map(v => `<li><a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">${esc(v.t)}</a><br><span class="src">${esc(DATA.food.ch[v.ch] || "")} · ${esc(v.meal)} · ${esc(v.days)}</span></li>`).join("");
-  return `<section class="card"><details${open ? " open" : ""}><summary>Food · ${esc(m.type)} · ~${m.kcal.toLocaleString()} kcal / ${m.p} g</summary><table><tbody>
+  return `<section class="card" id="foodC"><details${open ? " open" : ""}><summary>Food · ${esc(m.type)} · ~${m.kcal.toLocaleString()} kcal / ${m.p} g</summary><table><tbody>
     ${i === 4 ? `<tr><td>5:10 AM</td><td>Optional weigh-in</td></tr>` : ""}
     <tr><td>5:40 AM</td><td>Ragi ganji + saunf water</td></tr>
     ${row(T(R.breakfast), "Breakfast", "b", m.b)}${row(T(R.lunch), "Lunch", "l", m.l)}
     <tr><td>${T(R.snack)}</td><td><b>Snack:</b> ${esc(m.s.t)}</td></tr>
     <tr><td>${isGym ? T(R.gymEnd) : "5:15 PM"}</td><td>Whey, 1 scoop</td></tr>
     ${row(T(R.dinner), "Dinner", "d", m.d)}
-    <tr><td>Tonight</td><td>For tomorrow: <b>${esc(x.b.name)}</b> (${esc(x.b.prep)}) · <b>${esc(x.l.name)}</b> (${esc(x.l.prep)}) · <b>${esc(x.d.name)}</b> (${esc(x.d.prep)})</td></tr></tbody></table>
+    <tr><td>Tonight</td><td>For tomorrow: <b><a href="${x.b.url}" target="_blank" rel="noopener">${esc(x.b.name)}</a></b> (${esc(x.b.prep)}) · <b><a href="${x.l.url}" target="_blank" rel="noopener">${esc(x.l.name)}</a></b> (${esc(x.l.prep)}) · <b><a href="${x.d.url}" target="_blank" rel="noopener">${esc(x.d.name)}</a></b> (${esc(x.d.prep)})</td></tr></tbody></table>
     <p class="note">1 tsp oil per dish, half the salt, no sugar or jaggery, whatever the video uses. Skip eggs and meat on veg days.</p>
     <details class="sub"><summary>Shopping for the next 7 days</summary><p>${esc(shopList(t).join(" · "))}</p><p class="note">Every week: Greek yogurt, whey, ragi flour, buttermilk, saunf, onions, tomatoes, curry leaves, lemons, 7 fruits.</p></details>
     ${news ? `<details class="sub"><summary>New on the five channels</summary><ul class="news">${news}</ul><p class="note">Matched by title only: check the recipe before cooking.${FOOD.checked ? " Checked " + esc(FOOD.checked) + "." : ""}</p></details>` : ""}
     </details></section>`;
 }
 document.getElementById("main").addEventListener("click", e => {
+  const j = e.target.closest && e.target.closest("a.jump"); if (j) { e.preventDefault(); const sec = document.getElementById(j.dataset.jump === "food" ? "foodC" : "workoutC"); if (sec) { const d = sec.querySelector("details"); if (d) d.open = true; sec.scrollIntoView({ behavior: "smooth", block: "start" }); sec.classList.add("flash"); setTimeout(() => sec.classList.remove("flash"), 1200); } return; }
   const el = e.target.closest && e.target.closest("button.swap"); if (!el) return;
   const k = swapKey(+el.dataset.t, el.dataset.slot); let n = 0; try { n = +(localStorage.getItem(k) || 0); localStorage.setItem(k, n + 1); } catch (err) {}
   const y = scrollY; render(); const fc = [...document.querySelectorAll("#main details")].find(q => /^Food/.test((q.querySelector("summary") || {}).textContent || "")); if (fc) fc.open = true; scrollTo(0, y);
