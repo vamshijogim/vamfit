@@ -1,11 +1,19 @@
 {
- "checked": "2026-12-04",
+ "checked": "2026-12-05",
  "live": 120,
  "total": 120,
  "feeds": 5,
  "dead": [],
  "suspect": [],
  "new": [
+  {
+   "id": "Xxq5pE-oX5Q",
+   "ch": "VF",
+   "t": "ధాబా రుచులు ఇష్టపడేవారికి ఈ కూర ఉంటే 4 రోటీలు కూడా సరిపోవు | Dhaba Special Paneer Kurchan",
+   "meal": "Dinner",
+   "days": "Tue",
+   "d": "2026-12-05"
+  },
   {
    "id": "gUmtBUNI2Jc",
    "ch": "MM",
