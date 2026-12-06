@@ -1,11 +1,19 @@
 {
- "checked": "2026-12-05",
+ "checked": "2026-12-06",
  "live": 120,
  "total": 120,
  "feeds": 5,
  "dead": [],
  "suspect": [],
  "new": [
+  {
+   "id": "hdYShpzuOec",
+   "ch": "MM",
+   "t": "Healthy PEPPER TEA Unseen RECIPE & HIgh Diabetic gets Hb1Ac down by Dr S M Raju IAS (Rtd)",
+   "meal": "Lunch or dinner",
+   "days": "any day",
+   "d": "2026-12-06"
+  },
   {
    "id": "Xxq5pE-oX5Q",
    "ch": "VF",
