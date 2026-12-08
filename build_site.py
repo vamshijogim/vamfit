@@ -37,7 +37,9 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 """
-open(page, "w", encoding="utf-8").write(head + body + sw)
+# Apple-style look (Vamshi 12/7): placed after the body so it wins over the card styles.
+APPLE_LAYER = '<style id="apple-layer">:root{--bg:#f5f5f7;--panel:#fff;--ink:#1d1d1f;--muted:#6e6e73;--line:#d2d2d7;--soft:#fbfbfd;--display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#000;--panel:#1c1c1e;--ink:#f5f5f7;--muted:#a1a1a6;--line:#38383a;--soft:#2c2c2e}}:root[data-theme="dark"]{--bg:#000;--panel:#1c1c1e;--ink:#f5f5f7;--muted:#a1a1a6;--line:#38383a;--soft:#2c2c2e}body{letter-spacing:-.01em;-webkit-font-smoothing:antialiased}.card{border:0;border-radius:18px;box-shadow:0 1px 3px rgba(0,0,0,.04)}.bar{background:rgba(245,245,247,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bar{background:rgba(0,0,0,.72)}:root:not([data-theme="light"]) .card{box-shadow:none}}:root[data-theme="dark"] .bar{background:rgba(0,0,0,.72)}:root[data-theme="dark"] .card{box-shadow:none}button{border-radius:12px}@media (min-width:1100px){.wrap{max-width:1440px!important;padding:0 32px}}</style><!--/apple-layer-->\n'
+open(page, "w", encoding="utf-8").write(head + body + APPLE_LAYER + sw)
 
 open(os.path.join(out, "sw.js"), "w", encoding="utf-8").write("""// Offline copy for the gym: network first, cached copy when there's no signal.
 const C = "vamfit-v22";
