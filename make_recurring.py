@@ -20,15 +20,16 @@ IDS = {  # week -> Mon, Tue, Wed, Thu, Fri series id
     10: "aon2l3rrf6e6u7m6hamv1aaips ooi0mmc7kped8liu77hkqss2mk 759o76fn6omtvothqpji888ovo o7dgnjisje745cj8hf7odb2mfk gdgh7k52ja0978fdjhfu5k985s",
 }
 LEAVE = "Leave 4:15 · gym 4:30-5:45 · whey 5:45"
-SHORT = {"Monday": "Upper A + abs + wall squat", "Tuesday": "Lower A + abs + cardio", "Wednesday": "Athletic: agility + power circuit + wall squat",
-         "Thursday": "Upper B + abs + cardio", "Friday": "Lower B + abs + cardio"}
+SHORT = {"Monday": "Upper A + arms + abs + wall squat", "Tuesday": "Lower A + shoulders + abs + cardio", "Wednesday": "Athletic: agility + power circuit + wall squat",
+         "Thursday": "Upper B + arms + abs + cardio", "Friday": "Lower B + shoulders + abs + cardio"}
+GOAL = "🎯 Goal: Cliff Booth build (lean, wide shoulders, visible abs)"  # Vamshi 12/7/2026
 
 
 def gym(day, wk):
     """(title, description). Since 2026-11-30 the calendar lists NO exercises: they change weekly in the app.
     Series week wk repeats every 8 weeks; easy (deload) weeks are (wk - 6) % 4 == 3, i.e. series 5 and 9."""
     easy = (wk - 6) % 4 == 3
-    desc = [f"📱 Today's workout (tap): {CARD}", "The app shows today's exercises (they change every week) and the weight to lift.",
+    desc = [f"📱 Today's workout (tap): {CARD}", GOAL, "The app shows today's exercises (they change every week) and the weight to lift.",
             "EASY WEEK: one set fewer, ~20% lighter." if easy else "", LEAVE]
     return f"💪 {SHORT[day]} · 4:30 PM" + (" · easy week" if easy else ""), "\n".join(x for x in desc if x)
 
