@@ -219,6 +219,8 @@ const moved = t => loadDone(t).length > 0 || loadGym(t);
 const workoutDone = t => { if (loadGym(t)) return true; const walk = countMoves(dayData(t)); return loadDone(t).filter(n => n !== walk).length >= (dow(t) < 5 ? 2 : 1); };
 
 const SPARKS = [
+  "Goal: the Cliff Booth build. Lean, wide shoulders, visible abs. Shoulders are built at the lateral-raise rack, abs at the dinner table.",
+  "Brad Pitt was 55 in that film. Age is not the excuse. Today's sets are the plan.",
   "Nobody has ever finished a workout and wished they had stayed on the couch.",
   "The hard part is the next 10 minutes, not the next hour. Shoes on.",
   "You don't have to feel like it. The feeling shows up after the warm-up.",

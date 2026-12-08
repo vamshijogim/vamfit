@@ -165,7 +165,7 @@ def day_spec(day):
                 ("8:00 AM", [F(M("Easy walk", "45-60 min", "-", "Conversational pace.", "easy walking pace benefits", "Home"), WALL)]), after])
     if day == "Sunday":
         return ("REST DAY - yoga + walk", [("5:05 AM", [W(*_yoga(day), o=0)]), after])
-    title, secs = _focus(day, *_gym_spec(day))
+    title, secs = _cliff(day, *_focus(day, *_gym_spec(day)))
     morning = [("5:05 AM (bonus)", [W(*_yoga(day), o=0)])] if day in YOGA else []
     return title, morning + secs + [after]
 
@@ -192,7 +192,8 @@ def deload_move(m):
 
 
 # Step 7: focus on impact. (slot that becomes a 3rd main lift, slot dropped) in each "2)" section.
-FOCUS = {"Monday": (3, 5), "Tuesday": (2, 4), "Thursday": (2, 5), "Friday": (2, 4)}
+# Cliff Booth build (12/7/2026): Mon + Thu keep their arm superset (None = drop nothing).
+FOCUS = {"Monday": (3, None), "Tuesday": (2, 4), "Thursday": (2, None), "Friday": (2, 4)}
 DAY_I = {"Monday": 0, "Tuesday": 1, "Wednesday": 2, "Thursday": 3, "Friday": 4}
 
 
@@ -212,7 +213,7 @@ def _singles(sl, o):
 
 
 def _focus(day, title, secs):
-    title = title.replace(", arms", "").replace("agility finisher", "cardio finisher")
+    title = title.replace("agility finisher", "cardio finisher")
     out = []
     for name, slots in secs:
         if name.startswith("2)") and day in FOCUS:
@@ -228,6 +229,41 @@ def _focus(day, title, secs):
             name, slots = "4) Finisher (cardio for belly fat + glucose)", [W(HIIT, BIKE, ROW, ELLIP, INCL, o=1)]
         out.append((name, slots))
     return title, out
+
+
+# ---- GOAL: the Cliff Booth build (Vamshi 12/7/2026: "a body like Brad Pitt in Once Upon a Time in Hollywood") ----------
+# Lean + wide shoulders + wide back + defined arms + upper chest, legs kept athletic not bulky. Side delts 4x/week (light,
+# seated or cable, 12-15 reps: small muscle, recovers fast, BP-friendly). Body fat comes off in the kitchen + walks.
+GOAL = "Cliff Booth build: lean, wide shoulders, visible abs"
+def _pool(day, word):
+    for n, slots in _gym_spec(day)[1]:
+        for sl in slots:
+            if any(word in ch[0]["name"] for ch in sl["p"]):
+                return [ch[0] for ch in sl["p"]]
+    raise KeyError(word)
+def _cliff(day, title, secs):
+    if day not in FOCUS:
+        return title, secs
+    out = []
+    for name, slots in secs:
+        if name.startswith("2)"):
+            slots = list(slots)
+            if day == "Monday":   # second press = upper chest only (the "shelf" under the collarbone)
+                for i, sl in enumerate(slots):
+                    if any("Incline Dumbbell Press" == ch[0]["name"] for ch in sl["p"]):
+                        keep = [ch for ch in sl["p"] if any(k in ch[0]["name"] for k in ("Incline", "Landmine"))]
+                        keep.append([M("Low-Incline Cable Fly", "3 x 12", "60 s", "Bench at 15-30 deg between cables, hug up toward the chin, 2-s return.")])
+                        slots[i] = dict(sl, p=keep)
+            if day == "Thursday":  # chest fly -> side delts (width beats a bigger chest for this look)
+                slots = [W(*_pool("Monday", "Lateral Raise"), o=3) if any("Pec Fly" in ch[0]["name"] for ch in sl["p"]) else sl for sl in slots]
+            if day == "Tuesday":
+                slots.append(W(*_pool("Monday", "Lateral Raise"), o=1))
+            if day == "Friday":
+                slots.append(W(*_pool("Thursday", "Rear"), o=1))
+            if day in ("Tuesday", "Friday"):
+                name = name.replace("2) Legs (~38 min)", "2) Legs + shoulder width (~42 min)")
+        out.append((name, slots))
+    return title + " · " + GOAL.split(":")[0], out
 
 
 def _gym_spec(day):
