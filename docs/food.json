@@ -1,11 +1,19 @@
 {
- "checked": "2026-12-08",
+ "checked": "2026-12-10",
  "live": 120,
  "total": 120,
  "feeds": 5,
  "dead": [],
  "suspect": [],
  "new": [
+  {
+   "id": "NDxzFHJzKNU",
+   "ch": "MM",
+   "t": "THOGARI Kalu SAARU Season's Recipe by Brahmins Swadisht Aahara Smt Nagalakshmi",
+   "meal": "Lunch or dinner",
+   "days": "any day",
+   "d": "2026-12-09"
+  },
   {
    "id": "hdYShpzuOec",
    "ch": "MM",
