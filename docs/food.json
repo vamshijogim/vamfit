@@ -1,11 +1,19 @@
 {
- "checked": "2026-12-10",
+ "checked": "2026-12-11",
  "live": 120,
  "total": 120,
  "feeds": 5,
  "dead": [],
  "suspect": [],
  "new": [
+  {
+   "id": "DtwXEIv4QHE",
+   "ch": "AC",
+   "t": "ఈసారి పనీర్‌తో ఏం చేయమంటారు? 🤔మీరే చెప్పండి!😃 Something Big Is Coming Soon🤩 Share You’re Ideas👍",
+   "meal": "Dinner",
+   "days": "Tue",
+   "d": "2026-12-10"
+  },
   {
    "id": "NDxzFHJzKNU",
    "ch": "MM",
