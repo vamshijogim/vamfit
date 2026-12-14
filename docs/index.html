@@ -197,6 +197,20 @@ let FOOD = { dead: [], new: [], checked: "" };
 try { FOOD = { ...FOOD, ...JSON.parse(localStorage.getItem("foodCache") || "{}") }; } catch (e) {}
 // Step 10: build any week, for ever. Main lifts (e=4) change every 4-week block, the rest weekly; week 4 of a block = easy.
 // Each slot uses its whole pool, then starts again in a new order (seeded, the same on every device).
+// Photo focus (Vamshi 12/14): after each weekly photo, Claude writes docs/focus.json (body areas only, nothing personal).
+// Those areas get +1 set on their extra (non-main) moves for 5 weeks. No photo = the regular routine carries on.
+let FOCUS = (() => { try { return JSON.parse(localStorage.getItem("fitFocus") || "null"); } catch (e) { return null; } })();
+const FOCUS_RX = { shoulders: /Lateral|Rear Delt|Face Pull|Y-Raise|Y-T Raise|Shoulder Press|Arnold|Pull-Apart|Reverse Fly/i, chest: /Chest|Bench|Fly|Push-Up|Incline/i,
+  back: /Row|Pulldown|Pull-Up|Chin-Up/i, arms: /Curl|Pushdown|Triceps|Kickback/i, legs: /Squat|Leg (Press|Ext|Curl)|Lunge|Calf|Step|Deadlift|RDL|Hip Thrust|Glute/i };
+const focusOn = t => !!(FOCUS && Array.isArray(FOCUS.areas) && FOCUS.areas.length && /^\d{4}-\d{2}-\d{2}$/.test(FOCUS.at || "")
+  && t >= Date.UTC(+FOCUS.at.slice(0, 4), +FOCUS.at.slice(5, 7) - 1, +FOCUS.at.slice(8, 10)) - 7 * DAY && t < Date.UTC(+FOCUS.at.slice(0, 4), +FOCUS.at.slice(5, 7) - 1, +FOCUS.at.slice(8, 10)) + 35 * DAY);
+const focusHit = (m, sec) => FOCUS.areas.some(a => a === "core" ? /Abs/i.test(sec) : FOCUS_RX[a] && FOCUS_RX[a].test(m.n));
+async function loadFocus() {
+  try { const r = await fetch("focus.json?t=" + Date.now(), { cache: "no-store" }); if (!r.ok) return; const f = await r.json(), was = JSON.stringify(FOCUS);
+    FOCUS = f && typeof f === "object" ? f : null; localStorage.setItem("fitFocus", JSON.stringify(FOCUS));
+    const a = document.activeElement, typing = a && a.closest && a.closest(".body .bcf, .log");
+    if (JSON.stringify(FOCUS) !== was && view === "day" && !typing) render(); } catch (e) {}
+}
 const easyWeek = t => ((weekOf(t) - 6) % 4 + 4) % 4 === 3;
 const rng = str => { let h = 2166136261; for (const c of str) h = Math.imul(h ^ c.charCodeAt(0), 16777619); let a = h >>> 0;
   return () => { a = (a + 0x6D2B79F5) | 0; let x = Math.imul(a ^ (a >>> 15), 1 | a); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; };
@@ -218,11 +232,13 @@ const dayData = t => {
   const pick = (s, id) => { const L = s.p.length; let i = poolIndex(s, wk, id);
     for (let k = 0; k < L && s.p[i].some(m => FOOD.dead.some(v => DATA.lib[m].l.endsWith("/" + v))); k++) i = (i + 1) % L; // a removed yoga video is skipped
     return s.p[i]; };
-  const mv = i => { const m = DATA.lib[i]; if (!deload || !(m.t === "Anchor" || m.t === "New")) return m;
+  const boost = focusOn(t), mv = (i, sec) => { const m = DATA.lib[i];
+    if (!deload && boost && m.t === "New" && focusHit(m, sec)) { const y = /^(\d+) x (.*)$/.exec(m.s); if (y && +y[1] < 4) return { ...m, s: (+y[1] + 1) + " x " + y[2], plus: 1 }; }
+    if (!deload || !(m.t === "Anchor" || m.t === "New")) return m;
     const x = /^(\d+) x (.*)$/.exec(m.s); if (!x || +x[1] < 2) return m;
     return { ...m, s: (x[1] - 1) + " x " + x[2], w: /^\d/.test(m.w) ? m.w + " (deload: ~20% less)" : m.w }; };
   return { title: D.title + (deload ? " - DELOAD WEEK" : ""), when: D.when, job: D.job,
-    sections: D.sections.map((s, z) => ({ name: s.name, moves: s.slots.flatMap((sl, q) => pick(sl, `${dow(t)}.${z}.${q}`)).map(mv) })) };
+    sections: D.sections.map((s, z) => ({ name: s.name, moves: s.slots.flatMap((sl, q) => pick(sl, `${dow(t)}.${z}.${q}`)).map(i => mv(i, s.name)) })) };
 };
 const countMoves = w => w.sections.reduce((a, s) => a + s.moves.length, 0);
 const loadGym = t => { try { return localStorage.getItem("gym" + key(t)) === "1"; } catch (e) { return false; } };
@@ -587,7 +603,7 @@ function workoutCard(t) {
     body += `<p class="sec">${esc(s.name.replace(/^\d\)\s*/, ""))}</p><ol class="moves">`;
     for (const m of s.moves) {
       n++;
-      const tag = m.t === "Anchor" ? `<span class="tag anchor">ANCHOR</span>` : (m.t === "New" && (cyc === 2 || cyc === 3) ? `<span class="tag new">NEW</span>` : "");
+      const tag = m.t === "Anchor" ? `<span class="tag anchor">ANCHOR</span>` : (m.t === "New" && (cyc === 2 || cyc === 3) ? `<span class="tag new">NEW</span>` : "") + (m.plus ? `<span class="tag new">+1 SET · PHOTO FOCUS</span>` : "");
       const restTxt = m.r && m.r !== "-" ? `<span class="rest">rest ${esc(m.r)}</span>` : "";
       const wt = m.w && m.w !== "-" ? `<span class="wt">${esc(m.w)}</span>` : "";
       body += `<li class="mv${done.has(n) ? " done" : ""}" data-n="${n}"><span class="n">${n}</span>
@@ -659,17 +675,19 @@ const FIT_EXEC = "https://script.google.com/macros/s/AKfycbwR8BylWQUPSCn4SeTaqmN
 const fitKey = () => { try { return localStorage.getItem("fitKey") || ""; } catch (e) { return ""; } };
 let READ = (() => { try { const v = JSON.parse(localStorage.getItem("fitRead") || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } })(), FIT_STATE = fitKey() ? "wait" : "off";
 const gymKeys = () => { const a = []; for (let i = 0; i < 60; i++) { const t = TODAY - i * DAY; if (loadGym(t)) a.push(key(t)); } return a; };
-const snap = () => JSON.stringify([loadLog(), PLAN, READ, gymKeys()]);
+const liftAll = () => { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith("lift:")) o[k.slice(5)] = LIFT(k.slice(5)); } } catch (e) {} return o; };
+const snap = () => JSON.stringify([loadLog(), PLAN, READ, gymKeys(), liftAll()]);
 let fitBusy = false, fitAgain = false;
 async function fitSync() {
   const k = fitKey(); if (!k) { FIT_STATE = "off"; return; }
   if (fitBusy) { fitAgain = true; return; } fitBusy = true; const before = snap();
   try {
-    const r = await fetch(FIT_EXEC, { method: "POST", body: JSON.stringify({ fn: "fit", k, a: { put: { log: loadLog(), plan: PLAN, gym: gymKeys() } } }) });
+    const r = await fetch(FIT_EXEC, { method: "POST", body: JSON.stringify({ fn: "fit", k, a: { put: { log: loadLog(), plan: PLAN, gym: gymKeys(), lifts: liftAll() } } }) });
     const j = await r.json(); if (!j || !j.ok) throw new Error((j && j.err) || "no answer");
     const o = j.ok; if (Array.isArray(o.log)) saveLog(o.log);
     if (o.plan && typeof o.plan === "object" && (+o.plan.at || 0) > (+PLAN.at || 0)) { PLAN = { ...PLAN0, ...o.plan }; try { localStorage.setItem("bodyPlan", JSON.stringify(PLAN)); } catch (e) {} }
     (o.gym || []).forEach(g => { if (/^\d{8}$/.test(g)) { const t = Date.UTC(+g.slice(0, 4), +g.slice(4, 6) - 1, +g.slice(6, 8)); if (!loadGym(t)) saveGym(t, true); } });
+    if (o.lifts && typeof o.lifts === "object") Object.keys(o.lifts).forEach(n => { if (Array.isArray(o.lifts[n])) try { localStorage.setItem("lift:" + n, JSON.stringify(o.lifts[n].slice(-40))); } catch (e) {} });
     READ = Array.isArray(o.readings) ? o.readings : []; try { localStorage.setItem("fitRead", JSON.stringify(READ)); } catch (e) {}
     FIT_STATE = "ok";
   } catch (e) { FIT_STATE = "err"; }
@@ -733,7 +751,7 @@ function bodyCard(t) {
       <button type="button" class="chip on" id="bcSave">Save and get this week's change</button><p class="note" id="bcMsg"></p></div></details>
     <label class="ck"><input type="checkbox" id="bcDoc"${PLAN.docOK ? " checked" : ""}> Dr. Modi said a longer fast (17–18 hours) is OK for me</label>
     ${hist ? `<details><summary>Your recent checks</summary><table><tbody>${hist}</tbody></table></details>` : ""}
-    <p class="note" id="fitState">${fitStateHtml()}</p><p class="note">Fixed rules, no AI: your numbers stay in your own Google account and on your devices. Photos: front + side, same light, kept in your Photos app; send them to Claude about once a month for a look.</p></section>`;
+    <p class="note">${focusOn(TODAY) ? `📸 Photo focus (from your ${esc(FOCUS.at)} photo): ${esc(FOCUS.areas.join(" + "))}, +1 set on their extra moves until ${esc(isoDay(Date.UTC(+FOCUS.at.slice(0, 4), +FOCUS.at.slice(5, 7) - 1, +FOCUS.at.slice(8, 10)) + 35 * DAY))}.${FOCUS.note ? " " + esc(FOCUS.note) : ""}` : "📸 No photo focus right now: regular routine. Send Claude your Sunday photo and it picks 1-2 areas to push."}</p><p class="note" id="fitState">${fitStateHtml()}</p><p class="note">Fixed rules, no AI: your numbers stay in your own Google account and on your devices. Photos: front + side, same light, kept in your Photos app; send them to Claude about once a month for a look.</p></section>`;
 }
 document.getElementById("main").addEventListener("click", e => {
   const id = e.target.id;
@@ -844,6 +862,8 @@ function liftHint(m, d) {
   const when = `${+prev.d.slice(4, 6)}/${+prev.d.slice(6, 8)}/${prev.d.slice(2, 4)}`, last = `Last time (${when}): ${prev.lb} ${unit} x ${prev.r}.`;
   if (easyWeek(keyTime(d))) return assist ? `${last} Easy week: about ${prev.lb + 20} lb assist.` : `${last} Easy week: about ${Math.round(prev.lb * 0.8 / 5) * 5} lb.`;
   if (keyTime(d) - keyTime(prev.d) > 70 * DAY) return `${last} It's been a while: start ${assist ? "with 10-20 lb more assist" : "about 10% lighter"} and build up.`;
+  const prev2 = LIFT(m.n).filter(x => x.d < prev.d && !x.e).pop();
+  if (prev2 && prev2.lb === prev.lb && prev.r <= prev2.r && prev.r < top) return `${last} No progress 2 sessions in a row: today ${assist ? `${prev.lb + step} lb assist` : `about ${Math.max(5, Math.round(prev.lb * 0.9 / 5) * 5)} lb (10% less)`}, then build back up.`;
   if (prev.r >= top) return `${last} Today try ${assist ? Math.max(0, prev.lb - step) : prev.lb + step} ${unit}.`;
   return `${last} Today: same ${prev.lb} ${unit}, beat ${prev.r} reps.`;
 }
@@ -862,6 +882,7 @@ document.getElementById("main").addEventListener("change", e => {
   if ((lb > 0 || (lb === 0 && /Assisted/i.test(k))) && r > 0) hist.push(easyWeek(keyTime(d)) ? { d, lb, r, e: 1 } : { d, lb, r });
   hist.sort((a, b) => (a.d < b.d ? -1 : 1));
   try { localStorage.setItem("lift:" + k, JSON.stringify(hist.slice(-40))); } catch (err) {}
+  setTimeout(fitSync, 1500);
 });
 loadWx();
 loadFood();
@@ -882,8 +903,8 @@ async function syncSettings() {
   } catch (e) {}
 }
 syncSettings();
-document.addEventListener("visibilitychange", () => { if (!document.hidden) { syncSettings(); fitSync(); } });
-fitSync();
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { syncSettings(); fitSync(); loadFocus(); } });
+fitSync(); loadFocus();
 if (MANA) { const a = document.getElementById("hbMana"); a.href = MANA; a.target = "_top"; a.hidden = false; }
 document.getElementById("hbToday").addEventListener("click", () => { cur = TODAY; view = "day"; render(); window.scrollTo(0, 0); });
 render();
