@@ -588,7 +588,7 @@ function workoutCard(t) {
   return `<section class="card"><h2>${esc(head)}</h2><p class="focus">${esc(focus)}</p>
     ${alarmHtml(t)}${runHtml(t)}<div class="job">${esc(job)}</div>
     <div class="chips"><span class="chip">${esc(when)}</span>${isGym ? `<span class="chip">Week ${wk} · ${cyc}/4${cyc === 4 ? " · DELOAD" : ""}</span><span class="chip">Effort 7/10</span>` : ""}</div>
-    ${PLAN.light === 2 && isGym ? `<div class="bp"><b>This week (body check): walk + stretch only, no lifting.</b></div>` : PLAN.light === 1 && isGym ? `<div class="job"><b>Light week (body check):</b> same exercises, 2 sets instead of 3, about 10% less weight.</div>` : ""}<div class="bp">BP ≥160/100 → walk + stretch only · ≥180/120 or chest pain → stop</div>
+    ${bpTodayHtml(t)}${PLAN.light === 2 && isGym ? `<div class="bp"><b>This week (body check): walk + stretch only, no lifting.</b></div>` : PLAN.light === 1 && isGym ? `<div class="job"><b>Light week (body check):</b> same exercises, 2 sets instead of 3, about 10% less weight.</div>` : ""}<div class="bp">BP ≥160/100 → walk + stretch only · ≥180/120 or chest pain → stop</div>
     ${planB(t)}
     <div class="progress"><div class="track"><div class="fill" id="fill"></div></div><span id="count">0 / ${n}</span></div>
     ${body}
@@ -635,10 +635,47 @@ const FAST = [
   { first: "11:30", lunch: "14:00", h: "17–18", label: "first food 11:30 AM (17–18-hour fast, only with Dr. Modi's OK)" }];
 const PLAN0 = { fast: 1, kcal: 0, light: 0, docOK: false, pending: null, hist: [] };
 const loadPlan = () => { try { return { ...PLAN0, ...JSON.parse(localStorage.getItem("bodyPlan") || "{}") }; } catch (e) { return { ...PLAN0 }; } };
-const savePlan = () => { try { localStorage.setItem("bodyPlan", JSON.stringify(PLAN)); } catch (e) {} };
+const savePlan = () => { PLAN.at = Date.now(); try { localStorage.setItem("bodyPlan", JSON.stringify(PLAN)); } catch (e) {} };
 const loadLog = () => { try { const v = JSON.parse(localStorage.getItem("bodyLog") || "[]"); return Array.isArray(v) ? v.filter(x => x && typeof x === "object") : []; } catch (e) { return []; } };
 const saveLog = a => { try { localStorage.setItem("bodyLog", JSON.stringify(a.slice(-104))); } catch (e) {} };
 let PLAN = loadPlan();
+
+// ---- One cloud copy (Vamshi 12/14: "phone and cloud"): Mana Illu's server in his own Google account keeps the log, plan
+// and gym days, and hands back the BP and weight readings he types in Mana Illu. This device needs the key once (#f=...).
+const FIT_EXEC = "https://script.google.com/macros/s/AKfycbwR8BylWQUPSCn4SeTaqmNos7EBIyGoUhjiutBlzo7NGHrFgv0JeztKf9m_AgAXDrdi/exec";
+(function () { const m = /^#f=([\w-]{43})$/.exec(location.hash || ""); try { if (m) { localStorage.setItem("fitKey", m[1]); history.replaceState(null, "", location.pathname + location.search); } } catch (e) {} })();
+const fitKey = () => { try { return localStorage.getItem("fitKey") || ""; } catch (e) { return ""; } };
+let READ = (() => { try { const v = JSON.parse(localStorage.getItem("fitRead") || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } })(), FIT_STATE = fitKey() ? "wait" : "off";
+const gymKeys = () => { const a = []; for (let i = 0; i < 60; i++) { const t = TODAY - i * DAY; if (loadGym(t)) a.push(key(t)); } return a; };
+const snap = () => JSON.stringify([loadLog(), PLAN, READ, gymKeys()]);
+let fitBusy = false, fitAgain = false;
+async function fitSync() {
+  const k = fitKey(); if (!k) { FIT_STATE = "off"; return; }
+  if (fitBusy) { fitAgain = true; return; } fitBusy = true; const before = snap();
+  try {
+    const r = await fetch(FIT_EXEC, { method: "POST", body: JSON.stringify({ fn: "fit", k, a: { put: { log: loadLog(), plan: PLAN, gym: gymKeys() } } }) });
+    const j = await r.json(); if (!j || !j.ok) throw new Error((j && j.err) || "no answer");
+    const o = j.ok; if (Array.isArray(o.log)) saveLog(o.log);
+    if (o.plan && typeof o.plan === "object" && (+o.plan.at || 0) > (+PLAN.at || 0)) { PLAN = { ...PLAN0, ...o.plan }; try { localStorage.setItem("bodyPlan", JSON.stringify(PLAN)); } catch (e) {} }
+    (o.gym || []).forEach(g => { if (/^\d{8}$/.test(g)) { const t = Date.UTC(+g.slice(0, 4), +g.slice(4, 6) - 1, +g.slice(6, 8)); if (!loadGym(t)) saveGym(t, true); } });
+    READ = Array.isArray(o.readings) ? o.readings : []; try { localStorage.setItem("fitRead", JSON.stringify(READ)); } catch (e) {}
+    FIT_STATE = "ok";
+  } catch (e) { FIT_STATE = "err"; }
+  fitBusy = false;
+  const a = document.activeElement, typing = a && a.closest && a.closest(".body .bcf");
+  if (view === "day" && !typing && snap() !== before) render(); else { const s = document.getElementById("fitState"); if (s) s.innerHTML = fitStateHtml(); }
+  if (fitAgain) { fitAgain = false; fitSync(); }
+}
+const fitStateHtml = () => FIT_STATE === "ok" ? "☁️ Synced with your Google account (phone + laptop)." : FIT_STATE === "err" ? "☁️ Couldn't reach your Google account just now; saved on this device, will sync next time." : FIT_STATE === "wait" ? "☁️ Syncing…" : "☁️ This device isn't linked yet: open the VamFit link in the Gmail draft FAMILY APP LINKS once.";
+const isoDay = t => new Date(t).toISOString().slice(0, 10);
+const bpOf = v => { const m = /^(\d{2,3})\/(\d{2,3})$/.exec(String(v || "").trim()); return m ? [+m[1], +m[2]] : null; };
+function bpWeek(t) { const lo = isoDay(t - 6 * DAY), hi = isoDay(t), a = READ.filter(x => x.k === "bp" && x.d >= lo && x.d <= hi).map(x => bpOf(x.v)).filter(Boolean);
+  return a.length ? [Math.round(a.reduce((s, x) => s + x[0], 0) / a.length), Math.round(a.reduce((s, x) => s + x[1], 0) / a.length), a.length] : null; }
+function bpToday(t) { const a = READ.filter(x => x.k === "bp" && x.d === isoDay(t)).sort((x, y) => (x.ts || 0) - (y.ts || 0)); return a.length ? bpOf(a[a.length - 1].v) : null; }
+const wtLast = () => { const a = READ.filter(x => x.k === "wt" && +x.v > 0).sort((x, y) => (x.ts || 0) - (y.ts || 0)); return a.length ? a[a.length - 1].v : ""; };
+function bpTodayHtml(t) { const b = bpToday(t); if (!b) return "";
+  return b[0] >= 180 || b[1] >= 120 ? `<div class="bp"><b>Today's BP ${b[0]}/${b[1]} (from Mana Illu): no workout. Get care today.</b></div>`
+    : b[0] >= 160 || b[1] >= 100 ? `<div class="bp"><b>Today's BP ${b[0]}/${b[1]} (from Mana Illu): walk + stretch only today.</b></div>` : ""; }
 const RT = () => { const f = FAST[PLAN.fast] || FAST[1]; return { ...S.routine, breakfast: f.first, lunch: f.lunch }; };
 const gymWeek = t => { let n = 0; for (let i = 0; i < 7; i++) if (loadGym(t - i * DAY)) n++; return n; };
 const kcalCut = m => PLAN.kcal < 0 ? Math.max(0, Math.min(-PLAN.kcal, m.kcal - 1800)) : 0;
@@ -669,14 +706,14 @@ const planLine = () => `${FAST[PLAN.fast].label}${PLAN.kcal ? ` · ${PLAN.kcal >
 function bodyCard(t) {
   if (t !== TODAY) return "";
   const log = loadLog(), last = log[log.length - 1], days = last ? Math.round((TODAY - last.t) / DAY) : 99, due = dow(t) === 6 || (last && days >= 7), p = PLAN.pending;
-  const num = (id, label, a, v = "") => `<label>${label}<input type="number" id="${id}" ${a} value="${v}"></label>`;
+  const bw = bpWeek(t), lw = wtLast(), num = (id, label, a, v = "") => `<label>${label}<input type="number" id="${id}" ${a} value="${v}"></label>`;
   const hist = log.slice(-6).reverse().map(x => `<tr><td>${esc(x.d)}</td><td>${x.waist} in</td><td>${x.wt ? x.wt + " lb" : "–"}</td><td>${x.sys}/${x.dia}</td><td>${x.gym} gym · ${x.fastDays} fast</td></tr>`).join("");
   return `<section class="card body${p && p.urgent ? " urgent" : ""}"><h2>Sunday body check</h2><p class="note">Plan now: <b>${esc(planLine())}</b></p>
     ${p ? `<div class="prop"><p><b>${p.urgent ? "⚠️ " : "This week's change: "}${esc(p.text)}</b></p><p class="note">Why: ${esc(p.why)}</p>
       <div class="chips">${p.apply ? `<button type="button" class="chip on" id="bcYes">Accept</button><button type="button" class="chip" id="bcNo">Skip</button>` : `<button type="button" class="chip on" id="bcNo">OK</button>`}</div></div>` : ""}
     <details${due && !p ? " open" : ""}><summary>${due ? "Check-in due: about 1 minute" : last ? `Last check ${esc(last.d)} · next on Sunday` : "First check-in: this Sunday (you can do it now too)"}</summary>
-      <div class="set bcf">${num("bcW", "Waist at the belly button (in)", 'step="0.25" min="20" max="70" inputmode="decimal"', "")}${num("bcLb", "Weight (lb, optional)", 'step="0.1" min="80" max="400" inputmode="decimal"')}
-      ${num("bcS", "BP top number", 'min="60" max="260" inputmode="numeric"')}${num("bcD", "BP bottom number", 'min="30" max="160" inputmode="numeric"')}
+      <div class="set bcf">${num("bcW", "Waist at the belly button (in)", 'step="0.25" min="20" max="70" inputmode="decimal"', "")}${num("bcLb", lw ? "Weight (lb; last one in Mana Illu)" : "Weight (lb, optional)", 'step="0.1" min="80" max="400" inputmode="decimal"', lw)}
+      ${num("bcS", bw ? `BP top (7-day average of ${bw[2]} in Mana Illu)` : "BP top number", 'min="60" max="260" inputmode="numeric"', bw ? bw[0] : "")}${num("bcD", bw ? "BP bottom (average)" : "BP bottom number", 'min="30" max="160" inputmode="numeric"', bw ? bw[1] : "")}
       ${num("bcG", `Gym days this week (your ✅ taps say ${gymWeek(t)})`, 'min="0" max="7" inputmode="numeric"', gymWeek(t))}${num("bcF", "Fasting days kept (0–7)", 'min="0" max="7" inputmode="numeric"')}
       ${num("bcE", "Energy 1 (drained) – 5 (great)", 'min="1" max="5" inputmode="numeric"')}${num("bcH", "Hunger 1 (fine) – 5 (very hungry)", 'min="1" max="5" inputmode="numeric"')}
       ${num("bcP", "Pull-ups in one go (optional)", 'min="0" max="50" inputmode="numeric"')}
@@ -684,7 +721,7 @@ function bodyCard(t) {
       <button type="button" class="chip on" id="bcSave">Save and get this week's change</button><p class="note" id="bcMsg"></p></div></details>
     <label class="ck"><input type="checkbox" id="bcDoc"${PLAN.docOK ? " checked" : ""}> Dr. Modi said a longer fast (17–18 hours) is OK for me</label>
     ${hist ? `<details><summary>Your recent checks</summary><table><tbody>${hist}</tbody></table></details>` : ""}
-    <p class="note">Fixed rules, no AI: your numbers stay on this phone. Photos: front + side, same light, kept in your Photos app; send them to Claude about once a month for a look.</p></section>`;
+    <p class="note" id="fitState">${fitStateHtml()}</p><p class="note">Fixed rules, no AI: your numbers stay in your own Google account and on your devices. Photos: front + side, same light, kept in your Photos app; send them to Claude about once a month for a look.</p></section>`;
 }
 document.getElementById("main").addEventListener("click", e => {
   const id = e.target.id;
@@ -694,14 +731,14 @@ document.getElementById("main").addEventListener("click", e => {
     const bad = [["waist", 20, 70], ["sys", 60, 260], ["dia", 30, 160], ["gym", 0, 7], ["fastDays", 0, 7], ["energy", 1, 5], ["hunger", 1, 5]].find(([k, a, b]) => x[k] == null || isNaN(x[k]) || x[k] < a || x[k] > b);
     if (bad) { msg.textContent = "Please fill in: waist, BP (both numbers), gym days, fasting days, energy and hunger."; return; }
     const log = loadLog().filter(y => y.t !== TODAY), r = bodyRules(x, log, PLAN);
-    log.push(x); saveLog(log); PLAN.light = 0; PLAN.pending = { ...r, d: x.d }; savePlan(); render(); window.scrollTo(0, 0);
+    log.push(x); saveLog(log); PLAN.light = 0; PLAN.pending = { ...r, d: x.d }; savePlan(); render(); window.scrollTo(0, 0); fitSync();
   } else if (id === "bcYes" || id === "bcNo") {
     const p = PLAN.pending; if (!p) return;
     if (id === "bcYes" && p.apply) Object.assign(PLAN, p.apply);
-    PLAN.hist = (PLAN.hist || []).concat({ d: p.d, text: p.text, ok: id === "bcYes" }).slice(-52); PLAN.pending = null; savePlan(); render();
+    PLAN.hist = (PLAN.hist || []).concat({ d: p.d, text: p.text, ok: id === "bcYes" }).slice(-52); PLAN.pending = null; savePlan(); render(); fitSync();
   }
 });
-document.getElementById("main").addEventListener("change", e => { if (e.target.id === "bcDoc") { PLAN.docOK = e.target.checked; savePlan(); } });
+document.getElementById("main").addEventListener("change", e => { if (e.target.id === "bcDoc") { PLAN.docOK = e.target.checked; savePlan(); fitSync(); } });
 function render() {
   const wk = weekOf(cur), di = dow(cur), monday = cur - di * DAY;
   document.getElementById("dateText").textContent = fmt(cur, { weekday: "short", month: "short", day: "numeric" });
@@ -735,7 +772,7 @@ document.getElementById("cal").addEventListener("click", () => { view = view ===
 document.getElementById("main").addEventListener("click", e => {
   const tog = e.target.closest("#gymTog");
   if (tog) {
-    const on = !loadGym(cur); saveGym(cur, on);
+    const on = !loadGym(cur); saveGym(cur, on); setTimeout(fitSync, 1500);
     tog.classList.toggle("on", on); tog.setAttribute("aria-pressed", on); tog.textContent = on ? "✅ I went to the gym" : "💪 Did I go to the gym? Tap if yes";
     const btn = document.querySelector(`#days button[data-t="${cur}"]`); if (btn) btn.classList.toggle("moved", moved(cur));
     document.getElementById("score").innerHTML = scoreHtml(cur - dow(cur) * DAY) + officeMonthHtml(cur);
@@ -833,7 +870,8 @@ async function syncSettings() {
   } catch (e) {}
 }
 syncSettings();
-document.addEventListener("visibilitychange", () => { if (!document.hidden) syncSettings(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { syncSettings(); fitSync(); } });
+fitSync();
 if (MANA) { const a = document.getElementById("hbMana"); a.href = MANA; a.target = "_top"; a.hidden = false; }
 document.getElementById("hbToday").addEventListener("click", () => { cur = TODAY; view = "day"; render(); window.scrollTo(0, 0); });
 render();
