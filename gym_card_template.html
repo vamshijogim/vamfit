@@ -83,6 +83,7 @@ details > summary::-webkit-details-marker { display: none }
 details > summary::after { content: "+"; color: var(--accent); font-size: 1.5rem }
 details[open] > summary::after { content: "−" }
 .note { color: var(--muted); font-size: .85rem; margin: 0 }
+.body .bcf { display: grid; grid-template-columns: 1fr 1fr; gap: 8px } .body .bcf label { display: grid; gap: 4px; font-size: .85rem } .body .bcf .ck, .body .bcf button, .body .bcf .note { grid-column: 1 / -1 } .body .ck, .body .bcf label.ck { display: flex; gap: 8px; align-items: center; font-size: .9rem } .body button.chip { font: inherit; font-weight: 600 } .body .ck input { width: auto; min-height: 0 } .body .prop { border-left: 3px solid var(--ink); padding-left: 10px; display: grid; gap: 6px } .body.urgent .prop { border-color: #d70015 } .body .prop p { margin: 0 } .body table { width: 100%; font-size: .85rem }
 .days button.moved { background: var(--accent-soft) }
 .days button.moved span::after { content: " ✓"; color: var(--accent) }
 .days button[aria-current="date"].moved { background: var(--accent) }
@@ -387,7 +388,7 @@ function loadFood() {
 }
 // ---------------- Hour-by-hour guide
 function guideItems(t) {
-  const R = S.routine, i = dow(t), d = DAYS[i], sd = schoolDay(t), k1 = S.kid1, k2 = S.kid2, items = [], m = foodDay(t);
+  const R = RT(), i = dow(t), d = DAYS[i], sd = schoolDay(t), k1 = S.kid1, k2 = S.kid2, items = [], m = foodDay(t);
   const w = dayData(t), title = w.title.split(" - ")[0];
   const add = (mins, label, type, note) => { if (mins != null && !isNaN(mins)) items.push({ m: mins, label, type, note }); };
   const at = hm => toMin(hm);
@@ -395,7 +396,7 @@ function guideItems(t) {
   if (i === 4) add(at(R.wake) + 10, "Optional weigh-in", "rest");
   const yg = w.sections.flatMap(x => x.moves).find(x => x.n.startsWith("Yoga: "));
   if (yg) add(at(R.yoga), esc(yg.n), "fit", "End with 3 min slow breathing. Late start? Do it whenever you're up.");
-  add(at(R.wake) + 40, "Saunf water only · fasting until breakfast", "food", "16:8 week 1 (from 12/15): no ganji. Water, saunf water, black coffee or plain tea are fine. Dizzy or light-headed? Eat and tell Claude at the Sunday body check.");
+  add(at(R.wake) + 40, `Saunf water only · fasting until ${T(R.breakfast)}`, "food", `Fast: ${FAST[PLAN.fast].h} hours. Water, saunf water, black coffee or plain tea are fine. Dizzy or light-headed? Eat, and tick it at the Sunday body check.`);
   add(at(R.breakfast), `Breakfast: ${esc(m.b.name)}`, "food", i < 5 ? "Pack it if you're at the office." : "");
   add(at(R.lunch), `Lunch: ${esc(m.l.name)}`, "food", i < 5 ? "Pack it if you're at the office." : "");
   if (sd === "A") {
@@ -587,7 +588,7 @@ function workoutCard(t) {
   return `<section class="card"><h2>${esc(head)}</h2><p class="focus">${esc(focus)}</p>
     ${alarmHtml(t)}${runHtml(t)}<div class="job">${esc(job)}</div>
     <div class="chips"><span class="chip">${esc(when)}</span>${isGym ? `<span class="chip">Week ${wk} · ${cyc}/4${cyc === 4 ? " · DELOAD" : ""}</span><span class="chip">Effort 7/10</span>` : ""}</div>
-    <div class="bp">BP ≥160/100 → walk + stretch only · ≥180/120 or chest pain → stop</div>
+    ${PLAN.light === 2 && isGym ? `<div class="bp"><b>This week (body check): walk + stretch only, no lifting.</b></div>` : PLAN.light === 1 && isGym ? `<div class="job"><b>Light week (body check):</b> same exercises, 2 sets instead of 3, about 10% less weight.</div>` : ""}<div class="bp">BP ≥160/100 → walk + stretch only · ≥180/120 or chest pain → stop</div>
     ${planB(t)}
     <div class="progress"><div class="track"><div class="fill" id="fill"></div></div><span id="count">0 / ${n}</span></div>
     ${body}
@@ -595,17 +596,17 @@ function workoutCard(t) {
 }
 
 function foodCard(t, open) {
-  const i = dow(t), m = foodDay(t), isGym = GYM_DAYS.includes(i), x = foodDay(t + DAY), R = S.routine;
+  const i = dow(t), m = foodDay(t), isGym = GYM_DAYS.includes(i), x = foodDay(t + DAY), R = RT(), cut = kcalCut(m);
   const row = (when, label, slot, f) => `<tr><td>${when}</td><td><b>${label}: <a href="${f.url}" target="_blank" rel="noopener">${esc(f.name)}</a></b><br>
     <span class="src">▶ ${esc(f.ch)}</span> · your plate: ${esc(f.plate)}${f.note ? `<br><b>Change:</b> ${esc(f.note)}.` : ""} <button type="button" class="swap" data-t="${t}" data-slot="${slot}" aria-label="Swap ${label.toLowerCase()} for another dish">↻ swap</button></td></tr>`;
   const news = FOOD.new.slice(0, 8).map(v => `<li><a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">${esc(v.t)}</a><br><span class="src">${esc(DATA.food.ch[v.ch] || "")} · ${esc(v.meal)} · ${esc(v.days)}</span></li>`).join("");
   return `<section class="card"><details${open ? " open" : ""}><summary>Food · ${esc(m.type)} · ~${m.kcal.toLocaleString()} kcal / ${m.p} g</summary><table><tbody>
     ${i === 4 ? `<tr><td>5:10 AM</td><td>Optional weigh-in</td></tr>` : ""}
-    <tr><td>5:40 AM</td><td>Saunf water only · fasting until breakfast (16:8 week 1)</td></tr>
+    <tr><td>5:40 AM</td><td>Saunf water only · fasting until ${T(R.breakfast)} (${FAST[PLAN.fast].h}-hour fast)</td></tr>
     ${row(T(R.breakfast), "Breakfast", "b", m.b)}<tr><td></td><td>+ ½ cup Greek yogurt with breakfast (replaces the ganji's protein)</td></tr>${row(T(R.lunch), "Lunch", "l", m.l)}
     <tr><td>${T(R.snack)}</td><td><b>Snack:</b> ${esc(m.s.t)}</td></tr>
     <tr><td>${isGym ? T(R.gymEnd) : "5:15 PM"}</td><td>Whey, 1 scoop</td></tr>
-    ${row(T(R.dinner), "Dinner", "d", m.d)}
+    ${row(T(R.dinner), "Dinner", "d", m.d)}${PLAN.kcal > 0 ? `<tr><td>Plan</td><td><b>+150 kcal:</b> 1 extra jowar roti at lunch.</td></tr>` : PLAN.kcal < 0 ? `<tr><td>Plan</td><td>${cut ? `<b>−${cut} kcal today:</b> ${cut > 150 ? "½ cup less rice and 1 roti less at dinner" : "½ cup less rice or 1 roti less at dinner"}.` : "No cut today: this day is already near 1,800 kcal."}</td></tr>` : ""}
     <tr><td>Tonight</td><td>For tomorrow: <b>${esc(x.b.name)}</b> (${esc(x.b.prep)}) · <b>${esc(x.l.name)}</b> (${esc(x.l.prep)}) · <b>${esc(x.d.name)}</b> (${esc(x.d.prep)})</td></tr></tbody></table>
     <p class="note">1 tsp oil per dish, half the salt, no sugar or jaggery, whatever the video uses. Skip eggs and meat on veg days.</p>
     <details class="sub"><summary>Shopping for the next 7 days</summary><p>${esc(shopList(t).join(" · "))}</p><p class="note">Every week: Greek yogurt, whey, ragi flour, buttermilk, saunf, onions, tomatoes, curry leaves, lemons, 7 fruits.</p></details>
@@ -625,6 +626,82 @@ function updateProgress() {
   if (c) c.textContent = `${d} / ${all} done`;
 }
 
+// ---------------- Sunday body check: fixed if-then rules in this page. No AI, no tokens, nothing leaves this phone.
+// Vamshi 12/14: "make it dynamic on my inputs". Coaching rule: one change a week, only after he taps Accept.
+const FAST = [
+  { first: "07:00", lunch: "12:30", h: "about 12", label: "first food 7:00 AM (about a 12-hour fast)" },
+  { first: "08:30", lunch: "12:30", h: "about 14", label: "first food 8:30 AM (about a 14-hour fast)" },
+  { first: "10:30", lunch: "13:30", h: "16", label: "first food 10:30 AM (16:8)" },
+  { first: "11:30", lunch: "14:00", h: "17–18", label: "first food 11:30 AM (17–18-hour fast, only with Dr. Modi's OK)" }];
+const PLAN0 = { fast: 1, kcal: 0, light: 0, docOK: false, pending: null, hist: [] };
+const loadPlan = () => { try { return { ...PLAN0, ...JSON.parse(localStorage.getItem("bodyPlan") || "{}") }; } catch (e) { return { ...PLAN0 }; } };
+const savePlan = () => { try { localStorage.setItem("bodyPlan", JSON.stringify(PLAN)); } catch (e) {} };
+const loadLog = () => { try { const v = JSON.parse(localStorage.getItem("bodyLog") || "[]"); return Array.isArray(v) ? v.filter(x => x && typeof x === "object") : []; } catch (e) { return []; } };
+const saveLog = a => { try { localStorage.setItem("bodyLog", JSON.stringify(a.slice(-104))); } catch (e) {} };
+let PLAN = loadPlan();
+const RT = () => { const f = FAST[PLAN.fast] || FAST[1]; return { ...S.routine, breakfast: f.first, lunch: f.lunch }; };
+const gymWeek = t => { let n = 0; for (let i = 0; i < 7; i++) if (loadGym(t - i * DAY)) n++; return n; };
+const kcalCut = m => PLAN.kcal < 0 ? Math.max(0, Math.min(-PLAN.kcal, m.kcal - 1800)) : 0;
+
+// The rules, in order. The first one that matches decides. Returns {text, why, apply, urgent}.
+function bodyRules(e, log, p) {
+  const last = log[log.length - 1], twoAgo = log[log.length - 2];
+  const F = i => FAST[Math.max(0, Math.min(3, i))].label;
+  if (e.sys >= 180 || e.dia >= 120) return { urgent: 1, text: "Get care today: BP is 180/120 or higher.", why: "Your BP rule. Call Dr. Modi's office now, or urgent care. Chest pain, bad headache, weakness or trouble speaking: call 911.", apply: null };
+  if (e.dizzy || e.sys < 100 || e.dia < 60) return p.fast > 0
+    ? { text: `Shorter fast: ${F(p.fast - 1)}.`, why: e.dizzy ? "You felt dizzy or light-headed this week. Fasting plus BP medicine can drop BP." : `BP ${e.sys}/${e.dia} is low.`, apply: { fast: p.fast - 1 } }
+    : { text: "Keep the plan and tell Dr. Modi about the dizziness or low BP this week.", why: "You're already on the shortest fast.", apply: null };
+  if (e.sys >= 160 || e.dia >= 100) return { text: "This week: walk + stretch only, no lifting. No fasting change.", why: `BP ${e.sys}/${e.dia} is at or above 160/100 (your rule). Recheck BP each morning.`, apply: { light: 2 } };
+  if (e.gym < 4 || e.fastDays < 5) return { text: "No change this week: first get to 5 gym days and 5 fasting days.", why: `This week: ${e.gym} gym days, ${e.fastDays} fasting days. A change now wouldn't show what works.`, apply: null };
+  if (e.energy <= 2 && last && last.energy <= 2) return p.kcal < 0
+    ? { text: "Add back 150 calories (cancel last cut).", why: "Energy was 2 or lower two weeks in a row.", apply: { kcal: p.kcal + 150 } }
+    : { text: "Light week: same exercises, 2 sets instead of 3, about 10% less weight.", why: "Energy was 2 or lower two weeks in a row.", apply: { light: 1 } };
+  if (p.fast < 2 && e.energy >= 3 && e.hunger <= 4) return { text: `Longer fast: ${F(p.fast + 1)}.`, why: "5+ fasting days, energy 3 or more, no dizziness: next step toward 16:8.", apply: { fast: p.fast + 1 } };
+  if (!last) return { text: "Baseline saved. No change this week.", why: "First check. The rules compare your waist from next week.", apply: null };
+  const d1 = last.waist - e.waist, d2 = twoAgo ? twoAgo.waist - e.waist : null, f = x => x.toFixed(2).replace(/\.?0+$/, "");
+  if (d1 >= 0.25 || (d2 != null && d2 >= 0.5)) return { text: "It's working: keep everything the same.", why: `Waist down ${f(d1)} in this week${d2 != null ? `, ${f(d2)} in over 2 weeks` : ""}.`, apply: null };
+  if (d2 == null) return { text: "No change: one more week to see the waist trend.", why: `Waist ${d1 >= 0 ? "down " + f(d1) : "up " + f(-d1)} in this week; 2 weeks of numbers are needed.`, apply: null };
+  if (p.kcal > -300) return { text: "Cut 150 calories: ½ cup less rice or 1 roti less at dinner.", why: `Waist flat for 2 weeks (${d2 >= 0 ? "down " + f(d2) : "up " + f(-d2)} in). Never below 1,800 kcal a day; protein stays ≥150 g.`, apply: { kcal: p.kcal - 150 } };
+  if (p.fast < 3 && p.docOK) return { text: `Longer fast: ${F(3)}.`, why: "Waist flat for 2 weeks, calories already 300 lower, and Dr. Modi said a longer fast is OK.", apply: { fast: 3 } };
+  return { text: "Keep the plan, and ask Dr. Modi if a longer fast is OK for you.", why: "Waist flat for 2 weeks and calories are already 300 lower. The next step needs his OK (tick the box below).", apply: null };
+}
+const planLine = () => `${FAST[PLAN.fast].label}${PLAN.kcal ? ` · ${PLAN.kcal > 0 ? "+" : "−"}${Math.abs(PLAN.kcal)} kcal` : ""}${PLAN.light === 2 ? " · walk + stretch week" : PLAN.light === 1 ? " · light week" : ""}`;
+function bodyCard(t) {
+  if (t !== TODAY) return "";
+  const log = loadLog(), last = log[log.length - 1], days = last ? Math.round((TODAY - last.t) / DAY) : 99, due = dow(t) === 6 || (last && days >= 7), p = PLAN.pending;
+  const num = (id, label, a, v = "") => `<label>${label}<input type="number" id="${id}" ${a} value="${v}"></label>`;
+  const hist = log.slice(-6).reverse().map(x => `<tr><td>${esc(x.d)}</td><td>${x.waist} in</td><td>${x.wt ? x.wt + " lb" : "–"}</td><td>${x.sys}/${x.dia}</td><td>${x.gym} gym · ${x.fastDays} fast</td></tr>`).join("");
+  return `<section class="card body${p && p.urgent ? " urgent" : ""}"><h2>Sunday body check</h2><p class="note">Plan now: <b>${esc(planLine())}</b></p>
+    ${p ? `<div class="prop"><p><b>${p.urgent ? "⚠️ " : "This week's change: "}${esc(p.text)}</b></p><p class="note">Why: ${esc(p.why)}</p>
+      <div class="chips">${p.apply ? `<button type="button" class="chip on" id="bcYes">Accept</button><button type="button" class="chip" id="bcNo">Skip</button>` : `<button type="button" class="chip on" id="bcNo">OK</button>`}</div></div>` : ""}
+    <details${due && !p ? " open" : ""}><summary>${due ? "Check-in due: about 1 minute" : last ? `Last check ${esc(last.d)} · next on Sunday` : "First check-in: this Sunday (you can do it now too)"}</summary>
+      <div class="set bcf">${num("bcW", "Waist at the belly button (in)", 'step="0.25" min="20" max="70" inputmode="decimal"', "")}${num("bcLb", "Weight (lb, optional)", 'step="0.1" min="80" max="400" inputmode="decimal"')}
+      ${num("bcS", "BP top number", 'min="60" max="260" inputmode="numeric"')}${num("bcD", "BP bottom number", 'min="30" max="160" inputmode="numeric"')}
+      ${num("bcG", `Gym days this week (your ✅ taps say ${gymWeek(t)})`, 'min="0" max="7" inputmode="numeric"', gymWeek(t))}${num("bcF", "Fasting days kept (0–7)", 'min="0" max="7" inputmode="numeric"')}
+      ${num("bcE", "Energy 1 (drained) – 5 (great)", 'min="1" max="5" inputmode="numeric"')}${num("bcH", "Hunger 1 (fine) – 5 (very hungry)", 'min="1" max="5" inputmode="numeric"')}
+      ${num("bcP", "Pull-ups in one go (optional)", 'min="0" max="50" inputmode="numeric"')}
+      <label class="ck"><input type="checkbox" id="bcZ"> I felt dizzy or light-headed this week</label>
+      <button type="button" class="chip on" id="bcSave">Save and get this week's change</button><p class="note" id="bcMsg"></p></div></details>
+    <label class="ck"><input type="checkbox" id="bcDoc"${PLAN.docOK ? " checked" : ""}> Dr. Modi said a longer fast (17–18 hours) is OK for me</label>
+    ${hist ? `<details><summary>Your recent checks</summary><table><tbody>${hist}</tbody></table></details>` : ""}
+    <p class="note">Fixed rules, no AI: your numbers stay on this phone. Photos: front + side, same light, kept in your Photos app; send them to Claude about once a month for a look.</p></section>`;
+}
+document.getElementById("main").addEventListener("click", e => {
+  const id = e.target.id;
+  if (id === "bcSave") {
+    const g = i => { const v = document.getElementById(i).value.trim(); return v === "" ? null : +v; }, msg = document.getElementById("bcMsg");
+    const x = { t: TODAY, d: fmt(TODAY, { month: "short", day: "numeric" }), waist: g("bcW"), wt: g("bcLb"), sys: g("bcS"), dia: g("bcD"), gym: g("bcG"), fastDays: g("bcF"), energy: g("bcE"), hunger: g("bcH"), pull: g("bcP"), dizzy: document.getElementById("bcZ").checked };
+    const bad = [["waist", 20, 70], ["sys", 60, 260], ["dia", 30, 160], ["gym", 0, 7], ["fastDays", 0, 7], ["energy", 1, 5], ["hunger", 1, 5]].find(([k, a, b]) => x[k] == null || isNaN(x[k]) || x[k] < a || x[k] > b);
+    if (bad) { msg.textContent = "Please fill in: waist, BP (both numbers), gym days, fasting days, energy and hunger."; return; }
+    const log = loadLog().filter(y => y.t !== TODAY), r = bodyRules(x, log, PLAN);
+    log.push(x); saveLog(log); PLAN.light = 0; PLAN.pending = { ...r, d: x.d }; savePlan(); render(); window.scrollTo(0, 0);
+  } else if (id === "bcYes" || id === "bcNo") {
+    const p = PLAN.pending; if (!p) return;
+    if (id === "bcYes" && p.apply) Object.assign(PLAN, p.apply);
+    PLAN.hist = (PLAN.hist || []).concat({ d: p.d, text: p.text, ok: id === "bcYes" }).slice(-52); PLAN.pending = null; savePlan(); render();
+  }
+});
+document.getElementById("main").addEventListener("change", e => { if (e.target.id === "bcDoc") { PLAN.docOK = e.target.checked; savePlan(); } });
 function render() {
   const wk = weekOf(cur), di = dow(cur), monday = cur - di * DAY;
   document.getElementById("dateText").textContent = fmt(cur, { weekday: "short", month: "short", day: "numeric" });
@@ -637,7 +714,7 @@ function render() {
   document.getElementById("hbToday").hidden = view === "day" && cur === TODAY;
   if (view === "settings") { document.getElementById("main").innerHTML = settingsHtml(); return; }
   if (view === "month") { document.getElementById("main").innerHTML = monthHtml(); return; }
-  document.getElementById("main").innerHTML = gymToggleHtml(cur) + guideHtml(cur) + sparkHtml(cur) + coachCard(cur) + workoutCard(cur) + foodCard(cur, di >= 5) + rulesCard();
+  document.getElementById("main").innerHTML = bodyCard(cur) + gymToggleHtml(cur) + guideHtml(cur) + sparkHtml(cur) + coachCard(cur) + workoutCard(cur) + foodCard(cur, di >= 5) + rulesCard();
   updateProgress();
   try { history.replaceState(null, "", "#d" + key(cur)); } catch (e) {}
 }
