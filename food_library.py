@@ -62,7 +62,7 @@ KIND = {
     "chicken": dict(plate="150 g cooked chicken, 1 ragi mudde, 1 cup vegetable palya, 1/2 cup raita", items=[("Chicken breast, cooked, 150 g", 1), (GRAVY, 1), (MUDDE, 1), (VEG, 1), (GH, 1)],
                     prep="marinate the chicken in the fridge", buy="Chicken breast, ragi flour, beans or cabbage"),
 }
-GANJI = [("Ragi ganji (30 g ragi + buttermilk)", 1)]
+GANJI = [(GH, 1)]  # Week 1 of 16:8 (Vamshi 12/14): no 5:40 AM ragi ganji; ½ cup Greek yogurt with breakfast keeps protein ≥150 g
 WHEY = [("Whey, 1 scoop in water", 1)]
 FRUITS = [("Apple, 1 medium", "1 apple"), ("Guava, 1 medium", "1 guava"), ("Orange, 1 medium", "1 orange")]
 DB.setdefault("Orange, 1 medium", (62, 1.2))

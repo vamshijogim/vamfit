@@ -395,7 +395,7 @@ function guideItems(t) {
   if (i === 4) add(at(R.wake) + 10, "Optional weigh-in", "rest");
   const yg = w.sections.flatMap(x => x.moves).find(x => x.n.startsWith("Yoga: "));
   if (yg) add(at(R.yoga), esc(yg.n), "fit", "End with 3 min slow breathing. Late start? Do it whenever you're up.");
-  add(at(R.wake) + 40, "Ragi ganji + saunf water", "food");
+  add(at(R.wake) + 40, "Saunf water only · fasting until breakfast", "food", "16:8 week 1 (from 12/15): no ganji. Water, saunf water, black coffee or plain tea are fine. Dizzy or light-headed? Eat and tell Claude at the Sunday body check.");
   add(at(R.breakfast), `Breakfast: ${esc(m.b.name)}`, "food", i < 5 ? "Pack it if you're at the office." : "");
   add(at(R.lunch), `Lunch: ${esc(m.l.name)}`, "food", i < 5 ? "Pack it if you're at the office." : "");
   if (sd === "A") {
@@ -601,8 +601,8 @@ function foodCard(t, open) {
   const news = FOOD.new.slice(0, 8).map(v => `<li><a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">${esc(v.t)}</a><br><span class="src">${esc(DATA.food.ch[v.ch] || "")} · ${esc(v.meal)} · ${esc(v.days)}</span></li>`).join("");
   return `<section class="card"><details${open ? " open" : ""}><summary>Food · ${esc(m.type)} · ~${m.kcal.toLocaleString()} kcal / ${m.p} g</summary><table><tbody>
     ${i === 4 ? `<tr><td>5:10 AM</td><td>Optional weigh-in</td></tr>` : ""}
-    <tr><td>5:40 AM</td><td>Ragi ganji + saunf water</td></tr>
-    ${row(T(R.breakfast), "Breakfast", "b", m.b)}${row(T(R.lunch), "Lunch", "l", m.l)}
+    <tr><td>5:40 AM</td><td>Saunf water only · fasting until breakfast (16:8 week 1)</td></tr>
+    ${row(T(R.breakfast), "Breakfast", "b", m.b)}<tr><td></td><td>+ ½ cup Greek yogurt with breakfast (replaces the ganji's protein)</td></tr>${row(T(R.lunch), "Lunch", "l", m.l)}
     <tr><td>${T(R.snack)}</td><td><b>Snack:</b> ${esc(m.s.t)}</td></tr>
     <tr><td>${isGym ? T(R.gymEnd) : "5:15 PM"}</td><td>Whey, 1 scoop</td></tr>
     ${row(T(R.dinner), "Dinner", "d", m.d)}
