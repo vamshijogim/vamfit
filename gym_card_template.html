@@ -778,6 +778,7 @@ const bpOf = v => { const m = /^(\d{2,3})\/(\d{2,3})$/.exec(String(v || "").trim
 function bpWeek(t) { const lo = isoDay(t - 6 * DAY), hi = isoDay(t), a = READ.filter(x => x.k === "bp" && x.d >= lo && x.d <= hi).map(x => bpOf(x.v)).filter(Boolean);
   return a.length ? [Math.round(a.reduce((s, x) => s + x[0], 0) / a.length), Math.round(a.reduce((s, x) => s + x[1], 0) / a.length), a.length] : null; }
 function bpToday(t) { const a = READ.filter(x => x.k === "bp" && x.d === isoDay(t)).sort((x, y) => (x.ts || 0) - (y.ts || 0)); return a.length ? bpOf(a[a.length - 1].v) : null; }
+const waistNear = t => { const lo = isoDay(t - 6 * DAY), a = READ.filter(x => x.k === "waist" && x.d >= lo && x.d <= isoDay(t) && +x.v > 0).sort((x, y) => x.d < y.d ? -1 : 1); return a.length ? a[a.length - 1].v : ""; }; // from Mana Illu Body check
 const wtLast = () => { const a = READ.filter(x => x.k === "wt" && +x.v > 0).sort((x, y) => (x.ts || 0) - (y.ts || 0)); return a.length ? a[a.length - 1].v : ""; };
 function bpTodayHtml(t) { const b = bpToday(t); if (!b) return "";
   return b[0] >= 180 || b[1] >= 120 ? `<div class="bp"><b>Today's BP ${b[0]}/${b[1]} (from Mana Illu): no workout. Get care today.</b></div>`
@@ -818,7 +819,7 @@ function bodyCard(t) {
     ${p ? `<div class="prop"><p><b>${p.urgent ? "⚠️ " : "This week's change: "}${esc(p.text)}</b></p><p class="note">Why: ${esc(p.why)}</p>
       <div class="chips">${p.apply ? `<button type="button" class="chip on" id="bcYes">Accept</button><button type="button" class="chip" id="bcNo">Skip</button>` : `<button type="button" class="chip on" id="bcNo">OK</button>`}</div></div>` : ""}
     <details${due && !p ? " open" : ""}><summary>${due ? "Check-in due: about 1 minute" : last ? `Last check ${esc(last.d)} · next on Sunday` : "First check-in: this Sunday (you can do it now too)"}</summary>
-      <div class="set bcf">${num("bcW", "Waist at the belly button (in)", 'step="0.25" min="20" max="70" inputmode="decimal"', "")}${num("bcLb", lw ? "Weight (lb; last one in Mana Illu)" : "Weight (lb, optional)", 'step="0.1" min="80" max="400" inputmode="decimal"', lw)}
+      <div class="set bcf">${num("bcW", waistNear(t) ? "Waist (in; from Mana Illu Body check)" : "Waist at the belly button (in)", 'step="0.25" min="20" max="70" inputmode="decimal"', waistNear(t))}${num("bcLb", lw ? "Weight (lb; last one in Mana Illu)" : "Weight (lb, optional)", 'step="0.1" min="80" max="400" inputmode="decimal"', lw)}
       ${num("bcS", bw ? `BP top (7-day average of ${bw[2]} in Mana Illu)` : "BP top number", 'min="60" max="260" inputmode="numeric"', bw ? bw[0] : "")}${num("bcD", bw ? "BP bottom (average)" : "BP bottom number", 'min="30" max="160" inputmode="numeric"', bw ? bw[1] : "")}
       ${num("bcG", `Gym days this week (your ✅ taps say ${gymWeek(t)})`, 'min="0" max="7" inputmode="numeric"', gymWeek(t))}${num("bcF", "Fasting days kept (0–7)", 'min="0" max="7" inputmode="numeric"')}
       ${num("bcE", "Energy 1 (drained) – 5 (great)", 'min="1" max="5" inputmode="numeric"')}${num("bcH", "Hunger 1 (fine) – 5 (very hungry)", 'min="1" max="5" inputmode="numeric"')}
