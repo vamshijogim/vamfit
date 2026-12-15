@@ -145,6 +145,13 @@ ol.guide small { display: block; color: var(--muted); font-size: .82rem }
 #printPick .pp button { min-height: 44px; border: 1px solid var(--line, #d2d2d7); border-radius: 10px; background: transparent; color: inherit; font: inherit; text-align: left; padding: 0 12px; cursor: pointer }
 #printPick .pp button.x { text-align: center; color: var(--muted, #6e6e73) }
 #printArea { display: none }
+#printArea.show { display: block; position: fixed; inset: 0; z-index: 60; overflow: auto; background: #fff; color: #1d1d1f; padding: 14px; font-family: Arial, Helvetica, sans-serif; font-size: 12px }
+#printArea.show table { border-collapse: collapse; min-width: 760px } #printArea.show th, #printArea.show td { border: 1px solid #d2d2d7; padding: 5px; vertical-align: top }
+#printArea.show .rules div { background: #f5f5f7; border-radius: 8px; padding: 6px 8px; margin-bottom: 6px }
+#printArea.show .rules b { display: block } #printArea.show td, #printArea.show th { font-family: Arial, Helvetica, sans-serif; text-transform: none; letter-spacing: 0 }
+#printArea .ptool { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px }
+#printArea .ptool button { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #d2d2d7; background: #f5f5f7; color: #1d1d1f; font: 600 15px -apple-system, Arial, sans-serif }
+#printArea .ptool #pGo { background: #0071e3; color: #fff; border-color: #0071e3 } #printArea .ptool p { flex-basis: 100%; margin: 0; color: #6e6e73 }
 @media print {
   @page { size: letter landscape; margin: .45in }
   body > *:not(#printArea) { display: none !important }
@@ -155,6 +162,7 @@ ol.guide small { display: block; color: var(--muted); font-size: .82rem }
   #printArea .rules div { background: #f5f5f7; border-radius: 8px; padding: 7px 9px; font-size: 9.5pt; line-height: 1.35 } #printArea .rules b { display: block; margin-bottom: 2px }
   #printArea table { width: 100%; border-collapse: collapse; table-layout: fixed } #printArea th, #printArea td { font-family: Arial, Helvetica, sans-serif; text-transform: none; letter-spacing: 0; border: 1px solid #d2d2d7; padding: 6px; vertical-align: top; line-height: 1.3; color: #1d1d1f }
   #printArea th { background: #f5f5f7 } #printArea th span, #printArea td.r span { color: #6e6e73; font-weight: 400; font-size: 9pt } #printArea td.r { width: 82px; background: #fafafa }
+  #printArea .ptool { display: none !important } #printArea { position: static !important; overflow: visible !important; padding: 0 !important }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact }
 }
 </style>
@@ -660,6 +668,10 @@ function foodCard(t, open) {
     </details></section>`;
 }
 document.getElementById("main").addEventListener("click", e => {
+  if (e.target.id === "lnkOpen") { document.getElementById("lnkBox").hidden = false; document.getElementById("lnkIn").focus(); return; }
+  if (e.target.id === "lnkSave") { const v = document.getElementById("lnkIn").value.trim(), m = /(?:#f=)?([\w-]{43})\s*$/.exec(v);
+    if (!m) { document.getElementById("lnkIn").value = ""; document.getElementById("lnkIn").placeholder = "That didn't look right. Copy the whole link and paste again."; return; }
+    try { localStorage.setItem("fitKey", m[1]); } catch (x) {} FIT_STATE = "wait"; render(); fitSync(); return; }
   if (e.target.id === "awAdd") { const f = (document.getElementById("awF").value || "").replace(/-/g, ""), to = (document.getElementById("awT").value || "").replace(/-/g, ""), msg = document.getElementById("awMsg");
     if (!/^\d{8}$/.test(f) || !/^\d{8}$/.test(to) || to < f) { msg.textContent = "Pick a From and a To date (To on or after From)."; return; }
     PLAN.away = [...(PLAN.away || []).filter(a => a.to >= key(TODAY - 60 * DAY)), { f, to }].slice(-20); savePlan(); render(); fitSync(); return; }
@@ -718,7 +730,7 @@ async function fitSync() {
   if (view === "day" && !typing && snap() !== before) render(); else { const s = document.getElementById("fitState"); if (s) s.innerHTML = fitStateHtml(); }
   if (fitAgain) { fitAgain = false; fitSync(); }
 }
-const fitStateHtml = () => FIT_STATE === "ok" ? "☁️ Synced with your Google account (phone + laptop)." : FIT_STATE === "err" ? "☁️ Couldn't reach your Google account just now; saved on this device, will sync next time." : FIT_STATE === "wait" ? "☁️ Syncing…" : "☁️ This device isn't linked yet: open the VamFit link in the Gmail draft FAMILY APP LINKS once.";
+const fitStateHtml = () => FIT_STATE === "ok" ? "☁️ Synced with your Google account (phone + laptop)." : FIT_STATE === "err" ? "☁️ Couldn't reach your Google account just now; saved on this device, will sync next time." : FIT_STATE === "wait" ? "☁️ Syncing…" : `☁️ This device isn't linked yet. <button type="button" class="chip on" id="lnkOpen">Link this device</button><span id="lnkBox" hidden><br>1) Gmail → Drafts → FAMILY APP LINKS. 2) Press and hold the link under VAMFIT SYNC → Copy. 3) Paste it here:<br><input id="lnkIn" placeholder="Paste the VamFit sync link" autocomplete="off" style="width:100%;min-height:40px"><button type="button" class="chip on" id="lnkSave">Save</button></span>`;
 
 // Travel days (Vamshi 12/15): dates he enters on the phone (kept in his own Google account, never in this public page).
 // Those days swap the gym and home dishes for a 20-min room workout, a 30-min walk and an eating-out guide. Fasting window stays.
@@ -963,7 +975,10 @@ function printWeekHtml(mon) {
     <tbody>${rows.map(([lab, t, k]) => `<tr><td class="r"><b>${lab}</b><br><span>${esc(t)}</span></td>${D.map(d => `<td>${k === "wo" ? d[k] : esc(d[k])}</td>`).join("")}</tr>`).join("")}</tbody></table>
     <p class="pnote">Printed ${esc(nm(TODAY))} from VamFit. Times can change after a Sunday body check; print again then.</p>`;
 }
-function printWeek(mon) { const a = document.getElementById("printArea"); a.innerHTML = printWeekHtml(mon); document.getElementById("printPick").hidden = true; setTimeout(() => window.print(), 50); }
+function printWeek(mon) { const a = document.getElementById("printArea");
+  a.innerHTML = `<div class="ptool"><button type="button" id="pGo">🖨 Print or save as PDF</button><button type="button" id="pX">Close</button><p>iPhone: if nothing opens, tap Share ⬆ → Print. Or take a screenshot.</p></div>` + printWeekHtml(mon);
+  a.classList.add("show"); document.getElementById("printPick").hidden = true; window.scrollTo(0, 0); }
+document.getElementById("printArea").addEventListener("click", e => { if (e.target.id === "pGo") window.print(); else if (e.target.id === "pX") e.currentTarget.classList.remove("show"); });
 document.getElementById("printW").addEventListener("click", () => {
   const m = cur - dow(cur) * DAY, pk = document.getElementById("printPick"), nm = t => new Date(t).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric" });
   pk.innerHTML = `<div class="pp"><b>Print a week</b>${[0, 1, 2].map(i => `<button data-m="${m + i * 7 * DAY}">${i === 0 ? "This week" : i === 1 ? "Next week" : "Week after"} · ${nm(m + i * 7 * DAY)} – ${nm(m + (i * 7 + 6) * DAY)}</button>`).join("")}<button class="x">Cancel</button></div>`;
