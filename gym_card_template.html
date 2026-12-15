@@ -139,6 +139,24 @@ ol.guide li.t-rest { border-left-color: var(--muted) } ol.guide li.t-dl { border
 ol.guide li.now { outline: 2px solid var(--accent) }
 ol.guide small { display: block; color: var(--muted); font-size: .82rem }
 .card ul.plain { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: .95rem }
+#printPick { position: fixed; inset: 0; background: rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; z-index: 50 }
+#printPick[hidden] { display: none }
+#printPick .pp { background: var(--panel, #fff); color: var(--ink, #1d1d1f); border-radius: 14px; padding: 16px; width: min(92vw, 360px); display: grid; gap: 8px }
+#printPick .pp button { min-height: 44px; border: 1px solid var(--line, #d2d2d7); border-radius: 10px; background: transparent; color: inherit; font: inherit; text-align: left; padding: 0 12px; cursor: pointer }
+#printPick .pp button.x { text-align: center; color: var(--muted, #6e6e73) }
+#printArea { display: none }
+@media print {
+  @page { size: letter landscape; margin: .45in }
+  body > *:not(#printArea) { display: none !important }
+  body { background: #fff !important; padding: 0 !important }
+  #printArea { display: block !important; font-family: Arial, Helvetica, sans-serif; color: #1d1d1f; font-size: 10.5pt }
+  #printArea h1 { font-size: 19pt; margin: 0; text-transform: none; font-family: Arial, Helvetica, sans-serif } #printArea .sub, #printArea .pnote { color: #6e6e73; margin: 2px 0 8px; font-size: 9.5pt }
+  #printArea .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px }
+  #printArea .rules div { background: #f5f5f7; border-radius: 8px; padding: 7px 9px; font-size: 9.5pt; line-height: 1.35 } #printArea .rules b { display: block; margin-bottom: 2px }
+  #printArea table { width: 100%; border-collapse: collapse; table-layout: fixed } #printArea th, #printArea td { font-family: Arial, Helvetica, sans-serif; text-transform: none; letter-spacing: 0; border: 1px solid #d2d2d7; padding: 6px; vertical-align: top; line-height: 1.3; color: #1d1d1f }
+  #printArea th { background: #f5f5f7 } #printArea th span, #printArea td.r span { color: #6e6e73; font-weight: 400; font-size: 9pt } #printArea td.r { width: 82px; background: #fafafa }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact }
+}
 </style>
 
 <div class="wrap">
@@ -146,6 +164,7 @@ ol.guide small { display: block; color: var(--muted); font-size: .82rem }
     <button class="nav" id="prev" aria-label="Previous day">‹</button>
     <h1 id="dateTitle"><span id="dateText">Today</span><small id="weekChip">Week 1</small></h1>
     <button class="nav" id="next" aria-label="Next day">›</button>
+    <button class="nav" id="printW" aria-label="Print a week plan">🖨</button>
     <button class="nav" id="cal" aria-label="Month calendar">📅</button>
     <button class="nav" id="gear" aria-label="Settings">⚙</button>
   </div>
@@ -157,6 +176,7 @@ ol.guide small { display: block; color: var(--muted); font-size: .82rem }
   <div class="hb"><a id="hbMana" hidden>‹ Mana Illu</a><button id="hbToday" hidden>Today</button></div>
 </div>
 
+<div id="printPick" hidden></div><div id="printArea"></div>
 <script>
 const DATA = /*__DATA__*/null;
 const DAYS = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
@@ -872,6 +892,33 @@ document.getElementById("main").addEventListener("change", e => {
   try { localStorage.setItem("lift:" + k, JSON.stringify(hist.slice(-40))); } catch (err) {}
   setTimeout(fitSync, 1500);
 });
+
+// Print a week (Vamshi 12/15): 🖨 in the top bar → pick a week → one landscape page of meals, workouts and kitchen rules
+// for the family. Built from the same day plans as the app; no BP, waist or weight numbers.
+function printWeekHtml(mon) {
+  const ds = [...Array(7).keys()].map(i => mon + i * DAY), tmp = document.createElement("div");
+  const day = t => { tmp.innerHTML = guideHtml(t); const it = [...tmp.querySelectorAll("ol.guide li")].map(li => ({ t: li.querySelector(".gt").textContent, x: (li.querySelector("span:not(.gt)").childNodes[0] || { textContent: "" }).textContent.trim() }));
+    const f = p => it.find(i => i.x.startsWith(p)), g = (p, i = f(p)) => i ? i.x.slice(p.length).replace(/\s*\(first of the two\)/, "").trim() : "–";
+    const head = dayData(t).title.split(" - ")[0], gym = f("Gym:"), walk = f("Easy walk");
+    return { f, yoga: g("Yoga:"), bf: g("Breakfast:"), ln: g("Lunch:"), sn: g("Snack:"), dn: g("Dinner:"),
+      wo: (gym ? `Gym ${esc(gym.x.replace(/^.*\((.*)\)$/, "$1"))}<br>` : walk ? `Walk 45–60 min (${esc(walk.t)})<br>` : "") + `<b>${esc(head.toLowerCase().replace(/\b(\w)(\w?)/g, (m, x, y) => y ? x.toUpperCase() + y : x.toUpperCase()).replace(/ Day$/, " day"))}</b>` }; };
+  const D = ds.map(day), tm = p => (D.map(d => d.f(p)).find(Boolean) || { t: "" }).t, fast = D.map(d => d.f("Saunf water")).find(Boolean);
+  const rows = [["Yoga", tm("Yoga:"), "yoga"], ["Breakfast", tm("Breakfast:"), "bf"], ["Lunch", tm("Lunch:"), "ln"], ["Snack", tm("Snack:"), "sn"], ["Workout", "", "wo"], ["Dinner", tm("Dinner:"), "dn"]];
+  const nm = t => new Date(t).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric" });
+  return `<h1>Vamshi's week plan</h1><p class="sub">${esc(nm(mon))} – ${esc(nm(mon + 6 * DAY))}, ${new Date(mon).getUTCFullYear()} · week ${weekOf(mon)}${easyWeek(mon) ? " · light gym week (fewer sets, about 20% lighter)" : ""}</p>
+    <div class="rules"><div><b>Every day</b>${fast ? esc(fast.x.replace("Saunf water only · fasting until", "Only saunf water, black coffee or plain tea until")) + " · " : ""}breakfast comes with ½ cup Greek yogurt · whey after the workout · walk 10+ min after dinner · screens off 9 PM · bed 9:30 PM</div>
+    <div><b>For the kitchen</b>Low salt · dinner on the table by ${esc(tm("Dinner:") || "6:10 PM")} · kitchen closes after dinner (no snacks or chai after, please) · no sweets offered</div></div>
+    <table><thead><tr><th></th>${ds.map(t => `<th>${new Date(t).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short" })}<br><span>${new Date(t).getUTCMonth() + 1}/${new Date(t).getUTCDate()}</span></th>`).join("")}</tr></thead>
+    <tbody>${rows.map(([lab, t, k]) => `<tr><td class="r"><b>${lab}</b><br><span>${esc(t)}</span></td>${D.map(d => `<td>${k === "wo" ? d[k] : esc(d[k])}</td>`).join("")}</tr>`).join("")}</tbody></table>
+    <p class="pnote">Printed ${esc(nm(TODAY))} from VamFit. Times can change after a Sunday body check; print again then.</p>`;
+}
+function printWeek(mon) { const a = document.getElementById("printArea"); a.innerHTML = printWeekHtml(mon); document.getElementById("printPick").hidden = true; setTimeout(() => window.print(), 50); }
+document.getElementById("printW").addEventListener("click", () => {
+  const m = cur - dow(cur) * DAY, pk = document.getElementById("printPick"), nm = t => new Date(t).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric" });
+  pk.innerHTML = `<div class="pp"><b>Print a week</b>${[0, 1, 2].map(i => `<button data-m="${m + i * 7 * DAY}">${i === 0 ? "This week" : i === 1 ? "Next week" : "Week after"} · ${nm(m + i * 7 * DAY)} – ${nm(m + (i * 7 + 6) * DAY)}</button>`).join("")}<button class="x">Cancel</button></div>`;
+  pk.hidden = false;
+});
+document.getElementById("printPick").addEventListener("click", e => { const b = e.target.closest("button"); if (e.target.id === "printPick" || (b && b.classList.contains("x"))) { e.currentTarget.hidden = true; return; } if (b && b.dataset.m) printWeek(+b.dataset.m); });
 loadWx();
 loadFood();
 document.addEventListener("visibilitychange", () => { if (!document.hidden) loadFood(); });
