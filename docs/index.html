@@ -445,6 +445,16 @@ function guideItems(t) {
   const yg = w.sections.flatMap(x => x.moves).find(x => x.n.startsWith("Yoga: "));
   if (yg) add(at(R.yoga), esc(yg.n), "fit", "End with 3 min slow breathing. Late start? Do it whenever you're up.");
   add(at(R.wake) + 40, `Saunf water only · fasting until ${T(R.breakfast)}`, "food", `Fast: ${FAST[PLAN.fast].h} hours. Water, saunf water, black coffee or plain tea are fine. Dizzy or light-headed? Eat, and tick it at the Sunday body check.`);
+  if (awayOn(t)) {
+    add(at(R.breakfast), "Breakfast: Eating out · eggs, idli + sambar, or yogurt + fruit", "food", "No pastries, juice or sweet coffee.");
+    add(at(R.lunch), "Lunch: Eating out · half veg, quarter protein, quarter rice or 1 roti", "food", "Skip fried starters and sweets.");
+    add(at(R.snack), "Snack: fruit + a few nuts, or Greek yogurt", "food");
+    add(at(R.gymStart), "Travel workout · 20 min in the room (see below)", "fit", "Hotel gym? Same moves, or 20 min incline walk.");
+    add(at(R.dinner), "Dinner: Eating out · protein + veg first, small carbs", "food", "Low salt: skip pickles, papad, chips. No dessert; kitchen closes after.");
+    add(at(R.walk), "Walk 30 min · aim for 8,000 steps today", "fit");
+    add(at(R.screensOff), "Screens off · TV off", "rest"); add(at(R.bed), "Bed", "rest");
+    return items.sort((a, b) => a.m - b.m);
+  }
   add(at(R.breakfast), `Breakfast: ${esc(m.b.name)}`, "food", i < 5 ? "Pack it if you're at the office." : "");
   add(at(R.lunch), `Lunch: ${esc(m.l.name)}`, "food", i < 5 ? "Pack it if you're at the office." : "");
   if (sd === "A") {
@@ -662,6 +672,10 @@ function foodCard(t, open) {
     </details></section>`;
 }
 document.getElementById("main").addEventListener("click", e => {
+  if (e.target.id === "awAdd") { const f = (document.getElementById("awF").value || "").replace(/-/g, ""), to = (document.getElementById("awT").value || "").replace(/-/g, ""), msg = document.getElementById("awMsg");
+    if (!/^\d{8}$/.test(f) || !/^\d{8}$/.test(to) || to < f) { msg.textContent = "Pick a From and a To date (To on or after From)."; return; }
+    PLAN.away = [...(PLAN.away || []).filter(a => a.to >= key(TODAY - 60 * DAY)), { f, to }].slice(-20); savePlan(); render(); fitSync(); return; }
+  if (e.target.classList && e.target.classList.contains("awDel")) { const i = +e.target.dataset.i; PLAN.away = (PLAN.away || []).filter((a, k) => k !== i); savePlan(); render(); fitSync(); return; }
   const el = e.target.closest && e.target.closest("button.swap"); if (!el) return;
   const k = swapKey(+el.dataset.t, el.dataset.slot); let n = 0; try { n = +(localStorage.getItem(k) || 0); localStorage.setItem(k, n + 1); } catch (err) {}
   const y = scrollY; render(); const fc = [...document.querySelectorAll("#main details")].find(q => /^Food/.test((q.querySelector("summary") || {}).textContent || "")); if (fc) fc.open = true; scrollTo(0, y);
@@ -717,6 +731,42 @@ async function fitSync() {
   if (fitAgain) { fitAgain = false; fitSync(); }
 }
 const fitStateHtml = () => FIT_STATE === "ok" ? "☁️ Synced with your Google account (phone + laptop)." : FIT_STATE === "err" ? "☁️ Couldn't reach your Google account just now; saved on this device, will sync next time." : FIT_STATE === "wait" ? "☁️ Syncing…" : "☁️ This device isn't linked yet: open the VamFit link in the Gmail draft FAMILY APP LINKS once.";
+
+// Travel days (Vamshi 12/15): dates he enters on the phone (kept in his own Google account, never in this public page).
+// Those days swap the gym and home dishes for a 20-min room workout, a 30-min walk and an eating-out guide. Fasting window stays.
+const awayOn = t => (PLAN.away || []).some(a => a && key(t) >= a.f && key(t) <= a.to);
+const TRAVEL_MOVES = [
+  ["Brisk march in place or hallway walk", "3 min", "Warm-up."],
+  ["Chair or bed-edge squat", "3 x 12", "Sit back to touch the chair, stand tall. Exhale up."],
+  ["Incline push-up (desk or bed edge)", "3 x 8-12", "Body in one line, chest to the edge."],
+  ["Backpack row (pack with clothes/water)", "3 x 12/arm", "Hand on the bed, pull the pack to your hip, squeeze the shoulder blade. Upper back focus."],
+  ["Prone Y-T raise on the floor", "2 x 8 each", "Lie face down, thumbs up, lift arms into a Y then a T. Posture."],
+  ["Glute bridge", "3 x 12", "Squeeze at the top for 1 s."],
+  ["Wall slide", "2 x 10", "Back and arms on the wall, slide up and down slowly."],
+  ["Dead bug", "2 x 8/side", "Low back stays on the floor."],
+  ["Wall sit (BP)", "4 x 2 min, 2 min rest", "Same as your home wall squat. Breathe the whole time."]];
+function travelCard(t) {
+  return `<section class="card"><h2>Travel day</h2><p class="focus">20-min room workout + 30-min walk · no gym needed</p>
+    <div class="job">Do it before breakfast or before dinner. Hotel gym? Same list with light dumbbells, or 20 min incline treadmill walk.</div>
+    <ol class="moves">${TRAVEL_MOVES.map((m, i) => `<li class="mv"><span class="n">${i + 1}</span><div><div class="name">${esc(m[0])}</div><div class="row"><span class="sets">${esc(m[1])}</span></div><div class="row"><span class="rest">${esc(m[2])}</span></div></div></li>`).join("")}</ol>
+    <p class="note">Exhale on effort, never hold your breath. Dizzy or chest tight: stop.</p></section>
+  <section class="card"><details open><summary>Eating out · same eating window</summary><table><tbody>
+    <tr><td>Before ${T(RT().breakfast)}</td><td>Water, black coffee or plain tea only.</td></tr>
+    <tr><td>Breakfast</td><td>Eggs (omelette/boiled), idli or pesarattu + sambar, or Greek yogurt + fruit. Skip pastries, juice, sweet coffee.</td></tr>
+    <tr><td>Lunch</td><td>Half plate veg, a quarter protein (dal, chicken, fish, paneer, eggs), a quarter rice or 1 roti.</td></tr>
+    <tr><td>Snack</td><td>Fruit + a small handful of nuts, or Greek yogurt.</td></tr>
+    <tr><td>Dinner by ${T(RT().dinner)}</td><td>Protein + veg first, small carbs. No dessert, no late snacks.</td></tr>
+    <tr><td>Salt (BP)</td><td>Skip pickles, papad, chips and extra gravy. Drink plenty of water.</td></tr>
+    <tr><td>Medicine</td><td>Pack your BP tablets and keep the usual time.</td></tr></tbody></table></details></section>`;
+}
+function awayHtml() {
+  const L = (PLAN.away || []).slice().sort((a, b) => (a.f < b.f ? -1 : 1)), d8 = s => `${+s.slice(4, 6)}/${+s.slice(6, 8)}/${s.slice(2, 4)}`;
+  return `<details${L.some(a => a.to >= key(TODAY)) ? "" : ""}><summary>✈️ Travel days${L.filter(a => a.to >= key(TODAY)).length ? ` · ${L.filter(a => a.to >= key(TODAY)).map(a => d8(a.f) + "–" + d8(a.to)).join(", ")}` : ""}</summary>
+    <p class="note">On these days VamFit shows a room workout, a walk and an eating-out guide instead of the gym and home dishes.</p>
+    ${L.map((a, i) => `<p>${d8(a.f)} – ${d8(a.to)} <button type="button" class="chip awDel" data-i="${(PLAN.away || []).indexOf(a)}">Remove</button></p>`).join("")}
+    <div class="grid2"><label>From<input type="date" id="awF"></label><label>To<input type="date" id="awT"></label></div>
+    <button type="button" class="chip on" id="awAdd">Add travel days</button><p class="note" id="awMsg"></p></details>`;
+}
 const isoDay = t => new Date(t).toISOString().slice(0, 10);
 const bpOf = v => { const m = /^(\d{2,3})\/(\d{2,3})$/.exec(String(v || "").trim()); return m ? [+m[1], +m[2]] : null; };
 function bpWeek(t) { const lo = isoDay(t - 6 * DAY), hi = isoDay(t), a = READ.filter(x => x.k === "bp" && x.d >= lo && x.d <= hi).map(x => bpOf(x.v)).filter(Boolean);
@@ -770,6 +820,7 @@ function bodyCard(t) {
       <label class="ck"><input type="checkbox" id="bcZ"> I felt dizzy or light-headed this week</label>
       <button type="button" class="chip on" id="bcSave">Save and get this week's change</button><p class="note" id="bcMsg"></p></div></details>
     <label class="ck"><input type="checkbox" id="bcDoc"${PLAN.docOK ? " checked" : ""}> Dr. Modi said a longer fast (17–18 hours) is OK for me</label>
+    ${awayHtml()}
     ${hist ? `<details><summary>Your recent checks</summary><table><tbody>${hist}</tbody></table></details>` : ""}
     <p class="note">${focusOn(TODAY) ? `📸 Photo focus (from your ${esc(FOCUS.at)} photo): ${esc(FOCUS.areas.join(" + "))}, +1 set on their extra moves until ${esc(isoDay(Date.UTC(+FOCUS.at.slice(0, 4), +FOCUS.at.slice(5, 7) - 1, +FOCUS.at.slice(8, 10)) + 35 * DAY))}.${FOCUS.note ? " " + esc(FOCUS.note) : ""}` : "📸 No photo focus right now: regular routine. Send Claude your Sunday photo and it picks 1-2 areas to push."}</p><p class="note" id="fitState">${fitStateHtml()}</p><p class="note">Fixed rules, no AI: your numbers stay in your own Google account and on your devices. Photos: front + side, same light, kept in your Photos app; send them to Claude every Sunday (no photo = regular routine).</p></section>`;
 }
@@ -801,7 +852,7 @@ function render() {
   document.getElementById("hbToday").hidden = view === "day" && cur === TODAY;
   if (view === "settings") { document.getElementById("main").innerHTML = settingsHtml(); return; }
   if (view === "month") { document.getElementById("main").innerHTML = monthHtml(); return; }
-  document.getElementById("main").innerHTML = bodyCard(cur) + gymToggleHtml(cur) + guideHtml(cur) + sparkHtml(cur) + coachCard(cur) + workoutCard(cur) + foodCard(cur, di >= 5) + rulesCard();
+  document.getElementById("main").innerHTML = bodyCard(cur) + gymToggleHtml(cur) + guideHtml(cur) + sparkHtml(cur) + coachCard(cur) + (awayOn(cur) ? travelCard(cur) : workoutCard(cur) + foodCard(cur, di >= 5)) + rulesCard();
   updateProgress();
   try { history.replaceState(null, "", "#d" + key(cur)); } catch (e) {}
 }
@@ -911,9 +962,9 @@ function printWeekHtml(mon) {
   const ds = [...Array(7).keys()].map(i => mon + i * DAY), tmp = document.createElement("div");
   const day = t => { tmp.innerHTML = guideHtml(t); const it = [...tmp.querySelectorAll("ol.guide li")].map(li => ({ t: li.querySelector(".gt").textContent, x: (li.querySelector("span:not(.gt)").childNodes[0] || { textContent: "" }).textContent.trim() }));
     const f = p => it.find(i => i.x.startsWith(p)), g = (p, i = f(p)) => i ? i.x.slice(p.length).replace(/\s*\(first of the two\)/, "").trim() : "–";
-    const head = dayData(t).title.split(" - ")[0], gym = f("Gym:"), walk = f("Easy walk");
+    const head = awayOn(t) ? "TRAVEL" : dayData(t).title.split(" - ")[0], gym = f("Gym:"), walk = f("Easy walk") || (awayOn(t) && { t: "", x: "" }), away = awayOn(t);
     return { f, yoga: g("Yoga:"), bf: g("Breakfast:"), ln: g("Lunch:"), sn: g("Snack:"), dn: g("Dinner:"),
-      wo: (gym ? `Gym ${esc(gym.x.replace(/^.*\((.*)\)$/, "$1"))}<br>` : walk ? `Walk 45–60 min (${esc(walk.t)})<br>` : "") + `<b>${esc(head.toLowerCase().replace(/\b(\w)(\w?)/g, (m, x, y) => y ? x.toUpperCase() + y : x.toUpperCase()).replace(/ Day$/, " day"))}</b>` }; };
+      wo: away ? "20-min room workout + 30-min walk<br><b>Travel</b>" : (gym ? `Gym ${esc(gym.x.replace(/^.*\((.*)\)$/, "$1"))}<br>` : walk ? `Walk 45–60 min (${esc(walk.t)})<br>` : "") + `<b>${esc(head.toLowerCase().replace(/\b(\w)(\w?)/g, (m, x, y) => y ? x.toUpperCase() + y : x.toUpperCase()).replace(/ Day$/, " day"))}</b>` }; };
   const D = ds.map(day), tm = p => (D.map(d => d.f(p)).find(Boolean) || { t: "" }).t, fast = D.map(d => d.f("Saunf water")).find(Boolean);
   const rows = [["Yoga", tm("Yoga:"), "yoga"], ["Breakfast", tm("Breakfast:"), "bf"], ["Lunch", tm("Lunch:"), "ln"], ["Snack", tm("Snack:"), "sn"], ["Workout", "", "wo"], ["Dinner", tm("Dinner:"), "dn"]];
   const nm = t => new Date(t).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric" });
