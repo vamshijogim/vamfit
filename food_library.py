@@ -71,7 +71,7 @@ DB.setdefault("Orange, 1 medium", (62, 1.2))
 POOLS = {
  "breakfast": [
   ("m9ALI5ec_7E", "AC", "Ragi idli", "idli"), ("_FOeR3D7L_Y", "VF", "Oats upma", "upma"), ("VbHvX2YWH6s", "MM", "Adai dosa", "dosa"),
-  ("_dVtJP53FJ4", "VK", "Ragi-wheat instant dosa (first of the two)", "dosa"), ("hfjzb6vr62M", "VK", "Mixed-dal idli", "idli"),
+  ("_dVtJP53FJ4", "VK", "Ragi-wheat instant dosa", "dosa"), ("hfjzb6vr62M", "VK", "Mixed-dal idli", "idli"),
   ("hryvv4nv4sc", "AC", "Jowar upma", "upma"), ("2FQrRbymX_8", "VK", "Tappale toor-dal dosa", "dosa"), ("gGUeiQulfTw", "MM", "Protein jolada rotti", "roti"),
   ("BtcIy1OkDL0", "VF", "Oats idli", "idli"), ("fGFk960sLzs", "VK", "Bansi rava avarekalu upma", "upma"), ("QbAVT_W8EMY", "CT", "Adai dosa (RVR)", "dosa"),
   ("-6xh9CX3VLw", "AC", "Ragi roti", "roti"), ("omdnHA10JN0", "MM", "Ragi idli (Trupthi)", "idli"), ("5bE1ETeF_tY", "VF", "Oats kichidi with sprouts", "upma"),

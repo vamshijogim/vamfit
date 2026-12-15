@@ -409,8 +409,14 @@ function walkAdvice(t, mins) {
 const swapKey = (t, slot) => `swap${key(t)}${slot}`;
 const swapOf = (t, slot) => { try { return +(localStorage.getItem(swapKey(t, slot)) || 0); } catch (e) { return 0; } };
 function foodPick(pool, n, t, slot) {
-  const P = DATA.food.pools[pool], L = P.length; let i = (((n + swapOf(t, slot)) % L) + L) % L;
-  for (let k = 0; k < L && FOOD.dead.includes(P[i][0]); k++) i = (i + 1) % L; // a removed video is skipped
+  const P = DATA.food.pools[pool], L = P.length; let ord = [...Array(L).keys()], pos = (((n + swapOf(t, slot)) % L) + L) % L;
+  if (pool === "breakfast") { // Vamshi 12/15: Vishnu's Kitchen breakfasts Mon-Sat (rotating), another channel on Sunday
+    // 2nd choice (12/15): the healthier Vismai Food breakfasts (whole grain + sprouts/oats); other channels only on swaps or a removed video
+    const VFOK = ["5bE1ETeF_tY", "BtcIy1OkDL0", "KD2ya9ZPqjI", "ps0C2RDb_pY"];
+    const vk = ord.filter(k => P[k][1] === "VK"), vf = ord.filter(k => VFOK.includes(P[k][0])), ot = ord.filter(k => !vk.includes(k) && !vf.includes(k)), d = dow(t), w = weekOf(t); ord = [...vk, ...vf, ...ot];
+    pos = ((vk.length && d < 6 ? (w + d) % vk.length : vk.length + (w % Math.max(1, vf.length))) + swapOf(t, slot)) % L; }
+  let i = ord[pos];
+  for (let k = 0; k < L && FOOD.dead.includes(P[i][0]); k++) { pos = (pos + 1) % L; i = ord[pos]; } // a removed video is skipped
   const [id, ch, name, kind] = P[i], K = DATA.food.kind[kind];
   return { id, note: DATA.food.note[id] || "", ch: DATA.food.ch[ch], name, kind, plate: K.plate, prep: K.prep, buy: K.buy, n: K.n, url: `https://www.youtube.com/watch?v=${id}` };
 }
@@ -958,6 +964,18 @@ document.getElementById("main").addEventListener("change", e => {
 
 // Print a week (Vamshi 12/15): 🖨 in the top bar → pick a week → one landscape page of meals, workouts and kitchen rules
 // for the family. Built from the same day plans as the app; no BP, waist or weight numbers.
+
+// Family food plan (Vamshi 12/15): meals only, one week, for the kitchen. His routine stays on "My week".
+function familyFoodHtml(mon) {
+  const ds = [...Array(7).keys()].map(i => mon + i * DAY), nm = t => new Date(t).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric" });
+  const F = ds.map(t => awayOn(t) ? null : foodDay(t)), cellF = f => `${esc(f.name)}<br><span>${esc(f.ch)}</span>`;
+  const rows = [["Breakfast", "b"], ["Lunch", "l"], ["Dinner", "d"]];
+  const buy = new Set(); F.forEach(f => f && [f.b, f.l, f.d].forEach(x => x.buy.split(", ").forEach(y => buy.add(y.trim().replace(/^./, c => c.toUpperCase())))));
+  return `<h1>Food plan for the week</h1><p class="sub">${esc(nm(mon))} – ${esc(nm(mon + 6 * DAY))}, ${new Date(mon).getUTCFullYear()} · recipes from the YouTube channels named under each dish</p>
+    <table><thead><tr><th></th>${ds.map(t => `<th>${new Date(t).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short" })}<br><span>${new Date(t).getUTCMonth() + 1}/${new Date(t).getUTCDate()}</span></th>`).join("")}</tr></thead>
+    <tbody>${rows.map(([lab, k]) => `<tr><td class="r"><b>${lab}</b></td>${F.map(f => `<td>${f ? cellF(f[k]) : "<b>Away</b>"}</td>`).join("")}</tr>`).join("")}</tbody></table>
+    <div class="rules" style="margin-top:8px"><div><b>Cooking notes</b>Low salt · 1 tsp oil per dish · dinner by ${esc(T(RT().dinner))}</div><div><b>Shopping for the week</b>${esc([...buy].sort().join(", "))}</div></div>`;
+}
 function printWeekHtml(mon) {
   const ds = [...Array(7).keys()].map(i => mon + i * DAY), tmp = document.createElement("div");
   const day = t => { tmp.innerHTML = guideHtml(t); const it = [...tmp.querySelectorAll("ol.guide li")].map(li => ({ t: li.querySelector(".gt").textContent, x: (li.querySelector("span:not(.gt)").childNodes[0] || { textContent: "" }).textContent.trim() }));
@@ -968,23 +986,23 @@ function printWeekHtml(mon) {
   const D = ds.map(day), tm = p => (D.map(d => d.f(p)).find(Boolean) || { t: "" }).t, fast = D.map(d => d.f("Saunf water")).find(Boolean);
   const rows = [["Yoga", tm("Yoga:"), "yoga"], ["Breakfast", tm("Breakfast:"), "bf"], ["Lunch", tm("Lunch:"), "ln"], ["Snack", tm("Snack:"), "sn"], ["Workout", "", "wo"], ["Dinner", tm("Dinner:"), "dn"]];
   const nm = t => new Date(t).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric" });
-  return `<h1>Vamshi's week plan</h1><p class="sub">${esc(nm(mon))} – ${esc(nm(mon + 6 * DAY))}, ${new Date(mon).getUTCFullYear()} · week ${weekOf(mon)}${easyWeek(mon) ? " · light gym week (fewer sets, about 20% lighter)" : ""}</p>
+  return `<h1>My week (routine)</h1><p class="sub">${esc(nm(mon))} – ${esc(nm(mon + 6 * DAY))}, ${new Date(mon).getUTCFullYear()} · week ${weekOf(mon)}${easyWeek(mon) ? " · light gym week (fewer sets, about 20% lighter)" : ""}</p>
     <div class="rules"><div><b>Every day</b>${fast ? esc(fast.x.replace("Saunf water only · fasting until", "Only saunf water, black coffee or plain tea until")) + " · " : ""}breakfast comes with ½ cup Greek yogurt · whey after the workout · walk 10+ min after dinner · screens off 9 PM · bed 9:30 PM</div>
     <div><b>For the kitchen</b>Low salt · dinner on the table by ${esc(tm("Dinner:") || "6:10 PM")} · kitchen closes after dinner (no snacks or chai after, please) · no sweets offered</div></div>
     <table><thead><tr><th></th>${ds.map(t => `<th>${new Date(t).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short" })}<br><span>${new Date(t).getUTCMonth() + 1}/${new Date(t).getUTCDate()}</span></th>`).join("")}</tr></thead>
     <tbody>${rows.map(([lab, t, k]) => `<tr><td class="r"><b>${lab}</b><br><span>${esc(t)}</span></td>${D.map(d => `<td>${k === "wo" ? d[k] : esc(d[k])}</td>`).join("")}</tr>`).join("")}</tbody></table>
     <p class="pnote">Printed ${esc(nm(TODAY))} from VamFit. Times can change after a Sunday body check; print again then.</p>`;
 }
-function printWeek(mon) { const a = document.getElementById("printArea");
-  a.innerHTML = `<div class="ptool"><button type="button" id="pGo">🖨 Print or save as PDF</button><button type="button" id="pX">Close</button><p>iPhone: if nothing opens, tap Share ⬆ → Print. Or take a screenshot.</p></div>` + printWeekHtml(mon);
+function printWeek(mon, fam) { const a = document.getElementById("printArea");
+  a.innerHTML = `<div class="ptool"><button type="button" id="pGo">🖨 Print or save as PDF</button><button type="button" id="pX">Close</button><p>iPhone: if nothing opens, tap Share ⬆ → Print. Or take a screenshot.</p></div>` + (fam ? familyFoodHtml(mon) : printWeekHtml(mon));
   a.classList.add("show"); document.getElementById("printPick").hidden = true; window.scrollTo(0, 0); }
 document.getElementById("printArea").addEventListener("click", e => { if (e.target.id === "pGo") window.print(); else if (e.target.id === "pX") e.currentTarget.classList.remove("show"); });
 document.getElementById("printW").addEventListener("click", () => {
   const m = cur - dow(cur) * DAY, pk = document.getElementById("printPick"), nm = t => new Date(t).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric" });
-  pk.innerHTML = `<div class="pp"><b>Print a week</b>${[0, 1, 2].map(i => `<button data-m="${m + i * 7 * DAY}">${i === 0 ? "This week" : i === 1 ? "Next week" : "Week after"} · ${nm(m + i * 7 * DAY)} – ${nm(m + (i * 7 + 6) * DAY)}</button>`).join("")}<button class="x">Cancel</button></div>`;
+  pk.innerHTML = `<div class="pp"><b>Print a week</b><label class="ck"><input type="radio" name="pkind" value="fam" checked> Food plan for the family (meals + shopping)</label><label class="ck"><input type="radio" name="pkind" value="me"> My full routine (for me)</label>${[0, 1, 2].map(i => `<button data-m="${m + i * 7 * DAY}">${i === 0 ? "This week" : i === 1 ? "Next week" : "Week after"} · ${nm(m + i * 7 * DAY)} – ${nm(m + (i * 7 + 6) * DAY)}</button>`).join("")}<button class="x">Cancel</button></div>`;
   pk.hidden = false;
 });
-document.getElementById("printPick").addEventListener("click", e => { const b = e.target.closest("button"); if (e.target.id === "printPick" || (b && b.classList.contains("x"))) { e.currentTarget.hidden = true; return; } if (b && b.dataset.m) printWeek(+b.dataset.m); });
+document.getElementById("printPick").addEventListener("click", e => { const b = e.target.closest("button"); if (e.target.id === "printPick" || (b && b.classList.contains("x"))) { e.currentTarget.hidden = true; return; } if (b && b.dataset.m) printWeek(+b.dataset.m, (document.querySelector('input[name="pkind"]:checked') || {}).value !== "me"); });
 loadWx();
 loadFood();
 document.addEventListener("visibilitychange", () => { if (!document.hidden) loadFood(); });
