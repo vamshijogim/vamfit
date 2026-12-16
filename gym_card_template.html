@@ -848,8 +848,8 @@ document.getElementById("main").addEventListener("click", e => {
 });
 document.getElementById("main").addEventListener("change", e => { if (e.target.id === "bcDoc") { PLAN.docOK = e.target.checked; savePlan(); fitSync(); } });
 // ---- Tips from your videos (Vamshi 12/16): health tips the nightly ideas job reads from the gym, yoga and food channels he
-// follows. They live here, not in Mana Illu. Safety-filtered at the source; a second check here keeps out long or water-only
-// fasts, fasting days, cleanses and detox. Vamshi sets his own fasting plan (12/16). Ticks and "Not for me" stay on this device. ----
+// follows. They live here, not in Mana Illu. Safety-filtered at the source; a second check here keeps fasts at 36 hours or less
+// (his own limit), and keeps out dry fasts, cleanses and detox. Vamshi sets his own fasting plan (12/16). Ticks and "Not for me" stay on this device. ----
 const TIP_URL = "https://vamshijogim.github.io/learn-hub/ideas/vamfit.json";
 let TIPS = (() => { try { return JSON.parse(localStorage.getItem("fitTips") || "null"); } catch (e) { return null; } })();
 const tipState = () => { try { return JSON.parse(localStorage.getItem("fitTipState") || "{}"); } catch (e) { return {}; } };
@@ -860,9 +860,9 @@ function tipsLoad() {
   if (tipsAsked) return; tipsAsked = true;
   fetch(TIP_URL, { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(j => {
     if (!j || !Array.isArray(j.ideas)) return;
-    TIPS = j.ideas.filter(x => x && typeof x.id === "string" && x.title && x.what && !/water[- ]only|dry fast|(extended|prolonged|multi[- ]?day|\d+[- ]day) fast|fasting days?|\bdetox|\bcleanse\b|supervision|(36|48|72)[- ]?h(ou)?r/i.test([x.title, x.what].concat(x.steps || []).join(" "))).slice(0, 200)
+    TIPS = j.ideas.filter(x => x && typeof x.id === "string" && x.title && x.what && !/\bdry fast|\b(extended|prolonged)\s+(water[- ]only\s+|water\s+)?fast|\b([2-9]|\d{2,}|two|three|four|five|six|seven|eight|nine|ten|several|multi)[- ]?day\s+(water[- ]only\s+|water\s+)?fasts?|\bfast(ing)?\s+(for|of|up to)\s+([2-9]|\d{2,}|two|three|four|five|six|seven|several)\s+(days|weeks)|only water for (up to )?([2-9]|\d{2,}|two|three|four|five|six|seven|several)\s+days|\b(3[7-9]|[4-9]\d|\d{3,})[- ]?(h|hrs?|hours?)\b[^.]{0,40}\bfast|\bfast[^.]{0,40}\b(3[7-9]|[4-9]\d|\d{3,})[- ]?(h|hrs?|hours?)\b|\b\d+\s*(or|to|-)\s*\d+[- ]day fasts?|stepping up fasting|\bdetox|\bcleanse\b|\bflush (out )?(toxins|the body|your system)|under (proper |medical |a doctor'?s )?supervision|medically supervised|stop (taking )?(your )?(medicine|medication|insulin)|skip (your )?(medicine|medication)|instead of (medicine|medication)|\bcure[sd]?\b|reverse[sd]? (diabetes|blood pressure|hypertension)|enema|urine therapy|fasting (while|during) pregnan/i.test([x.title, x.what].concat(x.steps || []).join(" "))).slice(0, 200)
       .map(x => ({ id: x.id.slice(0, 40), v: /^[\w-]{11}$/.test(x.video || "") ? x.video : "", at: /^\d{1,2}:\d{2}(:\d{2})?$/.test(x.at || "") ? x.at : "", title: String(x.title).slice(0, 70), type: TIP_TYPES[x.type] ? x.type : "other",
-        what: String(x.what).slice(0, 320), why: String(x.why || "").slice(0, 200), steps: (Array.isArray(x.steps) ? x.steps : []).slice(0, 6).map(s => String(s).slice(0, 160)), caution: String(x.caution || "").slice(0, 200), added: String(x.added || "").slice(0, 10) }));
+        what: String(x.what).slice(0, 320), why: String(x.why || "").slice(0, 200), steps: (Array.isArray(x.steps) ? x.steps : []).slice(0, 6).map(s => String(s).slice(0, 160)), caution: String(x.caution || (x.type === "fasting" ? "Stop and eat if you feel dizzy or shaky. Check BP before and after; skip the fast if it is 160/100 or higher." : "")).slice(0, 200), added: String(x.added || "").slice(0, 10) }));
     try { localStorage.setItem("fitTips", JSON.stringify(TIPS)); } catch (e) {}
     if (view === "day") render();
   }).catch(() => {});
@@ -879,7 +879,7 @@ function tipsCard() {
       ${x.caution ? `<p class="note">⚠ ${esc(x.caution)}</p>` : ""}
       <p class="note">${x.v ? `<a href="https://www.youtube.com/watch?v=${x.v}${x.at ? "&t=" + secs(x.at) + "s" : ""}" target="_blank" rel="noopener">Watch${x.at ? " from " + esc(x.at) : ""} (optional)</a> · ` : ""}<button class="swap" data-tipno="${esc(x.id)}">Not for me</button></p></details>`; };
   return `<section class="card"><details><summary>Tips from your videos · ${L.length}</summary>
-    <p class="note">From the gym, yoga and food channels you follow, a few new each night. Everything you need is on the card; the video is optional. Long fasts, cleanses and anything needing a doctor's supervision are left out.</p>
+    <p class="note">From the gym, yoga and food channels you follow, a few new each night. Everything you need is on the card; the video is optional. Fasts are capped at 36 hours (your limit); dry fasts, cleanses and anything needing a doctor's supervision are left out.</p>
     ${groups.map(g => `<p class="sec">${TIP_TYPES[g[0]]} · ${g[1].length}</p>${g[1].map(one).join("")}`).join("")}</details></section>`;
 }
 document.getElementById("main").addEventListener("change", e => { const c = e.target; if (!c.dataset || !c.dataset.tip) return;
