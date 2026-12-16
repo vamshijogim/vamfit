@@ -860,19 +860,19 @@ document.getElementById("main").addEventListener("click", e => {
 });
 document.getElementById("main").addEventListener("change", e => { if (e.target.id === "bcDoc") { PLAN.docOK = e.target.checked; savePlan(); fitSync(); } });
 // ---- Tips from your videos (Vamshi 12/16): health tips the nightly ideas job reads from the gym, yoga and food channels he
-// follows. They live here, not in Mana Illu. Already safety-filtered at the source; fasting tips stay out here too (his fasting
-// plan is set with Dr. Modi). Ticks and "Not for me" stay on this device. ----
+// follows. They live here, not in Mana Illu. Safety-filtered at the source; a second check here keeps out long or water-only
+// fasts, fasting days, cleanses and detox. Vamshi sets his own fasting plan (12/16). Ticks and "Not for me" stay on this device. ----
 const TIP_URL = "https://vamshijogim.github.io/learn-hub/ideas/vamfit.json";
 let TIPS = (() => { try { return JSON.parse(localStorage.getItem("fitTips") || "null"); } catch (e) { return null; } })();
 const tipState = () => { try { return JSON.parse(localStorage.getItem("fitTipState") || "{}"); } catch (e) { return {}; } };
 const tipSave = st => { try { localStorage.setItem("fitTipState", JSON.stringify(st)); } catch (e) {} };
-const TIP_TYPES = { gym: "Gym", cardio: "Cardio", yoga: "Yoga", breathing: "Breathing", food: "Food", recipe: "Recipes", sleep: "Sleep", recovery: "Care", other: "Other" };
+const TIP_TYPES = { fasting: "Fasting", gym: "Gym", cardio: "Cardio", yoga: "Yoga", breathing: "Breathing", food: "Food", recipe: "Recipes", sleep: "Sleep", recovery: "Care", other: "Other" };
 let tipsAsked = false;
 function tipsLoad() {
   if (tipsAsked) return; tipsAsked = true;
   fetch(TIP_URL, { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(j => {
     if (!j || !Array.isArray(j.ideas)) return;
-    TIPS = j.ideas.filter(x => x && typeof x.id === "string" && x.title && x.what && x.type !== "fasting" && !/\bfast/i.test(x.title)).slice(0, 200)
+    TIPS = j.ideas.filter(x => x && typeof x.id === "string" && x.title && x.what && !/water[- ]only|dry fast|(extended|prolonged|multi[- ]?day|\d+[- ]day) fast|fasting days?|\bdetox|\bcleanse\b|supervision|(36|48|72)[- ]?h(ou)?r/i.test([x.title, x.what].concat(x.steps || []).join(" "))).slice(0, 200)
       .map(x => ({ id: x.id.slice(0, 40), v: /^[\w-]{11}$/.test(x.video || "") ? x.video : "", at: /^\d{1,2}:\d{2}(:\d{2})?$/.test(x.at || "") ? x.at : "", title: String(x.title).slice(0, 70), type: TIP_TYPES[x.type] ? x.type : "other",
         what: String(x.what).slice(0, 320), why: String(x.why || "").slice(0, 200), steps: (Array.isArray(x.steps) ? x.steps : []).slice(0, 6).map(s => String(s).slice(0, 160)), caution: String(x.caution || "").slice(0, 200), added: String(x.added || "").slice(0, 10) }));
     try { localStorage.setItem("fitTips", JSON.stringify(TIPS)); } catch (e) {}
