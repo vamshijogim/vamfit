@@ -859,6 +859,45 @@ document.getElementById("main").addEventListener("click", e => {
   }
 });
 document.getElementById("main").addEventListener("change", e => { if (e.target.id === "bcDoc") { PLAN.docOK = e.target.checked; savePlan(); fitSync(); } });
+// ---- Tips from your videos (Vamshi 12/16): health tips the nightly ideas job reads from the gym, yoga and food channels he
+// follows. They live here, not in Mana Illu. Already safety-filtered at the source; fasting tips stay out here too (his fasting
+// plan is set with Dr. Modi). Ticks and "Not for me" stay on this device. ----
+const TIP_URL = "https://vamshijogim.github.io/learn-hub/ideas/vamfit.json";
+let TIPS = (() => { try { return JSON.parse(localStorage.getItem("fitTips") || "null"); } catch (e) { return null; } })();
+const tipState = () => { try { return JSON.parse(localStorage.getItem("fitTipState") || "{}"); } catch (e) { return {}; } };
+const tipSave = st => { try { localStorage.setItem("fitTipState", JSON.stringify(st)); } catch (e) {} };
+const TIP_TYPES = { gym: "Gym", cardio: "Cardio", yoga: "Yoga", breathing: "Breathing", food: "Food", recipe: "Recipes", sleep: "Sleep", recovery: "Care", other: "Other" };
+let tipsAsked = false;
+function tipsLoad() {
+  if (tipsAsked) return; tipsAsked = true;
+  fetch(TIP_URL, { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(j => {
+    if (!j || !Array.isArray(j.ideas)) return;
+    TIPS = j.ideas.filter(x => x && typeof x.id === "string" && x.title && x.what && x.type !== "fasting" && !/\bfast/i.test(x.title)).slice(0, 200)
+      .map(x => ({ id: x.id.slice(0, 40), v: /^[\w-]{11}$/.test(x.video || "") ? x.video : "", at: /^\d{1,2}:\d{2}(:\d{2})?$/.test(x.at || "") ? x.at : "", title: String(x.title).slice(0, 70), type: TIP_TYPES[x.type] ? x.type : "other",
+        what: String(x.what).slice(0, 320), why: String(x.why || "").slice(0, 200), steps: (Array.isArray(x.steps) ? x.steps : []).slice(0, 6).map(s => String(s).slice(0, 160)), caution: String(x.caution || "").slice(0, 200), added: String(x.added || "").slice(0, 10) }));
+    try { localStorage.setItem("fitTips", JSON.stringify(TIPS)); } catch (e) {}
+    if (view === "day") render();
+  }).catch(() => {});
+}
+const secs = a => a.split(":").reduce((s, n) => s * 60 + +n, 0);
+function tipsCard() {
+  tipsLoad();
+  const st = tipState(), L = (TIPS || []).filter(x => !(st[x.id] && st[x.id].no));
+  if (!L.length) return "";
+  const groups = Object.keys(TIP_TYPES).map(k => [k, L.filter(x => x.type === k)]).filter(g => g[1].length);
+  const one = x => { const ticks = (st[x.id] && st[x.id].t) || [], done = x.steps.length && ticks.length >= x.steps.length;
+    return `<details class="sub tip"><summary>${done ? "✓ " : ""}${esc(x.title)}</summary><p>${esc(x.what)}</p>${x.why ? `<p class="note">${esc(x.why)}</p>` : ""}
+      ${x.steps.length ? `<ul class="plain">${x.steps.map((s, i) => `<li><label><input type="checkbox" data-tip="${esc(x.id)}" data-i="${i}"${ticks.includes(i) ? " checked" : ""}> ${esc(s)}</label></li>`).join("")}</ul>` : ""}
+      ${x.caution ? `<p class="note">⚠ ${esc(x.caution)}</p>` : ""}
+      <p class="note">${x.v ? `<a href="https://www.youtube.com/watch?v=${x.v}${x.at ? "&t=" + secs(x.at) + "s" : ""}" target="_blank" rel="noopener">Watch${x.at ? " from " + esc(x.at) : ""} (optional)</a> · ` : ""}<button class="swap" data-tipno="${esc(x.id)}">Not for me</button></p></details>`; };
+  return `<section class="card"><details><summary>Tips from your videos · ${L.length}</summary>
+    <p class="note">From the gym, yoga and food channels you follow, a few new each night. Everything you need is on the card; the video is optional. Long fasts, cleanses and anything needing a doctor's supervision are left out.</p>
+    ${groups.map(g => `<p class="sec">${TIP_TYPES[g[0]]} · ${g[1].length}</p>${g[1].map(one).join("")}`).join("")}</details></section>`;
+}
+document.getElementById("main").addEventListener("change", e => { const c = e.target; if (!c.dataset || !c.dataset.tip) return;
+  const st = tipState(), r = st[c.dataset.tip] || (st[c.dataset.tip] = {}), i = +c.dataset.i; r.t = (r.t || []).filter(n => n !== i); if (c.checked) r.t.push(i); tipSave(st); });
+document.getElementById("main").addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-tipno]"); if (!b) return;
+  const st = tipState(); (st[b.dataset.tipno] = st[b.dataset.tipno] || {}).no = 1; tipSave(st); render(); });
 function render() {
   const wk = weekOf(cur), di = dow(cur), monday = cur - di * DAY;
   document.getElementById("dateText").textContent = fmt(cur, { weekday: "short", month: "short", day: "numeric" });
@@ -871,7 +910,7 @@ function render() {
   document.getElementById("hbToday").hidden = view === "day" && cur === TODAY;
   if (view === "settings") { document.getElementById("main").innerHTML = settingsHtml(); return; }
   if (view === "month") { document.getElementById("main").innerHTML = monthHtml(); return; }
-  document.getElementById("main").innerHTML = bodyCard(cur) + gymToggleHtml(cur) + guideHtml(cur) + sparkHtml(cur) + coachCard(cur) + (awayOn(cur) ? travelCard(cur) : workoutCard(cur) + foodCard(cur, di >= 5)) + rulesCard();
+  document.getElementById("main").innerHTML = bodyCard(cur) + gymToggleHtml(cur) + guideHtml(cur) + sparkHtml(cur) + coachCard(cur) + (awayOn(cur) ? travelCard(cur) : workoutCard(cur) + foodCard(cur, di >= 5)) + (cur === TODAY ? tipsCard() : "") + rulesCard();
   updateProgress();
   try { history.replaceState(null, "", "#d" + key(cur)); } catch (e) {}
 }
