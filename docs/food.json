@@ -2,16 +2,16 @@
  "checked": "2026-12-16",
  "live": 120,
  "total": 120,
- "feeds": 0,
+ "feeds": 5,
  "dead": [],
  "suspect": [],
  "new": [
   {
    "id": "DtwXEIv4QHE",
    "ch": "AC",
-   "t": "ఈసారి పనీర్‌తో ఏం చేయమంటారు? 🤔మీరే చెప్పండి!😃 Something Big Is Coming Soon🤩 Share You’re Ideas👍",
-   "meal": "Dinner",
-   "days": "Tue",
+   "t": "Something BIG Is Cooking ! 👀 | Heritage Foods ft. Amma Chethi Vanta",
+   "meal": "Lunch or dinner",
+   "days": "any day",
    "d": "2026-12-10"
   },
   {
@@ -101,6 +101,22 @@
    "meal": "Lunch or dinner",
    "days": "any day",
    "d": "2026-10-26"
+  },
+  {
+   "id": "2VamiAzMcHI",
+   "ch": "CT",
+   "t": "ರುಚಿಯಾದ ಪೆಪ್ಪರ್‌ ಚಿಕನ್ ರೆಸ್ಟೋರೆಂಟ್ ಸ್ಟೈಲ್ ನಲ್ಲಿ | Pepper Chicken | How to Make Pepper Chicken",
+   "meal": "Dinner",
+   "days": "Fri / Sun",
+   "d": "2026-10-06"
+  },
+  {
+   "id": "iGInmBxllOI",
+   "ch": "CT",
+   "t": "ಅದ್ಬುತ ರುಚಿಯಲ್ಲಿ ಹುರುಳಿ ಕಾಳಿನ ಚಿತ್ರಾನ್ನ | Molake Huruli Kalu Chitranna Recipe by RVR Vinay Srinivas",
+   "meal": "Lunch or dinner",
+   "days": "any day",
+   "d": "2026-09-08"
   }
  ]
 }
