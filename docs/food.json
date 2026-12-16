@@ -1,8 +1,8 @@
 {
- "checked": "2026-12-15",
+ "checked": "2026-12-16",
  "live": 120,
  "total": 120,
- "feeds": 5,
+ "feeds": 0,
  "dead": [],
  "suspect": [],
  "new": [
@@ -101,22 +101,6 @@
    "meal": "Lunch or dinner",
    "days": "any day",
    "d": "2026-10-26"
-  },
-  {
-   "id": "2VamiAzMcHI",
-   "ch": "CT",
-   "t": "ರುಚಿಯಾದ ಪೆಪ್ಪರ್‌ ಚಿಕನ್ ರೆಸ್ಟೋರೆಂಟ್ ಸ್ಟೈಲ್ ನಲ್ಲಿ | Pepper Chicken | How to Make Pepper Chicken",
-   "meal": "Dinner",
-   "days": "Fri / Sun",
-   "d": "2026-10-06"
-  },
-  {
-   "id": "iGInmBxllOI",
-   "ch": "CT",
-   "t": "ಅದ್ಬುತ ರುಚಿಯಲ್ಲಿ ಹುರುಳಿ ಕಾಳಿನ ಚಿತ್ರಾನ್ನ | Molake Huruli Kalu Chitranna Recipe by RVR Vinay Srinivas",
-   "meal": "Lunch or dinner",
-   "days": "any day",
-   "d": "2026-09-08"
   }
  ]
 }
