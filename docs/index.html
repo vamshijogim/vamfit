@@ -153,6 +153,8 @@ ol.guide small { display: block; color: var(--muted); font-size: .82rem }
 .card ul.plain { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: .95rem }
 #printPick { position: fixed; inset: 0; background: rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; z-index: 50 }
 #printPick[hidden] { display: none }
+#printArea a { color: inherit; text-decoration: underline }
+#printArea .yt { font-size: .72em; color: #555 }
 #printPick .pp { background: var(--panel, #fff); color: var(--ink, #1d1d1f); border-radius: 14px; padding: 16px; width: min(92vw, 360px); display: grid; gap: 8px }
 #printPick .pp button { min-height: 44px; border: 1px solid var(--line, #d2d2d7); border-radius: 10px; background: transparent; color: inherit; font: inherit; text-align: left; padding: 0 12px; cursor: pointer }
 #printPick .pp button.x { text-align: center; color: var(--muted, #6e6e73) }
@@ -514,7 +516,10 @@ function guideItems(t) {
   return items.sort((a, b) => a.m - b.m);
 }
 function guideHtml(t) {
-  const items = guideItems(t), dw = wxDay(t);
+  const lf = longFast(t), fastOn = lf && !lf.skip && !lf.hiBP && !lf.loBP, R0 = RT();
+  const lp = longFast(t - DAY), after36 = !fastOn && lp && lp.h === 36 && !lp.skip && !lp.hiBP && !lp.loBP;
+  const items = after36 ? guideItems(t).filter(x => !/^Saunf water/.test(x.label)).concat([{ m: (toMin(R0.dinner) + 720) % 1440, label: "Break the 36-hour fast · small plate first (dal, vegetables, curd or eggs)", type: "food", note: "The rest of breakfast 30 minutes later. No sweets." }]).sort((a, b) => a.m - b.m) : !fastOn ? guideItems(t) : guideItems(t).filter(x => !(x.type === "food" && /^(Breakfast|Lunch|Snack|Saunf water)/.test(x.label)) && !(lf.h === 36 && x.type === "food" && /^Dinner/.test(x.label)))
+    .concat([{ m: toMin(R0.wake) + 40, label: lf.h === 36 ? "36-hour fast · no food today; first food tomorrow morning" : "24-hour fast · first food is dinner tonight", type: "food", note: "Water, saunf water, black coffee or plain tea. Dizzy or shaky: eat. BP 160/100 or higher: skip the fast." }]).sort((a, b) => a.m - b.m), dw = wxDay(t);
   let open = true; try { open = localStorage.getItem("guideOpen") !== "0"; } catch (e) {}
   const nowM = t === TODAY ? (() => { const p = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date()); return +p.find(x => x.type === "hour").value * 60 + +p.find(x => x.type === "minute").value; })() : -1;
   let nowIdx = -1; items.forEach((x, k) => { if (x.m <= nowM) nowIdx = k; });
@@ -712,7 +717,7 @@ const FAST = [
   { first: "07:00", lunch: "12:30", h: "about 12", label: "first food 7:00 AM (about a 12-hour fast)" },
   { first: "08:30", lunch: "12:30", h: "about 14", label: "first food 8:30 AM (about a 14-hour fast)" },
   { first: "10:30", lunch: "13:30", h: "16", label: "first food 10:30 AM (16:8)" },
-  { first: "11:30", lunch: "14:00", h: "17–18", label: "first food 11:30 AM (17–18-hour fast, only with Dr. Modi's OK)" }];
+  { first: "11:30", lunch: "14:00", h: "17–18", label: "first food 11:30 AM (17–18-hour fast)" }];
 const PLAN0 = { fast: 1, kcal: 0, light: 0, docOK: false, pending: null, hist: [] };
 const loadPlan = () => { try { return { ...PLAN0, ...JSON.parse(localStorage.getItem("bodyPlan") || "{}") }; } catch (e) { return { ...PLAN0 }; } };
 const savePlan = () => { PLAN.at = Date.now(); try { localStorage.setItem("bodyPlan", JSON.stringify(PLAN)); } catch (e) {} };
@@ -818,8 +823,8 @@ function bodyRules(e, log, p) {
   if (d1 >= 0.25 || (d2 != null && d2 >= 0.5)) return { text: "It's working: keep everything the same.", why: `Waist down ${f(d1)} in this week${d2 != null ? `, ${f(d2)} in over 2 weeks` : ""}.`, apply: null };
   if (d2 == null) return { text: "No change: one more week to see the waist trend.", why: `Waist ${d1 >= 0 ? "down " + f(d1) : "up " + f(-d1)} in this week; 2 weeks of numbers are needed.`, apply: null };
   if (p.kcal > -300) return { text: "Cut 150 calories: ½ cup less rice or 1 roti less at dinner.", why: `Waist flat for 2 weeks (${d2 >= 0 ? "down " + f(d2) : "up " + f(-d2)} in). Never below 1,800 kcal a day; protein stays ≥150 g.`, apply: { kcal: p.kcal - 150 } };
-  if (p.fast < 3 && p.docOK) return { text: `Longer fast: ${F(3)}.`, why: "Waist flat for 2 weeks, calories already 300 lower, and Dr. Modi said a longer fast is OK.", apply: { fast: 3 } };
-  return { text: "Keep the plan, and ask Dr. Modi if a longer fast is OK for you.", why: "Waist flat for 2 weeks and calories are already 300 lower. The next step needs his OK (tick the box below).", apply: null };
+  if (p.fast < 3 && p.docOK) return { text: `Longer fast: ${F(3)}.`, why: "Waist flat for 2 weeks, calories already 300 lower, and you said you're ready for a longer fast.", apply: { fast: 3 } };
+  return { text: "Keep the plan. Tick \"ready for a longer daily fast\" below when you want the next step.", why: "Waist flat for 2 weeks and calories are already 300 lower. The next step is your call (tick the box below).", apply: null };
 }
 const planLine = () => `${FAST[PLAN.fast].label}${PLAN.kcal ? ` · ${PLAN.kcal > 0 ? "+" : "−"}${Math.abs(PLAN.kcal)} kcal` : ""}${PLAN.light === 2 ? " · walk + stretch week" : PLAN.light === 1 ? " · light week" : ""}`;
 function bodyCard(t) {
@@ -838,7 +843,7 @@ function bodyCard(t) {
       ${num("bcP", "Pull-ups in one go (optional)", 'min="0" max="50" inputmode="numeric"')}
       <label class="ck"><input type="checkbox" id="bcZ"> I felt dizzy or light-headed this week</label>
       <button type="button" class="chip on" id="bcSave">Save and get this week's change</button><p class="note" id="bcMsg"></p></div></details>
-    <label class="ck"><input type="checkbox" id="bcDoc"${PLAN.docOK ? " checked" : ""}> Dr. Modi said a longer fast (17–18 hours) is OK for me</label>
+    <label class="ck"><input type="checkbox" id="bcDoc"${PLAN.docOK ? " checked" : ""}> I'm ready for a longer daily fast (17–18 hours)</label>
     ${awayHtml()}
     ${hist ? `<details><summary>Your recent checks</summary><table><tbody>${hist}</tbody></table></details>` : ""}
     <p class="note">${focusOn(TODAY) ? `📸 Photo focus (from your ${esc(FOCUS.at)} photo): ${esc(FOCUS.areas.join(" + "))}, +1 set on their extra moves until ${esc(isoDay(Date.UTC(+FOCUS.at.slice(0, 4), +FOCUS.at.slice(5, 7) - 1, +FOCUS.at.slice(8, 10)) + 35 * DAY))}.${FOCUS.note ? " " + esc(FOCUS.note) : ""}` : "📸 No photo focus right now: regular routine. Send Claude your Sunday photo and it picks 1-2 areas to push."}</p><p class="note" id="fitState">${fitStateHtml()}</p><p class="note">Fixed rules, no AI: your numbers stay in your own Google account and on your devices. Photos: front + side, same light, kept in your Photos app; send them to Claude every Sunday (no photo = regular routine).</p></section>`;
@@ -859,6 +864,92 @@ document.getElementById("main").addEventListener("click", e => {
   }
 });
 document.getElementById("main").addEventListener("change", e => { if (e.target.id === "bcDoc") { PLAN.docOK = e.target.checked; savePlan(); fitSync(); } });
+// ---- Fasting plan (Vamshi 12/16): weekly longer fasts on top of the daily window, after Dr. Jason Fung's published approach
+// (start with a daily window, then 24-hour dinner-to-dinner fasts, then at most a 36-hour fast). Vamshi's own limit: 36 hours.
+// He sets the level and the days himself. BP and dizziness can skip a fast; skipping never counts against him.
+const LONG = [
+  { n: "Daily window only", d: "No longer fasts. Keep your daily window." },
+  { n: "One 24-hour fast a week", d: "Dinner to dinner on day A." },
+  { n: "Two 24-hour fasts a week", d: "Dinner to dinner on day A and day B." },
+  { n: "One 36-hour + one 24-hour", d: "Day A: dinner the night before to first food the morning after (36 h). Day B: dinner to dinner (24 h)." }];
+const DNAME = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const longDays = () => [Number.isInteger(PLAN.longA) ? PLAN.longA : 6, Number.isInteger(PLAN.longB) ? PLAN.longB : 2];
+const skipKey = t => "fastSkip" + key(t);
+function longFast(t) { // what today is: null, {h:24}, or {h:36} (36 h = no food all of this day, first food the next morning)
+  const lv = Math.max(0, Math.min(3, +PLAN.long || 0)); if (!lv || awayOn(t)) return null;
+  const [a, b] = longDays(), d = dow(t); let h = 0;
+  if (d === a) h = lv === 3 ? 36 : 24; else if (lv >= 2 && d === b && b !== a) h = 24;
+  if (!h) return null;
+  let skip = false; try { skip = localStorage.getItem(skipKey(t)) === "1"; } catch (e) {}
+  const bp = bpToday(t) || bpToday(t - DAY), hiBP = bp && (bp[0] >= 160 || bp[1] >= 100), loBP = bp && (bp[0] < 100 || bp[1] < 60);
+  return { h, skip, bp, hiBP, loBP, gym: GYM_DAYS.includes(d) };
+}
+function fastCard(t) {
+  const lv = Math.max(0, Math.min(3, +PLAN.long || 0)), [a, b] = longDays(), f = longFast(t), R = RT();
+  const sel = (id, v) => `<select id="${id}">${DNAME.map((n, i) => `<option value="${i}"${i === v ? " selected" : ""}>${n}</option>`).join("")}</select>`;
+  let today = `Today: your daily window (first food ${T(FAST[PLAN.fast].first)}).`;
+  if (f && f.skip) today = "Today's longer fast is skipped. Eat normally; nothing to make up.";
+  else if (f && (f.hiBP || f.loBP)) today = `Skip today's ${f.h}-hour fast: BP ${f.bp[0]}/${f.bp[1]} is ${f.hiBP ? "160/100 or higher" : "low"}. Eat normally and recheck tomorrow.`;
+  else if (f && f.h === 24) today = `Today is a 24-hour fast: dinner last night at ${T(R.dinner)}, no breakfast, lunch or snack, first food is dinner at ${T(R.dinner)} tonight.${f.gym ? " Gym day: keep weights 10–20% lighter, or walk instead." : ""}`;
+  else if (f && f.h === 36) today = `Today is a 36-hour fast: dinner last night at ${T(R.dinner)}, no food today, first food tomorrow at ${t12((toMin(R.dinner) + 720) % 1440)} (36 hours, your limit). Walk and the Shaolin basics only, no lifting.`;
+  return `<section class="card" id="fastCard"><details${f && !f.skip ? " open" : ""}><summary>Fasting plan · ${esc(LONG[lv].n)}</summary>
+    <p><b>${today}</b></p>
+    ${f && !f.skip && !f.hiBP && !f.loBP ? `<ul class="plain">
+      <li>Allowed while fasting: water, saunf water, black coffee, plain green or black tea. A pinch of salt in water helps headaches.</li>
+      <li>Check BP in the morning. 160/100 or higher, or under 100/60: skip the fast.</li>
+      <li>Dizzy, shaky, heart racing or very weak: stop and eat. That is the plan working, not a failure.</li>
+      <li>Break the fast gently: a small plate first (dal, vegetables, curd or eggs), the rest 30 minutes later. No sweets or a big rice plate.</li></ul>
+      <button type="button" class="swap" id="fastSkip">Skip today's fast</button>` : ""}
+    <details class="sub"><summary>Your level and days</summary>
+      ${LONG.map((x, i) => `<label class="ck"><input type="radio" name="longLv" value="${i}"${i === lv ? " checked" : ""}> <b>${esc(x.n)}</b> · ${esc(x.d)}</label>`).join("")}
+      <div class="grid2"><label>Day A ${sel("longA", a)}</label><label>Day B ${sel("longB", b)}</label></div>
+      <p class="note">Step up one level at a time, and stay at least 2 weeks on a level before the next. Weekend days are easiest because there's no gym. Your limit is 36 hours, so there is no level above this. If you take BP or sugar medicine, fasting can push BP or sugar low: watch for dizziness on fast days.</p></details>
+    <p class="note">Based on Dr. Jason Fung's published fasting approach (his site and videos), in short form. Your own limits come first.</p></details></section>`;
+}
+document.getElementById("main").addEventListener("change", e => {
+  const el = e.target; if (!el) return;
+  if (el.name === "longLv") { PLAN.long = +el.value; savePlan(); render(); fitSync(); }
+  else if (el.id === "longA" || el.id === "longB") { PLAN[el.id] = +el.value; savePlan(); render(); fitSync(); }
+});
+document.getElementById("main").addEventListener("click", e => {
+  if (e.target && e.target.id === "fastSkip") { try { localStorage.setItem(skipKey(cur), "1"); } catch (x) {} render(); }
+});
+
+// ---- Shaolin and Japanese basics (Vamshi 12/16: "shaolin, ninja, japanese old techniques ... I am beginner"). 15 minutes,
+// Tue/Thu/Sat. 12 weeks in three blocks; tendons change slowly, so the holds grow slowly. Breathe the whole time: no breath-
+// holding with high BP. On a 160/100 day only the moving parts (Brocades, Rajio Taiso, breathing).
+const SH_START = Date.UTC(2026, 11, 22); // Tue 12/22/2026, week 1
+const SH_DAYS = [1, 3, 5];
+const YT = q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
+const SH = [ // [name, how, dose per block (weeks 1-4, 5-8, 9-12), isometric hold?, video]
+  ["Rajio Taiso (Japanese radio exercise No. 1)", "Japan's 3-minute morning routine: arm swings, side bends, gentle jumps. Follow the NHK video once a day.", ["Once", "Once", "Once, then No. 2"], 0, YT("NHK Rajio Taiso daiichi")],
+  ["Ba Duan Jin: first four Brocades (Shaolin qigong)", "Hold up the sky, draw the bow, separate heaven and earth, look back. Slow, 6 breaths each.", ["6 each", "All 8 Brocades, 6 each", "All 8, 8 each"], 0, YT("Ba Duan Jin eight brocades beginner")],
+  ["Horse stance (Ma Bu)", "Feet twice shoulder width, toes forward, knees over toes, back straight, hands at the chest. Breathe slowly; count out loud.", ["High stance, 3 × 20 s", "Lower, 3 × 30 s", "Thighs near parallel, 3 × 45 s"], 1, "https://www.youtube.com/watch?v=xj7s9M9J2sw&t=195s"],
+  ["Wall sit (tendon hold)", "Back flat on the wall, knees at a comfortable bend (not 90° in week 1). Breathe; stop if a knee hurts.", ["2 × 20 s", "3 × 30 s", "3 × 45 s"], 1, "https://www.youtube.com/watch?v=xj7s9M9J2sw"],
+  ["Wall push hold", "Hands on the wall at shoulder height, press as if pushing it away, about 7 out of 10 effort, body straight.", ["2 × 20 s", "3 × 20 s", "3 × 30 s"], 1, "https://www.youtube.com/watch?v=xj7s9M9J2sw"],
+  ["Crane stance (ninja balance)", "Stand on one leg near a wall, other knee up, eyes on one spot. Touch the wall if you wobble.", ["3 × 20 s each leg", "3 × 30 s, eyes half closed", "3 × 30 s on a folded towel"], 0, YT("crane stance one leg balance shaolin")],
+  ["Shiko (sumo leg raise)", "Wide stance, hands on thighs, shift weight, lift one leg a little and set it down softly. Hold a chair at first.", ["5 each side", "8 each side", "10 each side"], 0, YT("sumo shiko beginner how to")],
+  ["Suriashi (sliding steps)", "Knees soft, feet slide on the floor without lifting, hips level. The base of Japanese footwork.", ["10 steps forward and back", "20 steps, add side steps", "2 minutes, lower stance"], 0, YT("suriashi footwork drill")],
+  ["Silent walking (shinobi steps)", "Slow heel-to-toe steps on a hard floor, make no sound. Trains balance and control.", ["1 minute", "2 minutes", "2 minutes, backward too"], 0, YT("ninja silent walking practice")],
+  ["Yi Jin Jing: Wei Tuo presents the pestle (tendon change)", "Arms forward then out and up, slow and soft, with a light stretch through the fingers. Moderate effort only.", ["Not yet", "Forms 1–3, 5 breaths each", "Forms 1–6, 5 breaths each"], 0, YT("Yi Jin Jing beginner Wei Tuo presents the pestle")],
+  ["Bear crawl (ninja crawl)", "Hands and feet on the floor, knees an inch up, crawl slowly and quietly.", ["Not yet", "3 × 15 s", "3 × 30 s"], 0, YT("bear crawl beginner form")],
+  ["Belly breathing to finish", "Sit or stand tall, breathe in through the nose 4 counts, out 6 counts.", ["1 minute", "2 minutes", "3 minutes"], 0, ""]];
+const shTicks = t => { try { return JSON.parse(localStorage.getItem("sh" + key(t)) || "[]"); } catch (e) { return []; } };
+function shaolinCard(t) {
+  const wk = Math.floor((t - SH_START) / (7 * DAY)) + 1, block = wk <= 4 ? 0 : wk <= 8 ? 1 : 2, on = SH_DAYS.includes(dow(t)), started = t >= SH_START;
+  const bp = bpToday(t), hi = bp && (bp[0] >= 160 || bp[1] >= 100), f = typeof longFast === "function" ? longFast(t) : null, ticks = shTicks(t);
+  const L = SH.map((x, i) => [x, i]).filter(([x]) => x[2][block] !== "Not yet" && !(hi && x[3]));
+  const head = !started ? `Starts Tuesday 12/22 (week 1 of 12). Until then, try Rajio Taiso and the Brocades once.` : on ? `Practice day · week ${Math.min(wk, 12)} of 12 · about 15 minutes` : `Rest day. Optional: Rajio Taiso or the Brocades, 5 minutes.`;
+  return `<section class="card"><details${on && started ? " open" : ""}><summary>Shaolin & Japanese basics</summary>
+    <p><b>${head}</b></p>
+    ${hi ? `<p class="note">⚠ BP ${bp[0]}/${bp[1]} today: holds are left out; do only the moving parts and breathing.</p>` : ""}
+    ${f && f.h === 36 && !f.skip ? `<p class="note">36-hour fast today: do it gently, stop if light-headed.</p>` : ""}
+    <ul class="plain">${L.map(([x, i]) => `<li><label><input type="checkbox" data-sh="${i}"${ticks.includes(i) ? " checked" : ""}> <b>${esc(x[0])}</b> · ${esc(x[2][block])}</label><br><span class="note">${esc(x[1])}${x[4] ? ` <a href="${x[4]}" target="_blank" rel="noopener">Video</a>` : ""}</span></li>`).join("")}</ul>
+    <p class="note">Rules: breathe the whole time and count out loud during holds (never hold your breath with high BP). Holds at 7 out of 10 effort, never to shaking. Sharp joint pain, chest pain or dizziness: stop. Tendons take about 12 weeks to change, so don't rush the next block. Blocks: weeks 1–4 basics, 5–8 add tendon forms and crawling, 9–12 longer holds.</p></details></section>`;
+}
+document.getElementById("main").addEventListener("change", e => { const c = e.target; if (!c || !c.dataset || c.dataset.sh === undefined) return;
+  const a = shTicks(cur).filter(n => n !== +c.dataset.sh); if (c.checked) a.push(+c.dataset.sh); try { localStorage.setItem("sh" + key(cur), JSON.stringify(a)); } catch (x) {} });
+
 // ---- Tips from your videos (Vamshi 12/16): health tips the nightly ideas job reads from the gym, yoga and food channels he
 // follows. They live here, not in Mana Illu. Safety-filtered at the source; a second check here keeps fasts at 36 hours or less
 // (his own limit), and keeps out dry fasts, cleanses and detox. Vamshi sets his own fasting plan (12/16). Ticks and "Not for me" stay on this device. ----
@@ -910,7 +1001,7 @@ function render() {
   document.getElementById("hbToday").hidden = view === "day" && cur === TODAY;
   if (view === "settings") { document.getElementById("main").innerHTML = settingsHtml(); return; }
   if (view === "month") { document.getElementById("main").innerHTML = monthHtml(); return; }
-  document.getElementById("main").innerHTML = bodyCard(cur) + gymToggleHtml(cur) + guideHtml(cur) + sparkHtml(cur) + coachCard(cur) + (awayOn(cur) ? travelCard(cur) : workoutCard(cur) + foodCard(cur, di >= 5)) + (cur === TODAY ? tipsCard() : "") + rulesCard();
+  document.getElementById("main").innerHTML = bodyCard(cur) + gymToggleHtml(cur) + guideHtml(cur) + sparkHtml(cur) + coachCard(cur) + fastCard(cur) + (awayOn(cur) ? travelCard(cur) : workoutCard(cur) + shaolinCard(cur) + foodCard(cur, di >= 5)) + (cur === TODAY ? tipsCard() : "") + rulesCard();
   updateProgress();
   try { history.replaceState(null, "", "#d" + key(cur)); } catch (e) {}
 }
@@ -1020,7 +1111,7 @@ document.getElementById("main").addEventListener("change", e => {
 // Family food plan (Vamshi 12/15): meals only, one week, for the kitchen. His routine stays on "My week".
 function familyFoodHtml(mon) {
   const ds = [...Array(7).keys()].map(i => mon + i * DAY), nm = t => new Date(t).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric" });
-  const F = ds.map(t => awayOn(t) ? null : foodDay(t)), cellF = f => `${esc(f.name)}<br><span>${esc(f.ch)}</span>`;
+  const F = ds.map(t => awayOn(t) ? null : foodDay(t)), cellF = f => `<a href="${f.url}">${esc(f.name)}</a><br><span>${esc(f.ch)}</span><br><span class="yt">youtu.be/${esc(f.id)}</span>`;
   const rows = [["Breakfast", "b"], ["Lunch", "l"], ["Dinner", "d"]];
   const buy = new Set(); F.forEach(f => f && [f.b, f.l, f.d].forEach(x => x.buy.split(", ").forEach(y => buy.add(y.trim().replace(/^./, c => c.toUpperCase())))));
   return `<h1>Food plan for the week</h1><p class="sub">${esc(nm(mon))} – ${esc(nm(mon + 6 * DAY))}, ${new Date(mon).getUTCFullYear()} · recipes from the YouTube channels named under each dish</p>
@@ -1033,7 +1124,8 @@ function printWeekHtml(mon) {
   const day = t => { tmp.innerHTML = guideHtml(t); const it = [...tmp.querySelectorAll("ol.guide li")].map(li => ({ t: li.querySelector(".gt").textContent, x: (li.querySelector("span:not(.gt)").childNodes[0] || { textContent: "" }).textContent.trim() }));
     const f = p => it.find(i => i.x.startsWith(p)), g = (p, i = f(p)) => i ? i.x.slice(p.length).replace(/\s*\(first of the two\)/, "").trim() : "–";
     const head = awayOn(t) ? "TRAVEL" : dayData(t).title.split(" - ")[0], gym = f("Gym:"), walk = f("Easy walk") || (awayOn(t) && { t: "", x: "" }), away = awayOn(t);
-    return { f, yoga: g("Yoga:"), bf: g("Breakfast:"), ln: g("Lunch:"), sn: g("Snack:"), dn: g("Dinner:"),
+    const md = away ? null : foodDay(t), lk = (v, x) => md && v !== "–" ? `<a href="${x.url}">${esc(v)}</a><br><span class="yt">youtu.be/${esc(x.id)}</span>` : "";
+    return { f, yoga: g("Yoga:"), bf: g("Breakfast:"), ln: g("Lunch:"), sn: g("Snack:"), dn: g("Dinner:"), bfH: md && lk(g("Breakfast:"), md.b), lnH: md && lk(g("Lunch:"), md.l), dnH: md && lk(g("Dinner:"), md.d),
       wo: away ? "20-min room workout + 30-min walk<br><b>Travel</b>" : (gym ? `Gym ${esc(gym.x.replace(/^.*\((.*)\)$/, "$1"))}<br>` : walk ? `Walk 45–60 min (${esc(walk.t)})<br>` : "") + `<b>${esc(head.toLowerCase().replace(/\b(\w)(\w?)/g, (m, x, y) => y ? x.toUpperCase() + y : x.toUpperCase()).replace(/ Day$/, " day"))}</b>` }; };
   const D = ds.map(day), tm = p => (D.map(d => d.f(p)).find(Boolean) || { t: "" }).t, fast = D.map(d => d.f("Saunf water")).find(Boolean);
   const rows = [["Yoga", tm("Yoga:"), "yoga"], ["Breakfast", tm("Breakfast:"), "bf"], ["Lunch", tm("Lunch:"), "ln"], ["Snack", tm("Snack:"), "sn"], ["Workout", "", "wo"], ["Dinner", tm("Dinner:"), "dn"]];
@@ -1042,7 +1134,7 @@ function printWeekHtml(mon) {
     <div class="rules"><div><b>Every day</b>${fast ? esc(fast.x.replace("Saunf water only · fasting until", "Only saunf water, black coffee or plain tea until")) + " · " : ""}breakfast comes with ½ cup Greek yogurt · whey after the workout · walk 10+ min after dinner · screens off 9 PM · bed 9:30 PM</div>
     <div><b>For the kitchen</b>Low salt · dinner on the table by ${esc(tm("Dinner:") || "6:10 PM")} · kitchen closes after dinner (no snacks or chai after, please) · no sweets offered</div></div>
     <table><thead><tr><th></th>${ds.map(t => `<th>${new Date(t).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short" })}<br><span>${new Date(t).getUTCMonth() + 1}/${new Date(t).getUTCDate()}</span></th>`).join("")}</tr></thead>
-    <tbody>${rows.map(([lab, t, k]) => `<tr><td class="r"><b>${lab}</b><br><span>${esc(t)}</span></td>${D.map(d => `<td>${k === "wo" ? d[k] : esc(d[k])}</td>`).join("")}</tr>`).join("")}</tbody></table>
+    <tbody>${rows.map(([lab, t, k]) => `<tr><td class="r"><b>${lab}</b><br><span>${esc(t)}</span></td>${D.map(d => `<td>${k === "wo" ? d[k] : d[k + "H"] || esc(d[k])}</td>`).join("")}</tr>`).join("")}</tbody></table>
     <p class="pnote">Printed ${esc(nm(TODAY))} from VamFit. Times can change after a Sunday body check; print again then.</p>`;
 }
 function printWeek(mon, fam) { const a = document.getElementById("printArea");
