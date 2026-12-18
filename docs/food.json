@@ -1,11 +1,19 @@
 {
- "checked": "2026-12-17",
+ "checked": "2026-12-18",
  "live": 120,
  "total": 120,
  "feeds": 5,
  "dead": [],
  "suspect": [],
  "new": [
+  {
+   "id": "FTzyOGV0oUI",
+   "ch": "CT",
+   "t": "ದೇವಸ್ಥಾನದಲ್ಲಿ ಸಿಗುವ ರುಚಿಯ ಉಡುಪಿ ಸಾರು | Authentic Temple Style Udupi Rasam Recipe from RVR Caterers",
+   "meal": "Lunch or dinner",
+   "days": "any day",
+   "d": "2026-12-18"
+  },
   {
    "id": "DtwXEIv4QHE",
    "ch": "AC",
@@ -109,14 +117,6 @@
    "meal": "Dinner",
    "days": "Fri / Sun",
    "d": "2026-10-06"
-  },
-  {
-   "id": "iGInmBxllOI",
-   "ch": "CT",
-   "t": "ಅದ್ಬುತ ರುಚಿಯಲ್ಲಿ ಹುರುಳಿ ಕಾಳಿನ ಚಿತ್ರಾನ್ನ | Molake Huruli Kalu Chitranna Recipe by RVR Vinay Srinivas",
-   "meal": "Lunch or dinner",
-   "days": "any day",
-   "d": "2026-09-08"
   }
  ]
 }
