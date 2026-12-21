@@ -124,6 +124,12 @@ details[open] > summary::after { content: "−" }
 .btnrow .primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent) }
 .saved { color: var(--accent); font-weight: 700; min-height: 1.2em }
 .gymtog { width: 100%; min-height: 58px; font-size: 1.08rem; font-weight: 700; border-radius: 14px; border: 2px dashed var(--line); background: var(--panel) }
+.phgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px } .phgrid figure, .phcmp figure { margin: 0 } .phgrid img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; display: block; cursor: pointer }
+.phgrid figcaption, .phcmp figcaption { font-size: .75rem; color: var(--muted); text-align: center } .phcmp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px } .phcmp img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; display: block }
+.phadd { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-weight: 700; cursor: pointer } .phadd input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none }
+.phview { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 10px } .phview img { width: 100%; max-height: 70vh; object-fit: contain; border-radius: 12px }
+#phCard .chips button.chip, #hpCard button.hpsw { font: inherit; font-size: .85rem; min-height: 36px; cursor: pointer } #phCard .chip.on { background: var(--accent-soft); border-color: var(--accent) }
+button.hpsw { padding: 2px 10px; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; opacity: .8; margin-left: 4px } ul.hp li.sec { list-style: none; font-weight: 700; margin-top: 10px; font-size: .85rem; color: var(--muted) }
 .gymtog.on { border: 2px solid var(--accent); background: var(--accent-soft); color: var(--ink) }
 .mhead { display: flex; align-items: center; gap: 8px }
 .mhead h2 { flex: 1; text-align: center }
@@ -227,7 +233,7 @@ let FOOD = { dead: [], new: [], checked: "" };
 try { FOOD = { ...FOOD, ...JSON.parse(localStorage.getItem("foodCache") || "{}") }; } catch (e) {}
 // Step 10: build any week, for ever. Main lifts (e=4) change every 4-week block, the rest weekly; week 4 of a block = easy.
 // Each slot uses its whole pool, then starts again in a new order (seeded, the same on every device).
-// Photo focus (Vamshi 12/14): after each weekly photo, Claude writes docs/focus.json (body areas only, nothing personal).
+// Photo focus: his own pick on the Progress photos card (12/21, no AI) or an older docs/focus.json; the newer one wins.
 // Those areas get +1 set on their extra (non-main) moves for 5 weeks. No photo = the regular routine carries on.
 let FOCUS = (() => { try { return JSON.parse(localStorage.getItem("fitFocus") || "null"); } catch (e) { return null; } })();
 const FOCUS_RX = { shoulders: /Lateral|Rear Delt|Face Pull|Y-Raise|Y-T Raise|Shoulder Press|Arnold|Pull-Apart|Reverse Fly/i, chest: /Chest|Bench|Fly|Push-Up|Incline/i,
@@ -237,7 +243,8 @@ const focusOn = t => !!(FOCUS && Array.isArray(FOCUS.areas) && FOCUS.areas.lengt
 const focusHit = (m, sec) => FOCUS.areas.some(a => a === "core" ? /Abs/i.test(sec) : FOCUS_RX[a] && FOCUS_RX[a].test(m.n));
 async function loadFocus() {
   try { const r = await fetch("focus.json?t=" + Date.now(), { cache: "no-store" }); if (!r.ok) return; const f = await r.json(), was = JSON.stringify(FOCUS);
-    FOCUS = f && typeof f === "object" ? f : null; localStorage.setItem("fitFocus", JSON.stringify(FOCUS));
+    const m = typeof PLAN === "object" && PLAN.focus && typeof PLAN.focus === "object" ? PLAN.focus : null;
+    FOCUS = m && (!f || typeof f !== "object" || (m.at || "") >= (f.at || "")) ? m : f && typeof f === "object" ? f : null; localStorage.setItem("fitFocus", JSON.stringify(FOCUS));
     const a = document.activeElement, typing = a && a.closest && a.closest(".body .bcf, .log");
     if (JSON.stringify(FOCUS) !== was && view === "day" && !typing) render(); } catch (e) {}
 }
@@ -273,7 +280,7 @@ const dayData = t => {
 const countMoves = w => w.sections.reduce((a, s) => a + s.moves.length, 0);
 const loadGym = t => { try { return localStorage.getItem("gym" + key(t)) === "1"; } catch (e) { return false; } };
 const saveGym = (t, on) => { try { if (on) localStorage.setItem("gym" + key(t), "1"); else localStorage.removeItem("gym" + key(t)); } catch (e) {} };
-const moved = t => loadDone(t).length > 0 || loadGym(t);
+const moved = t => loadDone(t).length > 0 || loadGym(t) || hpDone(t);
 // A workout day counts once 2 moves (weekends: 1) besides the after-dinner walk, always the last move, are ticked.
 const workoutDone = t => { if (loadGym(t)) return true; const walk = countMoves(dayData(t)); return loadDone(t).filter(n => n !== walk).length >= (dow(t) < 5 ? 2 : 1); };
 
@@ -724,6 +731,9 @@ const savePlan = () => { PLAN.at = Date.now(); try { localStorage.setItem("bodyP
 const loadLog = () => { try { const v = JSON.parse(localStorage.getItem("bodyLog") || "[]"); return Array.isArray(v) ? v.filter(x => x && typeof x === "object") : []; } catch (e) { return []; } };
 const saveLog = a => { try { localStorage.setItem("bodyLog", JSON.stringify(a.slice(-104))); } catch (e) {} };
 let PLAN = loadPlan();
+// His own focus pick (photo card) travels in the plan; the newer of it and docs/focus.json wins.
+function focusFromPlan() { const m = PLAN.focus; if (m && typeof m === "object" && Array.isArray(m.areas) && /^\d{4}-\d{2}-\d{2}$/.test(m.at || "") && (!FOCUS || (m.at || "") >= (FOCUS.at || ""))) { FOCUS = m; try { localStorage.setItem("fitFocus", JSON.stringify(FOCUS)); } catch (e) {} } }
+focusFromPlan();
 
 // ---- One cloud copy (Vamshi 12/14: "phone and cloud"): Mana Illu's server in his own Google account keeps the log, plan
 // and gym days, and hands back the BP and weight readings he types in Mana Illu. This device needs the key once (#f=...).
@@ -739,11 +749,11 @@ async function fitSync() {
   const k = fitKey(); if (!k) { FIT_STATE = "off"; return; }
   if (fitBusy) { fitAgain = true; return; } fitBusy = true; const before = snap();
   try {
-    const r = await fetch(FIT_EXEC, { method: "POST", body: JSON.stringify({ fn: "fit", k, a: { put: { log: loadLog(), plan: PLAN, gym: gymKeys(), lifts: liftAll() } } }) });
+    const r = await fetch(FIT_EXEC, { method: "POST", body: JSON.stringify({ fn: "fit", k, a: { put: { log: loadLog(), plan: PLAN, gym: gymKeys(), gymOff: Object.keys(gymOff()), lifts: liftAll() } } }) });
     const j = await r.json(); if (!j || !j.ok) throw new Error((j && j.err) || "no answer");
     const o = j.ok; if (Array.isArray(o.log)) saveLog(o.log);
-    if (o.plan && typeof o.plan === "object" && (+o.plan.at || 0) > (+PLAN.at || 0)) { PLAN = { ...PLAN0, ...o.plan }; try { localStorage.setItem("bodyPlan", JSON.stringify(PLAN)); } catch (e) {} }
-    (o.gym || []).forEach(g => { if (/^\d{8}$/.test(g)) { const t = Date.UTC(+g.slice(0, 4), +g.slice(4, 6) - 1, +g.slice(6, 8)); if (!loadGym(t)) saveGym(t, true); } });
+    if (o.plan && typeof o.plan === "object" && (+o.plan.at || 0) > (+PLAN.at || 0)) { PLAN = { ...PLAN0, ...o.plan }; try { localStorage.setItem("bodyPlan", JSON.stringify(PLAN)); } catch (e) {} focusFromPlan(); }
+    const off = gymOff(); (o.gym || []).forEach(g => { if (/^\d{8}$/.test(g) && !off[g]) { const t = Date.UTC(+g.slice(0, 4), +g.slice(4, 6) - 1, +g.slice(6, 8)); if (!loadGym(t)) saveGym(t, true); } });
     if (o.lifts && typeof o.lifts === "object") Object.keys(o.lifts).forEach(n => { if (Array.isArray(o.lifts[n])) try { localStorage.setItem("lift:" + n, JSON.stringify(o.lifts[n].slice(-40))); } catch (e) {} });
     READ = Array.isArray(o.readings) ? o.readings : []; try { localStorage.setItem("fitRead", JSON.stringify(READ)); } catch (e) {}
     FIT_STATE = "ok";
@@ -753,7 +763,7 @@ async function fitSync() {
   if (view === "day" && !typing && snap() !== before) render(); else { const s = document.getElementById("fitState"); if (s) s.innerHTML = fitStateHtml(); }
   if (fitAgain) { fitAgain = false; fitSync(); }
 }
-const fitStateHtml = () => FIT_STATE === "ok" ? "☁️ Synced with your Google account (phone + laptop)." : FIT_STATE === "err" ? "☁️ Couldn't reach your Google account just now; saved on this device, will sync next time." : FIT_STATE === "wait" ? "☁️ Syncing…" : `☁️ This device isn't linked yet. <button type="button" class="chip on" id="lnkOpen">Link this device</button><span id="lnkBox" hidden><br>1) Gmail → Drafts → FAMILY APP LINKS. 2) Press and hold the link under VAMFIT SYNC → Copy. 3) Paste it here:<br><input id="lnkIn" placeholder="Paste the VamFit sync link" autocomplete="off" style="width:100%;min-height:40px"><button type="button" class="chip on" id="lnkSave">Save</button></span>`;
+const fitStateHtml = () => FIT_STATE === "ok" ? "☁️ Synced with your Google account (phone + laptop)." + manaStateHtml() : FIT_STATE === "err" ? "☁️ Couldn't reach your Google account just now; saved on this device, will sync next time." + manaStateHtml() : FIT_STATE === "wait" ? "☁️ Syncing…" : manaStateHtml() + ` ☁️ This device isn't linked yet. <button type="button" class="chip on" id="lnkOpen">Link this device</button><span id="lnkBox" hidden><br>1) Gmail → Drafts → FAMILY APP LINKS. 2) Press and hold the link under VAMFIT SYNC → Copy. 3) Paste it here:<br><input id="lnkIn" placeholder="Paste the VamFit sync link" autocomplete="off" style="width:100%;min-height:40px"><button type="button" class="chip on" id="lnkSave">Save</button></span>`;
 
 // Travel days (Vamshi 12/15): dates he enters on the phone (kept in his own Google account, never in this public page).
 // Those days swap the gym and home dishes for a 20-min room workout, a 30-min walk and an eating-out guide. Fasting window stays.
@@ -846,7 +856,7 @@ function bodyCard(t) {
     <label class="ck"><input type="checkbox" id="bcDoc"${PLAN.docOK ? " checked" : ""}> I'm ready for a longer daily fast (17–18 hours)</label>
     ${awayHtml()}
     ${hist ? `<details><summary>Your recent checks</summary><table><tbody>${hist}</tbody></table></details>` : ""}
-    <p class="note">${focusOn(TODAY) ? `📸 Photo focus (from your ${esc(FOCUS.at)} photo): ${esc(FOCUS.areas.join(" + "))}, +1 set on their extra moves until ${esc(isoDay(Date.UTC(+FOCUS.at.slice(0, 4), +FOCUS.at.slice(5, 7) - 1, +FOCUS.at.slice(8, 10)) + 35 * DAY))}.${FOCUS.note ? " " + esc(FOCUS.note) : ""}` : "📸 No photo focus right now: regular routine. Send Claude your Sunday photo and it picks 1-2 areas to push."}</p><p class="note" id="fitState">${fitStateHtml()}</p><p class="note">Fixed rules, no AI: your numbers stay in your own Google account and on your devices. Photos: front + side, same light, kept in your Photos app; send them to Claude every Sunday (no photo = regular routine).</p></section>`;
+    <p class="note">${focusOn(TODAY) ? `📸 Photo focus (from your ${esc(FOCUS.at)} photo): ${esc(FOCUS.areas.join(" + "))}, +1 set on their extra moves until ${esc(isoDay(Date.UTC(+FOCUS.at.slice(0, 4), +FOCUS.at.slice(5, 7) - 1, +FOCUS.at.slice(8, 10)) + 35 * DAY))}.${FOCUS.note ? " " + esc(FOCUS.note) : ""}` : "📸 No photo focus right now: regular routine. Add your Sunday photo in Progress photos and pick 1 or 2 areas to push."}</p><p class="note" id="fitState">${fitStateHtml()}</p><p class="note">Fixed rules, no AI: your numbers stay in your own Google account and on your devices. Photos: front + side, same light, every Sunday in Progress photos; they stay on this phone, and Save to OneDrive keeps a copy (no photo = regular routine).</p></section>`;
 }
 document.getElementById("main").addEventListener("click", e => {
   const id = e.target.id;
@@ -891,7 +901,7 @@ function fastCard(t) {
   if (f && f.skip) today = "Today's longer fast is skipped. Eat normally; nothing to make up.";
   else if (f && (f.hiBP || f.loBP)) today = `Skip today's ${f.h}-hour fast: BP ${f.bp[0]}/${f.bp[1]} is ${f.hiBP ? "160/100 or higher" : "low"}. Eat normally and recheck tomorrow.`;
   else if (f && f.h === 24) today = `Today is a 24-hour fast: dinner last night at ${T(R.dinner)}, no breakfast, lunch or snack, first food is dinner at ${T(R.dinner)} tonight.${f.gym ? " Gym day: keep weights 10–20% lighter, or walk instead." : ""}`;
-  else if (f && f.h === 36) today = `Today is a 36-hour fast: dinner last night at ${T(R.dinner)}, no food today, first food tomorrow at ${t12((toMin(R.dinner) + 720) % 1440)} (36 hours, your limit). Walk and the Shaolin basics only, no lifting.`;
+  else if (f && f.h === 36) today = `Today is a 36-hour fast: dinner last night at ${T(R.dinner)}, no food today, first food tomorrow at ${t12((toMin(R.dinner) + 720) % 1440)} (36 hours, your limit). Walk and a gentle home practice only, no lifting.`;
   return `<section class="card" id="fastCard"><details${f && !f.skip ? " open" : ""}><summary>Fasting plan · ${esc(LONG[lv].n)}</summary>
     <p><b>${today}</b></p>
     ${f && !f.skip && !f.hiBP && !f.loBP ? `<ul class="plain">
@@ -915,40 +925,284 @@ document.getElementById("main").addEventListener("click", e => {
   if (e.target && e.target.id === "fastSkip") { try { localStorage.setItem(skipKey(cur), "1"); } catch (x) {} render(); }
 });
 
-// ---- Shaolin and Japanese basics (Vamshi 12/16: "shaolin, ninja, japanese old techniques ... I am beginner"). 15 minutes,
-// Tue/Thu/Sat. 12 weeks in three blocks; tendons change slowly, so the holds grow slowly. Breathe the whole time: no breath-
-// holding with high BP. On a 160/100 day only the moving parts (Brocades, Rajio Taiso, breathing).
-const SH_START = Date.UTC(2026, 11, 22); // Tue 12/22/2026, week 1
-const SH_DAYS = [1, 3, 5];
+// ---- Home practice: Shaolin · Japanese · Indian (Vamshi 12/21: "same shaolin and Japanese exercises on all days ... research the
+// traditional books, techniques ... make it dynamic on each day ... I am planning to do it in my home").
+// A new 15-minute session every day, built inside this page from a fixed library of traditional moves. No AI, no credits, no
+// server: it works offline and keeps going for as many years as the page is opened. Each slot walks through its whole pool in a
+// seeded order (the same on every device) before any move comes back, and a new cycle never starts with the move that ended the
+// last one, so two days in a row never match. Levels grow with the weeks (1-4, 5-8, 9+), then hold. Safety: BP 160/100 or higher
+// leaves out holds and head-down moves; a 36-hour fast leaves out the harder moves. Breathe the whole time, never hold the breath.
+const SH_START = Date.UTC(2026, 11, 22); // Tue 12/22/2026 = week 1, level 1
 const YT = q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
-const SH = [ // [name, how, dose per block (weeks 1-4, 5-8, 9-12), isometric hold?, video]
-  ["Rajio Taiso (Japanese radio exercise No. 1)", "Japan's 3-minute morning routine: arm swings, side bends, gentle jumps. Follow the NHK video once a day.", ["Once", "Once", "Once, then No. 2"], 0, YT("NHK Rajio Taiso daiichi")],
-  ["Ba Duan Jin: first four Brocades (Shaolin qigong)", "Hold up the sky, draw the bow, separate heaven and earth, look back. Slow, 6 breaths each.", ["6 each", "All 8 Brocades, 6 each", "All 8, 8 each"], 0, YT("Ba Duan Jin eight brocades beginner")],
-  ["Horse stance (Ma Bu)", "Feet twice shoulder width, toes forward, knees over toes, back straight, hands at the chest. Breathe slowly; count out loud.", ["High stance, 3 × 20 s", "Lower, 3 × 30 s", "Thighs near parallel, 3 × 45 s"], 1, "https://www.youtube.com/watch?v=xj7s9M9J2sw&t=195s"],
-  ["Wall sit (tendon hold)", "Back flat on the wall, knees at a comfortable bend (not 90° in week 1). Breathe; stop if a knee hurts.", ["2 × 20 s", "3 × 30 s", "3 × 45 s"], 1, "https://www.youtube.com/watch?v=xj7s9M9J2sw"],
-  ["Wall push hold", "Hands on the wall at shoulder height, press as if pushing it away, about 7 out of 10 effort, body straight.", ["2 × 20 s", "3 × 20 s", "3 × 30 s"], 1, "https://www.youtube.com/watch?v=xj7s9M9J2sw"],
-  ["Crane stance (ninja balance)", "Stand on one leg near a wall, other knee up, eyes on one spot. Touch the wall if you wobble.", ["3 × 20 s each leg", "3 × 30 s, eyes half closed", "3 × 30 s on a folded towel"], 0, YT("crane stance one leg balance shaolin")],
-  ["Shiko (sumo leg raise)", "Wide stance, hands on thighs, shift weight, lift one leg a little and set it down softly. Hold a chair at first.", ["5 each side", "8 each side", "10 each side"], 0, YT("sumo shiko beginner how to")],
-  ["Suriashi (sliding steps)", "Knees soft, feet slide on the floor without lifting, hips level. The base of Japanese footwork.", ["10 steps forward and back", "20 steps, add side steps", "2 minutes, lower stance"], 0, YT("suriashi footwork drill")],
-  ["Silent walking (shinobi steps)", "Slow heel-to-toe steps on a hard floor, make no sound. Trains balance and control.", ["1 minute", "2 minutes", "2 minutes, backward too"], 0, YT("ninja silent walking practice")],
-  ["Yi Jin Jing: Wei Tuo presents the pestle (tendon change)", "Arms forward then out and up, slow and soft, with a light stretch through the fingers. Moderate effort only.", ["Not yet", "Forms 1–3, 5 breaths each", "Forms 1–6, 5 breaths each"], 0, YT("Yi Jin Jing beginner Wei Tuo presents the pestle")],
-  ["Bear crawl (ninja crawl)", "Hands and feet on the floor, knees an inch up, crawl slowly and quietly.", ["Not yet", "3 × 15 s", "3 × 30 s"], 0, YT("bear crawl beginner form")],
-  ["Belly breathing to finish", "Sit or stand tall, breathe in through the nose 4 counts, out 6 counts.", ["1 minute", "2 minutes", "3 minutes"], 0, ""]];
-const shTicks = t => { try { return JSON.parse(localStorage.getItem("sh" + key(t)) || "[]"); } catch (e) { return []; } };
-function shaolinCard(t) {
-  const wk = Math.floor((t - SH_START) / (7 * DAY)) + 1, block = wk <= 4 ? 0 : wk <= 8 ? 1 : 2, on = SH_DAYS.includes(dow(t)), started = t >= SH_START;
-  const bp = bpToday(t), hi = bp && (bp[0] >= 160 || bp[1] >= 100), f = typeof longFast === "function" ? longFast(t) : null, ticks = shTicks(t);
-  const L = SH.map((x, i) => [x, i]).filter(([x]) => x[2][block] !== "Not yet" && !(hi && x[3]));
-  const head = !started ? `Starts Tuesday 12/22 (week 1 of 12). Until then, try Rajio Taiso and the Brocades once.` : on ? `Practice day · week ${Math.min(wk, 12)} of 12 · about 15 minutes` : `Rest day. Optional: Rajio Taiso or the Brocades, 5 minutes.`;
-  return `<section class="card"><details${on && started ? " open" : ""}><summary>Shaolin & Japanese basics</summary>
-    <p><b>${head}</b></p>
-    ${hi ? `<p class="note">⚠ BP ${bp[0]}/${bp[1]} today: holds are left out; do only the moving parts and breathing.</p>` : ""}
-    ${f && f.h === 36 && !f.skip ? `<p class="note">36-hour fast today: do it gently, stop if light-headed.</p>` : ""}
-    <ul class="plain">${L.map(([x, i]) => `<li><label><input type="checkbox" data-sh="${i}"${ticks.includes(i) ? " checked" : ""}> <b>${esc(x[0])}</b> · ${esc(x[2][block])}</label><br><span class="note">${esc(x[1])}${x[4] ? ` <a href="${x[4]}" target="_blank" rel="noopener">Video</a>` : ""}</span></li>`).join("")}</ul>
-    <p class="note">Rules: breathe the whole time and count out loud during holds (never hold your breath with high BP). Holds at 7 out of 10 effort, never to shaking. Sharp joint pain, chest pain or dizziness: stop. Tendons take about 12 weeks to change, so don't rush the next block. Blocks: weeks 1–4 basics, 5–8 add tendon forms and crawling, 9–12 longer holds.</p></details></section>`;
+// Each move: [id, name, tradition, source, how, [level 1, level 2, level 3 dose], flags, video search]
+// Flags: h = hold (left out on a high-BP day), d = head below the heart (left out on a high-BP day), x = harder (left out on a
+// 36-hour fast), 2 / 3 = only from level 2 / 3. Home only: a wall, a chair, a towel and a broomstick at most.
+const HP_SRC = {
+  bdj: "Ba Duan Jin (Eight Brocades), Chinese qigong recorded from the Song dynasty, about 1100s",
+  wqx: "Wu Qin Xi (Five Animal Frolics), credited to the physician Hua Tuo, about 200 AD",
+  yjj: "Yi Jin Jing (Muscle-Tendon Change Classic), the Shaolin text credited to Bodhidharma; earliest known copy about 1624",
+  shao: "Shaolin basic training (jibengong): stances, stretches and kicks taught before any form",
+  karate: "Karate kihon, as in Funakoshi Gichin's Karate-Do Kyohan (1935)",
+  sumo: "Sumo daily basics (shiko, suriashi, teppo, matawari)",
+  makko: "Makko-ho, four Japanese stretches made popular by Nagai Wataru",
+  rajio: "Rajio Taiso, Japan's radio exercise broadcast by NHK since 1928",
+  reiho: "Rei-ho, samurai-era etiquette of slow standing and sitting; a Tohoku University trial found 5 minutes, 4 days a week for 3 months raised knee strength by about 26%",
+  nishi: "Nishi health method, Nishi Katsuzo, Japan, 1927",
+  aiki: "Aikido solo exercises (aiki taiso)",
+  kendo: "Kendo suburi (practice swings)",
+  ninja: "Ninjutsu / taijutsu movement drills",
+  zen: "Zen meditation (zazen), counting the breath (susokukan)",
+  kalari: "Kalaripayattu meythozhil (body-control training), Kerala",
+  pehl: "Pehlwani, the Indian akhara wrestlers' daily training",
+  yoga: "Hatha yoga tradition",
+  pran: "Pranayama, yoga breathing (no breath holding here)",
+  zhan: "Zhan Zhuang (standing post), Chinese internal training"
+};
+const HP = {
+  warm: [
+    ["rajio1", "Rajio Taiso No. 1", "Japanese", "rajio", "13 moves in 3 minutes with the NHK music: arm swings, side bends, twists, chest openers, gentle hops. March in place instead of hopping if the knees complain.", ["Once", "Once", "Twice"], "", YT("NHK Rajio Taiso No. 1")],
+    ["rajio2", "Rajio Taiso No. 2", "Japanese", "rajio", "Brisker than No. 1, with bigger arm and chest moves. March in place instead of the hops.", ["Once", "Once", "Once, then No. 1"], "2", YT("NHK Rajio Taiso No. 2")],
+    ["bdj14", "Eight Brocades 1-4", "Shaolin", "bdj", "Hold up the sky; draw the bow to shoot the hawk; separate heaven and earth; the wise owl looks back. Slow, one breath per move.", ["4 each", "6 each", "8 each"], "", YT("Ba Duan Jin eight brocades beginner")],
+    ["bdj58", "Eight Brocades 5-8", "Shaolin", "bdj", "Sway the head and tail; hands slide down the legs toward the feet (only as far as comfortable); punch with a fierce look; rise on the toes and drop softly.", ["4 each", "6 each", "8 each"], "d", YT("Ba Duan Jin eight brocades 5 6 7 8")],
+    ["joints", "Shaolin joint loosening", "Shaolin", "shao", "Circle the neck (small), shoulders, elbows, wrists, waist, hips, knees and ankles, both ways. Slow, no pain.", ["8 each way", "10 each way", "12 each way"], "", YT("shaolin warm up joint rotation")],
+    ["tiger", "Five Animals: tiger", "Chinese", "wqx", "Tiger raises its paws: hands claw up overhead and pull down slowly. Tiger seizes the prey: step forward, hinge with a flat back, claws reach out, pull back.", ["4 each", "6 each", "8 each"], "", YT("Wu Qin Xi tiger frolic")],
+    ["deer", "Five Animals: deer", "Chinese", "wqx", "Deer butts with its antlers: twist the waist and look back over the heel. Deer runs: round the back, arms forward as if holding a ball, step back.", ["4 each", "6 each", "8 each"], "", YT("Wu Qin Xi deer frolic")],
+    ["bear", "Five Animals: bear", "Chinese", "wqx", "Bear rubs its belly: circle the trunk slowly. Bear walks: heavy, slow sway from foot to foot.", ["4 each", "6 each", "8 each"], "", YT("Wu Qin Xi bear frolic")],
+    ["monkey", "Five Animals: monkey", "Chinese", "wqx", "Monkey lifts: rise on the toes, shoulders up, head turns, then drop. Monkey picks fruit: reach high on tiptoe and bring it back.", ["4 each", "6 each", "8 each"], "", YT("Wu Qin Xi monkey frolic")],
+    ["crane", "Five Animals: crane", "Chinese", "wqx", "Crane stretches: arms rise like wings while one knee lifts, then lower. Crane flies: arms float up and down with the breath. Wall nearby.", ["4 each", "6 each", "8 each"], "", YT("Wu Qin Xi crane bird frolic")],
+    ["surya", "Sun salutation, slow (Surya Namaskar)", "Indian", "yoga", "12 steps, one breath per step. Knees down for the plank and the low push. Come up slowly.", ["2 rounds", "4 rounds", "6 rounds"], "d", YT("surya namaskar slow beginners")],
+    ["nishi", "Nishi goldfish + capillary shake", "Japanese", "nishi", "Goldfish: lie on your back, hands under the neck, wiggle side to side like a fish. Capillary: lie on your back, arms and legs up, shake them loosely.", ["1 min each", "1.5 min each", "2 min each"], "", YT("Nishi health goldfish exercise capillary exercise")],
+    ["aiki", "Aikido wrist shake + rowing (funekogi)", "Japanese", "aiki", "Shake the wrists loose. Then rowing: one foot forward, push both hands forward from the hips and pull back, breathing out on each push.", ["20 rows each side", "30 each side", "40 each side"], "", YT("aikido funekogi undo rowing exercise")]
+  ],
+  stance: [
+    ["mabu", "Horse stance (Ma Bu)", "Shaolin", "shao", "Feet twice shoulder width, toes forward, knees over toes, back straight, fists at the hips. Count out loud.", ["High, 3 x 20 s", "Lower, 3 x 30 s", "Thighs near level, 3 x 45 s"], "h", YT("shaolin horse stance ma bu beginner")],
+    ["gongbu", "Bow stance (Gong Bu)", "Shaolin", "shao", "Long step forward, front knee over the ankle, back leg straight, hips square. Switch sides.", ["2 x 20 s each", "3 x 30 s each", "3 x 40 s each"], "h", YT("shaolin bow stance gong bu")],
+    ["xubu", "Empty stance (Xu Bu)", "Shaolin", "shao", "Most weight on the bent back leg, front toe just touches the floor. Wall nearby.", ["2 x 15 s each", "3 x 20 s each", "3 x 30 s each"], "h", YT("shaolin empty stance xu bu")],
+    ["pubu", "Drop stance, half depth (Pu Bu)", "Shaolin", "shao", "Wide stance, bend one knee and slide your weight over it, other leg straight, hands on a chair. Half depth is plenty.", ["", "4 each side", "6 each side"], "x2", YT("shaolin drop stance pu bu beginner")],
+    ["wubu", "Five-stance form (Wu Bu Quan)", "Shaolin", "shao", "The classic first form: horse, bow, empty, drop and cross stances linked with punches. Follow the video slowly.", ["", "2 times", "3 times"], "2", YT("shaolin wu bu quan five stance form")],
+    ["kiba", "Kiba-dachi punches", "Japanese", "karate", "Wide horse stance, punch straight from the hip, fist turns over at the end. Breathe out on each punch.", ["20", "30", "40"], "", YT("karate kiba dachi choku zuki")],
+    ["zenk", "Zenkutsu-dachi steps", "Japanese", "karate", "Front stance: step forward with a punch, turn, come back. Back heel down, hips low.", ["6 steps each way", "8 each way", "10 each way"], "", YT("karate zenkutsu dachi oi zuki stepping")],
+    ["shiko", "Shiko (sumo leg raise)", "Japanese", "sumo", "Wide stance, hands on thighs, shift your weight, lift one leg a little and set it down softly. Hold a chair at first.", ["5 each side", "8 each side", "10 each side"], "", YT("sumo shiko beginner how to")],
+    ["teppo", "Teppo (sumo wall push)", "Japanese", "sumo", "Stand at a wall: slide one foot in and push the wall with the same-side palm, then the other side, in a steady rhythm.", ["20", "30", "40"], "", YT("sumo teppo training")],
+    ["reiho", "Rei-ho slow sit-to-stand", "Japanese", "reiho", "From a chair: stand up in 4 slow counts with a straight back, sit down in 4 counts, hands off the thighs.", ["2 x 8", "2 x 10", "3 x 10"], "", YT("rei-ho samurai etiquette squat Tohoku")],
+    ["baithak", "Baithak (wrestler's squat)", "Indian", "pehl", "Heels rise, sink only as low as is easy, arms swing back; stand up as you breathe out. Hold a chair at first.", ["10", "20", "30"], "", YT("baithak hindu squat beginner")],
+    ["dand", "Dand (wrestler's push-up)", "Indian", "pehl", "From a high downward dog, swoop the chest low and forward up into a cobra, then push back. Knees down to start.", ["5, knees down", "8", "12"], "x", YT("dand hindu push up beginner")],
+    ["utk", "Chair pose (Utkatasana)", "Indian", "yoga", "Sit back as if onto a chair, arms up, weight in the heels, breathe slowly.", ["3 x 15 s", "3 x 20 s", "3 x 30 s"], "h", YT("utkatasana chair pose beginner")],
+    ["amarcha", "Kalari low stance (amarcha)", "Indian", "kalari", "Feet wide, sink low with a straight back, hands guarding the chest, shift slowly side to side staying low.", ["", "3 x 20 s", "3 x 30 s"], "h2", YT("kalaripayattu amarcha low stance")],
+    ["wallsit", "Wall sit", "Japanese", "shao", "Back flat on the wall, knees at a comfortable bend (not 90 degrees at first). Breathe; stop if a knee hurts.", ["2 x 20 s", "3 x 30 s", "3 x 45 s"], "h", YT("wall sit beginner form")],
+    ["zhan", "Standing post (Zhan Zhuang)", "Shaolin", "zhan", "Knees softly bent, arms round as if hugging a tree, shoulders down, breathe slowly through the nose.", ["1 min", "2 min", "3 min"], "h", YT("zhan zhuang standing meditation beginner")],
+    ["wallpush", "Wall push hold", "Shaolin", "shao", "Hands on the wall at shoulder height, press as if pushing it away, 7 out of 10 effort, body straight.", ["2 x 20 s", "3 x 20 s", "3 x 30 s"], "h", YT("isometric wall push")]
+  ],
+  mobility: [
+    ["mk1", "Makko-ho 1: butterfly fold", "Japanese", "makko", "Sit, soles together, lean forward from the hips with a straight back, breathing out as you go down.", ["6 slow folds", "8", "10"], "", YT("makko ho exercises")],
+    ["mk2", "Makko-ho 2: forward fold", "Japanese", "makko", "Legs straight in front, lean forward and hold the shins. Soft knees if the back rounds.", ["6 slow folds", "8", "10"], "", YT("makko ho exercises")],
+    ["mk3", "Makko-ho 3: straddle fold", "Japanese", "makko", "Legs wide, lean forward only as far as is comfortable, back long.", ["6 slow folds", "8", "10"], "", YT("makko ho exercises")],
+    ["mk4", "Makko-ho 4, easy version", "Japanese", "makko", "Sit on your heels on a cushion, hands behind you, lean back a little to stretch the thighs. Skip if the knees hurt.", ["3 x 20 s", "3 x 30 s", "3 x 40 s"], "", YT("makko ho exercises")],
+    ["matawari", "Matawari, gentle (sumo split)", "Japanese", "sumo", "Sit with legs wide, back against a wall, then lean forward slowly. Never bounce.", ["1 min", "2 min", "2 min"], "", YT("sumo matawari stretch beginner")],
+    ["yatui", "Chair leg stretch (Ya Tui)", "Shaolin", "shao", "Heel on a chair seat, leg straight, fold forward with a flat back. Switch legs.", ["3 x 20 s each", "3 x 30 s each", "3 x 40 s each"], "", YT("shaolin leg stretch ya tui")],
+    ["yjj1", "Yi Jin Jing 1-3: Wei Tuo presents the pestle", "Shaolin", "yjj", "Palms together at the chest; arms open out to the sides; then up overhead, palms up. Slow, light stretch through the fingers.", ["5 breaths each", "6 breaths each", "8 breaths each"], "", YT("Yi Jin Jing Wei Tuo presents the pestle")],
+    ["yjj4", "Yi Jin Jing 4: plucking a star", "Shaolin", "yjj", "One hand reaches up and across, eyes follow the palm, the other hand rests on the low back. Switch.", ["4 each side", "6 each side", "8 each side"], "", YT("Yi Jin Jing plucking stars exchanging star cluster")],
+    ["yjj5", "Yi Jin Jing 5: pulling nine oxtails", "Shaolin", "yjj", "Bow stance, fists twist and pull back as if pulling a tail, shift the weight back and forth.", ["4 each side", "6 each side", "8 each side"], "", YT("Yi Jin Jing pulling nine oxtails")],
+    ["yjj6", "Yi Jin Jing 6: claws and wings", "Shaolin", "yjj", "Push the palms forward with fingers spread, as if pushing a door, then draw back slowly.", ["5", "7", "9"], "", YT("Yi Jin Jing showing talons spreading wings")],
+    ["yjj8", "Yi Jin Jing 8: three plates fall to the ground", "Shaolin", "yjj", "Wide stance, sink a little with palms pressing down, rise with palms turning up.", ["", "4", "6"], "2", YT("Yi Jin Jing three plates falling to the ground")],
+    ["yjj9", "Yi Jin Jing 9: black dragon shows its claw", "Shaolin", "yjj", "Reach one claw across and down toward the opposite foot, sweep it back up. Switch.", ["", "4 each side", "6 each side"], "d2", YT("Yi Jin Jing black dragon displaying claw")],
+    ["yjj11", "Yi Jin Jing 11: bowing in salute", "Shaolin", "yjj", "Hands behind the head, roll down slowly one vertebra at a time, roll back up.", ["", "3", "5"], "d2", YT("Yi Jin Jing bowing down in salutation")],
+    ["yjj12", "Yi Jin Jing 12: swinging the tail", "Shaolin", "yjj", "Fingers laced, push the palms down toward the floor, look over one shoulder then the other.", ["", "", "5"], "d3", YT("Yi Jin Jing swinging the tail")],
+    ["malasana", "Supported deep squat (Malasana)", "Indian", "yoga", "Hold a door frame or chair and sink into a deep squat, heels down if you can, on a folded towel if not.", ["3 x 20 s", "3 x 30 s", "3 x 45 s"], "", YT("malasana supported beginner")]
+  ],
+  balance: [
+    ["cranest", "Crane stance (ninja balance)", "Japanese", "ninja", "Stand on one leg near a wall, other knee up, eyes on one spot. Touch the wall if you wobble.", ["3 x 20 s each", "3 x 30 s, eyes half closed", "3 x 30 s on a folded towel"], "", YT("crane stance one leg balance")],
+    ["tree", "Tree pose (Vrikshasana)", "Indian", "yoga", "Foot on the inside of the calf or thigh (never the knee), hands at the chest, eyes on one spot.", ["2 x 20 s each", "2 x 30 s each", "2 x 45 s each"], "", YT("vrikshasana tree pose beginner")],
+    ["suri", "Suriashi (sliding steps)", "Japanese", "sumo", "Knees soft, feet slide on the floor without lifting, hips level. The base of Japanese footwork.", ["10 steps forward and back", "20 steps, add side steps", "2 minutes, lower stance"], "", YT("suriashi footwork drill")],
+    ["nuki", "Silent walking (nuki-ashi)", "Japanese", "ninja", "Slow heel-to-toe steps on a hard floor without a sound. Balance and control.", ["1 minute", "2 minutes", "2 minutes, backward too"], "", YT("ninja silent walking practice")],
+    ["chuvadu", "Kalari steps (chuvadu)", "Indian", "kalari", "In a low stance, step forward, back and sideways, hands guarding the face; each step balanced and quiet.", ["1 min", "2 min", "3 min"], "", YT("kalaripayattu chuvadu footwork")],
+    ["kaalu", "Kalari leg raise (kaal uyarthi)", "Indian", "kalari", "Hold a chair; swing a straight leg up in front and lower it with control. Only as high as is easy.", ["8 each leg", "10 each leg", "15 each leg"], "", YT("kalaripayattu kaal etuppu leg swing")],
+    ["xiebu", "Cross-step walk (Xie Bu)", "Shaolin", "shao", "Step one foot behind the other, sink a little, then step out. Travel across the room and back.", ["6 each way", "8 each way", "10 each way"], "", YT("shaolin cross stance xie bu")],
+    ["zhengti", "Front stretch kick (Zheng Ti Tui)", "Shaolin", "shao", "Hold a chair, kick a straight leg up toward the forehead, toes pulled back; only to hip height at first.", ["", "8 each leg", "12 each leg"], "x2", YT("shaolin front stretch kick zheng ti tui beginner")],
+    ["crescent", "Crescent kicks (Li He Tui, Wai Bai Tui)", "Shaolin", "shao", "Straight leg sweeps in a circle inward, then outward. Chair for balance, small circles at first.", ["", "6 each way", "10 each way"], "x2", YT("shaolin crescent kick inside outside beginner")],
+    ["maegeri", "Mae-geri, slow front kick", "Japanese", "karate", "Knee up, snap the foot forward, back to the knee, foot down. Slow and balanced.", ["", "5 each leg", "8 each leg"], "2", YT("karate mae geri slow beginner")],
+    ["bearcrawl", "Bear crawl (ninja crawl)", "Japanese", "ninja", "Hands and feet on the floor, knees an inch up, crawl slowly and quietly.", ["", "3 x 15 s", "3 x 30 s"], "x2", YT("bear crawl beginner form")]
+  ],
+  skill: [
+    ["chong", "Horse-stance punches (Chong Quan)", "Shaolin", "shao", "In a high horse stance, punch left and right in turn, fist turning over at the end, breathing out on each.", ["20", "40", "60"], "", YT("shaolin horse stance punching chong quan")],
+    ["luohan", "Luohan 18 hands, first part", "Shaolin", "shao", "The old Shaolin Luohan routine: learn the first moves slowly from the video, then do them without it.", ["First 4 moves", "First 8 moves", "First 12 moves"], "", YT("shaolin luohan 18 hands beginner")],
+    ["uke", "Karate blocks", "Japanese", "karate", "In front stance: low block (gedan-barai), rising block (age-uke), outside block (soto-uke). Slow and exact.", ["5 each side", "8 each side", "10 each side"], "", YT("karate basic blocks gedan barai age uke soto uke")],
+    ["suburi", "Kendo swings with a broomstick (joge-buri)", "Japanese", "kendo", "Both hands on the stick, step forward and swing up over the head and down to knee height, step back. Mind the ceiling and lights.", ["20", "30", "50"], "", YT("kendo suburi joge buri beginner")],
+    ["shomen", "Shomen-uchi, center cut", "Japanese", "kendo", "Same grip: big swing up, cut straight down to forehead height and stop sharply, breathing out.", ["", "20", "40"], "2", YT("kendo shomen uchi suburi")],
+    ["vadivu", "Kalari animal postures (vadivu)", "Indian", "kalari", "From the video, hold the elephant (gaja) and lion (simha) postures for 3 slow breaths each, both sides.", ["", "2 rounds", "3 rounds"], "h2", YT("kalaripayattu vadivukal gaja vadivu simha vadivu")],
+    ["combo", "Shaolin shadow combination", "Shaolin", "shao", "Bow stance punch; turn into horse stance with a palm strike; step back into empty stance with a block. Both sides, slow.", ["", "5 each side", "8 each side"], "2", YT("shaolin basic combination stances punches")],
+    ["kamae", "Ninja ready postures (kamae)", "Japanese", "ninja", "Move slowly between the natural, defensive and forward postures from the video, 3 breaths in each.", ["3 rounds", "4 rounds", "5 rounds"], "", YT("taijutsu kamae basic postures")]
+  ],
+  breath: [
+    ["belly", "Belly breathing", "Shaolin", "zhan", "Sit or stand tall, in through the nose 4 counts, out 6 counts, belly moves, chest still.", ["1 minute", "2 minutes", "3 minutes"], "", ""],
+    ["susoku", "Zazen: counting the breath", "Japanese", "zen", "Sit tall on a chair, count each out-breath from 1 to 10, start again when the mind wanders.", ["2 minutes", "3 minutes", "5 minutes"], "", YT("zazen susokukan counting breath")],
+    ["nadi", "Alternate nostril breathing (Nadi Shodhana)", "Indian", "pran", "Close one nostril, breathe in 4 counts, switch, breathe out 6 counts. No breath holding.", ["2 minutes", "3 minutes", "4 minutes"], "", YT("nadi shodhana without retention beginner")],
+    ["bhramari", "Humming bee breath (Bhramari)", "Indian", "pran", "In through the nose, then hum softly on a long out-breath.", ["6 breaths", "8 breaths", "10 breaths"], "", YT("bhramari pranayama beginner")],
+    ["close", "Qigong closing", "Chinese", "bdj", "Hands on the belly, 5 slow breaths, rub the palms warm, then wash the face with them.", ["1 minute", "2 minutes", "2 minutes"], "", YT("qigong closing sequence")]
+  ]
+};
+// Slots of a day: warm-up, 2 stances, mobility, balance or footwork, technique, breath (about 15 minutes).
+// Saturday and Sunday add one more mobility and one more balance move (about 20 minutes).
+const HP_SLOTS = [["warm", 1, "Warm-up"], ["stance", 2, "Stance and strength"], ["mobility", 1, "Stretch"], ["balance", 1, "Balance and footwork"], ["skill", 1, "Technique"], ["breath", 1, "Breathing to finish"]];
+const HP_WEEKEND = [["mobility", 1, "Weekend extra"], ["balance", 1, "Weekend extra"]];
+const hpLevel = t => { const wk = Math.floor((t - SH_START) / (7 * DAY)) + 1; return wk <= 4 ? 1 : wk <= 8 ? 2 : 3; };
+const hpOK = (m, lv, hi, fast36) => { const f = m[6] || ""; if ((f.includes("2") && lv < 2) || (f.includes("3") && lv < 3)) return false;
+  if (hi && (f.includes("h") || f.includes("d"))) return false; if (fast36 && f.includes("x")) return false; return !!m[5][lv - 1]; };
+const HP_ORD = {};
+const hpPer = slot => HP_SLOTS.concat(HP_WEEKEND).filter(s => s[0] === slot).reduce((a, s) => a + s[1], 0);
+function hpOrder(slot, lv, c) { // the slot's moves for this level in a seeded order for cycle c; a cycle never starts with the moves that ended the last
+  const k = slot + "|" + lv + "|" + c; if (HP_ORD[k]) return HP_ORD[k];
+  const P = HP[slot].filter(m => hpOK(m, lv, false, false)).map(m => m[0]); let o = shuffled(P, rng("hp|" + slot + "|" + lv + "|" + c));
+  if (c > 0 && P.length > 6) { const prev = hpOrder(slot, lv, c - 1).slice(-3); const head = o.filter(id => !prev.includes(id)), tail = o.filter(id => prev.includes(id)); o = head.slice(0, 3).concat(tail, head.slice(3)); }
+  return (HP_ORD[k] = o);
 }
-document.getElementById("main").addEventListener("change", e => { const c = e.target; if (!c || !c.dataset || c.dataset.sh === undefined) return;
-  const a = shTicks(cur).filter(n => n !== +c.dataset.sh); if (c.checked) a.push(+c.dataset.sh); try { localStorage.setItem("sh" + key(cur), JSON.stringify(a)); } catch (x) {} });
+const hpBase = (slot, day, j, lv) => { const o0 = hpOrder(slot, lv, 0), L = o0.length, p = day * hpPer(slot) + j, c = Math.floor(p / L); return { p, L, id: hpOrder(slot, lv, Math.max(0, c))[((p % L) + L) % L] }; };
+const hpSwaps = t => { try { return JSON.parse(localStorage.getItem("hpSw" + key(t)) || "{}"); } catch (e) { return {}; } };
+function hpDay(t) { // -> {list: [{slot, sk, label, m}], ...} for date t; the same on every device for the same date
+  const day = Math.floor((t - SH_START) / DAY), lv = hpLevel(t), bp = bpToday(t), hi = !!(bp && (bp[0] >= 160 || bp[1] >= 100));
+  const f = typeof longFast === "function" ? longFast(t) : null, fast36 = !!(f && f.h === 36 && !f.skip), sw = hpSwaps(t), used = new Set(), out = [], seen = {};
+  const lvY = hpLevel(t - DAY), yest = new Set(); HP_SLOTS.concat(dow(t - DAY) >= 5 ? HP_WEEKEND : []).forEach(([slot, n]) => { for (let j = 0; j < n; j++) yest.add(hpBase(slot, day - 1, j, lvY).id); });
+  HP_SLOTS.concat(dow(t) >= 5 ? HP_WEEKEND : []).forEach(([slot, n, label]) => { const base = seen[slot] || 0; seen[slot] = base + n;
+    for (let j = 0; j < n; j++) { const sk = slot + (base + j); let { p, L } = hpBase(slot, day, base + j, lv); p += (sw[sk] || 0); let guard = 0, pick = null, spare = null;
+      while (guard++ < L * 3 && !pick) { const c = Math.floor(p / L), id = hpOrder(slot, lv, Math.max(0, c))[((p % L) + L) % L], m = HP[slot].find(x => x[0] === id);
+        if (m && !used.has(id) && hpOK(m, lv, hi, fast36)) { if (!yest.has(id) || sw[sk]) pick = m; else if (!spare) spare = m; } p++; }
+      pick = pick || spare; if (pick) { used.add(pick[0]); out.push({ slot, sk, label, m: pick }); } } });
+  return { list: out, lv, hi, bp, fast36 };
+}
+const hpTicks = t => { try { const a = JSON.parse(localStorage.getItem("hp" + key(t)) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+const hpDone = t => hpTicks(t).length >= 4;
+function shaolinCard(t) {
+  const D = hpDay(t), ticks = hpTicks(t), wk = Math.floor((t - SH_START) / (7 * DAY)) + 1, started = t >= SH_START;
+  const trad = [...new Set(D.list.map(x => x.m[2]))].join(" · "), done = D.list.filter(x => ticks.includes(x.m[0])).length;
+  const head = `${started ? `Week ${wk} · level ${D.lv} of 3` : "Preview (week 1 starts Tuesday 12/22)"} · about ${dow(t) >= 5 ? 20 : 15} minutes · ${done}/${D.list.length} done`;
+  let lastLabel = "";
+  const rows = D.list.map(x => { const m = x.m, lbl = x.label !== lastLabel ? `<li class="sec">${esc(x.label)}</li>` : ""; lastLabel = x.label;
+    return `${lbl}<li><label><input type="checkbox" data-hp="${m[0]}"${ticks.includes(m[0]) ? " checked" : ""}> <b>${esc(m[1])}</b> · ${esc(m[5][D.lv - 1])}</label><br><span class="note">${esc(m[4])} <i>${esc(m[2])}: ${esc(HP_SRC[m[3]] || "")}.</i>${m[7] ? ` <a href="${m[7]}" target="_blank" rel="noopener">Video</a>` : ""} <button type="button" class="hpsw" data-hpsw="${x.sk}">Swap</button></span></li>`; }).join("");
+  return `<section class="card" id="hpCard"><details open><summary>Home practice: ${esc(trad)}</summary>
+    <p><b>${head}</b></p>
+    ${D.hi ? `<p class="note">⚠ BP ${D.bp[0]}/${D.bp[1]} today: holds and head-down moves are left out; only moving parts and breathing.</p>` : ""}
+    ${D.fast36 ? `<p class="note">36-hour fast today: the harder moves are left out. Go gently, stop if light-headed.</p>` : ""}
+    <ul class="plain hp">${rows}</ul>
+    <p class="note">A new set every day from Shaolin, Japanese and Indian training; a move comes back only after its whole group has been used. Swap gives you the next move in that group. Rules: breathe the whole time and count out loud in holds (never hold your breath with high BP). 7 out of 10 effort, never to shaking. Sharp joint pain, chest pain or dizziness: stop. Ticking 4 or more counts the day as moved.</p></details></section>`;
+}
+document.getElementById("main").addEventListener("change", e => { const c = e.target; if (!c || !c.dataset || !c.dataset.hp) return;
+  const a = hpTicks(cur).filter(n => n !== c.dataset.hp); if (c.checked) a.push(c.dataset.hp); try { localStorage.setItem("hp" + key(cur), JSON.stringify(a)); } catch (x) {}
+  const btn = document.querySelector(`#days button[data-t="${cur}"]`); if (btn) btn.classList.toggle("moved", moved(cur));
+  document.getElementById("score").innerHTML = scoreHtml(cur - dow(cur) * DAY) + officeMonthHtml(cur);
+  const s = document.querySelector("#hpCard summary + p b"); if (s) s.textContent = s.textContent.replace(/\d+\/(\d+) done/, (z, n) => `${a.filter(id => hpDay(cur).list.some(x => x.m[0] === id)).length}/${n} done`); });
+document.getElementById("main").addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-hpsw]"); if (!b) return;
+  const sw = hpSwaps(cur); sw[b.dataset.hpsw] = (sw[b.dataset.hpsw] || 0) + 1; try { localStorage.setItem("hpSw" + key(cur), JSON.stringify(sw)); } catch (x) {}
+  const y = scrollY; render(); scrollTo(0, y); });
+
+// ---- Progress photos (Vamshi 12/21: "There is no option to upload photos ... design a system where nothing depends on claude
+// credits ever"). Photos are taken or picked here, shrunk to about 1280 px and kept in this phone's own app storage (IndexedDB);
+// nothing is uploaded anywhere and no AI looks at them. "Save to OneDrive" opens the iPhone share sheet (OneDrive or Files).
+// The focus areas are his own pick after the photo; they go into the plan, so they reach his other devices through his Google account.
+const PH_POSES = ["Front", "Side", "Back"], PH_AREAS = ["shoulders", "chest", "back", "arms", "core", "legs"];
+let PH_POSE = (() => { try { return PH_POSES.includes(localStorage.getItem("phPose")) ? localStorage.getItem("phPose") : "Front"; } catch (e) { return "Front"; } })();
+let PH_URLS = [];
+const phDb = () => new Promise((res, rej) => { if (!window.indexedDB) return rej(new Error("no storage"));
+  const r = indexedDB.open("vamfitPhotos", 1); r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains("p")) r.result.createObjectStore("p", { keyPath: "id" }); };
+  r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error || new Error("storage")); });
+const phAll = async () => { const db = await phDb(); return new Promise((res, rej) => { const q = db.transaction("p").objectStore("p").getAll();
+  q.onsuccess = () => res((q.result || []).sort((a, b) => (a.id < b.id ? 1 : -1))); q.onerror = () => rej(q.error); }); };
+const phPut = async rec => { const db = await phDb(); return new Promise((res, rej) => { const tx = db.transaction("p", "readwrite"); tx.objectStore("p").put(rec);
+  tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error || new Error("save")); tx.onabort = () => rej(tx.error || new Error("full")); }); };
+async function phShrink(file) { // -> JPEG Blob, longest side 1280 px; the original is kept if the phone can't redraw it
+  let url = "";
+  try { url = URL.createObjectURL(file); const img = await new Promise((res, rej) => { const i = new Image(), to = setTimeout(() => rej(new Error("slow")), 8000); i.onload = () => { clearTimeout(to); res(i); }; i.onerror = () => { clearTimeout(to); rej(new Error("img")); }; i.src = url; });
+    const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height; if (!w || !h) return file;
+    const s = Math.min(1, 1280 / Math.max(w, h)), c = document.createElement("canvas"); c.width = Math.round(w * s); c.height = Math.round(h * s);
+    const g = c.getContext("2d"); if (!g) return file; g.drawImage(img, 0, 0, c.width, c.height);
+    const b = await new Promise(res => c.toBlob(x => res(x), "image/jpeg", 0.82)); return b && b.size ? b : file;
+  } catch (e) { return file; } finally { if (url) URL.revokeObjectURL(url); } }
+function photoCard(t) {
+  if (t !== TODAY) return "";
+  const sun = dow(t) === 6, f = FOCUS && FOCUS.by === "me" && focusOn(TODAY) ? FOCUS.areas : [];
+  return `<section class="card" id="phCard"><details${sun ? " open" : ""}><summary>Progress photos <small id="phCount"></small></summary>
+    <p class="note">${sun ? "Sunday: front and side, same spot, same light." : "Best on Sundays: front and side, same spot, same light."} Kept on this phone only; tap a photo to save it to OneDrive.</p>
+    <div class="chips" id="phPoses">${PH_POSES.map(p => `<button type="button" class="chip${p === PH_POSE ? " on" : ""}" data-phpose="${p}">${p}</button>`).join("")}</div>
+    <p><label class="phadd">📷 Add ${esc(PH_POSE.toLowerCase())} photo<input type="file" accept="image/*" id="phIn"></label> <span class="note" id="phMsg"></span></p>
+    <div class="phcmp" id="phCmp"></div><div class="phgrid" id="phGrid"></div>
+    <p class="sec">Focus for the next 5 weeks (pick 1 or 2)</p>
+    <div class="chips" id="phAreas">${PH_AREAS.map(a => `<button type="button" class="chip${f.includes(a) ? " on" : ""}" data-pharea="${a}">${a}</button>`).join("")}</div>
+    <p class="note">Your pick adds 1 set to the extra moves for those areas for 5 weeks. Tap again to clear. No pick = regular routine.</p>
+    <div class="phview" id="phView" hidden></div></details></section>`;
+}
+async function phFill() {
+  const grid = document.getElementById("phGrid"); if (!grid) return;
+  PH_URLS.forEach(u => URL.revokeObjectURL(u)); PH_URLS = [];
+  let all = []; try { all = await phAll(); } catch (e) { const m = document.getElementById("phMsg"); if (m) m.textContent = "This browser can't keep photos (private mode?). Use the Home Screen app."; return; }
+  if (!document.getElementById("phGrid")) return;
+  const u = r => { const x = URL.createObjectURL(r.b); PH_URLS.push(x); return x; };
+  document.getElementById("phCount").textContent = all.length ? `· ${all.length} saved` : "";
+  const mine = all.filter(r => r.pose === PH_POSE), first = mine[mine.length - 1], last = mine[0];
+  document.getElementById("phCmp").innerHTML = first && last && first.id !== last.id ? `<figure><img src="${u(first)}" alt="first ${esc(PH_POSE)} photo" data-phid="${esc(first.id)}"><figcaption>First · ${esc(first.d)}</figcaption></figure><figure><img src="${u(last)}" alt="latest ${esc(PH_POSE)} photo" data-phid="${esc(last.id)}"><figcaption>Latest · ${esc(last.d)}</figcaption></figure>` : mine.length ? `<p class="note">One ${esc(PH_POSE.toLowerCase())} photo so far; next week's shows side by side here.</p>` : "";
+  grid.innerHTML = all.slice(0, 12).map(r => `<figure><img src="${u(r)}" alt="${esc(r.pose)} ${esc(r.d)}" data-phid="${esc(r.id)}" loading="lazy"><figcaption>${esc(r.d.slice(5))} ${esc(r.pose)}</figcaption></figure>`).join("");
+}
+async function phShow(id) {
+  const v = document.getElementById("phView"); if (!v) return; let r = null; try { r = (await phAll()).find(x => x.id === id); } catch (e) {} if (!r) return;
+  const x = URL.createObjectURL(r.b); PH_URLS.push(x);
+  v.innerHTML = `<img src="${x}" alt="${esc(r.pose)} ${esc(r.d)}"><p><b>${esc(r.d)} · ${esc(r.pose)}</b></p><div class="chips"><button type="button" class="chip on" data-phshare="${esc(r.id)}">Save to OneDrive or Files</button><button type="button" class="chip" id="phClose">Close</button></div><p class="note" id="phShareMsg"></p>`;
+  v.hidden = false; v.scrollIntoView({ block: "nearest" });
+}
+async function phShare(id) {
+  const m = document.getElementById("phShareMsg"); let r = null; try { r = (await phAll()).find(x => x.id === id); } catch (e) {} if (!r) return;
+  const name = `VamFit ${r.d} ${r.pose}.jpg`, file = new File([r.b], name, { type: r.b.type || "image/jpeg" });
+  try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: name }); if (m) m.textContent = "In the share sheet pick OneDrive (or Save Image / Save to Files)."; return; } } catch (e) { if (e && e.name === "AbortError") return; }
+  const a = document.createElement("a"), x = URL.createObjectURL(file); a.href = x; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(x), 4000);
+  if (m) m.textContent = "Downloaded. Move it into OneDrive > Family > 01. Vamshi > 05. Health > 07. Body-Check.";
+}
+document.getElementById("main").addEventListener("change", async e => { if (!e.target || e.target.id !== "phIn") return;
+  const fl = e.target.files && e.target.files[0], msg = document.getElementById("phMsg"); e.target.value = ""; if (!fl) return;
+  if (!/^image\//.test(fl.type || "image/")) { if (msg) msg.textContent = "That isn't a photo."; return; }
+  if (msg) msg.textContent = "Saving…";
+  try { const b = await phShrink(fl), d = isoDay(TODAY); await phPut({ id: d + "-" + PH_POSE + "-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7), d, pose: PH_POSE, b, at: Date.now() });
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (x) {}
+    if (msg) msg.textContent = `Saved (${Math.round(b.size / 1024)} KB). Tap it to save a copy to OneDrive.`; await phFill();
+  } catch (err) { if (msg) msg.textContent = "Couldn't save the photo on this phone (storage full or private mode)."; } });
+document.getElementById("main").addEventListener("click", e => { const t = e.target; if (!t || !t.closest) return;
+  const p = t.closest("[data-phpose]"); if (p) { PH_POSE = p.dataset.phpose; try { localStorage.setItem("phPose", PH_POSE); } catch (x) {}
+    document.querySelectorAll("#phPoses .chip").forEach(c => c.classList.toggle("on", c.dataset.phpose === PH_POSE));
+    const l = document.querySelector("#phCard .phadd"); if (l && l.firstChild) l.firstChild.textContent = `📷 Add ${PH_POSE.toLowerCase()} photo`; phFill(); return; }
+  const im = t.closest("img[data-phid]"); if (im) { phShow(im.dataset.phid); return; }
+  const s = t.closest("[data-phshare]"); if (s) { phShare(s.dataset.phshare); return; }
+  if (t.id === "phClose") { const v = document.getElementById("phView"); if (v) { v.hidden = true; v.innerHTML = ""; } return; }
+  const a = t.closest("[data-pharea]"); if (a) { const cur0 = FOCUS && FOCUS.by === "me" && focusOn(TODAY) ? FOCUS.areas.slice() : [];
+    let L = cur0.includes(a.dataset.pharea) ? cur0.filter(x => x !== a.dataset.pharea) : cur0.concat(a.dataset.pharea); if (L.length > 2) L = L.slice(-2);
+    FOCUS = L.length ? { at: isoDay(TODAY), areas: L, by: "me", note: "Your own pick." } : { at: isoDay(TODAY), areas: [], by: "me" };
+    PLAN.focus = FOCUS; savePlan(); try { localStorage.setItem("fitFocus", JSON.stringify(FOCUS)); } catch (x) {} setTimeout(fitSync, 800);
+    const y = scrollY; render(); scrollTo(0, y); const d = document.querySelector("#phCard details"); if (d) d.open = true; } });
+
+// ---- One count for gym days (Vamshi 12/21: "I selected did you go to gym but the number of days on Vamfit is not considering it").
+// Cause: Mana Illu's "I went to the gym" and VamFit's ✅ were kept in two places that never read each other, and a day un-ticked
+// in VamFit came back on the next sync. Both apps are on the same site, so when Mana Illu is set up in this app VamFit reads
+// Mana Illu's gym ticks and writes its own taps back there (only the gym tick of that day changes). Un-ticked days are remembered.
+const manaK = () => { try { const k = localStorage.getItem("mana.k") || ""; return /^[\w-]{20,80}$/.test(k) ? k : ""; } catch (e) { return ""; } };
+const gymOff = () => { try { const o = JSON.parse(localStorage.getItem("gymOff") || "{}"); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; } };
+function setGymOff(t, on) { const o = gymOff(), now = Date.now(); if (on) delete o[key(t)]; else o[key(t)] = now;
+  Object.keys(o).forEach(k => { if (!(now - o[k] < 120 * DAY)) delete o[k]; }); try { localStorage.setItem("gymOff", JSON.stringify(o)); } catch (e) {} }
+let MANA_STATE = manaK() ? "wait" : "off", manaBusy = null;
+async function manaCall(fn, a) { const k = manaK(); if (!k) throw new Error("not set up");
+  const r = await fetch(FIT_EXEC, { method: "POST", body: JSON.stringify({ k, fn, a }) }), j = await r.json();
+  if (!j || j.err || !Object.prototype.hasOwnProperty.call(j, "ok")) throw new Error((j && j.err) || "no answer"); return j.ok; }
+async function manaEdits() { const o = await manaCall("load", true), e = JSON.parse(o && typeof o.edits === "string" ? o.edits : "null");
+  if (!e || typeof e !== "object" || typeof e.done !== "object" || !Array.isArray(e.add)) throw new Error("unexpected data"); return e; }
+async function manaPull() {
+  if (!manaK()) { MANA_STATE = "off"; return false; }
+  try { const e = await manaEdits(), rt = e.rt && typeof e.rt === "object" && !Array.isArray(e.rt) ? e.rt : {}, off = gymOff(); let ch = false;
+    for (let i = 0; i < 70; i++) { const t = TODAY - i * DAY, x = rt[isoDay(t)]; if (x && x.gym === "d" && !loadGym(t) && !off[key(t)]) { saveGym(t, true); ch = true; } }
+    MANA_STATE = "ok"; return ch; } catch (e) { MANA_STATE = "err"; return false; } }
+async function manaPush(t, on) {
+  if (!manaK()) return; if (manaBusy) { try { await manaBusy; } catch (x) {} }
+  manaBusy = (async () => { try { const e = await manaEdits(); if (!e.rt || typeof e.rt !== "object" || Array.isArray(e.rt)) e.rt = {};
+    const d = isoDay(t), x = e.rt[d] && typeof e.rt[d] === "object" ? e.rt[d] : {};
+    if (on ? x.gym === "d" : x.gym !== "d") { MANA_STATE = "ok"; return; }
+    if (on) x.gym = "d"; else delete x.gym; if (Object.keys(x).length) e.rt[d] = x; else delete e.rt[d];
+    const s = JSON.stringify(e); if (s.length > 100000) throw new Error("too big"); await manaCall("saveEdits", s); MANA_STATE = "ok";
+  } catch (err) { MANA_STATE = "err"; } finally { const s = document.getElementById("fitState"); if (s) s.innerHTML = fitStateHtml(); } })();
+  return manaBusy; }
+const manaStateHtml = () => MANA_STATE === "ok" ? " Mana Illu gym ticks: counted here too." : MANA_STATE === "err" ? " Mana Illu didn't answer just now; its gym ticks will be counted next time." : MANA_STATE === "wait" ? "" : " Open VamFit from Mana Illu once so its gym ticks count here too.";
 
 // ---- Tips from your videos (Vamshi 12/16): health tips the nightly ideas job reads from the gym, yoga and food channels he
 // follows. They live here, not in Mana Illu. Safety-filtered at the source; a second check here keeps fasts at 36 hours or less
@@ -1001,8 +1255,8 @@ function render() {
   document.getElementById("hbToday").hidden = view === "day" && cur === TODAY;
   if (view === "settings") { document.getElementById("main").innerHTML = settingsHtml(); return; }
   if (view === "month") { document.getElementById("main").innerHTML = monthHtml(); return; }
-  document.getElementById("main").innerHTML = bodyCard(cur) + gymToggleHtml(cur) + guideHtml(cur) + sparkHtml(cur) + coachCard(cur) + fastCard(cur) + (awayOn(cur) ? travelCard(cur) : workoutCard(cur) + shaolinCard(cur) + foodCard(cur, di >= 5)) + (cur === TODAY ? tipsCard() : "") + rulesCard();
-  updateProgress();
+  document.getElementById("main").innerHTML = bodyCard(cur) + photoCard(cur) + gymToggleHtml(cur) + guideHtml(cur) + sparkHtml(cur) + coachCard(cur) + fastCard(cur) + (awayOn(cur) ? travelCard(cur) : workoutCard(cur) + shaolinCard(cur) + foodCard(cur, di >= 5)) + (cur === TODAY ? tipsCard() : "") + rulesCard();
+  updateProgress(); phFill();
   try { history.replaceState(null, "", "#d" + key(cur)); } catch (e) {}
 }
 document.getElementById("days").addEventListener("click", e => { const b = e.target.closest("button[data-t]"); if (b) { cur = +b.dataset.t; render(); window.scrollTo(0, 0); } });
@@ -1022,7 +1276,7 @@ document.getElementById("cal").addEventListener("click", () => { view = view ===
 document.getElementById("main").addEventListener("click", e => {
   const tog = e.target.closest("#gymTog");
   if (tog) {
-    const on = !loadGym(cur); saveGym(cur, on); setTimeout(fitSync, 1500);
+    const on = !loadGym(cur); saveGym(cur, on); setGymOff(cur, on); manaPush(cur, on); setTimeout(fitSync, 1500);
     tog.classList.toggle("on", on); tog.setAttribute("aria-pressed", on); tog.textContent = on ? "✅ I went to the gym" : "💪 Did I go to the gym? Tap if yes";
     const btn = document.querySelector(`#days button[data-t="${cur}"]`); if (btn) btn.classList.toggle("moved", moved(cur));
     document.getElementById("score").innerHTML = scoreHtml(cur - dow(cur) * DAY) + officeMonthHtml(cur);
@@ -1166,8 +1420,8 @@ async function syncSettings() {
   } catch (e) {}
 }
 syncSettings();
-document.addEventListener("visibilitychange", () => { if (!document.hidden) { syncSettings(); fitSync(); loadFocus(); } });
-fitSync(); loadFocus();
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { syncSettings(); fitSync(); loadFocus(); manaPull().then(ch => { if (ch && view === "day") render(); }); } });
+fitSync(); loadFocus(); manaPull().then(ch => { if (ch && view === "day") render(); else { const s = document.getElementById("fitState"); if (s) s.innerHTML = fitStateHtml(); } });
 if (MANA) { const a = document.getElementById("hbMana"); a.href = MANA; a.target = "_top"; a.hidden = false; }
 document.getElementById("hbToday").addEventListener("click", () => { cur = TODAY; view = "day"; render(); window.scrollTo(0, 0); });
 render();
