@@ -1105,9 +1105,8 @@ async function phShrink(file) { // -> JPEG Blob, longest side 1280 px; the origi
     const b = await new Promise(res => c.toBlob(x => res(x), "image/jpeg", 0.82)); return b && b.size ? b : file;
   } catch (e) { return file; } finally { if (url) URL.revokeObjectURL(url); } }
 function photoCard(t) {
-  if (t !== TODAY) return "";
-  const sun = dow(t) === 6, f = FOCUS && FOCUS.by === "me" && focusOn(TODAY) ? FOCUS.areas : [];
-  return `<section class="card" id="phCard"><details${sun ? " open" : ""}><summary>Progress photos <small id="phCount"></small></summary>
+  const sun = dow(TODAY) === 6, f = FOCUS && FOCUS.by === "me" && focusOn(TODAY) ? FOCUS.areas : [];
+  return `<section class="card" id="phCard"><details open><summary>📸 Progress photos <small id="phCount"></small></summary>
     <p class="note">${sun ? "Sunday: front and side, same spot, same light." : "Best on Sundays: front and side, same spot, same light."} Kept on this phone only; tap a photo to save it to OneDrive.</p>
     <div class="chips" id="phPoses">${PH_POSES.map(p => `<button type="button" class="chip${p === PH_POSE ? " on" : ""}" data-phpose="${p}">${p}</button>`).join("")}</div>
     <p><label class="phadd">📷 Add ${esc(PH_POSE.toLowerCase())} photo<input type="file" accept="image/*" id="phIn"></label> <span class="note" id="phMsg"></span></p>
@@ -1243,7 +1242,7 @@ function render() {
   document.getElementById("hbToday").hidden = view === "day" && cur === TODAY;
   if (view === "settings") { document.getElementById("main").innerHTML = settingsHtml(); return; }
   if (view === "month") { document.getElementById("main").innerHTML = monthHtml(); return; }
-  document.getElementById("main").innerHTML = bodyCard(cur) + photoCard(cur) + gymToggleHtml(cur) + guideHtml(cur) + sparkHtml(cur) + coachCard(cur) + fastCard(cur) + (awayOn(cur) ? travelCard(cur) : workoutCard(cur) + shaolinCard(cur) + foodCard(cur, di >= 5)) + (cur === TODAY ? tipsCard() : "") + rulesCard();
+  document.getElementById("main").innerHTML = photoCard(cur) + bodyCard(cur) + gymToggleHtml(cur) + guideHtml(cur) + sparkHtml(cur) + coachCard(cur) + fastCard(cur) + (awayOn(cur) ? travelCard(cur) : workoutCard(cur) + shaolinCard(cur) + foodCard(cur, di >= 5)) + (cur === TODAY ? tipsCard() : "") + rulesCard();
   updateProgress(); phFill();
   try { history.replaceState(null, "", "#d" + key(cur)); } catch (e) {}
 }
