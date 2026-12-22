@@ -1252,7 +1252,7 @@ function photoCard(t) {
     <div class="chips" id="phPoses">${PH_POSES.map(p => `<button type="button" class="chip${p === PH_POSE ? " on" : ""}" data-phpose="${p}">${p}</button>`).join("")}</div>
     <p><label class="phadd">📷 Add ${esc(PH_POSE.toLowerCase())} photo<input type="file" accept="image/*" id="phIn"></label></p>
     <p><button type="button" class="phadd" id="phSend" hidden></button></p><p class="note" id="phMsg" aria-live="polite"></p>
-    <details id="phSee"><summary>See and compare my photos</summary><p class="note">Hidden until you open this. They are only on this phone, for comparing week to week. Tap one to see it bigger.</p><div class="phcmp" id="phCmp"></div><div class="phgrid" id="phGrid"></div><div class="phview" id="phView" hidden></div></details>
+    <div id="odBox"></div><details id="phSee"><summary>See and compare my photos</summary><p class="note">Hidden until you open this. They are only on this phone, for comparing week to week. Tap one to see it bigger.</p><div class="phcmp" id="phCmp"></div><div class="phgrid" id="phGrid"></div><div class="phview" id="phView" hidden></div></details>
     <p class="sec">Focus for the next 5 weeks (pick 1 or 2)</p>
     <div class="chips" id="phAreas">${PH_AREAS.map(a => `<button type="button" class="chip${f.includes(a) ? " on" : ""}" data-pharea="${a}">${a}</button>`).join("")}</div>
     <p class="note">Your pick adds 1 set to the extra moves for those areas for 5 weeks. Tap again to clear. No pick = regular routine.</p></details></section>`;
@@ -1262,7 +1262,7 @@ function phSteps(wk) {
   const el = document.getElementById("phSteps"); if (!el) return;
   const got = PH_POSES.filter(p => wk[p]), need = ["Front", "Side"].filter(p => !wk[p]), log = loadLog(), last = log[log.length - 1], num = !!last && TODAY - last.t < 6 * DAY;
   const S = [[!need.length, "Photos", got.length ? `${got.join(", ")} added${need.length ? `. Still to add: ${need.join(", ").toLowerCase()}` : ""}` : "Add front and side below. Back is optional", ""],
-    [got.length > 0 && !PH_NEW.length, "Copy in OneDrive", !got.length ? "After you add photos" : PH_NEW.length ? "Tap Save to OneDrive below" : "Sent from this phone", ""],
+    [got.length > 0 && !PH_NEW.length, "Copy in OneDrive", !got.length ? "After you add photos" : PH_NEW.length ? (OD === "on" && !OD_STOP ? "Saving by itself…" : "Tap Save to OneDrive below") : got.every(p => wk[p].od) ? "Saved by itself" : "Sent from this phone", ""],
     [num, "Your numbers", num ? `Waist ${last.waist} in, saved ${last.d}` : "Waist, blood pressure and energy: this is what updates your plan", num ? "" : `<button type="button" class="chip on" id="phNums">Enter my numbers</button>`]];
   const n = S.filter(x => x[0]).length, nx = S.findIndex(x => !x[0]), sun = new Date(TODAY + ((6 - dow(TODAY)) || 7) * DAY), when = sun.toLocaleDateString("en-US", { timeZone: "UTC", weekday: "long", month: "short", day: "numeric" });
   const res = !num ? "" : PLAN.pending ? `<p><b>This week's change:</b> ${esc(PLAN.pending.text)} ${PLAN.pending.apply ? "Accept or skip it in Sunday body check below." : ""}</p>` : `<p><b>Your plan now:</b> ${esc(planLine())}</p>`;
@@ -1277,11 +1277,12 @@ async function phFill() {
   const wk = {}; all.forEach(r => { if (Date.now() - r.at < 6 * DAY && (!wk[r.pose] || wk[r.pose].at < r.at)) wk[r.pose] = r; });
   PH_NEW = PH_POSES.map(p => wk[p]).filter(r => r && !r.sent);
   phSteps(wk);
-  const sb = document.getElementById("phSend"); sb.hidden = !PH_NEW.length; sb.textContent = `Save ${PH_NEW.length === 1 ? "1 photo" : PH_NEW.length + " photos"} to OneDrive`;
+  const sb = document.getElementById("phSend"); sb.hidden = !PH_NEW.length || (OD === "on" && !OD_STOP); sb.textContent = `Save ${PH_NEW.length === 1 ? "1 photo" : PH_NEW.length + " photos"} to OneDrive`;
   document.getElementById("phCount").textContent = all.length ? `· ${all.length} saved` : "";
   const mine = all.filter(r => r.pose === PH_POSE), first = mine[mine.length - 1], last = mine[0];
   document.getElementById("phCmp").innerHTML = first && last && first.id !== last.id ? `<figure><img src="${u(first)}" alt="first ${esc(PH_POSE)} photo" data-phid="${esc(first.id)}"><figcaption>First · ${esc(first.d)}</figcaption></figure><figure><img src="${u(last)}" alt="latest ${esc(PH_POSE)} photo" data-phid="${esc(last.id)}"><figcaption>Latest · ${esc(last.d)}</figcaption></figure>` : mine.length ? `<p class="note">One ${esc(PH_POSE.toLowerCase())} photo so far; next week's shows side by side here.</p>` : "";
   grid.innerHTML = all.slice(0, 12).map(r => `<figure><img src="${u(r)}" alt="${esc(r.pose)} ${esc(r.d)}" data-phid="${esc(r.id)}" loading="lazy"><figcaption>${esc(r.d.slice(5))} ${esc(r.pose)}</figcaption></figure>`).join("");
+  const ob = document.getElementById("odBox"); if (ob && !ob.innerHTML) odPaint(); if (PH_NEW.length) odSend();
 }
 async function phShow(id) {
   const v = document.getElementById("phView"); if (!v) return; let r = null; try { r = (await phAll()).find(x => x.id === id); } catch (e) {} if (!r) return;
@@ -1289,6 +1290,31 @@ async function phShow(id) {
   v.innerHTML = `<img src="${x}" alt="${esc(r.pose)} ${esc(r.d)}"><p><b>${esc(r.d)} · ${esc(r.pose)}</b></p><div class="chips"><button type="button" class="chip on" data-phshare="${esc(r.id)}">Save to OneDrive or Files</button><button type="button" class="chip" id="phClose">Close</button></div><p class="note" id="phShareMsg"></p>`;
   v.hidden = false; v.scrollIntoView({ block: "nearest" });
 }
+// ---- Photos to OneDrive by themselves (Vamshi 12/22: "please automate it"). Own backend (OneDrive.gs) -> one OneDrive folder. Until that is live, nothing here shows.
+let OD = "off", OD_BUSY = false, OD_STOP = "", OD_ASK = 0, OD_NEW = ""; // off = backend has no such step yet, setup = needs his one-time Microsoft yes, on = automatic
+async function odCall(a) { const k = fitKey() || manaK(); if (!k) throw new Error("no key");
+  const j = await (await fetch(FIT_EXEC, { method: "POST", body: JSON.stringify({ k, fn: "od", a }) })).json(); if (!j || j.err || !j.ok) throw new Error((j && j.err) || "no answer"); return j.ok; }
+async function odCheck() { try { const o = await odCall({ act: "status" }); if (o.v) { OD = o.on ? "on" : "setup"; OD_NEW = o.app ? "" : "1"; if (!OD_BUSY) OD_STOP = ""; if (o.pend && !o.on && !OD_ASK) { OD_ASK = Date.now(); odWait(OD_ASK, 5, () => {}); } } } catch (e) {} odPaint(); if (OD === "on") phFill(); }
+const odB64 = b => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1] || ""); r.onerror = () => no(r.error); r.readAsDataURL(b); });
+async function odSend() {
+  if (OD !== "on" || OD_BUSY || OD_STOP) return; OD_BUSY = true; const m = t => { const x = document.getElementById("phMsg"); if (x) x.textContent = t; };
+  try { while (PH_NEW.length) { const r = PH_NEW[0]; m(`Saving ${r.pose.toLowerCase()} to OneDrive…`); const o = await odCall({ act: "put", name: phName(r), b64: await odB64(r.b) });
+      if (!o.saved) { OD_STOP = o.bad || "x"; if (o.bad === "signin") OD = "setup"; break; } await phPut({ ...r, sent: Date.now(), od: 1 }); m(`✅ ${r.pose} is in your OneDrive.`); await phFill(); } }
+  catch (e) { OD_STOP = "net"; }
+  OD_BUSY = false; if (OD_STOP) { m(OD_STOP === "signin" ? "OneDrive needs your OK again: open Automatic save below." : OD_STOP === "full" ? "Your OneDrive is full. The photo is safe on this phone." : "Couldn't reach OneDrive. The photo is safe on this phone; it tries again next time you open the app."); odPaint(); await phFill(); }
+}
+function odPaint() { const el = document.getElementById("odBox"); if (!el) return; if (OD !== "setup") { el.innerHTML = OD === "on" ? '<p class="note">☁️ Automatic save is on: photos go to OneDrive › Apps by themselves.</p>' : ""; return; } if (OD_ASK) return;
+  el.innerHTML = `<details><summary>Automatic save to OneDrive</summary><p class="note">One-time setup. Microsoft asks you to allow one folder only.</p>${OD_NEW ? '<label>Application (client) ID <input id="odId" autocomplete="off" autocapitalize="off" spellcheck="false"></label>' : ""}<p><button type="button" class="chip on" id="odGo">Connect OneDrive</button></p><p class="note" id="odMsg" aria-live="polite"></p></details>`; }
+async function odWait(mine, every, say) { // also picks up again if the iPhone closed the app while he was on Microsoft's page
+  while (OD_ASK === mine) { await new Promise(r => setTimeout(r, every * 1000)); let q; try { q = await odCall({ act: "poll" }); } catch (e) { continue; } if (q.wait) continue; OD_ASK = 0;
+    if (q.on) { OD = "on"; OD_STOP = ""; odPaint(); phFill(); } else { odPaint(); say(q.bad === "late" ? "The code ran out. Tap Connect OneDrive again." : q.bad === "no" ? "You tapped No on the Microsoft page. Nothing was connected." : `Microsoft stopped the sign-in (${q.why || "?"}). Tap Connect OneDrive again.`); } return; } }
+async function odConnect() { if (OD_ASK) return; const el = document.getElementById("odMsg"), i = document.getElementById("odId"), say = t => { const x = document.getElementById("odMsg") || el; if (x) x.textContent = t; }, mine = OD_ASK = Date.now(); say("Asking Microsoft…");
+  try { const o = await odCall({ act: "start", id: i ? i.value.trim() : "" });
+    if (!o.code) { OD_ASK = 0; say(o.bad === "id" ? "That ID doesn't look right. Copy Application (client) ID again." : `Microsoft didn't accept that app (${o.why || "?"}). Check the app's settings.`); return; }
+    const u = /^https:\/\/([a-z]+\.)*microsoft\.com\//.test(o.url) ? o.url : "https://www.microsoft.com/link";
+    el.innerHTML = `Your code: <b style="font-size:1.4rem">${esc(o.code)}</b><br><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">Open the Microsoft page</a>, type the code, sign in and tap Accept. Then come back here.`;
+    await odWait(mine, o.every, say);
+  } catch (e) { OD_ASK = 0; say("Couldn't reach your backend. Try again."); } }
 async function phSendAll() { // all new photos in one go; nothing is awaited before share(), the iPhone needs it right after the tap
   const L = PH_NEW.slice(), m = t => { const x = document.getElementById("phMsg"); if (x) x.textContent = t; }; if (!L.length) return;
   const F = L.map(phFile); let can = false; try { can = !!(navigator.canShare && navigator.canShare({ files: F })); } catch (e) {}
@@ -1310,14 +1336,14 @@ document.getElementById("main").addEventListener("change", async e => { if (!e.t
   try { const b = await phShrink(fl), d = isoDay(TODAY); await phPut({ id: d + "-" + PH_POSE + "-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7), d, pose: PH_POSE, b, at: Date.now() });
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (x) {}
     const was = PH_POSE, nx = PH_POSES[PH_POSES.indexOf(was) + 1]; if (nx) { PH_POSE = nx; phLabel(); } await phFill();
-    if (msg) msg.textContent = nx ? `${was} added. Next: ${nx.toLowerCase()}, or save now.` : `${was} added. Tap Save to OneDrive.`;
+    if (msg && OD === "on") return; if (msg) msg.textContent = nx ? `${was} added. Next: ${nx.toLowerCase()}, or save now.` : `${was} added. Tap Save to OneDrive.`;
   } catch (err) { if (msg) msg.textContent = "Couldn't save the photo on this phone (storage full or private mode)."; } });
 document.getElementById("main").addEventListener("click", e => { const t = e.target; if (!t || !t.closest) return;
   const p = t.closest("[data-phpose]"); if (p) { PH_POSE = p.dataset.phpose; try { localStorage.setItem("phPose", PH_POSE); } catch (x) {}
     phLabel(); phFill(); return; }
   const im = t.closest("img[data-phid]"); if (im) { phShow(im.dataset.phid); return; }
   const s = t.closest("[data-phshare]"); if (s) { phShare(s.dataset.phshare); return; }
-  if (t.id === "phSend") { phSendAll(); return; }
+  if (t.id === "phSend") { phSendAll(); return; } if (t.id === "odGo") { odConnect(); return; }
   if (t.id === "phNums") { if (cur !== TODAY) { cur = TODAY; view = "day"; render(); } const w = document.getElementById("bcW"), d = w && w.closest("details"); if (!w) return; if (d) d.open = true; (d || w).scrollIntoView({ block: "center", behavior: "smooth" }); w.focus({ preventScroll: true }); return; }
   if (t.id === "phClose") { const v = document.getElementById("phView"); if (v) { v.hidden = true; v.innerHTML = ""; } return; }
   const a = t.closest("[data-pharea]"); if (a) { const cur0 = FOCUS && FOCUS.by === "me" && focusOn(TODAY) ? FOCUS.areas.slice() : [];
@@ -1346,13 +1372,18 @@ async function manaPull() {
     for (let i = 0; i < 70; i++) { const t = TODAY - i * DAY, x = rt[isoDay(t)]; if (x && x.gym === "d" && !loadGym(t) && !off[key(t)]) { saveGym(t, true); ch = true; }
       const pr = !!(x && x.practice === "d"); if (pr !== hpMana(t)) { try { if (pr) localStorage.setItem("hpM" + key(t), "1"); else localStorage.removeItem("hpM" + key(t)); } catch (e2) {} ch = true; } }
     MANA_STATE = "ok"; return ch; } catch (e) { MANA_STATE = "err"; return false; } }
+// A gym tap that could not reach Mana Illu is remembered and sent again next time (Vamshi 12/22: marked yesterday, Mana Illu showed 0).
+const gymPend = () => { try { const o = JSON.parse(localStorage.getItem("gymPend") || "{}"); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; } };
+const setPend = (t, v) => { const o = gymPend(); if (v) o[t] = 1; else delete o[t]; try { localStorage.setItem("gymPend", JSON.stringify(o)); } catch (e) {} };
+async function manaRetry() { if (manaK()) for (const t of Object.keys(gymPend())) { if (+t > TODAY - 60 * DAY) await manaPush(+t, loadGym(+t)); else setPend(t, 0); } }
 async function manaPush(t, on, what = "gym") {
+  if (what === "gym") setPend(t, 1);
   if (!manaK()) return; if (manaBusy) { try { await manaBusy; } catch (x) {} }
   manaBusy = (async () => { try { const e = await manaEdits(); if (!e.rt || typeof e.rt !== "object" || Array.isArray(e.rt)) e.rt = {};
     const d = isoDay(t), x = e.rt[d] && typeof e.rt[d] === "object" ? e.rt[d] : {};
-    if (on ? x[what] === "d" : x[what] !== "d") { MANA_STATE = "ok"; return; }
+    if (on ? x[what] === "d" : x[what] !== "d") { MANA_STATE = "ok"; if (what === "gym") setPend(t, 0); return; }
     if (on) x[what] = "d"; else delete x[what]; if (Object.keys(x).length) e.rt[d] = x; else delete e.rt[d];
-    const s = JSON.stringify(e); if (s.length > 100000) throw new Error("too big"); await manaCall("saveEdits", s); MANA_STATE = "ok";
+    const s = JSON.stringify(e); if (s.length > 100000) throw new Error("too big"); await manaCall("saveEdits", s); MANA_STATE = "ok"; if (what === "gym") setPend(t, 0);
   } catch (err) { MANA_STATE = "err"; } finally { const s = document.getElementById("fitState"); if (s) s.innerHTML = fitStateHtml(); } })();
   return manaBusy; }
 const manaStateHtml = () => MANA_STATE === "ok" ? " Mana Illu gym ticks: counted here too." : MANA_STATE === "err" ? " Mana Illu didn't answer just now; its gym ticks will be counted next time." : MANA_STATE === "wait" ? "" : " Open VamFit from Mana Illu once so its gym ticks count here too.";
@@ -1665,8 +1696,8 @@ async function syncSettings() {
   } catch (e) {}
 }
 syncSettings();
-document.addEventListener("visibilitychange", () => { if (!document.hidden) { syncSettings(); fitSync(); loadFocus(); manaPull().then(ch => { if (ch && view === "day") render(); }); } });
-fitSync(); loadFocus(); manaPull().then(ch => { if (ch && view === "day") render(); else { const s = document.getElementById("fitState"); if (s) s.innerHTML = fitStateHtml(); } });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { syncSettings(); fitSync(); odCheck(); loadFocus(); manaRetry().then(manaPull).then(ch => { if (ch && view === "day") render(); }); } });
+fitSync(); odCheck(); loadFocus(); manaRetry().then(manaPull).then(ch => { if (ch && view === "day") render(); else { const s = document.getElementById("fitState"); if (s) s.innerHTML = fitStateHtml(); } });
 if (MANA) { const a = document.getElementById("hbMana"); a.href = MANA; a.target = "_top"; a.hidden = false; }
 document.getElementById("hbToday").addEventListener("click", () => { cur = TODAY; view = "day"; render(); window.scrollTo(0, 0); });
 render();
