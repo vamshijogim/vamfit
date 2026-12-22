@@ -114,6 +114,8 @@ details[open] > summary::after { content: "−" }
 .gymtog { width: 100%; min-height: 58px; font-size: 1.08rem; font-weight: 700; border-radius: 14px; border: 2px dashed var(--line); background: var(--panel) }
 .phgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px } .phgrid figure, .phcmp figure { margin: 0 } .phgrid img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; display: block; cursor: pointer }
 .phgrid figcaption, .phcmp figcaption { font-size: .75rem; color: var(--muted); text-align: center } .phcmp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px } .phcmp img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; display: block }
+#main .col { display: contents } #main .sc { display: grid; gap: 12px; min-width: 0 } @media (min-width: 1100px) { #main { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; gap: 16px; padding: 0 !important } #main .col { display: grid; gap: 16px; min-width: 0; align-content: start } #main .sc { gap: 16px } }
+#phCard.drag { outline: 3px dashed var(--accent); outline-offset: -6px } .phdrop { border: 1.5px dashed var(--muted); border-radius: 14px; padding: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px }
 .phadd { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-weight: 700; cursor: pointer } .phst { border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; margin: 8px 0 12px } .phst p { margin: 4px 0 } .phst ol { list-style: none; margin: 6px 0; padding: 0 } .phst li { display: flex; gap: 10px; padding: 6px 0 } .phst small { color: var(--muted); font-size: .85rem } .phst .nx small { color: inherit } #phSee { margin: 8px 0 }
 button.phadd { border: 0; font: inherit; font-weight: 700 } .phadd[hidden] { display: none } .phadd input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none }
 .phview { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 10px } .phview img { width: 100%; max-height: 70vh; object-fit: contain; border-radius: 12px }
@@ -1011,7 +1013,7 @@ function bodyCard(t) {
     <label class="ck"><input type="checkbox" id="bcDoc"${PLAN.docOK ? " checked" : ""}> I'm ready for a longer daily fast (17–18 hours)</label>
     ${awayHtml()}
     ${hist ? `<details><summary>Your recent checks</summary><table><tbody>${hist}</tbody></table></details>` : ""}
-    <p class="note">${focusOn(TODAY) ? `📸 Photo focus (from your ${esc(FOCUS.at)} photo): ${esc(FOCUS.areas.join(" + "))}, +1 set on their extra moves until ${esc(isoDay(Date.UTC(+FOCUS.at.slice(0, 4), +FOCUS.at.slice(5, 7) - 1, +FOCUS.at.slice(8, 10)) + 35 * DAY))}.${FOCUS.note ? " " + esc(FOCUS.note) : ""}` : "📸 No photo focus right now: regular routine. Add your Sunday photo in Progress photos and pick 1 or 2 areas to push."}</p><p class="note" id="fitState">${fitStateHtml()}</p><p class="note">Fixed rules, no AI: your numbers stay in your own Google account and on your devices. Photos: front + side, same light, every Sunday in Progress photos; they stay on this phone, and Save to OneDrive keeps a copy (no photo = regular routine).</p></section>`;
+    <p class="note">${focusOn(TODAY) ? `📸 Photo focus (from your ${esc(FOCUS.at)} photo): ${esc(FOCUS.areas.join(" + "))}, +1 set on their extra moves until ${esc(isoDay(Date.UTC(+FOCUS.at.slice(0, 4), +FOCUS.at.slice(5, 7) - 1, +FOCUS.at.slice(8, 10)) + 35 * DAY))}.${FOCUS.note ? " " + esc(FOCUS.note) : ""}` : "📸 No photo focus right now: regular routine. Add your Sunday photo in Progress photos and pick 1 or 2 areas to push."}</p><p class="note" id="fitState">${fitStateHtml()}</p><p class="note">Fixed rules, no AI: your numbers stay in your own Google account and on your devices. Photos: front + side, same light, every Sunday in Progress photos; they stay on this device, and Save to OneDrive keeps a copy (no photo = regular routine).</p></section>`;
 }
 document.getElementById("main").addEventListener("click", e => {
   const id = e.target.id;
@@ -1281,7 +1283,22 @@ const PH_POSES = ["Front", "Side", "Back"], PH_AREAS = ["shoulders", "chest", "b
 let PH_POSE = (() => { try { return PH_POSES.includes(localStorage.getItem("phPose")) ? localStorage.getItem("phPose") : "Front"; } catch (e) { return "Front"; } })();
 let PH_URLS = [], PH_NEW = []; // PH_NEW = this week's newest photo of each pose that has not gone to OneDrive yet
 const phName = r => `Vamshi - Body Check - ${r.pose} - ${r.d}.jpg`, phFile = r => new File([r.b], phName(r), { type: r.b.type || "image/jpeg" });
-const phLabel = () => { const l = document.querySelector("#phCard label.phadd"); if (l && l.firstChild) l.firstChild.textContent = `📷 Add ${PH_POSE.toLowerCase()} photo`; document.querySelectorAll("#phPoses .chip").forEach(c => c.classList.toggle("on", c.dataset.phpose === PH_POSE)); };
+const PH_PC = (() => { try { return !matchMedia("(pointer:coarse)").matches; } catch (e) { return false; } })(), PH_DEV = PH_PC ? "laptop" : "phone", phAddTxt = () => `📷 Add ${PH_POSE.toLowerCase()} photo`;
+// Laptop, Chrome or Edge: photos go straight into the OneDrive folder on that computer. The folder is picked once and is the same one Mana Illu uses.
+const PH_CAN = PH_PC && typeof window.showDirectoryPicker === "function"; let PH_DIR = null;
+const phDirDb = (mode, f) => new Promise((ok, no) => { const r = indexedDB.open("manaFolder", 1); r.onupgradeneeded = () => r.result.createObjectStore("h"); r.onerror = () => no(r.error);
+  r.onsuccess = () => { const d = r.result, t = d.transaction("h", mode), q = f(t.objectStore("h")); t.oncomplete = () => { d.close(); ok(q.result); }; t.onerror = () => { d.close(); no(t.error); }; }; });
+if (PH_CAN) phDirDb("readonly", s => s.get("body")).then(h => { PH_DIR = h || null; phDirNote(); }).catch(() => {});
+function phDirNote() { const n = document.getElementById("phDir"); if (n) n.innerHTML = !PH_CAN ? "" : PH_DIR ? `Saves straight into the folder “${esc(PH_DIR.name)}”. <button type="button" class="chip" id="phFolder">Change folder</button>` : "First time only: pick your OneDrive folder 05. Health › 07. Body-Check. After that, one click saves."; }
+async function phPick() { const h = await window.showDirectoryPicker({ id: "bodycheck", mode: "readwrite", startIn: "documents" }); PH_DIR = h; phDirNote(); try { await phDirDb("readwrite", s => s.put(h, "body")); } catch (e) {} return h; }
+async function phToFolder(L, m) {
+  try { const h = PH_DIR && await PH_DIR.requestPermission({ mode: "readwrite" }) === "granted" ? PH_DIR : await phPick(); m("Saving…");
+    for (const r of L) { const w = await (await h.getFileHandle(phName(r), { create: true })).createWritable(); await w.write(r.b); await w.close(); await phPut({ ...r, sent: Date.now(), dir: h.name }); }
+    m(`✅ Saved in “${h.name}”. OneDrive uploads it by itself.`);
+  } catch (e) { if (e && e.name === "NotFoundError") { PH_DIR = null; phDirNote(); m("That folder was moved or renamed. Click Save and pick it again."); } else m(e && e.name === "AbortError" ? "Not saved yet. Click Save when you are ready." : "Could not write to that folder. Click Change folder and pick 07. Body-Check."); }
+  phFill();
+}
+const phLabel = () => { const l = document.querySelector("#phCard label.phadd"); if (l && l.firstChild) l.firstChild.textContent = `${phAddTxt()}`; document.querySelectorAll("#phPoses .chip").forEach(c => c.classList.toggle("on", c.dataset.phpose === PH_POSE)); };
 const phDb = () => new Promise((res, rej) => { if (!window.indexedDB) return rej(new Error("no storage"));
   const r = indexedDB.open("vamfitPhotos", 1); r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains("p")) r.result.createObjectStore("p", { keyPath: "id" }); };
   r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error || new Error("storage")); });
@@ -1302,9 +1319,9 @@ function photoCard(t) {
   return `<section class="card" id="phCard"><details open><summary>📸 Progress photos <small id="phCount"></small></summary>
     <p class="note">${sun ? "Sunday: front and side, same spot, same light." : "Best on Sundays: front and side, same spot, same light."} </p><div id="phSteps" aria-live="polite"></div>
     <div class="chips" id="phPoses">${PH_POSES.map(p => `<button type="button" class="chip${p === PH_POSE ? " on" : ""}" data-phpose="${p}">${p}</button>`).join("")}</div>
-    <p><label class="phadd">📷 Add ${esc(PH_POSE.toLowerCase())} photo<input type="file" accept="image/*" id="phIn"></label></p>
-    <p><button type="button" class="phadd" id="phSend" hidden></button></p><p class="note" id="phMsg" aria-live="polite"></p>
-    <div id="odBox"></div><details id="phSee"><summary>See and compare my photos</summary><p class="note">Hidden until you open this. They are only on this phone, for comparing week to week. Tap one to see it bigger.</p><div class="phcmp" id="phCmp"></div><div class="phgrid" id="phGrid"></div><div class="phview" id="phView" hidden></div></details>
+    <p class="${PH_PC ? "phdrop" : ""}"><label class="phadd">${esc(phAddTxt())}<input type="file" accept="image/*" multiple id="phIn"></label>${PH_PC ? "<span>or drop your photos here</span>" : ""}</p>
+    <p><button type="button" class="phadd" id="phSend" hidden></button></p><p class="note" id="phMsg" aria-live="polite"></p><p class="note" id="phDir"></p>
+    <div id="odBox"></div><details id="phSee"><summary>See and compare my photos</summary><p class="note">Hidden until you open this. They are only on this ${PH_DEV}, for comparing week to week. Tap one to see it bigger.</p><div class="phcmp" id="phCmp"></div><div class="phgrid" id="phGrid"></div><div class="phview" id="phView" hidden></div></details>
     <p class="sec">Focus for the next 5 weeks (pick 1 or 2)</p>
     <div class="chips" id="phAreas">${PH_AREAS.map(a => `<button type="button" class="chip${f.includes(a) ? " on" : ""}" data-pharea="${a}">${a}</button>`).join("")}</div>
     <p class="note">Your pick adds 1 set to the extra moves for those areas for 5 weeks. Tap again to clear. No pick = regular routine.</p></details></section>`;
@@ -1314,11 +1331,11 @@ function phSteps(wk) {
   const el = document.getElementById("phSteps"); if (!el) return;
   const got = PH_POSES.filter(p => wk[p]), need = ["Front", "Side"].filter(p => !wk[p]), log = loadLog(), last = log[log.length - 1], num = !!last && TODAY - last.t < 6 * DAY;
   const S = [[!need.length, "Photos", got.length ? `${got.join(", ")} added${need.length ? `. Still to add: ${need.join(", ").toLowerCase()}` : ""}` : "Add front and side below. Back is optional", ""],
-    [got.length > 0 && !PH_NEW.length, "Copy in OneDrive", !got.length ? "After you add photos" : PH_NEW.length ? (OD === "on" && !OD_STOP ? "Saving by itself…" : "Tap Save to OneDrive below") : got.every(p => wk[p].od) ? "Saved by itself" : "Sent from this phone", ""],
+    [got.length > 0 && !PH_NEW.length, "Copy in OneDrive", !got.length ? "After you add photos" : PH_NEW.length ? (OD === "on" && !OD_STOP ? "Saving by itself…" : "Tap Save to OneDrive below") : got.every(p => wk[p].od) ? "Saved by itself" : got.every(p => wk[p].dir) ? `Saved in the folder ${wk[got[0]].dir}` : `Sent from this ${PH_DEV}`, ""],
     [num, "Your numbers", num ? `Waist ${last.waist} in, saved ${last.d}` : "Waist, blood pressure and energy: this is what updates your plan", num ? "" : `<button type="button" class="chip on" id="phNums">Enter my numbers</button>`]];
   const n = S.filter(x => x[0]).length, nx = S.findIndex(x => !x[0]), sun = new Date(TODAY + ((6 - dow(TODAY)) || 7) * DAY), when = sun.toLocaleDateString("en-US", { timeZone: "UTC", weekday: "long", month: "short", day: "numeric" });
   const res = !num ? "" : PLAN.pending ? `<p><b>This week's change:</b> ${esc(PLAN.pending.text)} ${PLAN.pending.apply ? "Accept or skip it in Sunday body check below." : ""}</p>` : `<p><b>Your plan now:</b> ${esc(planLine())}</p>`;
-  el.innerHTML = `<div class="phst"><p><b>${n === 3 ? "✅ This week's check is done" : `This week's check: ${n} of 3 done`}</b></p><ol>${S.map((x, i) => `<li class="${x[0] ? "ok" : i === nx ? "nx" : ""}"><span aria-hidden="true">${x[0] ? "✅" : i === nx ? "👉" : "▫️"}</span><div><b>${x[1]}</b>${x[0] ? "" : i === nx ? " · next" : ""}<br><small>${esc(x[2])}</small>${x[3] ? `<br>${x[3]}` : ""}</div></li>`).join("")}</ol>${res}<p class="note">${n === 3 ? `${PLAN.pending && PLAN.pending.apply ? "👉 Last thing: accept or skip the change below." : "Nothing more to do."} Next check: ${when}. If you want, pick a focus area below.` : "Photos do not change your plan by themselves; they are for you to compare. Your numbers and your focus pick do."}</p></div>`;
+  el.innerHTML = `<div class="phst"><p><b>${n === 3 ? "✅ This week's check is done" : `This week's check: ${n} of 3 done`}</b></p><ol>${S.map((x, i) => `<li class="${x[0] ? "ok" : i === nx ? "nx" : ""}"><span aria-hidden="true">${x[0] ? "✅" : i === nx ? "👉" : "⚪"}</span><div><b>${x[1]}</b>${x[0] ? "" : i === nx ? " · next" : ""}<br><small>${esc(x[2])}</small>${x[3] ? `<br>${x[3]}` : ""}</div></li>`).join("")}</ol>${res}<p class="note">${n === 3 ? `${PLAN.pending && PLAN.pending.apply ? "👉 Last thing: accept or skip the change below." : "Nothing more to do."} Next check: ${when}. If you want, pick a focus area below.` : "Photos do not change your plan by themselves; they are for you to compare. Your numbers and your focus pick do."}</p></div>`;
 }
 async function phFill() {
   const grid = document.getElementById("phGrid"); if (!grid) return;
@@ -1328,7 +1345,7 @@ async function phFill() {
   const u = r => { const x = URL.createObjectURL(r.b); PH_URLS.push(x); return x; };
   const wk = {}; all.forEach(r => { if (Date.now() - r.at < 6 * DAY && (!wk[r.pose] || wk[r.pose].at < r.at)) wk[r.pose] = r; });
   PH_NEW = PH_POSES.map(p => wk[p]).filter(r => r && !r.sent);
-  phSteps(wk);
+  phSteps(wk); phDirNote();
   const sb = document.getElementById("phSend"); sb.hidden = !PH_NEW.length || (OD === "on" && !OD_STOP); sb.textContent = `Save ${PH_NEW.length === 1 ? "1 photo" : PH_NEW.length + " photos"} to OneDrive`;
   document.getElementById("phCount").textContent = all.length ? `· ${all.length} saved` : "";
   const mine = all.filter(r => r.pose === PH_POSE), first = mine[mine.length - 1], last = mine[0];
@@ -1353,7 +1370,7 @@ async function odSend() {
   try { while (PH_NEW.length) { const r = PH_NEW[0]; m(`Saving ${r.pose.toLowerCase()} to OneDrive…`); const o = await odCall({ act: "put", name: phName(r), b64: await odB64(r.b) });
       if (!o.saved) { OD_STOP = o.bad || "x"; if (o.bad === "signin") OD = "setup"; break; } await phPut({ ...r, sent: Date.now(), od: 1 }); m(`✅ ${r.pose} is in your OneDrive.`); await phFill(); } }
   catch (e) { OD_STOP = "net"; }
-  OD_BUSY = false; if (OD_STOP) { m(OD_STOP === "signin" ? "OneDrive needs your OK again: open Automatic save below." : OD_STOP === "full" ? "Your OneDrive is full. The photo is safe on this phone." : "Couldn't reach OneDrive. The photo is safe on this phone; it tries again next time you open the app."); odPaint(); await phFill(); }
+  OD_BUSY = false; if (OD_STOP) { m(OD_STOP === "signin" ? "OneDrive needs your OK again: open Automatic save below." : OD_STOP === "full" ? "Your OneDrive is full. The photo is safe on this device." : "Couldn't reach OneDrive. The photo is safe on this device; it tries again next time you open the app."); odPaint(); await phFill(); }
 }
 function odPaint() { const el = document.getElementById("odBox"); if (!el) return; if (OD !== "setup") { el.innerHTML = OD === "on" ? '<p class="note">☁️ Automatic save is on: photos go to OneDrive › Apps by themselves.</p>' : ""; return; } if (OD_ASK) return;
   el.innerHTML = `<details><summary>Automatic save to OneDrive</summary><p class="note">One-time setup. Microsoft asks you to allow one folder only.</p>${OD_NEW ? '<label>Application (client) ID <input id="odId" autocomplete="off" autocapitalize="off" spellcheck="false"></label>' : ""}<p><button type="button" class="chip on" id="odGo">Connect OneDrive</button></p><p class="note" id="odMsg" aria-live="polite"></p></details>`; }
@@ -1368,7 +1385,7 @@ async function odConnect() { if (OD_ASK) return; const el = document.getElementB
     await odWait(mine, o.every, say);
   } catch (e) { OD_ASK = 0; say("Couldn't reach your backend. Try again."); } }
 async function phSendAll() { // all new photos in one go; nothing is awaited before share(), the iPhone needs it right after the tap
-  const L = PH_NEW.slice(), m = t => { const x = document.getElementById("phMsg"); if (x) x.textContent = t; }; if (!L.length) return;
+  const L = PH_NEW.slice(), m = t => { const x = document.getElementById("phMsg"); if (x) x.textContent = t; }; if (!L.length) return; if (PH_CAN) return phToFolder(L, m);
   const F = L.map(phFile); let can = false; try { can = !!(navigator.canShare && navigator.canShare({ files: F })); } catch (e) {}
   if (can) { try { await navigator.share({ files: F }); m("Done. If you picked OneDrive, they are in the folder you chose."); } catch (e) { m(e && e.name === "AbortError" ? "Not saved yet. Tap the button when you are ready." : "The share sheet did not open. Tap the button again."); return; } }
   else { F.forEach((f, i) => setTimeout(() => { const a = document.createElement("a"), x = URL.createObjectURL(f); a.href = x; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(x), 4000); }, i * 400)); m("Downloaded. Move them into OneDrive > 05. Health > 07. Body-Check."); }
@@ -1381,21 +1398,27 @@ async function phShare(id) {
   const a = document.createElement("a"), x = URL.createObjectURL(file); a.href = x; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(x), 4000);
   if (m) m.textContent = "Downloaded. Move it into OneDrive > Family > 01. Vamshi > 05. Health > 07. Body-Check.";
 }
-document.getElementById("main").addEventListener("change", async e => { if (!e.target || e.target.id !== "phIn") return;
-  const fl = e.target.files && e.target.files[0], msg = document.getElementById("phMsg"); e.target.value = ""; if (!fl) return;
-  if (!/^image\//.test(fl.type || "image/")) { if (msg) msg.textContent = "That isn't a photo."; return; }
-  if (msg) msg.textContent = "Saving…";
-  try { const b = await phShrink(fl), d = isoDay(TODAY); await phPut({ id: d + "-" + PH_POSE + "-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7), d, pose: PH_POSE, b, at: Date.now() });
+// One or several photos: the picked pose first, then the ones still missing.
+async function phAdd(files) {
+  const say = t => { const x = document.getElementById("phMsg"); if (x) x.textContent = t; }, L = [...(files || [])].filter(f => !f.type || /^image\//.test(f.type)); if (!L.length) { say("That isn't a photo."); return; }
+  say("Saving…");
+  try { const have = (await phAll()).filter(r => Date.now() - r.at < 6 * DAY).map(r => r.pose), d = isoDay(TODAY), O = [PH_POSE, ...PH_POSES.filter(p => p !== PH_POSE && !have.includes(p)), ...PH_POSES.filter(p => p !== PH_POSE && have.includes(p))], done = O.slice(0, Math.min(3, L.length));
+    for (let i = 0; i < done.length; i++) await phPut({ id: d + "-" + done[i] + "-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7), d, pose: done[i], b: await phShrink(L[i]), at: Date.now() });
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (x) {}
-    const was = PH_POSE, nx = PH_POSES[PH_POSES.indexOf(was) + 1]; if (nx) { PH_POSE = nx; phLabel(); } await phFill();
-    if (msg && OD === "on") return; if (msg) msg.textContent = nx ? `${was} added. Next: ${nx.toLowerCase()}, or save now.` : `${was} added. Tap Save to OneDrive.`;
-  } catch (err) { if (msg) msg.textContent = "Couldn't save the photo on this phone (storage full or private mode)."; } });
+    const nx = PH_POSES.find(p => !have.includes(p) && !done.includes(p)); if (nx) { PH_POSE = nx; phLabel(); } await phFill(); if (OD === "on") return;
+    say(`${done.join(", ")} added.${L.length > 3 ? " Used the first 3 photos." : ""} ${nx ? `Next: ${nx.toLowerCase()}, or save now.` : `${PH_PC ? "Click" : "Tap"} Save to OneDrive.`}`);
+  } catch (err) { say(`Couldn't keep the photo on this ${PH_DEV} (storage full or private mode).`); }
+}
+document.getElementById("main").addEventListener("change", e => { if (!e.target || e.target.id !== "phIn") return; const f = [...(e.target.files || [])]; e.target.value = ""; if (f.length) phAdd(f); });
+if (PH_PC) { const M = document.getElementById("main"), card = e => e.target.closest && e.target.closest("#phCard"), off = () => { const c = document.getElementById("phCard"); if (c) c.classList.remove("drag"); };
+  M.addEventListener("dragover", e => { const c = card(e); if (c) { e.preventDefault(); c.classList.add("drag"); } else off(); }); M.addEventListener("dragleave", e => { if (!e.relatedTarget) off(); });
+  M.addEventListener("drop", e => { if (!card(e)) return; e.preventDefault(); off(); phAdd(e.dataTransfer && e.dataTransfer.files); }); }
 document.getElementById("main").addEventListener("click", e => { const t = e.target; if (!t || !t.closest) return;
   const p = t.closest("[data-phpose]"); if (p) { PH_POSE = p.dataset.phpose; try { localStorage.setItem("phPose", PH_POSE); } catch (x) {}
     phLabel(); phFill(); return; }
   const im = t.closest("img[data-phid]"); if (im) { phShow(im.dataset.phid); return; }
   const s = t.closest("[data-phshare]"); if (s) { phShare(s.dataset.phshare); return; }
-  if (t.id === "phSend") { phSendAll(); return; } if (t.id === "odGo") { odConnect(); return; }
+  if (t.id === "phSend") { phSendAll(); return; } if (t.id === "phFolder") { phPick().then(() => { const x = document.getElementById("phMsg"); if (x) x.textContent = "Folder changed."; }).catch(() => {}); return; } if (t.id === "odGo") { odConnect(); return; }
   if (t.id === "phNums") { if (cur !== TODAY) { cur = TODAY; view = "day"; render(); } const w = document.getElementById("bcW"), d = w && w.closest("details"); if (!w) return; if (d) d.open = true; (d || w).scrollIntoView({ block: "center", behavior: "smooth" }); w.focus({ preventScroll: true }); return; }
   if (t.id === "phClose") { const v = document.getElementById("phView"); if (v) { v.hidden = true; v.innerHTML = ""; } return; }
   const a = t.closest("[data-pharea]"); if (a) { const cur0 = FOCUS && FOCUS.by === "me" && focusOn(TODAY) ? FOCUS.areas.slice() : [];
@@ -1491,7 +1514,10 @@ function render() {
   document.getElementById("hbToday").hidden = view === "day" && cur === TODAY;
   if (view === "settings") { document.getElementById("main").innerHTML = settingsHtml(); return; }
   if (view === "month") { document.getElementById("main").innerHTML = monthHtml(); return; }
-  document.getElementById("main").innerHTML = photoCard(cur) + bodyCard(cur) + gymToggleHtml(cur) + guideHtml(cur) + sparkHtml(cur) + coachCard(cur) + fastCard(cur) + (awayOn(cur) ? shaolinCard(cur) + travelCard(cur) : shaolinCard(cur) + workoutCard(cur) + gymTools() + foodCard(cur, di >= 5)) + (cur === TODAY ? tipsCard() : "") + rulesCard();
+  const aw = awayOn(cur), S = (n, h) => h ? `<div class="sc" style="order:${n}">${h}</div>` : "";
+  // Phone: one column in the order of the numbers. Laptop: two columns, the day on the left, training and body check on the right. Body check comes first only on Sunday or when something needs an answer.
+  const top = cur === TODAY && (di === 6 || !!(PLAN.pending && PLAN.pending.urgent)) ? 0 : 3;
+  document.getElementById("main").innerHTML = `<div class="col">${S(1, gymToggleHtml(cur)) + S(2, guideHtml(cur)) + S(4, sparkHtml(cur) + coachCard(cur) + fastCard(cur)) + S(5, shaolinCard(cur)) + (aw ? "" : S(7, foodCard(cur, di >= 5))) + S(8, cur === TODAY ? tipsCard() : "")}</div><div class="col">${S(top, photoCard(cur) + bodyCard(cur)) + S(6, aw ? travelCard(cur) : workoutCard(cur) + gymTools()) + S(9, rulesCard())}</div>`;
   updateProgress(); phFill();
   try { history.replaceState(null, "", "#d" + key(cur)); } catch (e) {}
 }
