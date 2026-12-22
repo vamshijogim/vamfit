@@ -20,8 +20,10 @@ IDS = {  # week -> Mon, Tue, Wed, Thu, Fri series id
     10: "aon2l3rrf6e6u7m6hamv1aaips ooi0mmc7kped8liu77hkqss2mk 759o76fn6omtvothqpji888ovo o7dgnjisje745cj8hf7odb2mfk gdgh7k52ja0978fdjhfu5k985s",
 }
 LEAVE = "Leave 4:15 · gym 4:30-5:45 · whey 5:45"
-SHORT = {"Monday": "Upper A + arms + abs + wall squat", "Tuesday": "Lower A + shoulders + abs + cardio", "Wednesday": "Athletic: agility + power circuit + wall squat",
-         "Thursday": "Upper B + arms + abs + cardio", "Friday": "Lower B + shoulders + abs + cardio"}
+# Since 2026-12-21: the VamFit day mix changes every week from 2026-12-28, so Mon/Tue/Thu/Fri carry one fixed title.
+# Never put Upper/Lower names back here. Wednesday stays Athletic every week.
+OPEN = "Gym: open VamFit"
+SHORT = {"Monday": OPEN, "Tuesday": OPEN, "Wednesday": "Athletic: agility + power circuit + wall squat", "Thursday": OPEN, "Friday": OPEN}
 GOAL = "🎯 Goal: Cliff Booth build (lean, wide shoulders, visible abs)"  # Vamshi 12/7/2026
 
 
