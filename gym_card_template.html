@@ -536,6 +536,38 @@ function foodDay(t) {
   return { b, l, d, s, kcal: Math.round(sum(0)), p: Math.round(sum(1)), type: d.type || "Veg" };
 }
 function shopList(t) { const set = new Set(); for (let k = 0; k < 7; k++) { const f = foodDay(t + k * DAY); for (const x of [f.b, f.l, f.d]) x.buy.split(", ").filter(Boolean).forEach(y => set.add(y.trim().replace(/^./, c => c.toUpperCase()))); } return [...set].sort(); }
+// ---- Family shopping list (Vamshi 12/22): the week's items by store, with a price only where one was read from a flier or ad.
+// Prices, addresses and flier links come from the same deals list as Mana Illu (public, no personal data). Nothing is estimated.
+const SHOP_WK = ["Greek yogurt", "Whey", "Ragi flour", "Buttermilk", "Saunf", "Onions", "Tomatoes", "Curry leaves", "Lemon", "7 fruits"];
+const SHOP_US = /^(greek yogurt|whey|buttermilk|chicken breast|eggs|firm tofu|tofu|oats|7 fruits)$/i;
+let SHOPD = null;
+fetch("../mana-illu/deals.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(j => { if (j && Array.isArray(j.deals)) { SHOPD = j; if (view === "day") render(); } }).catch(() => {});
+const shopDay = s => { const p = String(s || "").split("-"); return p.length === 3 ? Date.UTC(+p[0], +p[1] - 1, +p[2]) : NaN; };
+function shopPrice(item) {
+  const L = (SHOPD && SHOPD.deals || []).filter(d => d.g === item.toLowerCase() && d.p > 0 && (d.e ? shopDay(d.e) >= TODAY : TODAY - shopDay(d.c) <= 5 * DAY));
+  const d = L.sort((a, b) => a.p - b.p)[0]; if (!d) return "";
+  const st = SHOPD.stores && SHOPD.stores[d.st]; return `$${d.p.toFixed(2)}${d.unit ? " " + d.unit : ""} at ${st ? st.n : d.st}${d.e ? ", to " + d.e.slice(5).replace("-", "/").replace(/^0/, "") : ""} (${d.t})`;
+}
+function shopGroups(list) {
+  const seen = new Set(), all = [...list, ...SHOP_WK].filter(x => { const k = x.toLowerCase(); return !seen.has(k) && seen.add(k); }).sort((a, b) => a.localeCompare(b));
+  return [["Indian store", all.filter(x => !SHOP_US.test(x))], ["Costco or H-E-B", all.filter(x => SHOP_US.test(x))]];
+}
+const shopText = t => "Shopping " + new Date(t).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric" }) + " to " + new Date(t + 6 * DAY).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric" }) + "\n"
+  + shopGroups(shopList(t)).map(([n, L]) => "\n" + n + "\n" + L.map(x => { const p = shopPrice(x); return "☐ " + x + (p ? " – " + p : ""); }).join("\n")).join("\n");
+function shopGot() { try { const o = JSON.parse(localStorage.getItem("shopGot") || "{}"); return Object.fromEntries(Object.entries(o).filter(([, d]) => TODAY - d < 6 * DAY)); } catch (e) { return {}; } }
+function shopHtml(t) {
+  const got = shopGot(), st = SHOPD && SHOPD.stores || {}, IN = Object.values(st).filter(s => s.flier);
+  return `<details class="sub" id="shopBox"${window.SHOP_OPEN ? " open" : ""}><summary>Family shopping list, next 7 days</summary>
+    <div class="btnrow"><button type="button" id="shopSend">Send to family</button></div><p class="note" id="shopMsg" aria-live="polite"></p>
+    ${shopGroups(shopList(t)).map(([n, L]) => `<p style="margin:12px 0 2px"><b>${n}</b></p>${L.map(x => { const p = shopPrice(x); return `<label style="display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)"><input type="checkbox" data-shop="${esc(x)}"${got[x] ? " checked" : ""} style="width:22px;height:22px;flex:none"><span>${esc(x)}${p ? `<br><span class="note">${esc(p)}</span>` : ""}</span></label>`; }).join("")}`).join("")}
+    ${IN.length ? `<p style="margin:14px 0 2px"><b>This week's fliers</b></p>${IN.map(s => `<p style="margin:8px 0">${esc(s.n)}, ${esc(s.a)}<br><a href="${esc(s.flier)}" target="_blank" rel="noopener">Flier</a> · <a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.n + " " + s.a)}" target="_blank" rel="noopener">Directions</a></p>`).join("")}` : ""}
+    <p class="note" style="margin-top:8px">A price shows only when it was read from a current flier or ad. No price means none was found.</p></details>`;
+}
+document.getElementById("main").addEventListener("toggle", e => { if (e.target.id === "shopBox") window.SHOP_OPEN = e.target.open; }, true);
+document.getElementById("main").addEventListener("change", e => { const k = e.target.dataset && e.target.dataset.shop; if (!k) return; const g = shopGot(); if (e.target.checked) g[k] = TODAY; else delete g[k]; try { localStorage.setItem("shopGot", JSON.stringify(g)); } catch (x) {} });
+document.getElementById("main").addEventListener("click", async e => { if (e.target.id !== "shopSend") return; const text = shopText(TODAY), msg = document.getElementById("shopMsg");
+  if (navigator.share) { try { await navigator.share({ text }); msg.textContent = "Shared."; return; } catch (x) { if (x && x.name === "AbortError") return; } }
+  try { await navigator.clipboard.writeText(text); msg.textContent = "List copied. Paste it in WhatsApp or Messages."; } catch (x) { msg.textContent = "Could not share. Take a screenshot of this list."; } });
 function loadFood() {
   fetch("food.json?t=" + Math.floor(Date.now() / 3600e3), { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => {
     if (!j || !Array.isArray(j.dead)) return;
@@ -781,7 +813,7 @@ function foodCard(t, open) {
     ${row(T(R.dinner), "Dinner", "d", m.d)}${PLAN.kcal > 0 ? `<tr><td>Plan</td><td><b>+150 kcal:</b> 1 extra jowar roti at lunch.</td></tr>` : PLAN.kcal < 0 ? `<tr><td>Plan</td><td>${cut ? `<b>−${cut} kcal today:</b> ${cut > 150 ? "½ cup less rice and 1 roti less at dinner" : "½ cup less rice or 1 roti less at dinner"}.` : "No cut today: this day is already near 1,800 kcal."}</td></tr>` : ""}
     <tr><td>Tonight</td><td>For tomorrow: <b>${esc(x.b.name)}</b> (${esc(x.b.prep)}) · <b>${esc(x.l.name)}</b> (${esc(x.l.prep)}) · <b>${esc(x.d.name)}</b> (${esc(x.d.prep)})</td></tr></tbody></table>
     <p class="note">1 tsp oil per dish, half the salt, no sugar or jaggery, whatever the video uses. Skip eggs and meat on veg days.</p>
-    <details class="sub"><summary>Shopping for the next 7 days</summary><p>${esc(shopList(t).join(" · "))}</p><p class="note">Every week: Greek yogurt, whey, ragi flour, buttermilk, saunf, onions, tomatoes, curry leaves, lemons, 7 fruits.</p></details>
+    ${shopHtml(t)}
     ${news ? `<details class="sub"><summary>New on the five channels</summary><ul class="news">${news}</ul><p class="note">Matched by title only: check the recipe before cooking.${FOOD.checked ? " Checked " + esc(FOOD.checked) + "." : ""}</p></details>` : ""}
     </details></section>`;
 }
@@ -1635,7 +1667,7 @@ function familyFoodHtml(mon) {
   return `<h1>Food plan for the week</h1><p class="sub">${esc(nm(mon))} – ${esc(nm(mon + 6 * DAY))}, ${new Date(mon + 6 * DAY).getUTCFullYear()} · breakfast and lunch recipes from the YouTube channels under each dish; supper is home-style, like the restaurants named</p>
     <table><thead><tr><th></th>${ds.map(t => `<th>${new Date(t).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short" })}<br><span>${new Date(t).getUTCMonth() + 1}/${new Date(t).getUTCDate()}</span></th>`).join("")}</tr></thead>
     <tbody>${rows.map(([lab, k]) => `<tr><td class="r"><b>${lab}</b></td>${F.map(f => `<td>${f ? cellF(f[k]) : "<b>Away</b>"}</td>`).join("")}</tr>`).join("")}</tbody></table>
-    <div class="rules" style="margin-top:8px"><div><b>Cooking notes</b>Low salt · 1 tsp oil per dish · dinner by ${esc(T(RT().dinner))}</div><div><b>Shopping for the week</b>${esc([...buy].sort().join(", "))}</div></div>`;
+    <div class="rules" style="margin-top:8px"><div><b>Cooking notes</b>Low salt · 1 tsp oil per dish · dinner by ${esc(T(RT().dinner))}</div><div><b>Shopping for the week</b>${shopGroups([...buy]).map(([n, L]) => `<br><b style="display:inline">${n}:</b> ${esc(L.map(x => { const p = shopPrice(x); return x + (p ? " (" + p.split(" (")[0] + ")" : ""); }).join(", "))}`).join("")}</div></div>`;
 }
 function printWeekHtml(mon) {
   const ds = [...Array(7).keys()].map(i => mon + i * DAY), tmp = document.createElement("div");
