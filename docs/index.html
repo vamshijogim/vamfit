@@ -129,7 +129,13 @@ details[open] > summary::after { content: "−" }
 .phadd { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-weight: 700; cursor: pointer } .phadd input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none }
 .phview { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 10px } .phview img { width: 100%; max-height: 70vh; object-fit: contain; border-radius: 12px }
 #phCard .chips button.chip, #hpCard button.hpsw { font: inherit; font-size: .85rem; min-height: 36px; cursor: pointer } #phCard .chip.on { background: var(--accent-soft); border-color: var(--accent) }
-button.hpsw { padding: 2px 10px; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; opacity: .8; margin-left: 4px } ul.hp li.sec { list-style: none; font-weight: 700; margin-top: 10px; font-size: .85rem; color: var(--muted) }
+button.hpsw { padding: 2px 10px; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; opacity: .8; margin-left: 4px } ul.hp { list-style: none; padding-left: 0 } ul.hp input { width: 20px; height: 20px; vertical-align: -4px; margin: 0 6px 0 0; accent-color: var(--accent) } ul.hp li { margin-bottom: 12px }
+@media (max-width: 430px) { .bar { gap: 5px } .bar .nav { width: 40px; font-size: 1.2rem } .bar h1 { font-size: 1.12rem } .bar h1 small { font-size: .66rem; letter-spacing: -.02em } }
+.fig { display: flex; align-items: center; gap: 6px; margin: 10px 0 } .fig svg { height: 168px; width: auto; flex: none } .fig .sk { fill: var(--line) } .fig .off { fill: var(--line); opacity: .75 } .fig .on { fill: var(--accent) }
+.fig ul { list-style: none; margin: 0 0 0 8px; padding: 0; font-weight: 600; line-height: 1.7 }
+ol.mixw { list-style: none; margin: 6px 0; padding: 0 } ol.mixw li { padding: 7px 10px; border-radius: 10px } ol.mixw li b { display: inline-block; width: 3em; color: var(--muted) } ol.mixw li.now { background: var(--soft); font-weight: 700 } ol.mixw li.now b { color: var(--accent) }
+@media (prefers-reduced-motion: no-preference) { .fig .on { animation: lit .7s ease-out both } @keyframes lit { from { opacity: .15 } to { opacity: 1 } } .mv .tick, .fill { transition: background-color .2s, transform .2s, width .35s ease } .mv .tick:active { transform: scale(.88) } }
+ul.hp li.sec { list-style: none; font-weight: 700; margin-top: 10px; font-size: .85rem; color: var(--muted) }
 .gymtog.on { border: 2px solid var(--accent); background: var(--accent-soft); color: var(--ink) }
 .mhead { display: flex; align-items: center; gap: 8px }
 .mhead h2 { flex: 1; text-align: center }
@@ -172,6 +178,13 @@ ol.guide small { display: block; color: var(--muted); font-size: .82rem }
 #printArea .ptool { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px }
 #printArea .ptool button { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #d2d2d7; background: #f5f5f7; color: #1d1d1f; font: 600 15px -apple-system, Arial, sans-serif }
 #printArea .ptool #pGo { background: #0071e3; color: #fff; border-color: #0071e3 } #printArea .ptool p { flex-basis: 100%; margin: 0; color: #6e6e73 }
+.rest[role] { cursor: pointer; border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; background: var(--soft); color: var(--ink); font-family: var(--mono); font-size: .78rem; min-height: 30px }
+#restBar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(74px + env(safe-area-inset-bottom, 0px)); z-index: 7; display: flex; align-items: center; gap: 10px; background: var(--ink); color: var(--bg); border-radius: 99px; padding: 8px 8px 8px 18px; box-shadow: 0 6px 20px rgba(0,0,0,.25); white-space: nowrap }
+#restBar[hidden] { display: none } #restBar b { font-family: var(--mono); font-size: 1.3rem; min-width: 3.2em } #restBar button { min-height: 40px; padding: 0 14px; border-radius: 99px }
+#gymTools .gtg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px } #gymTools label { display: grid; gap: 4px; font-size: .85rem } #gymTools input, #gymTools select { font: inherit; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); color: var(--ink); min-width: 0; width: 100% }
+#gymTools button.chip { font: inherit; font-size: .85rem; min-height: 36px } #gymTools .lrow { display: grid; grid-template-columns: 1fr 4.6em 3.8em auto; gap: 6px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); font-size: .9rem } #gymTools details { border-top: 1px solid var(--line); padding-top: 8px } #gymTools summary { font-weight: 700; min-height: 32px; cursor: pointer }
+#gymTools svg.tr { width: 100%; height: auto; display: block }
+@media print { #restBar { display: none !important } }
 @media print {
   @page { size: letter landscape; margin: .45in }
   body > *:not(#printArea) { display: none !important }
@@ -180,8 +193,9 @@ ol.guide small { display: block; color: var(--muted); font-size: .82rem }
   #printArea h1 { font-size: 19pt; margin: 0; text-transform: none; font-family: Arial, Helvetica, sans-serif } #printArea .sub, #printArea .pnote { color: #6e6e73; margin: 2px 0 8px; font-size: 9.5pt }
   #printArea .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px }
   #printArea .rules div { background: #f5f5f7; border-radius: 8px; padding: 7px 9px; font-size: 9.5pt; line-height: 1.35 } #printArea .rules b { display: block; margin-bottom: 2px }
-  #printArea table { width: 100%; border-collapse: collapse; table-layout: fixed } #printArea th, #printArea td { font-family: Arial, Helvetica, sans-serif; text-transform: none; letter-spacing: 0; border: 1px solid #d2d2d7; padding: 6px; vertical-align: top; line-height: 1.3; color: #1d1d1f }
+  #printArea table { width: 100%; border-collapse: collapse; table-layout: fixed } #printArea th, #printArea td { font-family: Arial, Helvetica, sans-serif; text-transform: none; letter-spacing: 0; border: 1px solid #d2d2d7; padding: 4px 5px; vertical-align: top; line-height: 1.22; color: #1d1d1f }
   #printArea th { background: #f5f5f7 } #printArea th span, #printArea td.r span { color: #6e6e73; font-weight: 400; font-size: 9pt } #printArea td.r { width: 82px; background: #fafafa }
+  #printArea .mine td, #printArea .mine th { font-size: 9.2pt; padding: 3px 5px; line-height: 1.2 } #printArea .mine .rules div { font-size: 8.8pt; padding: 5px 8px } #printArea .yt { overflow-wrap: anywhere }
   #printArea .ptool { display: none !important } #printArea { position: static !important; overflow: visible !important; padding: 0 !important }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact }
 }
@@ -265,7 +279,7 @@ function poolIndex(s, wk, id) {
   return P[c][n % L];
 }
 const dayData = t => {
-  const wk = weekOf(t), D = DATA.plan[DAYS[dow(t)]], deload = easyWeek(t);
+  const wk = weekOf(t), D = mixPlan(t), deload = easyWeek(t);
   const pick = (s, id) => { const L = s.p.length; let i = poolIndex(s, wk, id);
     for (let k = 0; k < L && s.p[i].some(m => FOOD.dead.some(v => DATA.lib[m].l.endsWith("/" + v))); k++) i = (i + 1) % L; // a removed yoga video is skipped
     return s.p[i]; };
@@ -275,8 +289,67 @@ const dayData = t => {
     const x = /^(\d+) x (.*)$/.exec(m.s); if (!x || +x[1] < 2) return m;
     return { ...m, s: (x[1] - 1) + " x " + x[2], w: /^\d/.test(m.w) ? m.w + " (deload: ~20% less)" : m.w }; };
   return { title: D.title + (deload ? " - DELOAD WEEK" : ""), when: D.when, job: D.job,
-    sections: D.sections.map((s, z) => ({ name: s.name, moves: s.slots.flatMap((sl, q) => pick(sl, `${dow(t)}.${z}.${q}`)).map(i => mv(i, s.name)) })) };
+    sections: D.sections.map((s, z) => ({ name: s.name, moves: s.slots.flatMap((sl, q) => sl.id ? pick(sl.sl, sl.id) : pick(sl, `${dow(t)}.${z}.${q}`)).map(i => mv(i, s.name)) })) };
 };
+// ---- Day mix (Vamshi 12/12: "Make exercises dynamic ... get combination and mix up days"). From week 10 (12/28/2026) the
+// muscle groups change days every week. The same 24 weekly lifting slots are dealt out differently, so weekly volume and the
+// logged weights carry on, and chest, back, shoulders, arms, front thighs and hamstrings never come on back-to-back days.
+// Slot = day letter of the original plan + its place there (M0 = first main move of Monday). Wednesday stays the light
+// athletic day, and the wall squat, cardio and yoga keep their weekdays. Chosen by date only: same on every device.
+const MIX = {
+  A: { d: "M", s: "M0 M1 M2 M3 M4 M5", n: "UPPER A", f: "chest, back, shoulders, arms", m: "chest back delt arms" },
+  B: { d: "T", s: "T0 T1 T2 T3 T4 T5", n: "LOWER A", f: "quads, glutes, calves", m: "quad glute calf" },
+  C: { d: "H", s: "H0 H1 H2 H3 H4 H5", n: "UPPER B", f: "shoulders, back, arms", m: "delt back arms" },
+  D: { d: "F", s: "F0 F1 F2 F3 F4 F5", n: "LOWER B", f: "hamstrings, glutes, calves", m: "ham glute calf" },
+  E: { d: "M", s: "H0 F1 M2 H3 H4 H5", n: "PUSH + GLUTES", f: "shoulders, chest, glutes, arms", m: "delt chest glute arms" },
+  F: { d: "T", s: "M1 T0 M3 T3 T5 T4", n: "BACK + QUADS", f: "back, front thighs, calves", m: "back quad calf" },
+  G: { d: "H", s: "H1 T1 H2 T2 F3 F5", n: "BACK + LEGS", f: "back, front thighs, glutes", m: "back quad glute" },
+  H: { d: "F", s: "M0 F0 F2 M4 F4 M5", n: "CHEST + HAMSTRINGS", f: "chest, hamstrings, calves, arms", m: "chest ham calf arms" },
+  I: { d: "F", s: "F0 F1 F2 F3 F4 T5", n: "LEGS: HAMSTRINGS + GLUTES", f: "hamstrings, glutes, calves", m: "ham glute calf" },
+  J: { d: "M", s: "M0 H0 M2 M4 H4 M5", n: "PUSH + ARMS", f: "chest, shoulders, arms", m: "chest delt arms" },
+  K: { d: "T", s: "T0 T1 T2 T3 T4 H3", n: "LEGS: QUADS + CALVES", f: "front thighs, glutes, calves", m: "quad glute calf" },
+  L: { d: "H", s: "H1 M1 M3 H2 F5 H5", n: "PULL + ARMS", f: "back, rear shoulders, arms", m: "back delt arms" }
+};
+const MIX_WEEKS = [["E", "F", "G", "H"], ["I", "J", "K", "L"], ["A", "B", "C", "D"], ["D", "C", "B", "A"]]; // week 4 of each block = easy week
+const MIX_NAMES = ["Combo week", "Push, pull, legs", "Upper and lower", "Upper and lower, turned around"];
+const MIX_FROM = 10, MIX_DAY = { M: "Monday", T: "Tuesday", H: "Thursday", F: "Friday" };
+const mixOf = t => { const w = weekOf(t), d = dow(t); if (w < MIX_FROM || d > 4 || d === 2) return null;
+  const n = w - MIX_FROM, W = MIX_WEEKS[n % 4], X = Math.floor(n / 4) % 2 ? [W[2], W[3], W[0], W[1]] : W; return MIX[X[d < 2 ? d : d - 1]]; };
+const mixName = t => { const n = weekOf(t) - MIX_FROM; return n < 0 ? "" : MIX_NAMES[n % 4]; };
+const mainAt = d => DATA.plan[d].sections.findIndex(s => /^2\) /.test(s.name)), absAt = d => DATA.plan[d].sections.findIndex(s => /Abs - /.test(s.name));
+// The weekday keeps its own frame (warm-up, finisher, cool-down, morning yoga); only the lifting block and the abs move come from the mix.
+function mixPlan(t) {
+  const x = mixOf(t), day = DAYS[dow(t)], D = DATA.plan[day]; if (!x) return D;
+  const tag = (d, z) => { const s = DATA.plan[d].sections[z]; return s.slots.map((sl, q) => ({ sl, id: `${DAYS.indexOf(d)}.${z}.${q}` })); };
+  const src = MIX_DAY[x.d], legs = /quad|ham|glute/.test(x.m), wd = /ham|glute/.test(x.m) && !/quad/.test(x.m) ? "Friday" : "Tuesday", ms = mainAt(day), as = absAt(day);
+  const wz = DATA.plan[wd].sections.findIndex(s => /Warm-up/.test(s.name)), ab = DATA.plan[src].sections[absAt(src)].name.replace(/^\d\) /, "");
+  const fin = D.sections.find(s => /finisher/i.test(s.name));
+  const sections = D.sections.map((s, z) => {
+    if (z === ms) return { name: `2) ${x.n[0] + x.n.slice(1).toLowerCase()} (~42 min)`, slots: x.s.split(" ").map(c => tag(MIX_DAY[c[0]], mainAt(MIX_DAY[c[0]]))[+c[1]]) };
+    if (z === as) return { name: "3) " + ab, slots: tag(src, absAt(src)) };
+    if (/Warm-up/.test(s.name)) return { name: legs ? "1) Warm-up (7 min)" : "1) Warm-up (5 min)", slots: [tag(day, z)[0]].concat(legs ? [tag(wd, wz)[1]] : []) };
+    return { name: s.name, slots: tag(day, z) };
+  });
+  return { ...D, title: `${x.n} - ${x.f} + ${ab.replace(/Abs - (.*?) \(.*/, "ABS ($1)")}${/BP/.test(fin.name) ? " + BP wall squat" : " + cardio finisher"} · Cliff Booth build`, sections };
+}
+// Front and back figure with today's muscles lit up (plain shapes, drawn here, nothing downloaded).
+const MUSCLE = { chest: "Chest", back: "Back", delt: "Shoulders", arms: "Arms", quad: "Front thighs", ham: "Hamstrings", glute: "Glutes", calf: "Calves", abs: "Abs" };
+function musclesOf(t) { const d = dow(t); if (d > 4) return []; const x = mixOf(t);
+  return (x ? x.m : ["chest back delt arms", "quad glute calf", "chest back quad delt", "delt back arms", "ham glute calf"][d]).split(" ").concat("abs"); }
+function bodyFig(t) {
+  const on = musclesOf(t); if (!on.length) return "";
+  const P = (k, d) => `<path class="${on.includes(k) ? "on" : "off"}" d="${d}"/>`, two = (k, d) => P(k, d) + `<g transform="matrix(-1 0 0 1 100 0)">${P(k, d)}</g>`;
+  const base = '<circle class="sk" cx="50" cy="15" r="10"/><path class="sk" d="M45 24h10v8H45z"/>' + ['M25 88q-6 14-6 30q0 6 4 6q4 0 5-6q4-14 5-28z', 'M34 212q-4 8-7 12h14q3-6 2-12z'].map(d => `<path class="sk" d="${d}"/><path class="sk" transform="matrix(-1 0 0 1 100 0)" d="${d}"/>`).join("");
+  const arm = two("delt", "M34 34q-12 0-13 14q0 6 2 8q8-6 12-14z") + two("arms", "M22 58q-3 14 2 28l9 1q3-14 2-34q-6 6-13 5z");
+  const front = arm + two("chest", "M49 38q-10-3-14 6q-1 12 5 16q6 2 9-1z") + P("abs", "M40 64h20q1 20-2 36q-8 6-16 0q-3-16-2-36z") + two("quad", "M34 106q-5 24-1 48q3 5 10 4q6-24 6-46q-8-1-15-6z") + '<path class="sk" d="M34 164q-3 22 0 46h9q3-24 1-46z"/><path class="sk" transform="matrix(-1 0 0 1 100 0)" d="M34 164q-3 22 0 46h9q3-24 1-46z"/>';
+  const rear = arm + P("back", "M36 36q14-6 28 0q4 16-2 34q-4 14-12 20q-8-6-12-20q-6-18-2-34z") + two("glute", "M49 94q-14-3-16 10q0 14 10 14q6-1 6-6z") + two("ham", "M33 120q-2 20 1 36q4 4 10 2q5-18 5-38q-8 3-16 0z") + two("calf", "M34 164q-5 18 1 34q5 4 8-1q4-18 1-33q-5-3-10 0z") + '<path class="sk" d="M35 202h8v9h-8z"/><path class="sk" d="M57 202h8v9h-8z"/>';
+  return `<div class="fig" role="img" aria-label="Muscles today: ${on.map(k => MUSCLE[k]).join(", ")}"><svg viewBox="0 0 100 228" aria-hidden="true">${base}${front}</svg><svg viewBox="0 0 100 228" aria-hidden="true">${base}${rear}</svg><ul>${on.map(k => `<li>${MUSCLE[k]}</li>`).join("")}</ul></div>`;
+}
+function mixStrip(t) {
+  if (weekOf(t) < MIX_FROM || dow(t) > 4) return ""; const mon = t - dow(t) * DAY;
+  return `<details class="sub"><summary>${mixName(t)}: Mon to Fri</summary><ol class="mixw">${[0, 1, 2, 3, 4].map(i => { const u = mon + i * DAY; return `<li${u === t ? ' class="now"' : ""}><b>${DAYS[i].slice(0, 3)}</b> ${esc(cap(mixPlan(u).title.split(" - ")[0]))}</li>`; }).join("")}</ol><p class="note">The days change every week. The same big muscle never comes two gym days in a row, and your logged weights follow each exercise.</p></details>`;
+}
+const cap = s => s[0] + s.slice(1).toLowerCase();
 const countMoves = w => w.sections.reduce((a, s) => a + s.moves.length, 0);
 const loadGym = t => { try { return localStorage.getItem("gym" + key(t)) === "1"; } catch (e) { return false; } };
 const saveGym = (t, on) => { try { if (on) localStorage.setItem("gym" + key(t), "1"); else localStorage.removeItem("gym" + key(t)); } catch (e) {} };
@@ -437,18 +510,43 @@ function foodPick(pool, n, t, slot) {
     const vk = ord.filter(k => P[k][1] === "VK"), vf = ord.filter(k => VFOK.includes(P[k][0])), ot = ord.filter(k => !vk.includes(k) && !vf.includes(k)), d = dow(t), w = weekOf(t); ord = [...vk, ...vf, ...ot];
     pos = ((vk.length && d < 6 ? (w + d) % vk.length : vk.length + (w % Math.max(1, vf.length))) + swapOf(t, slot)) % L; }
   let i = ord[pos];
-  for (let k = 0; k < L && FOOD.dead.includes(P[i][0]); k++) { pos = (pos + 1) % L; i = ord[pos]; } // a removed video is skipped
-  const [id, ch, name, kind] = P[i], K = DATA.food.kind[kind];
-  return { id, note: DATA.food.note[id] || "", ch: DATA.food.ch[ch], name, kind, plate: K.plate, prep: K.prep, buy: K.buy, n: K.n, url: `https://www.youtube.com/watch?v=${id}` };
+  const hid = mpGet("mp.hide", []); for (let k = 0; k < L && (FOOD.dead.includes(P[i][0]) || hid.includes("v:" + P[i][0])); k++) { pos = (pos + 1) % L; i = ord[pos]; } // a removed video is skipped
+  return vidMeal(P[i]);
 }
+// ---- Supper (12/22): the same home-style dish library and date rule as the Food plan page in Mana Illu, so both apps show one
+// supper for a day. A dish changed there on this device shows here too, and a swap here shows there.
+const SUPD = {"v":1,"week":["veg-E","pan-A|pan-E","egg-E","veg-E","chk-A","veg-A","chk-E"],"weekSea":["veg-E","pan-A|pan-E","egg-E","veg-E","chk-A","veg-A","chk-E|sea-E"],"src":{"SG":"Spice Grove","SS":"Simply South","BB":"Bharat Bhavan","DW":"Dwaraka Curry Point","SF":"Spoon & Fork Kitchen (Thai)","AN":"Anjappar Chettinad","AC":"Andhra Cafe","SP":"Southern Spice"},"t":{"vsoy":["1 cup of the curry with 50 g soya chunks (dry weight) cooked in, 1 jowar roti, 1 cup Greek-yogurt raita, salad",633,58],"vtofu":["1 cup of the curry with 150 g tofu, 1 ragi mudde, 1 cup Greek-yogurt raita, salad",716,58.5],"dal":["1 cup dal, 150 g pan-seared tofu, 1 jowar roti, 1 cup Greek-yogurt raita (1 tsp oil for the tadka)",696,65.5],"chana":["1 cup chana in the gravy, 100 g tofu, 1 cup Greek-yogurt raita, salad (no roti: chana is the carb)",664,57.5],"vapp":["2 cups of the vegetable air-fried with 20 g besan + 1 tsp oil, 150 g tofu, 1/2 cup dal, 1 cup Greek-yogurt raita",611,63.9],"vapps":["2 cups of the vegetable air-fried with 20 g besan + 1 tsp oil, 50 g soya chunks in the same masala, 1/2 cup dal, 1 cup Greek-yogurt raita",568,64.4],"thaiv":["250 g tofu and 1 cup vegetables in the curry (1/4 cup light coconut milk), 1 cup cauliflower rice, 1/2 cup edamame",625,57.0],"thais":["250 g tofu stir-fried with 1 cup vegetables (1 tsp oil), 1/2 cup rice, 1/2 cup edamame",695,56.5],"papp":["100 g paneer marinated in 1/2 cup Greek yogurt, oven or air fryer with 1 tsp oil, 1 cup dal, 1/2 cup raita, salad",665,56.0],"pcur":["100 g paneer in the gravy, 1 jowar roti, 1/2 cup dal, 1 cup Greek-yogurt raita",695,53],"egg":["3 eggs + 4 whites in the gravy, 1 roti, 1/2 cup dal, 1/2 cup raita",643,55.9],"thaie":["2 eggs + 2 whites and 150 g tofu with 1 cup vegetables (1 tsp oil), 1/2 cup rice, 1/2 cup edamame",725,58.7],"capp":["150 g chicken breast marinated in 1/2 cup Greek yogurt, oven or air fryer with 1 tsp oil, 1 jowar roti, 1 cup vegetable palya, salad",593,64.5],"ccur":["150 g chicken breast in the gravy, 1 ragi mudde, 1 cup vegetable palya, 1/2 cup raita",653,66.5],"thaic":["150 g chicken and 1 cup vegetables in the curry (1/4 cup light coconut milk), 1/2 cup rice, 1/2 cup edamame",588,60.5],"thaics":["150 g chicken stir-fried with 1 cup vegetables (1 tsp oil), 1/2 cup rice, 1/2 cup edamame",583,60],"sea":["170 g shrimp or fish in the gravy (1 tsp oil), 1/2 cup rice, 1 cup Greek-yogurt raita",530,67],"seaa":["170 g fish or shrimp on the tawa or in the oven (1 tsp oil), 1 jowar roti, 1 cup vegetable palya, 1/2 cup raita",533,61.5]},"pools":{"veg-E":["v01","v02","v03","v04","v05","v06","v07","v08","v09","v10","v11","v12","v13","v14","v15","v16","v17","v18","v19","v20","v21","v22","v23","v24","v25","v26","v27","v28","v29","v30","v31","v32","v33"],"veg-A":["w01","w02","w03","w04","w05","w06","w07","w08","w09","w10","w11","w12","w13","w14","w15","w16","w17","w18","w19","w20","w21","w22","w23"],"pan-A":["p01","p02","p03","p04","p05","p06","p07","p08","p09","p10","p11","p12","p13","p14"],"pan-E":["q01","q02","q03","q04","q05","q06","q07","q08","q09","q10","q11","q12","q13","q14"],"egg-E":["e01","e02","e03","e04","e05","e06"],"chk-A":["c01","c02","c03","c04","c05","c06","c07","c08","c09","c10","c11","c12","c13","c14","c15","c16","c17","c18","c19","c20","c21","c22"],"chk-E":["d01","d02","d03","d04","d05","d06","d07","d08","d09","d10","d11","d12","d13","d14","d15","d16","d17","d18","d19","d20","d21","d22","d23"],"sea-E":["s01","s02","s03","s04","s05","s06","s07","s08","s09","s10","s11","s12"]},"d":{"v01":["Gutti vankaya curry (stuffed brinjal)","SG SS AC DW","vsoy","Stuff small brinjals with roasted peanut-sesame masala; simmer covered, no deep frying","roast and grind the peanut-sesame masala","small brinjals, peanuts, sesame, soya chunks"],"v02":["Ulavacharu curry (horsegram) with tofu","DW SG SS","vtofu","Pressure-cook horsegram, use the thick stock as the gravy; add tofu cubes last","soak horsegram overnight","horsegram, tamarind, tofu"],"v03":["Chettinad mixed vegetable curry","SG SS BB AN","vsoy","Dry-roast the Chettinad spices; 1 tsp oil; no coconut cream","roast and grind Chettinad masala","mixed vegetables, kalpasi, fennel, soya chunks"],"v04":["Chana masala","SG SS AC","chana","Pressure-cook chana; onion-tomato masala in 1 tsp oil; tofu cubes stirred in","soak chana overnight","kabuli chana, tomatoes, tofu"],"v05":["Channa palak","SS","chana","Blanch and blend palak, add cooked chana; no cream","soak chana overnight","kabuli chana, spinach, tofu"],"v06":["Dal tadka","SG SS SP","dal","Toor + moong dal, tadka in 1 tsp ghee; tofu pan-seared on the side","soak dal","toor dal, moong dal, tofu"],"v07":["Gongura dal","SG SS","dal","Gongura leaves cooked into toor dal; tadka in 1 tsp oil","wash and chop gongura","gongura, toor dal, tofu"],"v08":["Palak dal (spinach dal)","SG SS","dal","Moong dal with spinach, garlic tadka in 1 tsp oil","soak moong dal","moong dal, spinach, tofu"],"v09":["Tomato pappu","SS SG","dal","Toor dal with ripe tomatoes, Andhra style; 1 tsp oil","soak dal","toor dal, tomatoes, tofu"],"v10":["Mamidikaya pappu (raw mango dal)","SS","dal","Raw mango pieces cooked into toor dal; 1 tsp oil","soak dal","raw mango, toor dal, tofu"],"v11":["Methi chaman with tofu","SG SS BB","vtofu","Kashmiri methi-palak gravy; tofu in place of paneer; no cream","wash methi and palak","fresh methi, spinach, tofu"],"v12":["Mushroom kaju masala (light)","SS","vsoy","Mushrooms and soya in onion-tomato gravy; 4 cashews ground in, no cream","soak soya 10 min before cooking","mushrooms, cashews, soya chunks"],"v13":["Veg kadai with tofu","SS","vtofu","Capsicum-onion-tomato with kadai masala; tofu cubes","chop capsicum and onion","capsicum, onions, tofu"],"v14":["Veg jalfrezi with tofu","SS SP","vtofu","High-heat stir of peppers, beans, carrot with tofu; 1 tsp oil","cut the vegetables","mixed peppers, beans, tofu"],"v15":["Bhindi do pyaza with soya","SS","vsoy","Okra pan-roasted dry, lots of onion; soya chunks in the same masala","wash and fully dry the okra","okra, onions, soya chunks"],"v16":["Bendakaya jeedipappu vepudu with dal","SS SP","dal","Okra roasted with peanut-cashew powder (1 tbsp only); served with dal","roast peanut powder","okra, peanuts, toor dal, tofu"],"v17":["Poondu kuzhambu (garlic kuzhambu) with tofu","AN","vtofu","Tamarind-garlic gravy; tofu added at the end","peel garlic","garlic, tamarind, tofu"],"v18":["Ennai kathirikkai (light)","AN","vsoy","Brinjal in tamarind masala, simmered not oil-fried (1 tsp oil); soya in the gravy","make the masala paste","small brinjals, tamarind, soya chunks"],"v19":["Dhaba tindora with soya","BB","vsoy","Tindora sliced thin, dhaba masala, soya chunks; 1 tsp oil","slice tindora","tindora, soya chunks"],"v20":["Dhaba mushroom bell pepper curry","BB","vsoy","Mushroom and peppers in dhaba masala with soya","soak soya 10 min before cooking","mushrooms, peppers, soya chunks"],"v21":["Kumaoni mixed vegetable sabji","BB","dal","Pahadi style with jakhya or cumin tempering; dal on the side","cut the vegetables","pumpkin, mixed vegetables, moong dal, tofu"],"v22":["Malai tofu (light)","BB","vtofu","Cashew-onion white gravy with 4 cashews and Greek yogurt, no cream","soak 4 cashews","tofu, cashews, onions"],"v23":["Veg keema (soya) sherva","DW SG","vsoy","Soya granules cooked keema style with peas; served with 1 roti","soak soya granules","soya granules, peas"],"v24":["Mix veg curry with soya","SG AN","vsoy","Home-style mixed vegetable curry; soya chunks for protein","cut the vegetables","mixed vegetables, soya chunks"],"v25":["Gobi methi (aloo gobi without aloo)","SP SS AN","vsoy","Cauliflower with kasuri methi; skip potato; soya in the masala","cut the cauliflower","cauliflower, kasuri methi, soya chunks"],"v26":["Green peas masala with tofu","AN","vtofu","Peas in onion-tomato masala; tofu cubes","thaw the peas","green peas, tofu"],"v27":["Thai green curry with tofu","SF","thaiv","Green curry paste, 1/4 cup light coconut milk, lots of vegetables","press the tofu","green curry paste, light coconut milk, tofu, edamame"],"v28":["Thai red curry with tofu","SF","thaiv","Red curry paste, 1/4 cup light coconut milk, bamboo shoots and peppers","press the tofu","red curry paste, light coconut milk, tofu, edamame"],"v29":["Panang curry with tofu","SF","thaiv","Panang paste with 1 tsp peanut butter, 1/4 cup light coconut milk","press the tofu","panang paste, light coconut milk, tofu, edamame"],"v30":["Thai basil tofu","SF","thais","Holy basil, garlic, chilli stir-fry; low-sodium soy sauce","press the tofu","Thai basil, tofu, edamame"],"v31":["Garlic broccoli tofu","SF","thais","Broccoli and tofu in garlic sauce, 1 tsp oil","press the tofu","broccoli, garlic, tofu, edamame"],"v32":["Ginger delight tofu","SF","thais","Fresh ginger, onion, mushroom stir-fry with tofu","press the tofu","ginger, mushrooms, tofu, edamame"],"v33":["Mixed vegetable stir-fry with tofu","SF","thais","Wok vegetables with tofu, light sauce","press the tofu","mixed vegetables, tofu, edamame"],"w01":["Gobi 65","SG AC AN","vapp","Cauliflower in besan-chilli batter, air fryer 200 C 15 min, 1 tsp oil spray","make the spice mix","cauliflower, besan, curry leaves, tofu"],"w02":["Karampodi gobi","SG DW","vapp","Air-fried cauliflower tossed in Andhra karampodi","make or buy karampodi","cauliflower, karampodi, tofu"],"w03":["Gobi pepper fry","SG","vapps","Air-fried cauliflower and soya tossed with crushed pepper and curry leaves","crush black pepper","cauliflower, black pepper, soya chunks"],"w04":["Chilli gobi (dry)","SG DW SP","vapp","Air-fried cauliflower in a light soy-chilli toss, no cornflour slurry","cut the cauliflower","cauliflower, green chillies, tofu"],"w05":["Babycorn manchurian (dry)","SG DW","vapp","Babycorn air-fried, tossed in garlic-ginger manchurian sauce","slit the babycorn","babycorn, spring onions, tofu"],"w06":["Babycorn miriyalu (pepper)","SG","vapps","Babycorn and soya with black pepper and curry leaves","crush black pepper","babycorn, black pepper, soya chunks"],"w07":["Mushroom 65","AN","vapps","Mushrooms in 65 masala, air fryer; soya in the same masala","clean the mushrooms","mushrooms, besan, soya chunks"],"w08":["Mushroom pepper fry","SS","vapp","Mushrooms seared with crushed pepper, onion, curry leaves","clean the mushrooms","mushrooms, black pepper, tofu"],"w09":["Karivepaku tofu (curry leaf fry)","SS","vapp","Tofu and cauliflower air-fried, tossed in roasted curry-leaf powder","dry-roast curry leaves","curry leaves, tofu, cauliflower"],"w10":["Tofu 65","SS","vapp","Tofu cubes in 65 masala, air fryer; cauliflower alongside","press the tofu","tofu, besan, curry leaves"],"w11":["Schezwan tofu bell pepper","BB","vapp","Tofu and peppers in homemade schezwan sauce, 1 tsp oil","press the tofu","tofu, peppers, dried red chillies"],"w12":["Chilli soya (dry)","SS","vapps","Soya chunks and vegetables in light chilli-garlic toss","soak soya 10 min before cooking","soya chunks, peppers, onions"],"w13":["Crispy tofu (Thai)","SF","vapp","Tofu air-fried, sweet-chilli dip without sugar (chilli-vinegar)","press the tofu","tofu, red chillies, vinegar"],"w14":["Hara bhara kebab","BB","vapp","Spinach-pea-tofu patties baked or on the tawa, 1 tsp oil","blanch the spinach","spinach, peas, tofu, besan"],"w15":["Hariyali gobi","BB","vapp","Cauliflower in mint-coriander marinade, oven roasted","blend the green marinade","cauliflower, mint, coriander, tofu"],"w16":["Bang bang cauliflower (light)","BB","vapp","Air-fried cauliflower, Greek-yogurt sriracha sauce instead of mayo","cut the cauliflower","cauliflower, sriracha, tofu"],"w17":["Madras crispy cauliflower","BB","vapp","Cauliflower with curry leaf and red chilli, air fryer","cut the cauliflower","cauliflower, curry leaves, tofu"],"w18":["Alasandala vada (appe pan)","BB","vapps","Soaked black-eyed peas ground coarse, cooked in the appe pan with a few drops of oil","soak black-eyed peas overnight","black-eyed peas, soya granules, onions"],"w19":["Gobi kempu bezule","SP","vapp","Mangalore red fry of cauliflower, air fryer, curry-leaf tempering","make the red chilli paste","cauliflower, byadgi chillies, tofu"],"w20":["Steamed veg dumplings (momos)","SF SG BB","vapps","Steamed whole-wheat momos with cabbage-soya filling","make the filling","cabbage, soya granules, whole-wheat flour"],"w21":["Kala chana chaat with tofu tikka","BB","chana","Boiled kala chana chaat; tofu tikka from the oven","soak kala chana overnight","kala chana, tofu, onions, lemon"],"w22":["Fresh spring rolls with tofu","SF","thais","Rice-paper rolls with tofu and raw vegetables, peanut-lime dip (1 tbsp)","press the tofu","rice paper, tofu, lettuce, edamame"],"w23":["Tandoori masala corn with tofu tikka","BB SG","vapp","Corn and tofu tikka in tandoori masala, oven","marinate the tofu","corn, tofu, tandoori masala"],"p01":["Paneer tikka","SG AN SP","papp","Yogurt-masala marinade, oven 220 C 12 min","marinate the paneer","paneer, Greek yogurt, peppers"],"p02":["Hariyali paneer kebab","SG","papp","Mint-coriander-yogurt marinade, oven","marinate the paneer","paneer, mint, coriander"],"p03":["Malai paneer tikka (light)","BB SG","papp","Greek yogurt and cardamom marinade instead of cream","marinate the paneer","paneer, Greek yogurt, cardamom"],"p04":["Paneer pepper fry","SG","papp","Paneer seared with crushed pepper, curry leaves, onion","crush black pepper","paneer, black pepper, curry leaves"],"p05":["Paneer 65","DW AC","papp","65 masala coating, air fryer","marinate the paneer","paneer, besan, curry leaves"],"p06":["Chilli paneer (dry)","SG DW AC SP","papp","Air-fried paneer with peppers, light soy-chilli toss","cut paneer and peppers","paneer, peppers, green chillies"],"p07":["Paneer majestic","SG","papp","Paneer strips in Greek-yogurt majestic sauce, curry leaves","cut the paneer","paneer, Greek yogurt, curry leaves"],"p08":["Ghee roast paneer","SG","papp","Mangalore ghee-roast masala with only 1 tsp ghee","make the ghee-roast paste","paneer, byadgi chillies, tamarind"],"p09":["Harissa paneer","SG","papp","Homemade harissa, oven roasted","make the harissa","paneer, roasted peppers, chillies"],"p10":["Jalapeno paneer","DW","papp","Paneer and jalapeno tossed with garlic","slice jalapenos","paneer, jalapenos, garlic"],"p11":["Chilli garlic paneer","DW","papp","Lots of garlic and chilli, quick toss","peel garlic","paneer, garlic, chillies"],"p12":["Paneer popcorn","BB","papp","Small paneer cubes, besan-masala coating, air fryer","cut the paneer","paneer, besan"],"p13":["Paneer pakora (appe pan)","SG AN","papp","Besan-coated paneer in the appe pan, a few drops of oil","make the batter","paneer, besan"],"p14":["Honey chilli paneer (no honey)","BB","papp","Chilli-garlic glaze with a little date paste in place of honey","cut the paneer","paneer, dates, chillies"],"q01":["Kadai paneer","SG DW AC SS","pcur","Kadai masala with peppers and onion","roast the kadai masala","paneer, peppers, onions"],"q02":["Palak paneer","SG SS AC AN","pcur","Blanched spinach, no cream","blanch spinach","paneer, spinach"],"q03":["Paneer chettinad","SG SS","pcur","Chettinad masala, 1 tsp oil","roast and grind Chettinad masala","paneer, Chettinad spices"],"q04":["Methi mutter paneer","SG","pcur","Fresh methi and peas, Greek yogurt in place of malai","wash methi","paneer, methi, peas"],"q05":["Mutter paneer","SS AN AC","pcur","Onion-tomato gravy with peas","thaw the peas","paneer, peas, tomatoes"],"q06":["Paneer tikka masala (no cream)","SG DW SS AC","pcur","Oven paneer tikka in tomato masala finished with Greek yogurt","marinate the paneer","paneer, tomatoes, Greek yogurt"],"q07":["Paneer do pyaza","SS","pcur","Double onion, cooked dry-ish","slice onions","paneer, onions"],"q08":["Adrak paneer","SS","pcur","Ginger-forward tomato gravy","julienne the ginger","paneer, ginger, tomatoes"],"q09":["Paneer chatpata","SS","pcur","Tangy chaat-masala gravy","cut the paneer","paneer, tomatoes, chaat masala"],"q10":["Paneer butter masala (light)","SG DW SS","pcur","Tomato-cashew gravy with 4 cashews, no butter or cream","soak 4 cashews","paneer, tomatoes, cashews"],"q11":["Kadai paneer roast","BB","pcur","Roasted dry kadai style","roast the kadai masala","paneer, peppers"],"q12":["Gongura paneer","SG SS","pcur","Gongura gravy with paneer","wash gongura","paneer, gongura"],"q13":["Kaju paneer (light)","SS SG","pcur","Onion-tomato gravy with 6 cashews only","soak cashews","paneer, cashews"],"q14":["Saag paneer","SG SP","pcur","Mixed greens (spinach, mustard, methi), no cream","wash the greens","paneer, spinach, mustard greens"],"e01":["Andhra egg curry","SG AC","egg","Boiled eggs in Andhra onion-tomato gravy","boil the eggs","eggs, onions, tomatoes"],"e02":["Tomato egg curry","SG","egg","Eggs in thick tomato gravy","boil the eggs","eggs, tomatoes"],"e03":["Egg masala","AC","egg","Dry egg masala, 1 tsp oil","boil the eggs","eggs, onions"],"e04":["Ulavacharu egg curry","DW","egg","Eggs in horsegram ulavacharu gravy","soak horsegram overnight","eggs, horsegram"],"e05":["Egg keema sherva (egg bhurji gravy)","DW","egg","Scrambled egg keema with peas in a light sherva","chop onions","eggs, peas"],"e06":["Thai basil with egg and tofu","SF","thaie","Thai basil stir-fry topped with a pan egg (1 tsp oil)","press the tofu","eggs, tofu, Thai basil, edamame"],"c01":["Chicken 65","SG AN DW AC","capp","Breast pieces in 65 marinade, air fryer 200 C","marinate the chicken","chicken breast, Greek yogurt, curry leaves"],"c02":["Guntur chicken","SG","capp","Guntur chilli masala, pan-roasted","marinate the chicken","chicken breast, Guntur chillies"],"c03":["Rajugari kodi vepudu","SG","capp","Andhra royal-style dry fry, 1 tsp oil","marinate the chicken","chicken breast, curry leaves, cashews (4)"],"c04":["Chilli chicken (dry)","SG DW AC SP","capp","Air-fried chicken, peppers, light soy-chilli toss","marinate the chicken","chicken breast, peppers"],"c05":["Pepper chicken fry","SG SP","capp","Chettinad pepper fry","crush black pepper","chicken breast, black pepper"],"c06":["Chicken sukka","SG","capp","Mangalore sukka with 1 tbsp coconut only","marinate the chicken","chicken breast, coconut"],"c07":["Karampodi chicken","SG DW","capp","Air-fried chicken tossed in karampodi","marinate the chicken","chicken breast, karampodi"],"c08":["Jalapeno chicken","SG DW","capp","Chicken with jalapeno and garlic","slice jalapenos","chicken breast, jalapenos"],"c09":["Coriander chicken","SG","capp","Coriander-green chilli paste, pan-roasted","blend the coriander paste","chicken breast, coriander"],"c10":["Ghee roast chicken (1 tsp ghee)","SG","capp","Mangalore ghee-roast masala, 1 tsp ghee","make the ghee-roast paste","chicken breast, byadgi chillies"],"c11":["Chicken tikka","SG AN SP","capp","Yogurt-tikka marinade, oven 220 C","marinate the chicken","chicken breast, Greek yogurt"],"c12":["Hariyali chicken kebab","SG","capp","Mint-coriander marinade, oven","marinate the chicken","chicken breast, mint, coriander"],"c13":["Malai chicken kebab (light)","SG SP","capp","Greek yogurt and cardamom instead of cream and cheese","marinate the chicken","chicken breast, Greek yogurt"],"c14":["Tandoori chicken (breast)","SG AN SP","capp","Tandoori marinade, oven or grill","marinate the chicken","chicken breast, tandoori masala"],"c15":["Chicken satay","SF","capp","Turmeric-lemongrass skewers, peanut dip 1 tbsp","marinate the chicken","chicken breast, lemongrass, skewers"],"c16":["Chilli garlic chicken","DW","capp","Garlic-chilli toss","peel garlic","chicken breast, garlic"],"c17":["Burnt roasted chicken","DW","capp","Charred on high heat with Andhra masala","marinate the chicken","chicken breast, red chillies"],"c18":["Andhra chicken fry","SG AC","capp","Dry Andhra fry, 1 tsp oil","marinate the chicken","chicken breast, curry leaves"],"c19":["Chicken kempu bezule","SP","capp","Mangalore red fry, air fryer","make the red chilli paste","chicken breast, byadgi chillies"],"c20":["Kasuri chicken tikka","SP","capp","Kasuri methi tikka, oven","marinate the chicken","chicken breast, kasuri methi"],"c21":["Chicken garlic kabab","AN","capp","Garlic-yogurt kabab, oven","marinate the chicken","chicken breast, garlic, Greek yogurt"],"c22":["Amaravathi chicken pakoda (air fryer)","SG","capp","Besan-spiced chicken bites, air fryer","marinate the chicken","chicken breast, besan, onions"],"d01":["Andhra chicken curry","SG AC","ccur","Andhra kodi kura, 1 tsp oil","marinate the chicken","chicken breast, onions, tomatoes"],"d02":["Gongura chicken","SG DW AC","ccur","Gongura-chicken gravy","wash gongura","chicken breast, gongura"],"d03":["Chicken chettinad","SG AN AC","ccur","Chettinad masala, 1 tbsp coconut","roast and grind Chettinad masala","chicken breast, Chettinad spices"],"d04":["Kadai chicken","SG DW AN","ccur","Kadai masala with peppers","roast the kadai masala","chicken breast, peppers"],"d05":["Saag chicken","SG AC","ccur","Spinach gravy, no cream","blanch spinach","chicken breast, spinach"],"d06":["Chicken tikka masala (no cream)","SG DW AN","ccur","Oven tikka in tomato masala finished with Greek yogurt","marinate the chicken","chicken breast, tomatoes"],"d07":["Butter chicken (light)","SG DW AN SP","ccur","Tomato-cashew gravy, 4 cashews, no butter or cream","marinate the chicken","chicken breast, tomatoes, cashews"],"d08":["Chicken vindaloo","SG SP","ccur","Vinegar-chilli vindaloo, no potato","marinate in the vindaloo paste","chicken breast, vinegar, chillies"],"d09":["Karaikudi chicken","AN","ccur","Karaikudi masala","roast and grind the masala","chicken breast, Chettinad spices"],"d10":["Natu kodi style curry","AN","ccur","Country-style spicy curry (breast in place of country chicken)","marinate the chicken","chicken breast, red chillies"],"d11":["Chicken majjiga pulusu","DW","ccur","Buttermilk curry with chicken","marinate the chicken","chicken breast, buttermilk"],"d12":["Chicken keema fry","DW","ccur","Ground chicken breast keema with peas","thaw the keema","ground chicken breast, peas"],"d13":["Andhra kodi koora","SP","ccur","Home-style kodi koora","marinate the chicken","chicken breast, onions"],"d14":["Chettinad kuzhambu with chicken","SP","ccur","Tamarind kuzhambu with chicken","soak tamarind","chicken breast, tamarind"],"d15":["Thai green curry chicken","SF","thaic","Green curry, 1/4 cup light coconut milk","cut the chicken","chicken breast, green curry paste, light coconut milk, edamame"],"d16":["Thai red curry chicken","SF","thaic","Red curry, 1/4 cup light coconut milk","cut the chicken","chicken breast, red curry paste, light coconut milk, edamame"],"d17":["Panang chicken","SF","thaic","Panang curry, 1/4 cup light coconut milk","cut the chicken","chicken breast, panang paste, light coconut milk, edamame"],"d18":["Thai basil chicken","SF","thaics","Holy basil stir-fry, low-sodium sauce","cut the chicken","chicken breast, Thai basil, edamame"],"d19":["Cashew delight chicken","SF","thaics","Stir-fry with 6 cashews and vegetables","cut the chicken","chicken breast, cashews, edamame"],"d20":["Ginger delight chicken","SF","thaics","Fresh ginger stir-fry","cut the chicken","chicken breast, ginger, edamame"],"d21":["Mughlai chicken curry (light)","SG","ccur","Yogurt-onion Mughlai gravy, 4 almonds, no cream","marinate the chicken","chicken breast, almonds, Greek yogurt"],"d22":["House special spicy chicken curry","DW","ccur","Spicy home-style curry (breast)","marinate the chicken","chicken breast, red chillies"],"d23":["Pepper chicken (Chettinad gravy)","AN","ccur","Pepper-heavy Chettinad gravy","crush black pepper","chicken breast, black pepper"],"s01":["Apollo fish","SG","seaa","Hyderabadi Apollo fish, air fryer","marinate the fish","white fish fillet"],"s02":["Tawa fish fry","SG AN","seaa","Masala-coated fish on the tawa, 1 tsp oil","marinate the fish","white fish fillet"],"s03":["Fish pulusu","SG","sea","Andhra tamarind fish curry","soak tamarind","white fish fillet, tamarind"],"s04":["Prawn masala","SG AN AC","sea","Prawns in onion-tomato masala","clean the prawns","shrimp"],"s05":["Garlic shrimp","SG","seaa","Garlic-pepper shrimp on the tawa","clean the shrimp","shrimp, garlic"],"s06":["Coriander shrimp","SG","seaa","Coriander-chilli shrimp","blend coriander paste","shrimp, coriander"],"s07":["Tandoori shrimp","SG","seaa","Tandoori marinade, oven","marinate the shrimp","shrimp, tandoori masala"],"s08":["Tamarind shrimp (Thai)","SF","sea","Tamarind glaze without sugar","clean the shrimp","shrimp, tamarind"],"s09":["South Indian fish curry","SP AN","sea","Coconut-light fish curry","marinate the fish","white fish fillet, kokum or tamarind"],"s10":["Prawn mango curry","SP","sea","Raw mango prawn curry","clean the prawns","shrimp, raw mango"],"s11":["Meen varuval","AN","seaa","Chettinad fish fry on the tawa","marinate the fish","white fish fillet"],"s12":["Chilli fish (dry)","SG AC","seaa","Air-fried fish in light chilli toss","marinate the fish","white fish fillet, peppers"]}};
+const mpGet = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
+const supHash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h >>> 0; };
+const supRnd = seed => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let x = a; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; };
+function supRaw(k, c) { const p = SUPD.pools[k].slice(), r = supRnd(supHash("sup1:" + k + ":" + c)); for (let i = p.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } return p; }
+function supDeck(k, c) { const o = supRaw(k, c), L = o.length, T3 = Math.floor(L / 3); if (c < 1 || T3 < 1) return o; const tail = supRaw(k, c - 1).slice(L - T3);
+  for (let i = 0; i < T3; i++) if (tail.includes(o[i])) for (let j = T3; j < L - T3; j++) if (!tail.includes(o[j])) { [o[i], o[j]] = [o[j], o[i]]; break; } return o; }
+const supMeal = id => { const d = SUPD.d[id], p = SUPD.t[d[2]], plain = d[0].replace(/\s*\(.*?\)/g, "");
+  return { id: "", key: "s:" + id, note: "", how: d[3], ch: "Like " + d[1].split(" ").map(x => SUPD.src[x]).join(", "), name: d[0], kind: d[2], plate: p[0], prep: d[4], buy: d[5], n: [p[1], p[2]], url: "https://www.youtube.com/results?search_query=" + encodeURIComponent(plain + " recipe"),
+    type: /^s\d/.test(id) ? "Fish or shrimp" : /^[cd]\d/.test(id) ? "Chicken" : /^e\d/.test(id) ? "Egg" : /^[pq]\d/.test(id) ? "Veg (paneer)" : "Veg" }; };
+function supPick(t) {
+  const dn = Math.round(t / DAY), tpl = mpGet("mp.sea", false) ? SUPD.weekSea : SUPD.week, w = Math.floor((dn - 4) / 7), di = dn - 4 - 7 * w, s = tpl[di].split("|"), k = s.length > 1 ? s[w % 2] : s[0]; let n = 0;
+  tpl.forEach((x, i) => { const o = x.split("|"); if (o.length > 1) { if (o[0] === k) n += Math.floor((w + 1) / 2); if (o[1] === k) n += Math.floor(w / 2); if (i < di && o[w % 2] === k) n++; } else if (o[0] === k) n += w + (i < di ? 1 : 0); });
+  const L = SUPD.pools[k].length, c = Math.floor(n / L), dk = supDeck(k, c), H = mpGet("mp.hide", []); let pos = n - c * L + swapOf(t, "d");
+  for (let q = 0; q < L && H.includes("s:" + dk[pos % L]); q++) pos++; return supMeal(dk[pos % L]);
+}
+const mpKey = (t, slot) => "mp.ch." + new Date(t).toISOString().slice(0, 10) + (slot === "d" ? "s" : slot);
+function mpChange(t, slot, m) { // a change made on the Food plan page of this device
+  const c = mpGet(mpKey(t, slot), null); if (!c) return m;
+  if (typeof c.own === "string" && c.own) return { ...m, id: "", key: "", name: c.own.slice(0, 80), ch: "Your own dish", plate: "your usual portion (numbers are the planned dish's)", note: "", how: "", prep: "check the recipe", buy: "", url: "https://www.youtube.com/results?search_query=" + encodeURIComponent(c.own + " recipe") };
+  const k = String(c.k || ""); if (/^s:/.test(k) && SUPD.d[k.slice(2)]) return supMeal(k.slice(2));
+  if (/^v:/.test(k)) for (const pool of ["breakfast", "lunch"]) { const v = DATA.food.pools[pool].find(x => x[0] === k.slice(2)); if (v) return vidMeal(v); }
+  return m;
+}
+const vidMeal = ([id, ch, name, kind]) => { const K = DATA.food.kind[kind]; return { id, key: "v:" + id, note: DATA.food.note[id] || "", ch: DATA.food.ch[ch], name, kind, plate: K.plate, prep: K.prep, buy: K.buy, n: K.n, url: `https://www.youtube.com/watch?v=${id}` }; };
 function foodDay(t) {
-  const n = Math.round(t / DAY), w = weekOf(t), i = dow(t), pool = DATA.food.dinner[i];
-  const turn = pool === "veg" ? w * 3 + (i === 0 ? 0 : i === 3 ? 1 : 2) : pool === "chicken" ? w * 2 + (i === 4 ? 0 : 1) : w;
-  const b = foodPick("breakfast", n, t, "b"), l = foodPick("lunch", n, t, "l"), d = foodPick(pool, turn, t, "d");
+  const n = Math.round(t / DAY);
+  const b = mpChange(t, "b", foodPick("breakfast", n, t, "b")), l = mpChange(t, "l", foodPick("lunch", n, t, "l")), d = mpChange(t, "d", supPick(t));
   const s = DATA.food.snacks[((n % 3) + 3) % 3], sum = k => DATA.food.fixed[k] + b.n[k] + l.n[k] + d.n[k] + s.n[k];
-  return { b, l, d, s, kcal: Math.round(sum(0)), p: Math.round(sum(1)), type: { veg: "Veg", paneer: "Veg (paneer)", egg: "Egg", chicken: "Chicken" }[pool] };
+  return { b, l, d, s, kcal: Math.round(sum(0)), p: Math.round(sum(1)), type: d.type || "Veg" };
 }
-function shopList(t) { const set = new Set(); for (let k = 0; k < 7; k++) { const f = foodDay(t + k * DAY); for (const x of [f.b, f.l, f.d]) x.buy.split(", ").forEach(y => set.add(y.trim().replace(/^./, c => c.toUpperCase()))); } return [...set].sort(); }
+function shopList(t) { const set = new Set(); for (let k = 0; k < 7; k++) { const f = foodDay(t + k * DAY); for (const x of [f.b, f.l, f.d]) x.buy.split(", ").filter(Boolean).forEach(y => set.add(y.trim().replace(/^./, c => c.toUpperCase()))); } return [...set].sort(); }
 function loadFood() {
   fetch("food.json?t=" + Math.floor(Date.now() / 3600e3), { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => {
     if (!j || !Array.isArray(j.dead)) return;
@@ -467,6 +565,7 @@ function guideItems(t) {
   if (i === 4) add(at(R.wake) + 10, "Optional weigh-in", "rest");
   const yg = w.sections.flatMap(x => x.moves).find(x => x.n.startsWith("Yoga: "));
   if (yg) add(at(R.yoga), esc(yg.n), "fit", "End with 3 min slow breathing. Late start? Do it whenever you're up.");
+  if (t >= SH_START) add(hpAt(t), `Home practice: ${hpNames(t)}`, "fit", `${dow(t) >= 5 ? 20 : 15} minutes at home. ${esc(hpDay(t).list.slice(1, 3).map(x => x.m[1]).join(", "))} and more; the full list is below.`);
   add(at(R.wake) + 40, `Saunf water only · fasting until ${T(R.breakfast)}`, "food", `Fast: ${FAST[PLAN.fast].h} hours. Water, saunf water, black coffee or plain tea are fine. Dizzy or light-headed? Eat, and tick it at the Sunday body check.`);
   if (awayOn(t)) {
     add(at(R.breakfast), "Breakfast: Eating out · eggs, idli + sambar, or yogurt + fruit", "food", "No pastries, juice or sweet coffee.");
@@ -660,7 +759,7 @@ function workoutCard(t) {
     for (const m of s.moves) {
       n++;
       const tag = m.t === "Anchor" ? `<span class="tag anchor">ANCHOR</span>` : (m.t === "New" && (cyc === 2 || cyc === 3) ? `<span class="tag new">NEW</span>` : "") + (m.plus ? `<span class="tag new">+1 SET · PHOTO FOCUS</span>` : "");
-      const restTxt = m.r && m.r !== "-" ? `<span class="rest">rest ${esc(m.r)}</span>` : "";
+      const restTxt = m.r && m.r !== "-" ? `<button type="button" class="rest" role="button" data-rest="${restSec(m.r)}" aria-label="Start rest timer, ${esc(m.r)}">⏱ rest ${esc(m.r)}</button>` : "";
       const wt = m.w && m.w !== "-" ? `<span class="wt">${esc(m.w)}</span>` : "";
       body += `<li class="mv${done.has(n) ? " done" : ""}" data-n="${n}"><span class="n">${n}</span>
         <div><div class="name"><a href="${esc(m.l)}" target="_blank" rel="noopener">${esc(m.n)}</a>${tag}</div>
@@ -669,7 +768,7 @@ function workoutCard(t) {
     }
     body += `</ol>`;
   }
-  return `<section class="card"><h2>${esc(head)}</h2><p class="focus">${esc(focus)}</p>
+  return `<section class="card"><h2>${esc(head)}</h2><p class="focus">${esc(focus)}</p>${isGym ? bodyFig(t) + mixStrip(t) : ""}
     ${alarmHtml(t)}${runHtml(t)}<div class="job">${esc(job)}</div>
     <div class="chips"><span class="chip">${esc(when)}</span>${isGym ? `<span class="chip">Week ${wk} · ${cyc}/4${cyc === 4 ? " · DELOAD" : ""}</span><span class="chip">Effort 7/10</span>` : ""}</div>
     ${bpTodayHtml(t)}${PLAN.light === 2 && isGym ? `<div class="bp"><b>This week (body check): walk + stretch only, no lifting.</b></div>` : PLAN.light === 1 && isGym ? `<div class="job"><b>Light week (body check):</b> same exercises, 2 sets instead of 3, about 10% less weight.</div>` : ""}<div class="bp">BP ≥160/100 → walk + stretch only · ≥180/120 or chest pain → stop</div>
@@ -682,7 +781,7 @@ function workoutCard(t) {
 function foodCard(t, open) {
   const i = dow(t), m = foodDay(t), isGym = GYM_DAYS.includes(i), x = foodDay(t + DAY), R = RT(), cut = kcalCut(m);
   const row = (when, label, slot, f) => `<tr><td>${when}</td><td><b>${label}: <a href="${f.url}" target="_blank" rel="noopener">${esc(f.name)}</a></b><br>
-    <span class="src">▶ ${esc(f.ch)}</span> · your plate: ${esc(f.plate)}${f.note ? `<br><b>Change:</b> ${esc(f.note)}.` : ""} <button type="button" class="swap" data-t="${t}" data-slot="${slot}" aria-label="Swap ${label.toLowerCase()} for another dish">↻ swap</button></td></tr>`;
+    <span class="src">▶ ${esc(f.ch)}</span> · your plate: ${esc(f.plate)}${f.how ? `<br><b>How:</b> ${esc(f.how)}.` : ""}${f.note ? `<br><b>Change:</b> ${esc(f.note)}.` : ""} <button type="button" class="swap" data-t="${t}" data-slot="${slot}" aria-label="Swap ${label.toLowerCase()} for another dish">↻ swap</button></td></tr>`;
   const news = FOOD.new.slice(0, 8).map(v => `<li><a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">${esc(v.t)}</a><br><span class="src">${esc(DATA.food.ch[v.ch] || "")} · ${esc(v.meal)} · ${esc(v.days)}</span></li>`).join("");
   return `<section class="card"><details${open ? " open" : ""}><summary>Food · ${esc(m.type)} · ~${m.kcal.toLocaleString()} kcal / ${m.p} g</summary><table><tbody>
     ${i === 4 ? `<tr><td>5:10 AM</td><td>Optional weigh-in</td></tr>` : ""}
@@ -707,7 +806,10 @@ document.getElementById("main").addEventListener("click", e => {
     PLAN.away = [...(PLAN.away || []).filter(a => a.to >= key(TODAY - 60 * DAY)), { f, to }].slice(-20); savePlan(); render(); fitSync(); return; }
   if (e.target.classList && e.target.classList.contains("awDel")) { const i = +e.target.dataset.i; PLAN.away = (PLAN.away || []).filter((a, k) => k !== i); savePlan(); render(); fitSync(); return; }
   const el = e.target.closest && e.target.closest("button.swap"); if (!el) return;
-  const k = swapKey(+el.dataset.t, el.dataset.slot); let n = 0; try { n = +(localStorage.getItem(k) || 0); localStorage.setItem(k, n + 1); } catch (err) {}
+  const k = swapKey(+el.dataset.t, el.dataset.slot); let n = 0; try { n = +(localStorage.getItem(k) || 0); localStorage.setItem(k, n + 1);
+    const st = +el.dataset.t, sl = el.dataset.slot, was = foodDay(st)[sl].key; localStorage.removeItem(mpKey(st, sl)); // the Food plan page on this device follows the swap
+    if (foodDay(st)[sl].key === was) localStorage.setItem(k, n + 2);
+    const now = foodDay(st)[sl]; if (now.key) localStorage.setItem(mpKey(st, sl), JSON.stringify({ k: now.key })); } catch (err) {}
   const y = scrollY; render(); const fc = [...document.querySelectorAll("#main details")].find(q => /^Food/.test((q.querySelector("summary") || {}).textContent || "")); if (fc) fc.open = true; scrollTo(0, y);
 });
 
@@ -1048,29 +1150,49 @@ const HP_WEEKEND = [["mobility", 1, "Weekend extra"], ["balance", 1, "Weekend ex
 const hpLevel = t => { const wk = Math.floor((t - SH_START) / (7 * DAY)) + 1; return wk <= 4 ? 1 : wk <= 8 ? 2 : 3; };
 const hpOK = (m, lv, hi, fast36) => { const f = m[6] || ""; if ((f.includes("2") && lv < 2) || (f.includes("3") && lv < 3)) return false;
   if (hi && (f.includes("h") || f.includes("d"))) return false; if (fast36 && f.includes("x")) return false; return !!m[5][lv - 1]; };
-const HP_ORD = {};
-const hpPer = slot => HP_SLOTS.concat(HP_WEEKEND).filter(s => s[0] === slot).reduce((a, s) => a + s[1], 0);
-function hpOrder(slot, lv, c) { // the slot's moves for this level in a seeded order for cycle c; a cycle never starts with the moves that ended the last
-  const k = slot + "|" + lv + "|" + c; if (HP_ORD[k]) return HP_ORD[k];
-  const P = HP[slot].filter(m => hpOK(m, lv, false, false)).map(m => m[0]); let o = shuffled(P, rng("hp|" + slot + "|" + lv + "|" + c));
-  if (c > 0 && P.length > 6) { const prev = hpOrder(slot, lv, c - 1).slice(-3); const head = o.filter(id => !prev.includes(id)), tail = o.filter(id => prev.includes(id)); o = head.slice(0, 3).concat(tail, head.slice(3)); }
-  return (HP_ORD[k] = o);
+const HP_ALL = HP_SLOTS.concat(HP_WEEKEND);
+// The practice is part of the whole plan (Vamshi 12/21: "include the japanese and shaolin acts within the app holistically"):
+// it fits around the gym day (leg stances stay out on front-thigh and hamstring days, push moves stay out on chest days), it is in
+// the hour-by-hour day, the printed week and Mana Illu's Today list, and it goes along on travel days. Every day has at least two
+// Shaolin and two Japanese moves. Each slot keeps a queue: the move done longest ago comes first, so everything gets its turn.
+const HP_LEGS = new Set("mabu gongbu xubu pubu wubu kiba shiko reiho baithak utk amarcha wallsit bearcrawl chong combo vadivu yjj5".split(" "));
+const HP_PUSH = new Set("dand wallpush teppo bearcrawl".split(" "));
+const hpFit = t => { const d = dow(t), g = d > 4 || d === 2 ? [] : musclesOf(t); return { legs: g.includes("quad") || g.includes("ham"), push: g.includes("chest") }; }; // Wednesday is a light day: anything goes
+const hpClash = (id, f) => (f.legs && HP_LEGS.has(id)) || (f.push && HP_PUSH.has(id));
+const HP_BY = {}; Object.keys(HP).forEach(s => HP[s].forEach(m => { HP_BY[m[0]] = m; }));
+const HP_SEQ = { n: 0, q: null, last: new Set(), days: [] };
+function hpPlan(day) { // the plan for day number "day" since the start, before swaps, BP and fasting; walked from day 0 so it is the same everywhere
+  const Z = HP_SEQ; if (!Z.q) { Z.q = {}; Object.keys(HP).forEach(s => { Z.q[s] = shuffled(HP[s].map(m => m[0]), rng("hq|" + s)); }); }
+  while (Z.n <= day) {
+    const t = SH_START + Z.n * DAY, lv = hpLevel(t), f = hpFit(t), used = new Set(), pk = [], seen = {};
+    const cand = s => Z.q[s].filter(id => !used.has(id) && hpOK(HP_BY[id], lv, false, false));
+    const best = (s, tr) => { const C = cand(s).filter(id => !tr || HP_BY[id][2] === tr); return C.find(id => !hpClash(id, f) && !Z.last.has(id)) || (tr ? null : C.find(id => !hpClash(id, f)) || C[0]); };
+    (dow(t) >= 5 ? HP_ALL : HP_SLOTS).forEach(([slot, n, label]) => { for (let j = 0; j < n; j++) { const id = best(slot); if (!id) continue; used.add(id); seen[slot] = (seen[slot] ?? -1) + 1; pk.push({ slot, sk: slot + seen[slot], label, id }); } });
+    const num = tr => pk.filter(x => HP_BY[x.id][2] === tr).length;
+    for (const tr of ["Shaolin", "Japanese"]) for (const x of [...pk].reverse()) { if (num(tr) >= 2) break; const o = HP_BY[x.id][2]; if (o === tr || ((o === "Shaolin" || o === "Japanese") && num(o) <= 2)) continue;
+      const id = best(x.slot, tr); if (id) { used.delete(x.id); used.add(id); x.id = id; } }
+    pk.forEach(x => { const q = Z.q[x.slot]; q.splice(q.indexOf(x.id), 1); q.push(x.id); });
+    Z.last = new Set(pk.map(x => x.id)); Z.days.push(pk); Z.n++;
+  }
+  return Z.days[Math.max(0, day)];
 }
-const hpBase = (slot, day, j, lv) => { const o0 = hpOrder(slot, lv, 0), L = o0.length, p = day * hpPer(slot) + j, c = Math.floor(p / L); return { p, L, id: hpOrder(slot, lv, Math.max(0, c))[((p % L) + L) % L] }; };
 const hpSwaps = t => { try { return JSON.parse(localStorage.getItem("hpSw" + key(t)) || "{}"); } catch (e) { return {}; } };
 function hpDay(t) { // -> {list: [{slot, sk, label, m}], ...} for date t; the same on every device for the same date
-  const day = Math.floor((t - SH_START) / DAY), lv = hpLevel(t), bp = bpToday(t), hi = !!(bp && (bp[0] >= 160 || bp[1] >= 100));
-  const f = typeof longFast === "function" ? longFast(t) : null, fast36 = !!(f && f.h === 36 && !f.skip), sw = hpSwaps(t), used = new Set(), out = [], seen = {};
-  const lvY = hpLevel(t - DAY), yest = new Set(); HP_SLOTS.concat(dow(t - DAY) >= 5 ? HP_WEEKEND : []).forEach(([slot, n]) => { for (let j = 0; j < n; j++) yest.add(hpBase(slot, day - 1, j, lvY).id); });
-  HP_SLOTS.concat(dow(t) >= 5 ? HP_WEEKEND : []).forEach(([slot, n, label]) => { const base = seen[slot] || 0; seen[slot] = base + n;
-    for (let j = 0; j < n; j++) { const sk = slot + (base + j); let { p, L } = hpBase(slot, day, base + j, lv); p += (sw[sk] || 0); let guard = 0, pick = null, spare = null;
-      while (guard++ < L * 3 && !pick) { const c = Math.floor(p / L), id = hpOrder(slot, lv, Math.max(0, c))[((p % L) + L) % L], m = HP[slot].find(x => x[0] === id);
-        if (m && !used.has(id) && hpOK(m, lv, hi, fast36)) { if (!yest.has(id) || sw[sk]) pick = m; else if (!spare) spare = m; } p++; }
-      pick = pick || spare; if (pick) { used.add(pick[0]); out.push({ slot, sk, label, m: pick }); } } });
-  return { list: out, lv, hi, bp, fast36 };
+  const day = Math.floor((t - SH_START) / DAY), lv = hpLevel(Math.max(t, SH_START)), bp = bpToday(t), hi = !!(bp && (bp[0] >= 160 || bp[1] >= 100));
+  const lf = typeof longFast === "function" ? longFast(t) : null, fast36 = !!(lf && lf.h === 36 && !lf.skip), sw = hpSwaps(t), f = awayOn(t) ? { legs: false, push: false } : hpFit(t), out = [], base = hpPlan(Math.max(0, day)), used = new Set(base.map(x => x.id));
+  const ok = id => hpOK(HP_BY[id], lv, hi, fast36) && !(awayOn(t) && /^(suburi|shomen)$/.test(id)); // no broomstick in a hotel room
+  base.forEach(x => { let id = x.id, left = sw[x.sk] || 0; if (left || !ok(id)) { // walk the slot's list from today's move: swaps first, then anything today's BP, fast or trip rules out
+      const L = HP[x.slot].map(m => m[0]), i0 = L.indexOf(id), all = L.map((_, k) => L[(i0 + k) % L.length]).filter(ok), calm = all.filter(z => !hpClash(z, f)), P0 = calm.length > 2 ? calm : all, P = P0.filter(z => z === x.id || !used.has(z));
+      if (!P.length) return; if (ok(x.id) && P[0] !== x.id) left--; id = P[Math.max(0, left) % P.length]; used.add(id); }
+    out.push({ slot: x.slot, sk: x.sk, label: x.label, m: HP_BY[id] }); });
+  return { list: out, lv, hi, bp, fast36, f };
 }
 const hpTicks = t => { try { const a = JSON.parse(localStorage.getItem("hp" + key(t)) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
-const hpDone = t => hpTicks(t).length >= 4;
+const hpMana = t => { try { return localStorage.getItem("hpM" + key(t)) === "1"; } catch (e) { return false; } }; // ticked in Mana Illu's Today list
+const hpDone = t => hpTicks(t).length >= 4 || hpMana(t);
+// Home practice time: right after the morning yoga, or at yoga time on days without yoga.
+const hpAt = t => toMin(RT().yoga) + (!awayOn(t) && [1, 3, 5, 6].includes(dow(t)) ? 30 : 0);
+const hpNames = t => { const c = {}; hpDay(t).list.forEach(x => { c[x.m[2]] = (c[x.m[2]] || 0) + 1; }); return ["Shaolin", "Japanese", "Indian", "Chinese"].filter(k => c[k]).map(k => `${c[k]} ${k}`).join(", "); };
 function shaolinCard(t) {
   const D = hpDay(t), ticks = hpTicks(t), wk = Math.floor((t - SH_START) / (7 * DAY)) + 1, started = t >= SH_START;
   const trad = [...new Set(D.list.map(x => x.m[2]))].join(" · "), done = D.list.filter(x => ticks.includes(x.m[0])).length;
@@ -1078,18 +1200,22 @@ function shaolinCard(t) {
   let lastLabel = "";
   const rows = D.list.map(x => { const m = x.m, lbl = x.label !== lastLabel ? `<li class="sec">${esc(x.label)}</li>` : ""; lastLabel = x.label;
     return `${lbl}<li><label><input type="checkbox" data-hp="${m[0]}"${ticks.includes(m[0]) ? " checked" : ""}> <b>${esc(m[1])}</b> · ${esc(m[5][D.lv - 1])}</label><br><span class="note">${esc(m[4])} <i>${esc(m[2])}: ${esc(HP_SRC[m[3]] || "")}.</i>${m[7] ? ` <a href="${m[7]}" target="_blank" rel="noopener">Video</a>` : ""} <button type="button" class="hpsw" data-hpsw="${x.sk}">Swap</button></span></li>`; }).join("");
-  return `<section class="card" id="hpCard"><details open><summary>Home practice: ${esc(trad)}</summary>
+  const fit = awayOn(t) ? "Travel day: all of it works in a hotel room." : D.f.legs && D.f.push ? "Matched to today's gym: easy on the legs and the chest." : D.f.legs ? "Matched to today's gym: legs are trained there, so no low stances here." : D.f.push ? "Matched to today's gym: chest is trained there, so no push moves here." : dow(t) < 5 ? "Matched to today's gym: legs are fresh, so stances are in." : "No gym today: a longer set.";
+  return `<section class="card" id="hpCard"><details${cur === TODAY && hpDone(t) ? "" : " open"}><summary>Home practice: ${esc(trad)}</summary>
+    <p class="focus">${t12(hpAt(t))} · ${fit}</p>
     <p><b>${head}</b></p>
     ${D.hi ? `<p class="note">⚠ BP ${D.bp[0]}/${D.bp[1]} today: holds and head-down moves are left out; only moving parts and breathing.</p>` : ""}
     ${D.fast36 ? `<p class="note">36-hour fast today: the harder moves are left out. Go gently, stop if light-headed.</p>` : ""}
     <ul class="plain hp">${rows}</ul>
-    <p class="note">A new set every day from Shaolin, Japanese and Indian training; a move comes back only after its whole group has been used. Swap gives you the next move in that group. Rules: breathe the whole time and count out loud in holds (never hold your breath with high BP). 7 out of 10 effort, never to shaking. Sharp joint pain, chest pain or dizziness: stop. Ticking 4 or more counts the day as moved.</p></details></section>`;
+    <p class="note">A new set every day, with at least two Shaolin and two Japanese moves. The move you did longest ago comes back first. Swap gives you another one from the same group. Rules: breathe the whole time and count out loud in holds (never hold your breath with high BP). 7 out of 10 effort, never to shaking. Sharp joint pain, chest pain or dizziness: stop. Ticking 4 or more counts the day as moved.</p></details></section>`;
 }
 document.getElementById("main").addEventListener("change", e => { const c = e.target; if (!c || !c.dataset || !c.dataset.hp) return;
   const a = hpTicks(cur).filter(n => n !== c.dataset.hp); if (c.checked) a.push(c.dataset.hp); try { localStorage.setItem("hp" + key(cur), JSON.stringify(a)); } catch (x) {}
+  if (a.length === 4 && c.checked && !hpMana(cur)) { try { localStorage.setItem("hpM" + key(cur), "1"); } catch (x) {} manaPush(cur, true, "practice"); } // Mana Illu's Today list shows it done
+  if (a.length < 4 && hpMana(cur)) { try { localStorage.removeItem("hpM" + key(cur)); } catch (x) {} manaPush(cur, false, "practice"); }
   const btn = document.querySelector(`#days button[data-t="${cur}"]`); if (btn) btn.classList.toggle("moved", moved(cur));
   document.getElementById("score").innerHTML = scoreHtml(cur - dow(cur) * DAY) + officeMonthHtml(cur);
-  const s = document.querySelector("#hpCard summary + p b"); if (s) s.textContent = s.textContent.replace(/\d+\/(\d+) done/, (z, n) => `${a.filter(id => hpDay(cur).list.some(x => x.m[0] === id)).length}/${n} done`); });
+  const s = document.querySelector("#hpCard p > b"); if (s) s.textContent = s.textContent.replace(/\d+\/(\d+) done/, (z, n) => `${a.filter(id => hpDay(cur).list.some(x => x.m[0] === id)).length}/${n} done`); });
 document.getElementById("main").addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-hpsw]"); if (!b) return;
   const sw = hpSwaps(cur); sw[b.dataset.hpsw] = (sw[b.dataset.hpsw] || 0) + 1; try { localStorage.setItem("hpSw" + key(cur), JSON.stringify(sw)); } catch (x) {}
   const y = scrollY; render(); scrollTo(0, y); });
@@ -1190,14 +1316,15 @@ async function manaEdits() { const o = await manaCall("load", true), e = JSON.pa
 async function manaPull() {
   if (!manaK()) { MANA_STATE = "off"; return false; }
   try { const e = await manaEdits(), rt = e.rt && typeof e.rt === "object" && !Array.isArray(e.rt) ? e.rt : {}, off = gymOff(); let ch = false;
-    for (let i = 0; i < 70; i++) { const t = TODAY - i * DAY, x = rt[isoDay(t)]; if (x && x.gym === "d" && !loadGym(t) && !off[key(t)]) { saveGym(t, true); ch = true; } }
+    for (let i = 0; i < 70; i++) { const t = TODAY - i * DAY, x = rt[isoDay(t)]; if (x && x.gym === "d" && !loadGym(t) && !off[key(t)]) { saveGym(t, true); ch = true; }
+      const pr = !!(x && x.practice === "d"); if (pr !== hpMana(t)) { try { if (pr) localStorage.setItem("hpM" + key(t), "1"); else localStorage.removeItem("hpM" + key(t)); } catch (e2) {} ch = true; } }
     MANA_STATE = "ok"; return ch; } catch (e) { MANA_STATE = "err"; return false; } }
-async function manaPush(t, on) {
+async function manaPush(t, on, what = "gym") {
   if (!manaK()) return; if (manaBusy) { try { await manaBusy; } catch (x) {} }
   manaBusy = (async () => { try { const e = await manaEdits(); if (!e.rt || typeof e.rt !== "object" || Array.isArray(e.rt)) e.rt = {};
     const d = isoDay(t), x = e.rt[d] && typeof e.rt[d] === "object" ? e.rt[d] : {};
-    if (on ? x.gym === "d" : x.gym !== "d") { MANA_STATE = "ok"; return; }
-    if (on) x.gym = "d"; else delete x.gym; if (Object.keys(x).length) e.rt[d] = x; else delete e.rt[d];
+    if (on ? x[what] === "d" : x[what] !== "d") { MANA_STATE = "ok"; return; }
+    if (on) x[what] = "d"; else delete x[what]; if (Object.keys(x).length) e.rt[d] = x; else delete e.rt[d];
     const s = JSON.stringify(e); if (s.length > 100000) throw new Error("too big"); await manaCall("saveEdits", s); MANA_STATE = "ok";
   } catch (err) { MANA_STATE = "err"; } finally { const s = document.getElementById("fitState"); if (s) s.innerHTML = fitStateHtml(); } })();
   return manaBusy; }
@@ -1245,7 +1372,7 @@ document.getElementById("main").addEventListener("click", e => { const b = e.tar
 function render() {
   const wk = weekOf(cur), di = dow(cur), monday = cur - di * DAY;
   document.getElementById("dateText").textContent = fmt(cur, { weekday: "short", month: "short", day: "numeric" });
-  document.getElementById("weekChip").textContent = `${cur === TODAY ? "Today · " : ""}Week ${wk} · cycle ${((wk - 6) % 4 + 4) % 4 + 1}/4`;
+  document.getElementById("weekChip").textContent = `${cur === TODAY ? "Today · " : ""}Week ${wk} · ${((wk - 6) % 4 + 4) % 4 + 1}/4`;
   document.getElementById("days").innerHTML = DAYS.map((d, i) => {
     const t = monday + i * DAY;
     return `<button data-t="${t}" ${t === cur ? 'aria-current="date"' : ""} class="${t === TODAY ? "today" : ""}${moved(t) ? " moved" : ""}" aria-label="${d}"><b>${SHORT[i]}</b><span>${new Date(t).getUTCDate()}</span></button>`;
@@ -1254,7 +1381,7 @@ function render() {
   document.getElementById("hbToday").hidden = view === "day" && cur === TODAY;
   if (view === "settings") { document.getElementById("main").innerHTML = settingsHtml(); return; }
   if (view === "month") { document.getElementById("main").innerHTML = monthHtml(); return; }
-  document.getElementById("main").innerHTML = photoCard(cur) + bodyCard(cur) + gymToggleHtml(cur) + guideHtml(cur) + sparkHtml(cur) + coachCard(cur) + fastCard(cur) + (awayOn(cur) ? travelCard(cur) : workoutCard(cur) + shaolinCard(cur) + foodCard(cur, di >= 5)) + (cur === TODAY ? tipsCard() : "") + rulesCard();
+  document.getElementById("main").innerHTML = photoCard(cur) + bodyCard(cur) + gymToggleHtml(cur) + guideHtml(cur) + sparkHtml(cur) + coachCard(cur) + fastCard(cur) + (awayOn(cur) ? shaolinCard(cur) + travelCard(cur) : shaolinCard(cur) + workoutCard(cur) + gymTools() + foodCard(cur, di >= 5)) + (cur === TODAY ? tipsCard() : "") + rulesCard();
   updateProgress(); phFill();
   try { history.replaceState(null, "", "#d" + key(cur)); } catch (e) {}
 }
@@ -1324,7 +1451,7 @@ document.getElementById("main").addEventListener("change", e => {
 });
 document.getElementById("main").addEventListener("toggle", e => { if (e.target.id === "guideD") try { localStorage.setItem("guideOpen", e.target.open ? "1" : "0"); } catch (err) {} }, true);
 // Step 7: weight log for main lifts (kept on this device). Hit the top of the rep range on the last set -> add weight next time.
-const LIFT = n => { try { const v = JSON.parse(localStorage.getItem("lift:" + n) || "[]"); return Array.isArray(v) ? v.filter(x => x && typeof x === "object") : []; } catch (e) { return []; } };
+const LIFT = n => { try { const v = JSON.parse(localStorage.getItem("lift:" + n) || "[]"); const lf = PLAN.lf || {}; return Array.isArray(v) ? v.filter(x => x && typeof x === "object" && lf[n + "|" + x.d] !== 0).map(x => { const c = lf[n + "|" + x.d]; return Array.isArray(c) ? { ...x, lb: c[0], r: c[1] } : x; }) : []; } catch (e) { return []; } };
 const keyTime = d => Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6));
 function liftHint(m, d) {
   const prev = LIFT(m.n).filter(x => x.d < d && !x.e).pop(), assist = /Assisted/i.test(m.n), unit = assist ? "lb assist" : "lb";
@@ -1351,12 +1478,104 @@ document.getElementById("main").addEventListener("change", e => {
   const el = e.target; if (!el.classList || !el.classList.contains("lift")) return;
   const box = el.closest(".log"), k = box.dataset.k, d = box.dataset.d;
   const lb = parseFloat(box.querySelector('[data-f="lb"]').value), r = parseInt(box.querySelector('[data-f="r"]').value, 10);
-  let hist = LIFT(k).filter(x => x.d !== d);
-  if ((lb > 0 || (lb === 0 && /Assisted/i.test(k))) && r > 0) hist.push(easyWeek(keyTime(d)) ? { d, lb, r, e: 1 } : { d, lb, r });
-  hist.sort((a, b) => (a.d < b.d ? -1 : 1));
-  try { localStorage.setItem("lift:" + k, JSON.stringify(hist.slice(-40))); } catch (err) {}
+  const ok = (lb > 0 || (lb === 0 && /Assisted/i.test(k))) && r > 0;
+  if (ok || isNaN(lb) && isNaN(r) && LIFT(k).some(x => x.d === d)) liftSet(k, d, ok ? { lb, r } : null); // both boxes emptied = delete; one still empty = keep typing
   setTimeout(fitSync, 1500);
 });
+
+// ---- Gym tools (ideas Vamshi approved 12/19, built 12/22): rest timer, plate calculator, fix a logged weight, trend lines, backup file ----
+// PLAN.lf = corrections to logged weights ("name|date": 0 = deleted, [lb, reps] = corrected). It travels with the plan, so a deleted
+// or corrected weight stays that way on the phone and the laptop (the cloud copy only ever adds).
+function liftSet(n, d, v) {
+  const lf = { ...(PLAN.lf || {}) }, k = n + "|" + d, h = LIFT(n).filter(x => x.d !== d), old = LIFT(n).find(x => x.d === d) || null;
+  if (v) h.push({ d, lb: v.lb, r: v.r, ...(easyWeek(keyTime(d)) ? { e: 1 } : {}) });
+  h.sort((a, b) => (a.d < b.d ? -1 : 1));
+  if (v && !(k in lf) && !old) { /* a first entry needs no correction note */ } else { delete lf[k]; lf[k] = v ? [v.lb, v.r] : 0; const ks = Object.keys(lf); ks.slice(0, Math.max(0, ks.length - 120)).forEach(x => delete lf[x]); PLAN.lf = lf; savePlan(); }
+  try { localStorage.setItem("lift:" + n, JSON.stringify(h.slice(-40))); } catch (e) {}
+  return old;
+}
+const nice8 = d => `${+d.slice(4, 6)}/${+d.slice(6, 8)}/${d.slice(2, 4)}`;
+const allDays = () => { const o = {}; const L = liftAll(); Object.keys(L).forEach(n => L[n].forEach(x => (o[x.d] = o[x.d] || []).push({ n, ...x }))); return o; };
+const PLATES = [45, 35, 25, 10, 5, 2.5];
+function plates(target, bar) {
+  if (!(target > 0)) return "Type the total weight you want to lift."; if (target < bar) return `The bar alone is ${bar} lb.`;
+  let left = (target - bar) / 2; const out = []; PLATES.forEach(p => { const c = Math.floor(left / p + 1e-9); if (c > 0) { out.push(`${c} × ${p}`); left -= c * p; } });
+  const got = target - left * 2; return `${out.length ? "Each side: " + out.join(" + ") + " lb" : "No plates, just the bar"}${left > 0.01 ? `. Closest is ${+got.toFixed(1)} lb` : ""}.`;
+}
+function trendPts(kind) { // one value per date: Mana Illu readings and Sunday checks together
+  const o = {}; READ.filter(x => x.k === (kind === "waist" ? "waist" : "wt") && +x.v > 0 && /^\d{4}-\d\d-\d\d$/.test(x.d)).forEach(x => o[x.d] = +x.v);
+  loadLog().forEach(x => { if (+x[kind] > 0 && x.t) o[isoDay(x.t)] = +x[kind]; });
+  return Object.keys(o).sort().map(d => ({ t: Date.parse(d + "T00:00:00Z"), v: o[d] })).slice(-60);
+}
+const avg7 = P => P.map(p => { const a = P.filter(q => q.t <= p.t && q.t > p.t - 7 * DAY); return { t: p.t, v: a.reduce((s, q) => s + q.v, 0) / a.length }; });
+function trendHtml(kind, name, unit) {
+  const P = trendPts(kind), last = P[P.length - 1]; if (!P.length) return `<p class="note"><b>${name}:</b> no numbers yet. Add one in the Sunday body check.</p>`;
+  if (P.length < 2) return `<p class="note"><b>${name}: ${last.v} ${unit}</b> on ${esc(fmt(last.t, { month: "short", day: "numeric" }))}. The line starts with the second number.</p>`;
+  const L = kind === "wt" ? avg7(P) : P, vs = P.map(p => p.v).concat(L.map(p => p.v)), lo = Math.min(...vs), hi = Math.max(...vs), sp = Math.max(hi - lo, 1), t0 = P[0].t, tw = Math.max(last.t - t0, DAY);
+  const X = t => 8 + (t - t0) / tw * 284, Y = v => 12 + (hi - v) / sp * 66, a = L[L.length - 1].v, d = a - L[0].v;
+  return `<p class="note" style="margin-top:8px"><b>${name}: ${+a.toFixed(1)} ${unit}</b>${kind === "wt" ? " (7-day average)" : ""} · ${Math.abs(d) < .05 ? "no change" : `${d < 0 ? "down" : "up"} ${Math.abs(d).toFixed(1)} ${unit}`} since ${esc(fmt(t0, { month: "short", day: "numeric" }))}</p>
+    <svg class="tr" viewBox="0 0 300 90" role="img" aria-label="${name} over time"><line x1="8" x2="292" y1="84" y2="84" stroke="var(--line)"/>${P.map(p => `<circle cx="${X(p.t).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="2.5" fill="var(--muted)" opacity=".55"><title>${esc(fmt(p.t, { month: "short", day: "numeric" }))}: ${p.v} ${unit}</title></circle>`).join("")}<polyline fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${L.map(p => X(p.t).toFixed(1) + "," + Y(p.v).toFixed(1)).join(" ")}"/></svg>`;
+}
+let GT = { day: "", undo: null, msg: "", open: {} };
+function gymTools() {
+  const A = allDays(), ds = Object.keys(A).sort().reverse(), d = A[GT.day] ? GT.day : ds[0] || "", op = k => GT.open[k] ? " open" : "";
+  return `<section class="card" id="gymTools"><h2>Gym tools</h2>
+    <p class="note">Rest timer: tap the ⏱ next to any exercise above.</p>
+    <details data-gt="p"${op("p")}><summary>Plate calculator</summary><div class="gtg"><label>Total weight (lb)<input id="plT" inputmode="decimal" placeholder="135"></label><label>Bar<select id="plB"><option value="45">Olympic bar, 45 lb</option><option value="35">Light bar, 35 lb</option><option value="0">Machine, count plates only</option></select></label></div><p class="note" id="plO" aria-live="polite">Type the total weight you want to lift.</p></details>
+    <details data-gt="l"${op("l")}><summary>My logged weights: fix or delete</summary>${ds.length ? `<label>Day<select id="lgD">${ds.map(x => `<option value="${x}"${x === d ? " selected" : ""}>${nice8(x)} · ${A[x].length} logged</option>`).join("")}</select></label>
+      ${A[d].map(x => `<div class="lrow" data-n="${esc(x.n)}"><span>${esc(x.n)}</span><input data-g="lb" inputmode="decimal" aria-label="Weight, lb" value="${x.lb}"><input data-g="r" inputmode="numeric" aria-label="Reps" value="${x.r}"><button type="button" class="chip" data-gdel aria-label="Delete ${esc(x.n)}">Delete</button></div>`).join("")}
+      <div class="chips"><button type="button" class="chip" id="lgAll">Delete this whole day</button></div>` : `<p class="note">Nothing logged yet. Type weight and reps under an ANCHOR exercise.</p>`}
+      ${GT.undo ? `<div class="chips"><button type="button" class="chip on" id="lgUndo">Undo delete</button></div>` : ""}</details>
+    <details data-gt="t"${op("t")}><summary>Weight and waist over time</summary>${trendHtml("wt", "Weight", "lb")}${trendHtml("waist", "Waist", "in")}</details>
+    <details data-gt="b"${op("b")}><summary>Backup file</summary><p class="note">Saves your workouts, weights, plan and food choices as one file. On iPhone choose Save to Files, then OneDrive. No photos and no keys are in it.</p><div class="chips"><button type="button" class="chip on" id="bkOut">Save a backup</button><button type="button" class="chip" id="bkIn">Bring a backup back</button></div><input type="file" id="bkF" accept=".json,application/json" hidden></details>
+    <p class="note" id="gtMsg" aria-live="polite">${esc(GT.msg)}</p></section>`;
+}
+const gtDraw = () => { const el = document.getElementById("gymTools"); if (el) el.outerHTML = gymTools(); };
+const BK_OK = k => /^(lift:.{1,90}|done\d{8}|gym\d{8}|hp(M|Sw)?\d{8}|bodyPlan|bodyLog|gymOff|why)$/.test(k) || k === SETTINGS_KEY || /^(swap\d{8}[bld]|mp\.ch\.\d{4}-\d\d-\d\d[bls]|fastSkip\d{8})$/.test(k);
+function backupData() { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && BK_OK(k)) o[k] = localStorage.getItem(k); } return { app: "VamFit", v: 1, at: new Date().toISOString(), data: o }; }
+function backupLoad(txt) { // fills in what is missing here; never overwrites something newer
+  let j; try { j = JSON.parse(txt); } catch (e) { return "That is not a VamFit backup file."; }
+  if (!j || j.app !== "VamFit" || !j.data || typeof j.data !== "object") return "That is not a VamFit backup file."; let n = 0;
+  Object.keys(j.data).forEach(k => { const v = j.data[k]; if (!BK_OK(k) || typeof v !== "string" || v.length > 200000) return; const have = localStorage.getItem(k);
+    try {
+      if (k.startsWith("lift:")) { const nm = k.slice(5), H = LIFT(nm), dd = new Set(H.map(x => x.d)), lf = PLAN.lf || {}, add = JSON.parse(v).filter(x => x && /^\d{8}$/.test(x.d) && +x.r > 0 && isFinite(+x.lb) && !dd.has(x.d) && lf[nm + "|" + x.d] !== 0).map(x => ({ d: x.d, lb: +x.lb, r: +x.r, ...(x.e ? { e: 1 } : {}) })); if (add.length) { n += add.length; localStorage.setItem(k, JSON.stringify(H.concat(add).sort((a, b) => a.d < b.d ? -1 : 1).slice(-40))); } }
+      else if (k === "bodyPlan") { const p = JSON.parse(v); if (p && typeof p === "object" && !Array.isArray(p) && (+p.at || 0) > (+PLAN.at || 0)) { localStorage.setItem(k, v); n++; } }
+      else if (k === "bodyLog") { const a = JSON.parse(v), H = loadLog(), tt = new Set(H.map(x => x.t)), add = Array.isArray(a) ? a.filter(x => x && typeof x.t === "number" && !tt.has(x.t)) : []; if (add.length) { n += add.length; saveLog(H.concat(add).sort((x, y) => x.t - y.t)); } }
+      else if (have === null) { localStorage.setItem(k, v); n++; }
+    } catch (e) {} });
+  return n;
+}
+document.getElementById("main").addEventListener("toggle", e => { const k = e.target.dataset && e.target.dataset.gt; if (k) GT.open[k] = e.target.open; }, true);
+document.getElementById("main").addEventListener("input", e => { if (e.target.id === "plT") document.getElementById("plO").textContent = plates(parseFloat(e.target.value), +document.getElementById("plB").value); });
+document.getElementById("main").addEventListener("change", e => { const el = e.target;
+  if (el.id === "plB") document.getElementById("plO").textContent = plates(parseFloat(document.getElementById("plT").value), +el.value);
+  else if (el.id === "lgD") { GT.day = el.value; GT.msg = ""; gtDraw(); }
+  else if (el.dataset.g) { const w = el.closest(".lrow"), lb = parseFloat(w.querySelector('[data-g="lb"]').value), r = parseInt(w.querySelector('[data-g="r"]').value, 10), d = document.getElementById("lgD").value;
+    if (!(lb >= 0 && lb < 2000 && r > 0 && r < 200)) { document.getElementById("gtMsg").textContent = "Type a weight and at least 1 rep, or tap Delete."; return; }
+    GT.day = d; liftSet(w.dataset.n, d, { lb, r }); GT.msg = "Saved."; setTimeout(fitSync, 800); render(); }
+  else if (el.id === "bkF" && el.files[0]) { const f = el.files[0]; if (f.size > 5e6) { document.getElementById("gtMsg").textContent = "That file is too big to be a VamFit backup."; return; }
+    f.text().then(t => { const n = backupLoad(t); if (typeof n === "string") { document.getElementById("gtMsg").textContent = n; return; } if (n) { try { sessionStorage.setItem("gtMsg", `Backup is back: ${n} items added.`); } catch (x) {} location.reload(); } else document.getElementById("gtMsg").textContent = "Everything in that file is already here."; }); } });
+document.getElementById("main").addEventListener("click", async e => { const id = e.target.id, W = e.target.closest && e.target.closest(".lrow");
+  if (e.target.dataset.gdel !== undefined && W) { const d = document.getElementById("lgD").value, x = liftSet(W.dataset.n, d, null); GT.day = d; GT.undo = [{ n: W.dataset.n, ...x }]; GT.msg = "Deleted."; render(); setTimeout(fitSync, 800); }
+  else if (id === "lgAll") { const d = document.getElementById("lgD").value, a = allDays()[d] || []; a.forEach(x => liftSet(x.n, d, null)); GT.undo = a; GT.msg = `Deleted ${a.length} from ${nice8(d)}.`; render(); setTimeout(fitSync, 800); }
+  else if (id === "lgUndo" && GT.undo) { GT.undo.forEach(x => liftSet(x.n, x.d, { lb: x.lb, r: x.r })); GT.day = GT.undo[0].d; GT.undo = null; GT.msg = "It's back."; render(); setTimeout(fitSync, 800); }
+  else if (id === "bkIn") document.getElementById("bkF").click();
+  else if (id === "bkOut") { const nm = `VamFit backup ${isoDay(TODAY)}.json`, f = new File([JSON.stringify(backupData())], nm, { type: "application/json" });
+    if (/iphone|ipad|ipod|android/i.test(navigator.userAgent) && navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f] }); return; } catch (x) { if (x.name === "AbortError") return; } }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = nm; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); document.getElementById("gtMsg").textContent = "Saved to Downloads. Move it into your OneDrive."; } });
+try { GT.msg = sessionStorage.getItem("gtMsg") || ""; sessionStorage.removeItem("gtMsg"); } catch (e) {}
+// Rest timer: counts to a clock time, so it stays right even if the phone screen sleeps
+const REST = { end: 0, iv: 0, ac: null };
+const restSec = r => { const m = /^(\d+)(?:\s*[-–]\s*(\d+))?\s*(s|sec|min)/.exec(r || ""); return m ? (+(m[2] || m[1])) * (m[3] === "min" ? 60 : 1) : 0; };
+const restBar = (() => { const b = document.createElement("div"); b.id = "restBar"; b.hidden = true; b.innerHTML = `<b role="timer"></b><button type="button" data-rb="15">+15 s</button><button type="button" data-rb="0">Stop</button>`; document.body.append(b); return b; })();
+function restTick() { const s = Math.ceil((REST.end - Date.now()) / 1000), o = restBar.querySelector("b"); if (s > 0) { o.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; return; }
+  clearInterval(REST.iv); REST.iv = 0; o.textContent = "Go!"; try { navigator.vibrate && navigator.vibrate([150, 80, 150]); } catch (e) {}
+  if (s > -5) try { const c = REST.ac; [0, .25].forEach(w => { const g = c.createGain(), q = c.createOscillator(); q.frequency.value = 660; g.gain.setValueAtTime(.0001, c.currentTime + w); g.gain.linearRampToValueAtTime(.12, c.currentTime + w + .03); g.gain.linearRampToValueAtTime(.0001, c.currentTime + w + .2); q.connect(g).connect(c.destination); q.start(c.currentTime + w); q.stop(c.currentTime + w + .22); }); } catch (e) {}
+  setTimeout(() => { if (!REST.iv) restBar.hidden = true; }, 4000); }
+function restGo(sec) { REST.end = Date.now() + sec * 1000; clearInterval(REST.iv); REST.iv = setInterval(restTick, 250); restBar.hidden = false; restTick(); }
+document.getElementById("main").addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-rest]"); if (!b) return; e.preventDefault();
+  try { REST.ac = REST.ac || new (window.AudioContext || window.webkitAudioContext)(); REST.ac.resume(); } catch (x) {} restGo(+b.dataset.rest); });
+restBar.addEventListener("click", e => { const v = e.target.dataset.rb; if (v === "15") restGo(Math.max(0, (REST.end - Date.now()) / 1000) + 15); else if (v === "0") { clearInterval(REST.iv); REST.iv = 0; restBar.hidden = true; } });
 
 // Print a week (Vamshi 12/15): 🖨 in the top bar → pick a week → one landscape page of meals, workouts and kitchen rules
 // for the family. Built from the same day plans as the app; no BP, waist or weight numbers.
@@ -1364,10 +1583,10 @@ document.getElementById("main").addEventListener("change", e => {
 // Family food plan (Vamshi 12/15): meals only, one week, for the kitchen. His routine stays on "My week".
 function familyFoodHtml(mon) {
   const ds = [...Array(7).keys()].map(i => mon + i * DAY), nm = t => new Date(t).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric" });
-  const F = ds.map(t => awayOn(t) ? null : foodDay(t)), cellF = f => `<a href="${f.url}">${esc(f.name)}</a><br><span>${esc(f.ch)}</span><br><span class="yt">youtu.be/${esc(f.id)}</span>`;
+  const F = ds.map(t => awayOn(t) ? null : foodDay(t)), cellF = f => `<a href="${f.url}">${esc(f.name)}</a><br><span>${esc(f.ch)}</span><br><span class="yt">${f.id ? "youtu.be/" + esc(f.id) : "YouTube: search the dish name"}</span>`;
   const rows = [["Breakfast", "b"], ["Lunch", "l"], ["Dinner", "d"]];
-  const buy = new Set(); F.forEach(f => f && [f.b, f.l, f.d].forEach(x => x.buy.split(", ").forEach(y => buy.add(y.trim().replace(/^./, c => c.toUpperCase())))));
-  return `<h1>Food plan for the week</h1><p class="sub">${esc(nm(mon))} – ${esc(nm(mon + 6 * DAY))}, ${new Date(mon).getUTCFullYear()} · recipes from the YouTube channels named under each dish</p>
+  const buy = new Set(); F.forEach(f => f && [f.b, f.l, f.d].forEach(x => x.buy.split(", ").filter(Boolean).forEach(y => buy.add(y.trim().replace(/^./, c => c.toUpperCase())))));
+  return `<h1>Food plan for the week</h1><p class="sub">${esc(nm(mon))} – ${esc(nm(mon + 6 * DAY))}, ${new Date(mon + 6 * DAY).getUTCFullYear()} · breakfast and lunch recipes from the YouTube channels under each dish; supper is home-style, like the restaurants named</p>
     <table><thead><tr><th></th>${ds.map(t => `<th>${new Date(t).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short" })}<br><span>${new Date(t).getUTCMonth() + 1}/${new Date(t).getUTCDate()}</span></th>`).join("")}</tr></thead>
     <tbody>${rows.map(([lab, k]) => `<tr><td class="r"><b>${lab}</b></td>${F.map(f => `<td>${f ? cellF(f[k]) : "<b>Away</b>"}</td>`).join("")}</tr>`).join("")}</tbody></table>
     <div class="rules" style="margin-top:8px"><div><b>Cooking notes</b>Low salt · 1 tsp oil per dish · dinner by ${esc(T(RT().dinner))}</div><div><b>Shopping for the week</b>${esc([...buy].sort().join(", "))}</div></div>`;
@@ -1377,18 +1596,18 @@ function printWeekHtml(mon) {
   const day = t => { tmp.innerHTML = guideHtml(t); const it = [...tmp.querySelectorAll("ol.guide li")].map(li => ({ t: li.querySelector(".gt").textContent, x: (li.querySelector("span:not(.gt)").childNodes[0] || { textContent: "" }).textContent.trim() }));
     const f = p => it.find(i => i.x.startsWith(p)), g = (p, i = f(p)) => i ? i.x.slice(p.length).replace(/\s*\(first of the two\)/, "").trim() : "–";
     const head = awayOn(t) ? "TRAVEL" : dayData(t).title.split(" - ")[0], gym = f("Gym:"), walk = f("Easy walk") || (awayOn(t) && { t: "", x: "" }), away = awayOn(t);
-    const md = away ? null : foodDay(t), lk = (v, x) => md && v !== "–" ? `<a href="${x.url}">${esc(v)}</a><br><span class="yt">youtu.be/${esc(x.id)}</span>` : "";
-    return { f, yoga: g("Yoga:"), bf: g("Breakfast:"), ln: g("Lunch:"), sn: g("Snack:"), dn: g("Dinner:"), bfH: md && lk(g("Breakfast:"), md.b), lnH: md && lk(g("Lunch:"), md.l), dnH: md && lk(g("Dinner:"), md.d),
+    const md = away ? null : foodDay(t), lk = (v, x) => md && v !== "–" ? `<a href="${x.url}">${esc(v)}</a><br><span class="yt">${x.id ? "youtu.be/" + esc(x.id) : "search on YouTube"}</span>` : "";
+    return { f, hp: t >= SH_START ? hpDay(t).list.filter(x => /Shaolin|Japanese/.test(x.m[2]) && x.slot !== "breath").slice(0, 2).map(x => x.m[1].replace(/ \(.*?\)/, "")).join(" · ") : "–", yoga: g("Yoga:").replace(/\s*\([^)]*\)\s*$/, ""), bf: g("Breakfast:"), ln: g("Lunch:"), sn: g("Snack:"), dn: g("Dinner:"), bfH: md && lk(g("Breakfast:"), md.b), lnH: md && lk(g("Lunch:"), md.l), dnH: md && lk(g("Dinner:"), md.d),
       wo: away ? "20-min room workout + 30-min walk<br><b>Travel</b>" : (gym ? `Gym ${esc(gym.x.replace(/^.*\((.*)\)$/, "$1"))}<br>` : walk ? `Walk 45–60 min (${esc(walk.t)})<br>` : "") + `<b>${esc(head.toLowerCase().replace(/\b(\w)(\w?)/g, (m, x, y) => y ? x.toUpperCase() + y : x.toUpperCase()).replace(/ Day$/, " day"))}</b>` }; };
   const D = ds.map(day), tm = p => (D.map(d => d.f(p)).find(Boolean) || { t: "" }).t, fast = D.map(d => d.f("Saunf water")).find(Boolean);
-  const rows = [["Yoga", tm("Yoga:"), "yoga"], ["Breakfast", tm("Breakfast:"), "bf"], ["Lunch", tm("Lunch:"), "ln"], ["Snack", tm("Snack:"), "sn"], ["Workout", "", "wo"], ["Dinner", tm("Dinner:"), "dn"]];
+  const rows = [["Yoga", tm("Yoga:"), "yoga"], ["Practice", "15–20 min", "hp"], ["Breakfast", tm("Breakfast:"), "bf"], ["Lunch", tm("Lunch:"), "ln"], ["Snack", tm("Snack:"), "sn"], ["Workout", "", "wo"], ["Dinner", tm("Dinner:"), "dn"]];
   const nm = t => new Date(t).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric" });
-  return `<h1>My week (routine)</h1><p class="sub">${esc(nm(mon))} – ${esc(nm(mon + 6 * DAY))}, ${new Date(mon).getUTCFullYear()} · week ${weekOf(mon)}${easyWeek(mon) ? " · light gym week (fewer sets, about 20% lighter)" : ""}</p>
+  return `<div class="mine"><h1>My week (routine)</h1><p class="sub">${esc(nm(mon))} – ${esc(nm(mon + 6 * DAY))}, ${new Date(mon + 6 * DAY).getUTCFullYear()} · week ${weekOf(mon)}${easyWeek(mon) ? " · light gym week (fewer sets, about 20% lighter)" : ""}</p>
     <div class="rules"><div><b>Every day</b>${fast ? esc(fast.x.replace("Saunf water only · fasting until", "Only saunf water, black coffee or plain tea until")) + " · " : ""}breakfast comes with ½ cup Greek yogurt · whey after the workout · walk 10+ min after dinner · screens off 9 PM · bed 9:30 PM</div>
     <div><b>For the kitchen</b>Low salt · dinner on the table by ${esc(tm("Dinner:") || "6:10 PM")} · kitchen closes after dinner (no snacks or chai after, please) · no sweets offered</div></div>
     <table><thead><tr><th></th>${ds.map(t => `<th>${new Date(t).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short" })}<br><span>${new Date(t).getUTCMonth() + 1}/${new Date(t).getUTCDate()}</span></th>`).join("")}</tr></thead>
     <tbody>${rows.map(([lab, t, k]) => `<tr><td class="r"><b>${lab}</b><br><span>${esc(t)}</span></td>${D.map(d => `<td>${k === "wo" ? d[k] : d[k + "H"] || esc(d[k])}</td>`).join("")}</tr>`).join("")}</tbody></table>
-    <p class="pnote">Printed ${esc(nm(TODAY))} from VamFit. Times can change after a Sunday body check; print again then.</p>`;
+    <p class="pnote">Printed ${esc(nm(TODAY))} from VamFit. Times can change after a Sunday body check; print again then.</p></div>`;
 }
 function printWeek(mon, fam) { const a = document.getElementById("printArea");
   a.innerHTML = `<div class="ptool"><button type="button" id="pGo">🖨 Print or save as PDF</button><button type="button" id="pX">Close</button><p>iPhone: if nothing opens, tap Share ⬆ → Print. Or take a screenshot.</p></div>` + (fam ? familyFoodHtml(mon) : printWeekHtml(mon));
