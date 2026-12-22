@@ -10,7 +10,13 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
-<style>body { padding-bottom: 96px !important }</style>
+<style>body { padding-bottom: 96px !important }#printArea .buy { margin-top: 18px } #printArea .buy h2 { font: 700 20px Arial, Helvetica, sans-serif; margin: 0 0 2px }
+#printArea .buy .buygrid { columns: 240px 4; column-gap: 18px; margin-top: 10px } #printArea .buy .buygrid table { width: 100%; min-width: 0; border-collapse: collapse; margin: 0 0 18px; table-layout: auto }
+#printArea .buy .buygrid th { text-align: left; font: 700 15px Arial, Helvetica, sans-serif; background: none; color: #0d7a69; border: 0; border-bottom: 2px solid #0d7a69; padding: 4px 0 } #printArea .buy .buygrid th:last-child { text-align: right }
+#printArea .buy .buygrid td { border: 0; border-bottom: 1px solid #e3e3e8; padding: 7px 0; font: 400 15px/1.3 Arial, Helvetica, sans-serif; color: #1c1c1e; vertical-align: top; text-align: left; background: none; width: auto } #printArea .buy .buygrid tr { break-inside: avoid }
+#printArea .buy .buygrid td span { display: block; font-size: 12px; color: #6b6b70 } #printArea .buy .buygrid td.pr { text-align: right; font-weight: 700; white-space: nowrap; padding-left: 8px } #printArea .buy .buygrid td.bx { width: 24px } #printArea .buy .buygrid tbody tr:last-child td { border-bottom: 0 } #printArea .buy .buygrid thead { display: table-row-group } #printArea .buy .buygrid td.bx i { display: block; width: 14px; height: 14px; border: 1.5px solid #8e8e93; border-radius: 4px; margin-top: 2px }
+@media print { #printArea .buy { break-before: page } #printArea .buy .buygrid { columns: 4 } #printArea .buy .buygrid td { padding: 4px 0; font-size: 10.5pt } #printArea .buy .buygrid td span { font-size: 8.5pt } }
+</style>
 <title>VamFit Gym Card</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1705,7 +1711,8 @@ function familyFoodHtml(mon) {
   return `<h1>Food plan for the week</h1><p class="sub">${esc(nm(mon))} – ${esc(nm(mon + 6 * DAY))}, ${new Date(mon + 6 * DAY).getUTCFullYear()} · breakfast and lunch recipes from the YouTube channels under each dish; supper is home-style, like the restaurants named</p>
     <table><thead><tr><th></th>${ds.map(t => `<th>${new Date(t).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short" })}<br><span>${new Date(t).getUTCMonth() + 1}/${new Date(t).getUTCDate()}</span></th>`).join("")}</tr></thead>
     <tbody>${rows.map(([lab, k]) => `<tr><td class="r"><b>${lab}</b></td>${F.map(f => `<td>${f ? cellF(f[k]) : "<b>Away</b>"}</td>`).join("")}</tr>`).join("")}</tbody></table>
-    <div class="rules" style="margin-top:8px"><div><b>Cooking notes</b>Low salt · 1 tsp oil per dish · dinner by ${esc(T(RT().dinner))}</div><div><b>Shopping for the week</b>${SHOPD ? shopRows([...buy]).map(g => `<br><b style="display:inline">${esc(g.st)}:</b> ${esc(g.L.map(r => r.item + (r.a ? " " + r.a.p + " (" + r.a.u + ")" : "")).join(", "))}`).join("") : esc([...buy].sort().join(", "))}</div></div>`;
+    <div class="rules" style="margin-top:8px"><div><b>Cooking notes</b>Low salt · 1 tsp oil per dish · dinner by ${esc(T(RT().dinner))}</div></div>
+    <section class="buy"><h2>Shopping for the week</h2>${SHOPD ? `<p class="sub">Tick what you buy. Skip what is already at home.</p><div class="buygrid">${shopRows([...buy]).map(g => `<table><thead><tr><th colspan="2">${esc(g.st)}</th><th>${g.sum ? shopSum(g) : ""}</th></tr></thead><tbody>${g.L.map(r => `<tr><td class="bx"><i></i></td><td>${esc(r.item)}${r.a ? `<span>${esc(r.a.u)}</span>` : ""}</td><td class="pr">${r.a ? esc(r.a.p) : ""}</td></tr>`).join("")}</tbody></table>`).join("")}</div>` : `<div class="buygrid"><table><tbody>${[...buy].sort().map(y => `<tr><td class="bx"><i></i></td><td>${esc(y)}</td><td></td></tr>`).join("")}</tbody></table></div>`}</section>`;
 }
 function printWeekHtml(mon) {
   const ds = [...Array(7).keys()].map(i => mon + i * DAY), tmp = document.createElement("div");
