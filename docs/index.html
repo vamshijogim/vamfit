@@ -126,7 +126,8 @@ details[open] > summary::after { content: "−" }
 .gymtog { width: 100%; min-height: 58px; font-size: 1.08rem; font-weight: 700; border-radius: 14px; border: 2px dashed var(--line); background: var(--panel) }
 .phgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px } .phgrid figure, .phcmp figure { margin: 0 } .phgrid img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; display: block; cursor: pointer }
 .phgrid figcaption, .phcmp figcaption { font-size: .75rem; color: var(--muted); text-align: center } .phcmp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px } .phcmp img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; display: block }
-.phadd { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-weight: 700; cursor: pointer } button.phadd { border: 0; font: inherit; font-weight: 700 } .phadd[hidden] { display: none } .phadd input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none }
+.phadd { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-weight: 700; cursor: pointer } .phst { border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; margin: 8px 0 12px } .phst p { margin: 4px 0 } .phst ol { list-style: none; margin: 6px 0; padding: 0 } .phst li { display: flex; gap: 10px; padding: 6px 0 } .phst small { color: var(--muted); font-size: .85rem } .phst .nx small { color: inherit } #phSee { margin: 8px 0 }
+button.phadd { border: 0; font: inherit; font-weight: 700 } .phadd[hidden] { display: none } .phadd input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none }
 .phview { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 10px } .phview img { width: 100%; max-height: 70vh; object-fit: contain; border-radius: 12px }
 #phCard .chips button.chip, #hpCard button.hpsw { font: inherit; font-size: .85rem; min-height: 36px; cursor: pointer } #phCard .chip.on { background: var(--accent-soft); border-color: var(--accent) }
 button.hpsw { padding: 2px 10px; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; opacity: .8; margin-left: 4px } ul.hp { list-style: none; padding-left: 0 } ul.hp input { width: 20px; height: 20px; vertical-align: -4px; margin: 0 6px 0 0; accent-color: var(--accent) } ul.hp li { margin-bottom: 12px }
@@ -1247,15 +1248,25 @@ async function phShrink(file) { // -> JPEG Blob, longest side 1280 px; the origi
 function photoCard(t) {
   const sun = dow(TODAY) === 6, f = FOCUS && FOCUS.by === "me" && focusOn(TODAY) ? FOCUS.areas : [];
   return `<section class="card" id="phCard"><details open><summary>📸 Progress photos <small id="phCount"></small></summary>
-    <p class="note">${sun ? "Sunday: front and side, same spot, same light." : "Best on Sundays: front and side, same spot, same light."} Add each photo, then tap Save to OneDrive once.</p>
+    <p class="note">${sun ? "Sunday: front and side, same spot, same light." : "Best on Sundays: front and side, same spot, same light."} </p><div id="phSteps" aria-live="polite"></div>
     <div class="chips" id="phPoses">${PH_POSES.map(p => `<button type="button" class="chip${p === PH_POSE ? " on" : ""}" data-phpose="${p}">${p}</button>`).join("")}</div>
     <p><label class="phadd">📷 Add ${esc(PH_POSE.toLowerCase())} photo<input type="file" accept="image/*" id="phIn"></label></p>
     <p><button type="button" class="phadd" id="phSend" hidden></button></p><p class="note" id="phMsg" aria-live="polite"></p>
-    <div class="phcmp" id="phCmp"></div><div class="phgrid" id="phGrid"></div>
+    <details id="phSee"><summary>See and compare my photos</summary><p class="note">Hidden until you open this. They are only on this phone, for comparing week to week. Tap one to see it bigger.</p><div class="phcmp" id="phCmp"></div><div class="phgrid" id="phGrid"></div><div class="phview" id="phView" hidden></div></details>
     <p class="sec">Focus for the next 5 weeks (pick 1 or 2)</p>
     <div class="chips" id="phAreas">${PH_AREAS.map(a => `<button type="button" class="chip${f.includes(a) ? " on" : ""}" data-pharea="${a}">${a}</button>`).join("")}</div>
-    <p class="note">Your pick adds 1 set to the extra moves for those areas for 5 weeks. Tap again to clear. No pick = regular routine.</p>
-    <div class="phview" id="phView" hidden></div></details></section>`;
+    <p class="note">Your pick adds 1 set to the extra moves for those areas for 5 weeks. Tap again to clear. No pick = regular routine.</p></details></section>`;
+}
+// Status list (Vamshi 12/22: "once I upload what is the next action, nothing is mentioned"): what is in, what is next, and what changed.
+function phSteps(wk) {
+  const el = document.getElementById("phSteps"); if (!el) return;
+  const got = PH_POSES.filter(p => wk[p]), need = ["Front", "Side"].filter(p => !wk[p]), log = loadLog(), last = log[log.length - 1], num = !!last && TODAY - last.t < 6 * DAY;
+  const S = [[!need.length, "Photos", got.length ? `${got.join(", ")} added${need.length ? `. Still to add: ${need.join(", ").toLowerCase()}` : ""}` : "Add front and side below. Back is optional", ""],
+    [got.length > 0 && !PH_NEW.length, "Copy in OneDrive", !got.length ? "After you add photos" : PH_NEW.length ? "Tap Save to OneDrive below" : "Sent from this phone", ""],
+    [num, "Your numbers", num ? `Waist ${last.waist} in, saved ${last.d}` : "Waist, blood pressure and energy: this is what updates your plan", num ? "" : `<button type="button" class="chip on" id="phNums">Enter my numbers</button>`]];
+  const n = S.filter(x => x[0]).length, nx = S.findIndex(x => !x[0]), sun = new Date(TODAY + ((6 - dow(TODAY)) || 7) * DAY), when = sun.toLocaleDateString("en-US", { timeZone: "UTC", weekday: "long", month: "short", day: "numeric" });
+  const res = !num ? "" : PLAN.pending ? `<p><b>This week's change:</b> ${esc(PLAN.pending.text)} ${PLAN.pending.apply ? "Accept or skip it in Sunday body check below." : ""}</p>` : `<p><b>Your plan now:</b> ${esc(planLine())}</p>`;
+  el.innerHTML = `<div class="phst"><p><b>${n === 3 ? "✅ This week's check is done" : `This week's check: ${n} of 3 done`}</b></p><ol>${S.map((x, i) => `<li class="${x[0] ? "ok" : i === nx ? "nx" : ""}"><span aria-hidden="true">${x[0] ? "✅" : i === nx ? "👉" : "▫️"}</span><div><b>${x[1]}</b>${x[0] ? "" : i === nx ? " · next" : ""}<br><small>${esc(x[2])}</small>${x[3] ? `<br>${x[3]}` : ""}</div></li>`).join("")}</ol>${res}<p class="note">${n === 3 ? `${PLAN.pending && PLAN.pending.apply ? "👉 Last thing: accept or skip the change below." : "Nothing more to do."} Next check: ${when}. If you want, pick a focus area below.` : "Photos do not change your plan by themselves; they are for you to compare. Your numbers and your focus pick do."}</p></div>`;
 }
 async function phFill() {
   const grid = document.getElementById("phGrid"); if (!grid) return;
@@ -1265,6 +1276,7 @@ async function phFill() {
   const u = r => { const x = URL.createObjectURL(r.b); PH_URLS.push(x); return x; };
   const wk = {}; all.forEach(r => { if (Date.now() - r.at < 6 * DAY && (!wk[r.pose] || wk[r.pose].at < r.at)) wk[r.pose] = r; });
   PH_NEW = PH_POSES.map(p => wk[p]).filter(r => r && !r.sent);
+  phSteps(wk);
   const sb = document.getElementById("phSend"); sb.hidden = !PH_NEW.length; sb.textContent = `Save ${PH_NEW.length === 1 ? "1 photo" : PH_NEW.length + " photos"} to OneDrive`;
   document.getElementById("phCount").textContent = all.length ? `· ${all.length} saved` : "";
   const mine = all.filter(r => r.pose === PH_POSE), first = mine[mine.length - 1], last = mine[0];
@@ -1306,6 +1318,7 @@ document.getElementById("main").addEventListener("click", e => { const t = e.tar
   const im = t.closest("img[data-phid]"); if (im) { phShow(im.dataset.phid); return; }
   const s = t.closest("[data-phshare]"); if (s) { phShare(s.dataset.phshare); return; }
   if (t.id === "phSend") { phSendAll(); return; }
+  if (t.id === "phNums") { if (cur !== TODAY) { cur = TODAY; view = "day"; render(); } const w = document.getElementById("bcW"), d = w && w.closest("details"); if (!w) return; if (d) d.open = true; (d || w).scrollIntoView({ block: "center", behavior: "smooth" }); w.focus({ preventScroll: true }); return; }
   if (t.id === "phClose") { const v = document.getElementById("phView"); if (v) { v.hidden = true; v.innerHTML = ""; } return; }
   const a = t.closest("[data-pharea]"); if (a) { const cur0 = FOCUS && FOCUS.by === "me" && focusOn(TODAY) ? FOCUS.areas.slice() : [];
     let L = cur0.includes(a.dataset.pharea) ? cur0.filter(x => x !== a.dataset.pharea) : cur0.concat(a.dataset.pharea); if (L.length > 2) L = L.slice(-2);
