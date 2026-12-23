@@ -69,7 +69,7 @@ li.mv .log .hint { flex-basis: 100%; font-size: .8rem; opacity: .85 }
 li.mv .log input { width: 5em; min-height: 44px; font: inherit; font-size: 1rem; padding: 4px 8px; border: 1px solid currentColor; border-radius: 6px; background: transparent; color: inherit; opacity: .9 }
 button.swap, button.hpsw { font: inherit; font-size: .85rem; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--soft); color: var(--ink); opacity: 1; cursor: pointer; margin-top: 6px }
 .hpv { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px } .hp details summary { font-family: var(--body); font-size: .9rem; font-weight: 600; color: var(--accent); letter-spacing: 0; justify-content: flex-start; gap: 8px } .hp li > label { display: flex; align-items: center; gap: 10px; min-height: 44px }
-main button.chip, main .rest[role] { min-height: 44px !important } main .rest[role] { display: inline-flex; align-items: center } main details > summary { min-height: 44px !important } .mv .name a { display: inline-flex; align-items: center; min-height: 36px } .hp li + li:not(.sec) { margin-top: 2px } .hp li.sec { margin-top: 12px }
+main button.chip, main .rest[role] { min-height: 44px !important } main .rest[role] { display: inline-flex; align-items: center } main details > summary { min-height: 44px !important } .mv .name a { display: inline-flex; align-items: center; min-height: 44px } .hp li + li:not(.sec) { margin-top: 2px } .hp li.sec { margin-top: 12px }
 ol.guide:not(.all) .far { display: none } .gmore { min-height: 44px; margin-top: 8px; width: 100%; border: 0; background: none; color: var(--accent); font-weight: 600 } header > #hbToday { min-height: 44px; width: 100%; background: var(--accent); color: var(--accent-ink); border: 0; font-weight: 700 }
 .src { opacity: .75; font-size: .85rem }
 details.sub { margin-top: 8px } details.sub > summary { font-size: .92rem } ul.news { padding-left: 1.1em; margin: 6px 0 } ul.news li { margin: 6px 0 }
@@ -177,7 +177,9 @@ ol.guide small { display: block; color: var(--muted); font-size: .82rem }
 #restBar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(74px + env(safe-area-inset-bottom, 0px)); z-index: 7; display: flex; align-items: center; gap: 10px; background: var(--ink); color: var(--bg); border-radius: 99px; padding: 8px 8px 8px 18px; box-shadow: 0 6px 20px rgba(0,0,0,.25); white-space: nowrap }
 #restBar[hidden] { display: none } #restBar b { font-family: var(--mono); font-size: 1.3rem; min-width: 3.2em } #restBar button { min-height: 40px; padding: 0 14px; border-radius: 99px }
 #gymTools .gtg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px } #gymTools label { display: grid; gap: 4px; font-size: .85rem } #gymTools input, #gymTools select { font: inherit; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); color: var(--ink); min-width: 0; width: 100% }
-#gymTools button.chip { font: inherit; font-size: .85rem; min-height: 36px } #gymTools .lrow { display: grid; grid-template-columns: 1fr 4.6em 3.8em auto; gap: 6px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); font-size: .9rem } #gymTools details { border-top: 1px solid var(--line); padding-top: 8px } #gymTools summary { font-weight: 700; min-height: 32px; cursor: pointer }
+.note a[target=_blank] { display: inline-block; padding: 11px 0 }
+#gymTools button.chip { font: inherit; font-size: .85rem; min-height: 44px }
+main select, main input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]), dialog select, dialog input[type=date], dialog input[type=time] { min-height: 44px } #gymTools .lrow { display: grid; grid-template-columns: 1fr 4.6em 3.8em auto; gap: 6px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); font-size: .9rem } #gymTools details { border-top: 1px solid var(--line); padding-top: 8px } #gymTools summary { font-weight: 700; min-height: 32px; cursor: pointer }
 #gymTools svg.tr { width: 100%; height: auto; display: block }
 @media print { #restBar { display: none !important } }
 @media print {
@@ -222,7 +224,9 @@ ol.guide small { display: block; color: var(--muted); font-size: .82rem }
 </div>
 
 <div id="printPick" hidden></div><div id="printArea"></div>
-<script src="help.js?v=1"></script>
+<script src="help.js?v=2"></script>
+<script src="moves.js?v=1"></script>
+<script src="cook.js?v=1"></script>
 <script>
 const DATA = /*__DATA__*/null;
 try { const th = localStorage.getItem("fdTheme"); if (th === "dark" || th === "light") document.documentElement.dataset.theme = th; } catch (e) {} // same light or dark choice as Mana Illu
@@ -845,8 +849,8 @@ function workoutCard(t) {
 
 function foodCard(t, open) {
   const i = dow(t), m = foodDay(t), isGym = GYM_DAYS.includes(i), x = foodDay(t + DAY), R = RT(), cut = kcalCut(m);
-  const row = (when, label, slot, f) => `<tr><td>${when}</td><td><b>${label}: <a href="${f.url}" target="_blank" rel="noopener">${esc(f.name)}</a></b><br>
-    <span class="src">▶ ${esc(f.ch)}</span> · your plate: ${esc(f.plate)}${f.how ? `<br><b>How:</b> ${esc(f.how)}.` : ""}${f.note ? `<br><b>Change:</b> ${esc(f.note)}.` : ""}${window.VFHELP ? VFHELP.addonHtml(slot, f.name + " " + (f.buy || "")) : ""} <button type="button" class="swap" data-t="${t}" data-slot="${slot}" aria-label="Swap ${label.toLowerCase()} for another dish">↻ swap</button></td></tr>`;
+  const row = (when, label, slot, f) => `<tr><td>${when}</td><td><b>${label}: ${esc(f.name)}</b><br>
+    ${window.VFCOOK ? `<button type="button" class="swap" ${VFCOOK.attr({ name: f.name, kind: f.kind, how: f.how, note: f.note, plate: f.plate, buy: f.buy, url: f.id ? f.url : "" })}>▶ How to make it</button><br>` : ""}<span class="src">${esc(f.ch)}</span> · your plate: ${esc(f.plate)}${f.how ? `<br><b>How:</b> ${esc(f.how)}.` : ""}${f.note ? `<br><b>Change:</b> ${esc(f.note)}.` : ""}${window.VFHELP ? VFHELP.addonHtml(slot, f.name + " " + (f.buy || "")) : ""} <button type="button" class="swap" data-t="${t}" data-slot="${slot}" aria-label="Swap ${label.toLowerCase()} for another dish">↻ swap</button></td></tr>`;
   const news = FOOD.new.slice(0, 8).map(v => `<li><a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">${esc(v.t)}</a><br><span class="src">${esc(DATA.food.ch[v.ch] || "")} · ${esc(v.meal)} · ${esc(v.days)}</span></li>`).join("");
   return `<section class="card"><details${open ? " open" : ""}><summary>Food · ${esc(m.type)} · ~${(m.kcal + (window.VFHELP ? VFHELP.kcal() : 0)).toLocaleString()} kcal / ${m.p} g</summary><table><tbody>
     ${i === 4 ? `<tr><td>5:10 AM</td><td>Optional weigh-in</td></tr>` : ""}
@@ -1147,7 +1151,7 @@ const HP = {
     ["gongbu", "Bow stance (Gong Bu)", "Shaolin", "shao", "Long step forward, front knee over the ankle, back leg straight, hips square. Switch sides.", ["2 x 20 s each", "3 x 30 s each", "3 x 40 s each"], "h", YT("shaolin bow stance gong bu")],
     ["xubu", "Empty stance (Xu Bu)", "Shaolin", "shao", "Most weight on the bent back leg, front toe just touches the floor. Wall nearby.", ["2 x 15 s each", "3 x 20 s each", "3 x 30 s each"], "h", YT("shaolin empty stance xu bu")],
     ["pubu", "Drop stance, half depth (Pu Bu)", "Shaolin", "shao", "Wide stance, bend one knee and slide your weight over it, other leg straight, hands on a chair. Half depth is plenty.", ["", "4 each side", "6 each side"], "x2", YT("shaolin drop stance pu bu beginner")],
-    ["wubu", "Five-stance form (Wu Bu Quan)", "Shaolin", "shao", "The classic first form: horse, bow, empty, drop and cross stances linked with punches. Follow the video slowly.", ["", "2 times", "3 times"], "2", YT("shaolin wu bu quan five stance form")],
+    ["wubu", "Five-stance form (Wu Bu Quan)", "Shaolin", "shao", "The classic first form: horse, bow, empty, drop and cross stances linked with punches. Go slowly from one position to the next.", ["", "2 times", "3 times"], "2", YT("shaolin wu bu quan five stance form")],
     ["kiba", "Kiba-dachi punches", "Japanese", "karate", "Wide horse stance, punch straight from the hip, fist turns over at the end. Breathe out on each punch.", ["20", "30", "40"], "", YT("karate kiba dachi choku zuki")],
     ["zenk", "Zenkutsu-dachi steps", "Japanese", "karate", "Front stance: step forward with a punch, turn, come back. Back heel down, hips low.", ["6 steps each way", "8 each way", "10 each way"], "", YT("karate zenkutsu dachi oi zuki stepping")],
     ["shiko", "Shiko (sumo leg raise)", "Japanese", "sumo", "Wide stance, hands on thighs, shift your weight, lift one leg a little and set it down softly. Hold a chair at first.", ["5 each side", "8 each side", "10 each side"], "", YT("sumo shiko beginner how to")],
@@ -1193,13 +1197,13 @@ const HP = {
   ],
   skill: [
     ["chong", "Horse-stance punches (Chong Quan)", "Shaolin", "shao", "In a high horse stance, punch left and right in turn, fist turning over at the end, breathing out on each.", ["20", "40", "60"], "", YT("shaolin horse stance punching chong quan")],
-    ["luohan", "Luohan 18 hands, first part", "Shaolin", "shao", "The old Shaolin Luohan routine: learn the first moves slowly from the video, then do them without it.", ["First 4 moves", "First 8 moves", "First 12 moves"], "", YT("shaolin luohan 18 hands beginner")],
+    ["luohan", "Luohan 18 hands, first part", "Shaolin", "shao", "The old Shaolin Luohan routine: learn the first moves slowly, one at a time, then put them together.", ["First 4 moves", "First 8 moves", "First 12 moves"], "", YT("shaolin luohan 18 hands beginner")],
     ["uke", "Karate blocks", "Japanese", "karate", "In front stance: low block (gedan-barai), rising block (age-uke), outside block (soto-uke). Slow and exact.", ["5 each side", "8 each side", "10 each side"], "", YT("karate basic blocks gedan barai age uke soto uke")],
     ["suburi", "Kendo swings with a broomstick (joge-buri)", "Japanese", "kendo", "Both hands on the stick, step forward and swing up over the head and down to knee height, step back. Mind the ceiling and lights.", ["20", "30", "50"], "", YT("kendo suburi joge buri beginner")],
     ["shomen", "Shomen-uchi, center cut", "Japanese", "kendo", "Same grip: big swing up, cut straight down to forehead height and stop sharply, breathing out.", ["", "20", "40"], "2", YT("kendo shomen uchi suburi")],
-    ["vadivu", "Kalari animal postures (vadivu)", "Indian", "kalari", "From the video, hold the elephant (gaja) and lion (simha) postures for 3 slow breaths each, both sides.", ["", "2 rounds", "3 rounds"], "h2", YT("kalaripayattu vadivukal gaja vadivu simha vadivu")],
+    ["vadivu", "Kalari animal postures (vadivu)", "Indian", "kalari", "Hold the elephant (gaja) and lion (simha) postures for 3 slow breaths each, both sides.", ["", "2 rounds", "3 rounds"], "h2", YT("kalaripayattu vadivukal gaja vadivu simha vadivu")],
     ["combo", "Shaolin shadow combination", "Shaolin", "shao", "Bow stance punch; turn into horse stance with a palm strike; step back into empty stance with a block. Both sides, slow.", ["", "5 each side", "8 each side"], "2", YT("shaolin basic combination stances punches")],
-    ["kamae", "Ninja ready postures (kamae)", "Japanese", "ninja", "Move slowly between the natural, defensive and forward postures from the video, 3 breaths in each.", ["3 rounds", "4 rounds", "5 rounds"], "", YT("taijutsu kamae basic postures")]
+    ["kamae", "Ninja ready postures (kamae)", "Japanese", "ninja", "Move slowly between the natural, defensive and forward postures, 3 breaths in each.", ["3 rounds", "4 rounds", "5 rounds"], "", YT("taijutsu kamae basic postures")]
   ],
   breath: [
     ["belly", "Belly breathing", "Shaolin", "zhan", "Sit or stand tall, in through the nose 4 counts, out 6 counts, belly moves, chest still.", ["1 minute", "2 minutes", "3 minutes"], "", ""],
@@ -1265,7 +1269,7 @@ function shaolinCard(t) {
   const head = `${started ? `Week ${wk} · level ${D.lv} of 3` : "Preview (week 1 starts Tuesday 12/22)"} · about ${dow(t) >= 5 ? 20 : 15} minutes · ${done}/${D.list.length} done`;
   let lastLabel = "";
   const rows = D.list.map(x => { const m = x.m, lbl = x.label !== lastLabel ? `<li class="sec">${esc(x.label)}</li>` : ""; lastLabel = x.label;
-    return `${lbl}<li><label><input type="checkbox" data-hp="${m[0]}"${ticks.includes(m[0]) ? " checked" : ""}> <span><b>${esc(m[1])}</b> · ${esc(m[5][D.lv - 1])}</span></label><details><summary>How to do it</summary><span class="note">${esc(m[4])} <i>${esc(m[2])}: ${esc(HP_SRC[m[3]] || "")}.</i><br>${m[7] ? `<a class="hpv" href="${m[7]}" target="_blank" rel="noopener">Video</a>` : ""}<button type="button" class="hpsw" data-hpsw="${x.sk}">Swap for another move</button></span></details></li>`; }).join("");
+    return `${lbl}<li><label><input type="checkbox" data-hp="${m[0]}"${ticks.includes(m[0]) ? " checked" : ""}> <span><b>${esc(m[1])}</b> · ${esc(m[5][D.lv - 1])}</span></label><details><summary>How to do it</summary><span class="note">${esc(m[4])} <i>${esc(m[2])}: ${esc(HP_SRC[m[3]] || "")}.</i><br>${window.VFMOVES && VFMOVES.HM[m[0]] ? `<button type="button" class="hpsw" data-hpmove="${m[0]}" data-name="${esc(m[1])}" data-how="${esc(m[4])}" data-dose="${esc(m[5][D.lv - 1])}" data-v="${esc(m[7] || "")}">▶ Show me</button> ` : ""}<button type="button" class="hpsw" data-hpsw="${x.sk}">Swap for another move</button></span></details></li>`; }).join("");
   const fit = awayOn(t) ? "Travel day: all of it works in a hotel room." : D.f.legs && D.f.push ? "Matched to today's gym: easy on the legs and the chest." : D.f.legs ? "Matched to today's gym: legs are trained there, so no low stances here." : D.f.push ? "Matched to today's gym: chest is trained there, so no push moves here." : dow(t) < 5 ? "Matched to today's gym: legs are fresh, so stances are in." : "No gym today: a longer set.";
   return `<section class="card" id="hpCard"><details${cur === TODAY && (hpDone(t) || chicagoHour() >= 10) ? "" : " open"}><summary>Home practice: ${esc(trad)}</summary>
     <p class="focus">${t12(hpAt(t))} · ${fit}</p>
@@ -1506,7 +1510,7 @@ function tipsCard() {
     return `<details class="sub tip"><summary>${done ? "✓ " : ""}${esc(x.title)}</summary><p>${esc(x.what)}</p>${x.why ? `<p class="note">${esc(x.why)}</p>` : ""}
       ${x.steps.length ? `<ul class="plain">${x.steps.map((s, i) => `<li><label><input type="checkbox" data-tip="${esc(x.id)}" data-i="${i}"${ticks.includes(i) ? " checked" : ""}> ${esc(s)}</label></li>`).join("")}</ul>` : ""}
       ${x.caution ? `<p class="note">⚠ ${esc(x.caution)}</p>` : ""}
-      <p class="note">${x.v ? `<a href="https://www.youtube.com/watch?v=${x.v}${x.at ? "&t=" + secs(x.at) + "s" : ""}" target="_blank" rel="noopener">Watch${x.at ? " from " + esc(x.at) : ""} (optional)</a> · ` : ""}<button class="swap" data-tipno="${esc(x.id)}">Not for me</button></p></details>`; };
+      <p class="note">${x.v ? `<a class="lk" href="https://www.youtube.com/watch?v=${x.v}${x.at ? "&t=" + secs(x.at) + "s" : ""}" target="_blank" rel="noopener">Watch${x.at ? " from " + esc(x.at) : ""} (optional)</a> · ` : ""}<button class="swap" data-tipno="${esc(x.id)}">Not for me</button></p></details>`; };
   return `<section class="card"><details><summary>Tips from your videos · ${L.length}</summary>
     <p class="note">From the gym, yoga and food channels you follow, a few new each night. Everything you need is on the card; the video is optional. Fasts are capped at 36 hours (your limit); dry fasts, cleanses and anything needing a doctor's supervision are left out.</p>
     ${groups.map(g => `<p class="sec">${TIP_TYPES[g[0]]} · ${g[1].length}</p>${g[1].map(one).join("")}`).join("")}</details></section>`;

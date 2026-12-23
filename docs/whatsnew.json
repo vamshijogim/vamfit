@@ -2,6 +2,13 @@
  "app": "VamFit",
  "items": [
   {
+   "id": "vf-moves",
+   "d": "2026-12-23",
+   "t": "Every move and dish is taught here",
+   "w": "Tap any exercise: a moving figure shows it and a voice explains it. Tap How to make it on a dish for cooking steps. No more YouTube.",
+   "go": "hpCard"
+  },
+  {
    "id": "vf-tools",
    "d": "2026-12-22",
    "t": "Gym tools",
