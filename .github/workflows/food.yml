@@ -5,14 +5,14 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["refresh_food.py", "food_library.py", "plan_library.py", ".github/workflows/food.yml"]
+    paths: ["refresh_food.py", "food_library.py", "plan_library.py", "read_lists.py", ".github/workflows/food.yml"]
 permissions:
   contents: write
 concurrency: food
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       # Plain git and python only: no third-party action whose version can be retired.
       - env:
@@ -21,8 +21,9 @@ jobs:
           git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" app
           cd app
           python3 refresh_food.py
+          if [ ! -f docs/lists.json ] || [ "$(date +%u)" = "7" ] || [ "$GITHUB_EVENT_NAME" != "schedule" ]; then timeout 420 python3 read_lists.py || true; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/food.json
+          git add docs/food.json docs/lists.json 2>/dev/null || git add docs/food.json
           git diff --cached --quiet || git commit -m "Daily food refresh"
           git push || { git pull --rebase && git push; }
