@@ -33,7 +33,7 @@ button { font: inherit; color: var(--ink); background: var(--panel); border: 1px
 button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
 .hb { position: fixed; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 6; display: flex; gap: 10px; justify-content: center; pointer-events: none }
 .hb > * { pointer-events: auto; min-height: 46px; padding: 0 20px; border: 0; border-radius: 99px; background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; box-shadow: 0 4px 14px rgba(0,0,0,.25); cursor: pointer }
-.hb > [hidden] { display: none }
+.hb > [hidden] { display: none } .vhn { color: var(--accent) }
 .nav { width: 44px; height: 44px; font-size: 1.4rem }
 .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px }
 .days button { padding: 6px 0; display: grid; justify-items: center; line-height: 1.1; min-height: 44px }
@@ -222,6 +222,7 @@ ol.guide small { display: block; color: var(--muted); font-size: .82rem }
 </div>
 
 <div id="printPick" hidden></div><div id="printArea"></div>
+<script src="help.js?v=1"></script>
 <script>
 const DATA = /*__DATA__*/null;
 try { const th = localStorage.getItem("fdTheme"); if (th === "dark" || th === "light") document.documentElement.dataset.theme = th; } catch (e) {} // same light or dark choice as Mana Illu
@@ -845,9 +846,9 @@ function workoutCard(t) {
 function foodCard(t, open) {
   const i = dow(t), m = foodDay(t), isGym = GYM_DAYS.includes(i), x = foodDay(t + DAY), R = RT(), cut = kcalCut(m);
   const row = (when, label, slot, f) => `<tr><td>${when}</td><td><b>${label}: <a href="${f.url}" target="_blank" rel="noopener">${esc(f.name)}</a></b><br>
-    <span class="src">▶ ${esc(f.ch)}</span> · your plate: ${esc(f.plate)}${f.how ? `<br><b>How:</b> ${esc(f.how)}.` : ""}${f.note ? `<br><b>Change:</b> ${esc(f.note)}.` : ""} <button type="button" class="swap" data-t="${t}" data-slot="${slot}" aria-label="Swap ${label.toLowerCase()} for another dish">↻ swap</button></td></tr>`;
+    <span class="src">▶ ${esc(f.ch)}</span> · your plate: ${esc(f.plate)}${f.how ? `<br><b>How:</b> ${esc(f.how)}.` : ""}${f.note ? `<br><b>Change:</b> ${esc(f.note)}.` : ""}${window.VFHELP ? VFHELP.addonHtml(slot, f.name + " " + (f.buy || "")) : ""} <button type="button" class="swap" data-t="${t}" data-slot="${slot}" aria-label="Swap ${label.toLowerCase()} for another dish">↻ swap</button></td></tr>`;
   const news = FOOD.new.slice(0, 8).map(v => `<li><a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">${esc(v.t)}</a><br><span class="src">${esc(DATA.food.ch[v.ch] || "")} · ${esc(v.meal)} · ${esc(v.days)}</span></li>`).join("");
-  return `<section class="card"><details${open ? " open" : ""}><summary>Food · ${esc(m.type)} · ~${m.kcal.toLocaleString()} kcal / ${m.p} g</summary><table><tbody>
+  return `<section class="card"><details${open ? " open" : ""}><summary>Food · ${esc(m.type)} · ~${(m.kcal + (window.VFHELP ? VFHELP.kcal() : 0)).toLocaleString()} kcal / ${m.p} g</summary><table><tbody>
     ${i === 4 ? `<tr><td>5:10 AM</td><td>Optional weigh-in</td></tr>` : ""}
     <tr><td>5:40 AM</td><td>Saunf water only · fasting until ${T(R.breakfast)} (${FAST[PLAN.fast].h}-hour fast)</td></tr>
     ${row(T(R.breakfast), "Breakfast", "b", m.b)}<tr><td></td><td>+ ½ cup Greek yogurt with breakfast (replaces the ganji's protein)</td></tr>${row(T(R.lunch), "Lunch", "l", m.l)}
@@ -1514,6 +1515,13 @@ document.getElementById("main").addEventListener("change", e => { const c = e.ta
   const st = tipState(), r = st[c.dataset.tip] || (st[c.dataset.tip] = {}), i = +c.dataset.i; r.t = (r.t || []).filter(n => n !== i); if (c.checked) r.t.push(i); tipSave(st); });
 document.getElementById("main").addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-tipno]"); if (!b) return;
   const st = tipState(); (st[b.dataset.tipno] = st[b.dataset.tipno] || {}).no = 1; tipSave(st); render(); });
+// "What should I do?" (12/23): type any health problem and get tested remedies, food, what to buy and doctors. Lives in help.js, shared with Mana Illu.
+function helpCard() {
+  const a = window.VFHELP && VFHELP.active();
+  return `<section class="card" id="vhCard"><h2>What should I do?</h2><p class="focus">${a ? "In your food plan now: <b>" + esc(a.t) + "</b>" : "Hair fall, back pain, poor sleep, anything. Get tested remedies, food, what to buy, and doctors if you want one."}</p><button type="button" class="tl" id="vhOpen" style="min-height:48px;padding:8px 16px;font-weight:700;background:var(--accent);color:var(--accent-ink);border-color:var(--accent)">${a ? "Open" : "Tell me the problem"}</button></section>`;
+}
+document.addEventListener("vfhelp", () => { if (view === "day") render(); });
+document.getElementById("main").addEventListener("click", e => { if (e.target.id === "vhOpen" && window.VFHELP) { const a = VFHELP.active(); VFHELP.open(a ? a.id : ""); } });
 function render() {
   const wk = weekOf(cur), di = dow(cur), monday = cur - di * DAY;
   document.getElementById("dateText").textContent = fmt(cur, { weekday: "short", month: "short", day: "numeric" });
@@ -1529,7 +1537,7 @@ function render() {
   const aw = awayOn(cur), S = (n, h) => h ? `<div class="sc" style="order:${n}">${h}</div>` : "";
   // Phone: one column in the order of the numbers. Laptop: two columns, the day on the left, training and body check on the right. Body check comes first only on Sunday or when something needs an answer.
   const top = cur === TODAY && (di === 6 || !!(PLAN.pending && PLAN.pending.urgent)) ? 0 : 8;
-  document.getElementById("main").innerHTML = `<div class="col">${S(1, gymToggleHtml(cur)) + S(2, guideHtml(cur)) + S(4, sparkHtml(cur) + coachCard(cur) + fastCard(cur)) + S(5, shaolinCard(cur)) + (aw ? "" : S(7, foodCard(cur, di >= 5))) + S(8, cur === TODAY ? tipsCard() : "")}</div><div class="col">${S(top, photoCard(cur) + bodyCard(cur)) + S(3, aw ? travelCard(cur) : workoutCard(cur) + gymTools()) + S(9, rulesCard())}</div>`;
+  document.getElementById("main").innerHTML = `<div class="col">${S(1, gymToggleHtml(cur)) + S(2, guideHtml(cur)) + S(4, sparkHtml(cur) + coachCard(cur) + fastCard(cur)) + S(5, shaolinCard(cur)) + (aw ? "" : S(7, foodCard(cur, di >= 5))) + S(6, window.VFHELP ? helpCard() : "") + S(8, cur === TODAY ? tipsCard() : "")}</div><div class="col">${S(top, photoCard(cur) + bodyCard(cur)) + S(3, aw ? travelCard(cur) : workoutCard(cur) + gymTools()) + S(9, rulesCard())}</div>`;
   updateProgress(); phFill();
   try { history.replaceState(null, "", "#d" + key(cur)); } catch (e) {}
 }
