@@ -200,6 +200,7 @@ ol.guide small { display: block; color: var(--muted); font-size: .82rem }
 #printArea .buy .buygrid td { border: 0; border-bottom: 1px solid #e3e3e8; padding: 7px 0; font: 400 15px/1.3 Arial, Helvetica, sans-serif; color: #1c1c1e; vertical-align: top; text-align: left; background: none; width: auto } #printArea .buy .buygrid tr { break-inside: avoid }
 #printArea .buy .buygrid td span { display: block; font-size: 12px; color: #6b6b70 } #printArea .buy .buygrid td.pr { text-align: right; font-weight: 700; white-space: nowrap; padding-left: 8px } #printArea .buy .buygrid td.bx { width: 24px } #printArea .buy .buygrid tbody tr:last-child td { border-bottom: 0 } #printArea .buy .buygrid thead { display: table-row-group } #printArea .buy .buygrid td.bx i { display: block; width: 14px; height: 14px; border: 1.5px solid #8e8e93; border-radius: 4px; margin-top: 2px }
 @media print { #printArea .buy { break-before: page } #printArea .buy .buygrid { columns: 4 } #printArea .buy .buygrid td { padding: 4px 0; font-size: 10.5pt } #printArea .buy .buygrid td span { font-size: 8.5pt } }
+#wn { max-width: 760px; margin: 0 auto } .card.wn { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; border-left: 4px solid #c2410c; margin: 10px 0 } .wn div { flex: 1 1 220px; min-width: 0 } .wn b, .wn span { display: block } .wn span { font-size: 14px; line-height: 1.4 } .wn button { font: 600 15px/1 inherit; font-family: inherit; min-height: 44px; padding: 0 16px; border-radius: 99px; border: 0; background: #c2410c; color: #fff; cursor: pointer } .wn button.q { background: none; color: inherit; border: 1px solid var(--line) }
 </style>
 
 <div class="wrap">
@@ -234,7 +235,7 @@ function chicagoToday() {
 }
 const TODAY = chicagoToday();
 const MANA = (() => { const ok = /^[\w-]{40,90}$/; let v = (/^#m=([\w-]+)$/.exec(location.hash || "") || [])[1]; try { if (v && ok.test(v)) localStorage.setItem("manaId", v); else v = localStorage.getItem("manaId"); } catch (e) {} return v && ok.test(v) ? "https://vamshijogim.github.io/mana-illu/" : ""; })(); // Mana Illu moved to GitHub Pages 12/2026; the device keeps its own key
-let SHOP_GO = location.hash === "#shop"; // "Open the table" link from Mana Illu Deals
+const NEW_GO = (/^#new-(\w+)$/.exec(location.hash) || [])[1]; let SHOP_GO = location.hash === "#shop"; // "Open the table" link from Mana Illu Deals
 const fromHash = () => { const m = /^#d(\d{4})(\d{2})(\d{2})$/.exec(location.hash || ""); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : null; };
 let cur = fromHash() ?? TODAY;
 const dow = t => (new Date(t).getUTCDay() + 6) % 7;
@@ -1631,6 +1632,17 @@ document.getElementById("main").addEventListener("change", e => {
   setTimeout(fitSync, 1500);
 });
 
+// ---- New signal (12/22): whatsnew.json in this app, opened items kept on this device ----
+(function () {
+  const get = () => { try { return JSON.parse(localStorage.getItem("wn.seen")) || {}; } catch (e) { return {}; } };
+  const goTo = (id, first) => { let n = 0; const t = setInterval(() => { const e = document.getElementById(id); if (e || ++n > 20) { clearInterval(t); const see = () => { const x = document.getElementById(id), d = x && x.closest("details:not([open])"); if (d) d.open = true; if (x && Math.abs(x.getBoundingClientRect().top) > 80) x.scrollIntoView({ block: "start" }); }; setTimeout(see, 500); if (first) setTimeout(see, 1600); } }, 150); };
+  fetch("whatsnew.json?" + Math.floor(Date.now() / 6e5), { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => {
+    if (!j) return; if (NEW_GO) goTo(NEW_GO, 1);
+    const fresh = () => j.items.filter(x => !get()[x.id] && Date.now() - new Date(x.d + "T12:00") < 45 * 864e5), box = document.createElement("div"); box.id = "wn"; document.querySelector("header").after(box);
+    const draw = () => { const F = fresh(); box.hidden = !F.length; box.innerHTML = F.map(x => `<div class="card wn"><div><b>New: ${esc(x.t)}</b><span>${esc(x.w)}</span></div><button data-i="${esc(x.id)}" data-g="${esc(x.go)}">Show me</button><button class="q" data-i="${esc(x.id)}">Got it</button></div>`).join(""); };
+    box.onclick = e => { const b = e.target.closest("button"); if (!b) return; const s = get(); s[b.dataset.i] = 1; try { localStorage.setItem("wn.seen", JSON.stringify(s)); } catch (x) {} draw(); if (b.dataset.g) goTo(b.dataset.g); }; draw();
+  }).catch(() => {});
+})();
 // ---- Gym tools (ideas Vamshi approved 12/19, built 12/22): rest timer, plate calculator, fix a logged weight, trend lines, backup file ----
 // PLAN.lf = corrections to logged weights ("name|date": 0 = deleted, [lb, reps] = corrected). It travels with the plan, so a deleted
 // or corrected weight stays that way on the phone and the laptop (the cloud copy only ever adds).
