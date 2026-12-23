@@ -1,7 +1,7 @@
 {
  "checked": "2026-12-23",
- "live": 120,
- "total": 120,
+ "live": 169,
+ "total": 172,
  "feeds": 5,
  "dead": [],
  "suspect": [],
@@ -93,14 +93,6 @@
    "meal": "Lunch or dinner",
    "days": "any day",
    "d": "2026-11-26"
-  },
-  {
-   "id": "K_kM-7bsdgA",
-   "ch": "VK",
-   "t": "ರುಚಿಕರ ಅವರೆಕಾಳಿನ ಅಕ್ಕಿತರಿ ಉಪ್ಪಿಟ್ಟು | Tasty AvareKaalu Rice Rava Upma recipe",
-   "meal": "Breakfast",
-   "days": "any day",
-   "d": "2026-11-23"
   },
   {
    "id": "3oCTqQAvVSk",
