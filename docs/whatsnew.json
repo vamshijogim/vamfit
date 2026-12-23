@@ -2,10 +2,10 @@
  "app": "VamFit",
  "items": [
   {
-   "id": "vf-moves",
+   "id": "vf-moves2",
    "d": "2026-12-23",
-   "t": "Every move and dish is taught here",
-   "w": "Tap any exercise: a moving figure shows it and a voice explains it. Tap How to make it on a dish for cooking steps. Every move and dish also has a YouTube button, so you can watch a real person do it.",
+   "t": "Watch every move on YouTube",
+   "w": "The drawn figure is gone. Tap any exercise to open its YouTube video with a real person. Tap Tips for short written tips and a voice. Dishes keep How to make it and YouTube.",
    "go": "hpCard"
   },
   {

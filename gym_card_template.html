@@ -225,7 +225,7 @@ main select, main input:not([type=checkbox]):not([type=radio]):not([type=file]):
 
 <div id="printPick" hidden></div><div id="printArea"></div>
 <script src="help.js?v=2"></script>
-<script src="moves.js?v=3"></script>
+<script src="moves.js?v=4"></script>
 <script src="cook.js?v=4"></script>
 <script>
 const DATA = /*__DATA__*/null;
@@ -832,7 +832,7 @@ function workoutCard(t) {
       const wt = m.w && m.w !== "-" ? `<span class="wt">${esc(m.w)}</span>` : "";
       body += `<li class="mv${done.has(n) ? " done" : ""}" data-n="${n}"><span class="n">${n}</span>
         <div><div class="name"><a href="${esc(m.l)}" target="_blank" rel="noopener">${esc(m.n)}</a>${tag}</div>
-        <div class="row"><span class="sets">${esc(m.s)}</span>${wt}${restTxt}${m.l ? `<a class="ytb" href="${esc(m.l)}" target="_blank" rel="noopener" aria-label="${esc(m.n)} on YouTube">YouTube ↗</a>` : ""}<button type="button" class="mvd" aria-label="Details for ${esc(m.n)}">Details</button></div>${m.t === "Anchor" ? liftHtml(m, key(t)) : ""}</div>
+        <div class="row"><span class="sets">${esc(m.s)}</span>${wt}${restTxt}${m.l ? `<a class="ytb" href="${esc(m.l)}" target="_blank" rel="noopener" aria-label="${esc(m.n)} on YouTube">YouTube ↗</a>` : ""}${window.VFMOVES && VFMOVES.find(m.n) ? `<button type="button" class="ytb" data-mvtip="${esc(m.n)}" data-v="${esc(m.l || "")}" aria-label="Tips for ${esc(m.n)}">Tips</button>` : ""}<button type="button" class="mvd" aria-label="Details for ${esc(m.n)}">Details</button></div>${m.t === "Anchor" ? liftHtml(m, key(t)) : ""}</div>
         <button class="tick" aria-label="Mark ${esc(m.n)} done" aria-pressed="${done.has(n)}">✓</button></li>`;
     }
     body += `</ol>`;
@@ -1269,7 +1269,7 @@ function shaolinCard(t) {
   const head = `${started ? `Week ${wk} · level ${D.lv} of 3` : "Preview (week 1 starts Tuesday 12/22)"} · about ${dow(t) >= 5 ? 20 : 15} minutes · ${done}/${D.list.length} done`;
   let lastLabel = "";
   const rows = D.list.map(x => { const m = x.m, lbl = x.label !== lastLabel ? `<li class="sec">${esc(x.label)}</li>` : ""; lastLabel = x.label;
-    return `${lbl}<li><label><input type="checkbox" data-hp="${m[0]}"${ticks.includes(m[0]) ? " checked" : ""}> <span><b>${esc(m[1])}</b> · ${esc(m[5][D.lv - 1])}</span></label><details><summary>How to do it</summary><span class="note">${esc(m[4])} <i>${esc(m[2])}: ${esc(HP_SRC[m[3]] || "")}.</i><br>${window.VFMOVES && VFMOVES.HM[m[0]] ? `<button type="button" class="hpsw" data-hpmove="${m[0]}" data-name="${esc(m[1])}" data-how="${esc(m[4])}" data-dose="${esc(m[5][D.lv - 1])}" data-v="${esc(m[7] || "")}">▶ Show me</button> ` : ""}${m[7] ? `<a class="ytb" href="${esc(m[7])}" target="_blank" rel="noopener" aria-label="${esc(m[1])} on YouTube">YouTube ↗</a> ` : ""}<button type="button" class="hpsw" data-hpsw="${x.sk}">Swap for another move</button></span></details></li>`; }).join("");
+    return `${lbl}<li><label><input type="checkbox" data-hp="${m[0]}"${ticks.includes(m[0]) ? " checked" : ""}> <span><b>${esc(m[1])}</b> · ${esc(m[5][D.lv - 1])}</span></label><details><summary>How to do it</summary><span class="note">${esc(m[4])} <i>${esc(m[2])}: ${esc(HP_SRC[m[3]] || "")}.</i><br>${window.VFMOVES && VFMOVES.HM[m[0]] ? `<button type="button" class="hpsw" data-hpmove="${m[0]}" data-name="${esc(m[1])}" data-how="${esc(m[4])}" data-dose="${esc(m[5][D.lv - 1])}" data-v="${esc(m[7] || "")}">🎧 Listen</button> ` : ""}${m[7] ? `<a class="ytb" href="${esc(m[7])}" target="_blank" rel="noopener" aria-label="${esc(m[1])} on YouTube">YouTube ↗</a> ` : ""}<button type="button" class="hpsw" data-hpsw="${x.sk}">Swap for another move</button></span></details></li>`; }).join("");
   const fit = awayOn(t) ? "Travel day: all of it works in a hotel room." : D.f.legs && D.f.push ? "Matched to today's gym: easy on the legs and the chest." : D.f.legs ? "Matched to today's gym: legs are trained there, so no low stances here." : D.f.push ? "Matched to today's gym: chest is trained there, so no push moves here." : dow(t) < 5 ? "Matched to today's gym: legs are fresh, so stances are in." : "No gym today: a longer set.";
   return `<section class="card" id="hpCard"><details${cur === TODAY && (hpDone(t) || chicagoHour() >= 10) ? "" : " open"}><summary>Home practice: ${esc(trad)}</summary>
     <p class="focus">${t12(hpAt(t))} · ${fit}</p>
