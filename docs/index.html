@@ -76,14 +76,15 @@ li.mv .n { font-family: var(--mono); font-weight: 600; color: var(--muted); text
 li.mv .name { font-weight: 700; font-size: 1.08rem; line-height: 1.2 }
 li.mv .name a { color: var(--ink); text-decoration: none }
 li.mv .name a::after { content: " ▶"; color: var(--accent); font-size: .78em }
-li.mv .tag { display: inline-block; font-family: var(--mono); font-size: .62rem; font-weight: 600; padding: 2px 5px; border-radius: 4px; margin-left: 6px; vertical-align: 2px }
+li.mv .tag { display: inline-block; font-family: var(--mono); font-size: .75rem; font-weight: 600; padding: 2px 5px; border-radius: 4px; margin-left: 6px; vertical-align: 2px }
 li.mv .tag.anchor { color: var(--anchor); background: var(--anchor-soft) }
 li.mv .tag.new { color: var(--accent); background: var(--accent-soft) }
 li.mv .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px }
 li.mv .sets { font-family: var(--mono); font-weight: 600; font-size: .95rem }
 li.mv .log { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px }
 li.mv .log .hint { flex-basis: 100%; font-size: .8rem; opacity: .85 }
-li.mv .log input { width: 4.6em; font: inherit; font-size: .9rem; padding: 4px 6px; border: 1px solid currentColor; border-radius: 6px; background: transparent; color: inherit; opacity: .9 }
+.mvd { display: none } @media (max-width: 1099px) { li.mv:not(.cur):not(.open) { padding-block: 6px } li.mv:not(.cur):not(.open) :is(.wt, .rest, .log) { display: none !important } li.mv:not(.cur):not(.open) .row { margin-top: 0 } li.mv:not(.cur):not(.open) .mvd { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; border: 0; background: none; color: var(--accent); font: inherit; font-size: .9rem; font-weight: 600 } }
+li.mv .log input { width: 5em; min-height: 44px; font: inherit; font-size: 1rem; padding: 4px 8px; border: 1px solid currentColor; border-radius: 6px; background: transparent; color: inherit; opacity: .9 }
 button.swap, button.hpsw { font: inherit; font-size: .85rem; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--soft); color: var(--ink); opacity: 1; cursor: pointer; margin-top: 6px }
 .hpv { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px } .hp details summary { font-family: var(--body); font-size: .9rem; font-weight: 600; color: var(--accent); letter-spacing: 0; justify-content: flex-start; gap: 8px } .hp li > label { display: flex; align-items: center; gap: 10px; min-height: 44px }
 main button.chip, main .rest[role] { min-height: 44px !important } main .rest[role] { display: inline-flex; align-items: center } main details > summary { min-height: 44px !important } .mv .name a { display: inline-flex; align-items: center; min-height: 36px } .hp li + li:not(.sec) { margin-top: 2px } .hp li.sec { margin-top: 12px }
@@ -837,7 +838,7 @@ function workoutCard(t) {
       const wt = m.w && m.w !== "-" ? `<span class="wt">${esc(m.w)}</span>` : "";
       body += `<li class="mv${done.has(n) ? " done" : ""}" data-n="${n}"><span class="n">${n}</span>
         <div><div class="name"><a href="${esc(m.l)}" target="_blank" rel="noopener">${esc(m.n)}</a>${tag}</div>
-        <div class="row"><span class="sets">${esc(m.s)}</span>${wt}${restTxt}</div>${m.t === "Anchor" ? liftHtml(m, key(t)) : ""}</div>
+        <div class="row"><span class="sets">${esc(m.s)}</span>${wt}${restTxt}<button type="button" class="mvd" aria-label="Details for ${esc(m.n)}">Details</button></div>${m.t === "Anchor" ? liftHtml(m, key(t)) : ""}</div>
         <button class="tick" aria-label="Mark ${esc(m.n)} done" aria-pressed="${done.has(n)}">✓</button></li>`;
     }
     body += `</ol>`;
@@ -892,6 +893,7 @@ function updateProgress() {
   const f = document.getElementById("fill"), c = document.getElementById("count");
   if (f) f.style.width = (all ? 100 * d / all : 0) + "%";
   if (c) c.textContent = `${d} / ${all} done`;
+  let first = true; document.querySelectorAll("li.mv").forEach(x => { const on = first && !x.classList.contains("done"); if (on) first = false; x.classList.toggle("cur", on); }); // phone: only the exercise you are on is open
 }
 
 // ---------------- Sunday body check: fixed if-then rules in this page. No AI, no tokens, nothing leaves this phone.
@@ -1546,6 +1548,7 @@ document.getElementById("days").addEventListener("click", e => { const b = e.tar
 document.getElementById("prev").addEventListener("click", () => { cur -= DAY; render(); });
 document.getElementById("next").addEventListener("click", () => { cur += DAY; render(); });
 document.getElementById("main").addEventListener("click", e => {
+  const md = e.target.closest(".mvd"); if (md) { md.closest("li.mv").classList.add("open"); return; }
   const b = e.target.closest(".tick"); if (!b) return;
   const li = b.closest("li.mv"), n = +li.dataset.n, on = !li.classList.contains("done");
   li.classList.toggle("done", on); b.setAttribute("aria-pressed", on);
