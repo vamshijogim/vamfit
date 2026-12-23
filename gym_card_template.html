@@ -125,7 +125,7 @@ button.phadd { border: 0; font: inherit; font-weight: 700 } .phadd[hidden] { dis
 .phview { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 10px } .phview img { width: 100%; max-height: 70vh; object-fit: contain; border-radius: 12px }
 #phCard .chips button.chip { font: inherit; font-size: .9rem; min-height: 44px; cursor: pointer } #phCard .chip.on { background: var(--accent-soft); border-color: var(--accent) }
 ul.hp { list-style: none; padding-left: 0 } ul.hp input { width: 26px; height: 26px; flex: none; vertical-align: -4px; margin: 0 6px 0 0; accent-color: var(--accent) } ul.hp li { margin-bottom: 12px }
-@media (max-width: 430px) { .bar { gap: 5px } .bar .nav { width: 40px; font-size: 1.2rem } .bar h1 { font-size: 1.12rem } .bar h1 small { font-size: .66rem; letter-spacing: -.02em } }
+@media (max-width: 430px) { .bar { gap: 5px } .bar .nav { width: 40px; font-size: 1.2rem } .bar h1 { font-size: 1.12rem } .bar h1 small { font-size: .75rem; letter-spacing: -.03em } }
 .fig { display: flex; align-items: center; gap: 6px; margin: 10px 0 } .fig svg { height: 168px; width: auto; flex: none } .fig .sk { fill: var(--line) } .fig .off { fill: var(--line); opacity: .75 } .fig .on { fill: var(--accent) }
 .fig ul { list-style: none; margin: 0 0 0 8px; padding: 0; font-weight: 600; line-height: 1.7 }
 ol.mixw { list-style: none; margin: 6px 0; padding: 0 } ol.mixw li { padding: 7px 10px; border-radius: 10px } ol.mixw li b { display: inline-block; width: 3em; color: var(--muted) } ol.mixw li.now { background: var(--soft); font-weight: 700 } ol.mixw li.now b { color: var(--accent) }
@@ -831,7 +831,7 @@ function workoutCard(t) {
     }
     body += `</ol>`;
   }
-  return `<section class="card"><h2>${esc(head)}</h2><p class="focus">${esc(focus)}</p>${isGym ? bodyFig(t) + mixStrip(t) : ""}
+  return `<section class="card"><h2>${esc(head)}</h2><p class="focus">${esc(focus)}</p>${isGym ? `<details class="figd"${innerWidth >= 1100 ? " open" : ""}><summary>Muscles today and this week</summary>${bodyFig(t) + mixStrip(t)}</details>` : ""}
     ${alarmHtml(t)}${runHtml(t)}<div class="job">${esc(job)}</div>
     <div class="chips"><span class="chip">${esc(when)}</span>${isGym ? `<span class="chip">Week ${wk} · ${cyc}/4${cyc === 4 ? " · DELOAD" : ""}</span><span class="chip">Effort 7/10</span>` : ""}</div>
     ${bpTodayHtml(t)}${PLAN.light === 2 && isGym ? `<div class="bp"><b>This week (body check): walk + stretch only, no lifting.</b></div>` : PLAN.light === 1 && isGym ? `<div class="job"><b>Light week (body check):</b> same exercises, 2 sets instead of 3, about 10% less weight.</div>` : ""}<div class="bp">BP ≥160/100 → walk + stretch only · ≥180/120 or chest pain → stop</div>
@@ -881,7 +881,7 @@ function updateProgress() {
   const f = document.getElementById("fill"), c = document.getElementById("count");
   if (f) f.style.width = (all ? 100 * d / all : 0) + "%";
   if (c) c.textContent = `${d} / ${all} done`;
-  let first = true; document.querySelectorAll("li.mv").forEach(x => { const on = first && !x.classList.contains("done"); if (on) first = false; x.classList.toggle("cur", on); }); // phone: only the exercise you are on is open
+  let first = true; const pm = cur === TODAY && chicagoHour() >= 12; document.querySelectorAll("li.mv").forEach(x => { const sec = (x.closest("ol") || x).previousElementSibling, on = first && !x.classList.contains("done") && !(pm && /\bAM\b/.test(sec ? sec.textContent : "")); if (on) first = false; x.classList.toggle("cur", on); }); // phone: only the exercise you are on is open
 }
 
 // ---------------- Sunday body check: fixed if-then rules in this page. No AI, no tokens, nothing leaves this phone.
