@@ -1811,7 +1811,7 @@ async function syncSettings() {
 syncSettings();
 document.addEventListener("visibilitychange", () => { if (!document.hidden) { syncSettings(); fitSync(); odCheck(); loadFocus(); manaRetry().then(manaPull).then(ch => { if (ch && view === "day") render(); }); } });
 fitSync(); odCheck(); loadFocus(); manaRetry().then(manaPull).then(ch => { if (ch && view === "day") render(); else { const s = document.getElementById("fitState"); if (s) s.innerHTML = fitStateHtml(); } });
-if (MANA) { const a = document.getElementById("hbMana"); a.href = MANA; a.target = "_top"; a.hidden = false; }
+if (MANA || (() => { try { return !!localStorage.getItem("mana.k"); } catch (e) { return false; } })()) { const a = document.getElementById("hbMana"); a.href = MANA || "https://vamshijogim.github.io/mana-illu/"; a.target = "_top"; a.hidden = false; }
 document.getElementById("hbToday").addEventListener("click", () => { cur = TODAY; view = "day"; render(); window.scrollTo(0, 0); });
 render();
 </script>
