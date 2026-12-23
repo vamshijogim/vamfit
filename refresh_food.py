@@ -120,7 +120,7 @@ def main():
             if x["id"] not in have:
                 new[x["id"]] = x
     new = sorted(new.values(), key=lambda x: x["d"], reverse=True)[:25]
-    json.dump(dict(checked=dt.date.today().isoformat(), live=good, total=len(st), feeds=len(ok), dead=dead, suspect=gone, new=new),
+    json.dump(dict(checked=dt.date.today().isoformat(), live=good, total=len(st), feeds=len(ok), dead=dead, suspect=gone, unsure={v: c for v, c in st.items() if c != 200}, new=new),
               open(OUT, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
     print(f"live {good}/{len(st)}, dead {len(dead)}, feeds {len(ok)}/5, new dishes {len(new)}")
 
