@@ -2,7 +2,6 @@
 """Reads the cooking playlists Vamshi chose (12/23) and writes docs/lists.json: every dish that passes the food rules, with the ingredient lines from the video's own text.
 Runs on GitHub (free, no key). Vegetarian only; no noodles, sweets, deep-fried or refined flour (rules in refresh_food.py)."""
 import concurrent.futures as cf, datetime as dt, json, os, re, sys, urllib.request
-from food_library import ids
 from refresh_food import BLOCK, CHICKEN, EGG, UA
 LISTS = """PLqEV-_y3ouuHbnTt4TBYc-cUh_Dxujg6j PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_ PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk PLoGT--WQaVu9deafcPZ9IPLj_V-SC432k PL2k7M1jkTJsRE-A0U6_5puYc8eCEXA92w
 PLoGT--WQaVu_LX8PKAE3R9onBLM9_K0E- PL6U083AGYOa6pC5KGQhiw29trqPNXNKsr PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb PLoGT--WQaVu89x_klwpKVXP43hfM_WiCC PLeIkk6W4FhGRiVfcFHa7K9lzweVVSvieY PLnj9UGe965p3F-5OTqaQzQl3FyG7ts6fa
@@ -82,7 +81,7 @@ def main():
                 if v and t and v not in seen:
                     seen[v] = dict(id=v, t=re.sub(r"[#@]\S+", "", t).strip(" |")[:140], ch=ch[:40], s=s, p=p)
         print(json.dumps(meta, ensure_ascii=False))
-        ok = [x for x in seen.values() if not (BLOCK.search(x["t"]) or CHICKEN.search(x["t"]) or EGG.search(x["t"])) and not 0 < x["s"] < 62 and x["id"] not in set(ids())]
+        ok = [x for x in seen.values() if not (BLOCK.search(x["t"]) or CHICKEN.search(x["t"]) or EGG.search(x["t"])) and not 0 < x["s"] < 62]
         old = {}
         try:
             old = {x["id"]: x for x in json.load(open(OUT, encoding="utf-8"))["L"]}

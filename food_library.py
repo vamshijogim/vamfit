@@ -68,6 +68,122 @@ FRUITS = [("Apple, 1 medium", "1 apple"), ("Guava, 1 medium", "1 guava"), ("Oran
 DB.setdefault("Orange, 1 medium", (62, 1.2))
 
 # (video id, channel, name, kind). Order is mixed on purpose so neighbours differ in kind and channel.
+# Dishes from the YouTube playlists Vamshi sent (12/23), first in line for breakfast and lunch; the older dishes stay as choices under Change.
+SRC = {"SK": "Shri Krishna Leelaamrutha", "SU": "Sudha's Kitchen", "VA": "Vahchef Telugu", "NA": "Namma Adige"}
+MINE = {
+ "breakfast": [
+  ("sBwEieGUu4k", "SK", "Proso millet (baragu) dosa", "dosa"),
+  ("CcKs8ZNjBg0", "SK", "Avarekalu uppittu", "upma"),
+  ("s7LwH2DHxDM", "SK", "Dill and ragi rotti", "roti"),
+  ("O2FrMUTMtHo", "SU", "Little millet (saame) idli", "idli"),
+  ("BN5XGUq7SdA", "SK", "Dill leaves uppittu", "upma"),
+  ("-C-4wLkZOF8", "SK", "Barnyard millet (udalu) dosa", "dosa"),
+  ("YpRIy38LlRQ", "SK", "Multigrain rotti", "roti"),
+  ("qVM3HyETbww", "SK", "Foxtail millet pongal", "upma"),
+  ("9BA-5SLvT_U", "SK", "Ragi dosa, soft and crisp", "dosa"),
+  ("iVvbrC22EgA", "SU", "Jowar idli, Karnataka style", "idli"),
+  ("jO0C9BeFVbc", "SK", "Jolada rotti", "roti"),
+  ("WkuHW8gTosI", "SU", "Foxtail millet uppittu", "upma"),
+  ("HE98gcXtq9Q", "SK", "High-protein adai dosa", "dosa"),
+  ("mWobnQsAQOA", "SU", "Little millet (saame) uppittu", "upma"),
+  ("pCqtCdiLKzA", "AC", "Jowar idli (jonna idli)", "idli"),
+  ("JsC77_cNIhg", "VA", "Multigrain dosa (jowar, ragi, wheat)", "dosa"),
+  ("VIR2tZqqlAI", "SU", "Soft jowar roti", "roti"),
+  ("L-oasBlHGKM", "SU", "Ragi uppittu", "upma"),
+  ("6fW7rp6v5Yo", "SU", "Foxtail millet (navane) dosa", "dosa"),
+  ("DzrKDmNL8XE", "SU", "Jolada masala rotti", "roti"),
+  ("-slhN6qBKyo", "AC", "Vegetable ragi idli", "idli"),
+  ("hszvcecB0EI", "AC", "Atukula (poha) upma", "upma"),
+  ("wu2HxL9sXpA", "SU", "Crispy foxtail millet dosa", "dosa"),
+  ("DHd4AhvRRx8", "NA", "Avalakki oggarane", "upma"),
+  ("ydnZvaRihDY", "SU", "Bajra (sajje) masala rotti", "roti"),
+  ("ZIs9cFdcVV0", "SU", "Little millet (saame) roast dosa", "dosa"),
+  ("KKN0cYZglOU", "VK", "Greens and avarekalu rava idli", "idli"),
+  ("mpMvrMTNFoE", "VK", "Tomato gojjavalakki", "upma"),
+  ("AU7ZKQJyGBQ", "VK", "Ragi rotti with horsegram chutney", "roti"),
+  ("JvXX2PlpehA", "AC", "Mixed millet dosa", "dosa"),
+  ("hiOODyRYxOA", "VK", "Vegetable uppittu with chutney", "upma"),
+  ("1KnZCqtGUAA", "VK", "Poha idli with neer chutney", "idli"),
+  ("WrPO4kPRsRg", "VA", "Ragi rotti with garlic chutney", "roti"),
+  ("21BCGi2EaiE", "AC", "Multi-dal instant adai", "dosa"),
+  ("K_kM-7bsdgA", "VK", "Avarekalu rice rava upma", "upma"),
+ ],
+ "lunch": [
+  ("8cAT8GheOLU", "SU", "Foxtail millet masala khichdi", "khichdi"),
+  ("p6sV13Bsrco", "SK", "Sprouted horsegram saaru and palya", "legume"),
+  ("lsBT4DHDc0k", "SU", "Bajra khichdi", "khichdi"),
+  ("CroEIs5LLRE", "SU", "Foxtail millet bele bath", "khichdi"),
+  ("shUBXNrZ_Rs", "VK", "Sprouts diet salad", "salad"),
+  ("h4DdSnhjNLs", "SK", "Alasande kalu gojju", "legume"),
+  ("sWU5atGWYJU", "SU", "Foxtail millet bisibele bath", "khichdi"),
+  ("5nFeIoW6x90", "SK", "Avarekalu saagu", "legume"),
+  ("4Cu95Asr_2o", "SK", "Broken wheat khichdi (huggi)", "khichdi"),
+  ("bu7U2btrk2M", "SK", "Hesaru kalu usli", "legume"),
+  ("pNqOxKyzaIo", "SK", "Broken wheat and moong bisibele bath", "khichdi"),
+  ("wiYkZlW9EY8", "VK", "Avarekalu khichdi", "khichdi"),
+  ("x3fUtyMSX0M", "SK", "Protein salads, four kinds", "salad"),
+  ("qFEAQkfi-cI", "VK", "Dal khichdi, restaurant style", "khichdi"),
+  ("g2PvjTD-9hI", "SK", "Navane bisibele bath", "khichdi"),
+  ("m55VyyLaAuE", "SK", "Beans and moong palya", "legume"),
+  ("rdQxrbo_CQc", "VK", "Kabuli chana rice bath", "khichdi"),
+ ],
+}
+# What each of these dishes needs (the kind's own list is too general for them)
+BUY = {
+ "sBwEieGUu4k": "Proso millet, urad dal, methi seeds",
+ "CcKs8ZNjBg0": "Upma rava, avarekalu, coconut",
+ "s7LwH2DHxDM": "Ragi flour, dill leaves, onions",
+ "O2FrMUTMtHo": "Little millet, urad dal",
+ "BN5XGUq7SdA": "Upma rava, dill leaves, onions",
+ "-C-4wLkZOF8": "Barnyard millet, urad dal, methi seeds",
+ "YpRIy38LlRQ": "Multigrain flour, onions, green chilli",
+ "qVM3HyETbww": "Foxtail millet, moong dal, black pepper",
+ "9BA-5SLvT_U": "Ragi flour, urad dal",
+ "iVvbrC22EgA": "Jowar rava, urad dal",
+ "jO0C9BeFVbc": "Jowar flour, peanuts",
+ "WkuHW8gTosI": "Foxtail millet, coconut, onions",
+ "HE98gcXtq9Q": "Mixed dals, dosa rice, ginger",
+ "mWobnQsAQOA": "Little millet, onions, mixed vegetables",
+ "pCqtCdiLKzA": "Jowar rava, urad dal",
+ "JsC77_cNIhg": "Jowar flour, ragi flour, whole wheat flour, rice flour, peanuts",
+ "VIR2tZqqlAI": "Jowar flour, peanuts",
+ "L-oasBlHGKM": "Ragi flour, onions, peanuts",
+ "6fW7rp6v5Yo": "Foxtail millet, urad dal, methi seeds",
+ "DzrKDmNL8XE": "Jowar flour, onions, sesame seeds",
+ "-slhN6qBKyo": "Ragi flour, idli rava, carrot, beans",
+ "hszvcecB0EI": "Thick poha, onions, peanuts",
+ "wu2HxL9sXpA": "Foxtail millet, urad dal, methi seeds",
+ "DHd4AhvRRx8": "Thick poha, onions, peanuts",
+ "ydnZvaRihDY": "Bajra flour, onions, sesame seeds",
+ "ZIs9cFdcVV0": "Little millet, urad dal, methi seeds",
+ "KKN0cYZglOU": "Upma rava, avarekalu, dill leaves",
+ "mpMvrMTNFoE": "Thick poha, tomatoes, peanuts",
+ "AU7ZKQJyGBQ": "Ragi flour, horsegram, onions",
+ "JvXX2PlpehA": "Mixed millets, urad dal",
+ "hiOODyRYxOA": "Upma rava, mixed vegetables, coconut",
+ "1KnZCqtGUAA": "Thick poha, upma rava, roasted gram",
+ "WrPO4kPRsRg": "Ragi flour, chana dal, garlic",
+ "21BCGi2EaiE": "Mixed dals, dosa rice, ginger",
+ "K_kM-7bsdgA": "Rice rava, avarekalu, coconut",
+ "8cAT8GheOLU": "Foxtail millet, moong dal, mixed vegetables",
+ "p6sV13Bsrco": "Horsegram, onions, coconut",
+ "lsBT4DHDc0k": "Bajra, moong dal, mixed vegetables",
+ "CroEIs5LLRE": "Foxtail millet, toor dal, mixed vegetables",
+ "shUBXNrZ_Rs": "Moong sprouts, cucumber, carrot, tofu",
+ "h4DdSnhjNLs": "Alasande, tomatoes, coconut",
+ "sWU5atGWYJU": "Foxtail millet, toor dal, mixed vegetables",
+ "g2PvjTD-9hI": "Foxtail millet, toor dal, mixed vegetables",
+ "5nFeIoW6x90": "Avarekalu, onions, coconut",
+ "4Cu95Asr_2o": "Broken wheat, moong dal, black pepper",
+ "bu7U2btrk2M": "Moong, coconut, lemon",
+ "pNqOxKyzaIo": "Broken wheat, moong dal, mixed vegetables",
+ "wiYkZlW9EY8": "Rice, avarekalu, pumpkin",
+ "x3fUtyMSX0M": "Moong sprouts, chana, cucumber, tofu",
+ "qFEAQkfi-cI": "Toor dal, moong dal, masoor dal, basmati rice",
+ "m55VyyLaAuE": "Moong, green beans, coconut",
+ "rdQxrbo_CQc": "Kabuli chana, rice, tomatoes"
+}
+
 POOLS = {
  "breakfast": [
   ("m9ALI5ec_7E", "AC", "Ragi idli", "idli"), ("_FOeR3D7L_Y", "VF", "Oats upma", "upma"), ("VbHvX2YWH6s", "MM", "Adai dosa", "dosa"),
@@ -112,6 +228,8 @@ POOLS = {
   ("Sc9LlEZ0MAc", "MM", "Kundapura koli saaru", "chicken"), ("pcfn6q-0Hd8", "VF", "Gongura chicken", "chicken"), ("LKsi_KYft2A", "VF", "Natukodi pulusu", "chicken"),
   ("g8soMvNe03U", "VF", "Chicken rasam", "chicken"), ("N9s_OVdbhBk", "CT", "Chicken sambar", "chicken"), ],
 }
+for _p, _v in MINE.items():
+    POOLS[_p] = _v + POOLS[_p]
 # RULE: no video goes in a pool until its ingredients were read. WRITTEN = ingredient list in the video description; SPOKEN = scanned spoken captions.
 WRITTEN = """_FOeR3D7L_Y VbHvX2YWH6s _dVtJP53FJ4 hfjzb6vr62M 2FQrRbymX_8 BtcIy1OkDL0 fGFk960sLzs 5bE1ETeF_tY FGUFYsD4fCU KD2ya9ZPqjI ps0C2RDb_pY aCa_CI4I7cQ 9-pwOiHs3yE nDQ-ogxKZZw HjpPW3nQDjs BlHO_scRl68 UNJEhwH8CAY WXJHT9MP-KQ 5hT15GlcPdQ Y9TQaFHjYyE FrJ1UtLFPcM zLizfgc7ANA nVYZa-dbZCU 1erhUOGotZI 9DY7Gnu2yp8 -V0-pBoECTk 2-8Qqq_7FJQ BAxwmGD8y-o JFL7Hom2JZM jSY-Do5TbpI 4Da84HvE9cQ dPwrKWPWT10 DKev9aLdh6g EaDUwRS4_C8 5H9gN75dNPw EpNErKU58BU n3pvo6oPyZk 2Ys0Xhibn4g pt6xRr57emA QlaDvndcL6o yoa_L9cfkaw mpP2qWa9jBQ 3ZNqpWiFbv4 8DUJXi80nac -oPcqzW-L8U 1p8UUar-PqI j8ITE2zf9-0 mW-x2nwYTQI m8ncF348nQo kD_SZKhwDuU 6I-Exwqarqk 9JwATWPguwc pcfn6q-0Hd8 LKsi_KYft2A g8soMvNe03U N9s_OVdbhBk""".split()
 SPOKEN = """m9ALI5ec_7E hryvv4nv4sc gGUeiQulfTw QbAVT_W8EMY -6xh9CX3VLw omdnHA10JN0 MI9A0Dhkeq8 SYd5l_paVYE 7AWQd-McJ5I halBK7sXqMI ahoX-g4k6Cs iA23xbQPqBE Lt0YKbh37e8 QOIc3VQ1igA 44wISVI4lYc pyGMp-f-P8k YPguVoYJrHI lDJZNLskJcM amHOSM9Lbro w8AzKxEjSec -FlNtb6rxIo lUZmOnRbllI 7HHYUioJtnc pf_uI_oY_x8 cjGDsV6FvNE LkMr5G_2Q-s XBQ0UROJ8tU znb0M_RJVow FLSkB6B5Jiw P3HxDc48-Ec Sc9LlEZ0MAc""".split()
@@ -200,6 +318,60 @@ NOTE = {
  "LKsi_KYft2A": "Video uses 1/3 cup oil; skip the cashews",
  "g8soMvNe03U": "Video uses 3 tbsp oil",
 }
+NOTE.update({
+ "sBwEieGUu4k": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "CcKs8ZNjBg0": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "s7LwH2DHxDM": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "O2FrMUTMtHo": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "BN5XGUq7SdA": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "-C-4wLkZOF8": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "YpRIy38LlRQ": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "qVM3HyETbww": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "9BA-5SLvT_U": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "iVvbrC22EgA": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "jO0C9BeFVbc": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "WkuHW8gTosI": "Leave out the sugar; 1 tsp oil",
+ "HE98gcXtq9Q": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "mWobnQsAQOA": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "pCqtCdiLKzA": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "JsC77_cNIhg": "Use half the rice flour; 1 tsp oil in the chutney",
+ "VIR2tZqqlAI": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "L-oasBlHGKM": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "6fW7rp6v5Yo": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "DzrKDmNL8XE": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "-slhN6qBKyo": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "hszvcecB0EI": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "wu2HxL9sXpA": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "DHd4AhvRRx8": "Video uses 2-3 tbsp oil",
+ "ydnZvaRihDY": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "ZIs9cFdcVV0": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "KKN0cYZglOU": "Video uses 2 tbsp oil",
+ "mpMvrMTNFoE": "Video uses 3 tbsp oil; half the dry coconut",
+ "AU7ZKQJyGBQ": "Half the dry coconut in the chutney",
+ "JvXX2PlpehA": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "hiOODyRYxOA": "Video uses 3 tbsp oil and 2 tbsp ghee",
+ "1KnZCqtGUAA": "Video uses 3-4 tbsp oil",
+ "WrPO4kPRsRg": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "21BCGi2EaiE": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "K_kM-7bsdgA": "Skip the ghee; half the coconut",
+ "8cAT8GheOLU": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "p6sV13Bsrco": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "lsBT4DHDc0k": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "CroEIs5LLRE": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "shUBXNrZ_Rs": "Leave out the honey",
+ "h4DdSnhjNLs": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "sWU5atGWYJU": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "g2PvjTD-9hI": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "5nFeIoW6x90": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "4Cu95Asr_2o": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "bu7U2btrk2M": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "pNqOxKyzaIo": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "wiYkZlW9EY8": "Half the rice; skip the ghee",
+ "x3fUtyMSX0M": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "qFEAQkfi-cI": "Video uses 3 tbsp ghee: use 1 tsp",
+ "m55VyyLaAuE": "Use 1 tsp oil; leave out any sugar, jaggery, butter or ghee the video adds",
+ "rdQxrbo_CQc": "Half the rice; skip the ghee"
+})
 # Monday..Sunday -> dinner pool (chicken Fri + Sun, egg Wed, paneer Tue, veg the rest)
 DINNER = ["veg", "paneer", "egg", "veg", "chicken", "veg", "chicken"]
 
@@ -210,10 +382,10 @@ def ids():
 
 def check():
     assert len(ids()) == len(set(ids())), "a video is used twice"
-    assert set(ids()) == set(WRITTEN) | set(SPOKEN), "unchecked video in a pool"
+    assert set(ids()) == set(WRITTEN) | set(SPOKEN) | {v[0] for p in MINE.values() for v in p}, "unchecked video in a pool"
     for name, p in POOLS.items():
         for v in p:
-            assert v[1] in CH and v[3] in KIND, v
+            assert (v[1] in CH or v[1] in SRC) and v[3] in KIND, v
     fixed = [tot(GANJI), tot(WHEY)]
     snack = [tot([(GY, 1), (f, 1)]) for f, _ in FRUITS]
     k = lambda pool: {v[3]: tot(KIND[v[3]]["items"]) for v in POOLS[pool]}.values()
@@ -232,7 +404,7 @@ def check():
 def page_data():
     check()
     t = lambda items: [round(x, 1) for x in tot(items)]
-    return dict(note=NOTE, pools=POOLS, dinner=DINNER, ch={k: v[0] for k, v in CH.items()},
+    return dict(note=NOTE, pools=POOLS, dinner=DINNER, ch={**{k: v[0] for k, v in CH.items()}, **SRC}, mine={k: len(v) for k, v in MINE.items()}, buy=BUY,
                 kind={k: dict(plate=v["plate"], prep=v["prep"], buy=v["buy"], n=t(v["items"])) for k, v in KIND.items()},
                 fixed=[round(tot(GANJI + WHEY)[0]), round(tot(GANJI + WHEY)[1], 1)],
                 snacks=[dict(t=f"1 cup Greek yogurt + {w}", n=t([(GY, 1), (f, 1)])) for f, w in FRUITS])

@@ -512,15 +512,9 @@ function walkAdvice(t, mins) {
 // ---------------- Food (step 9): each date picks its own breakfast, lunch and dinner from the five channels' pools
 const swapKey = (t, slot) => `swap${key(t)}${slot}`;
 const swapOf = (t, slot) => { try { return +(localStorage.getItem(swapKey(t, slot)) || 0); } catch (e) { return 0; } };
-function foodPick(pool, n, t, slot) {
-  const P = DATA.food.pools[pool], L = P.length; let ord = [...Array(L).keys()], pos = (((n + swapOf(t, slot)) % L) + L) % L;
-  if (pool === "breakfast") { // Vamshi 12/15: Vishnu's Kitchen breakfasts Mon-Sat (rotating), another channel on Sunday
-    // 2nd choice (12/15): the healthier Vismai Food breakfasts (whole grain + sprouts/oats); other channels only on swaps or a removed video
-    const VFOK = ["5bE1ETeF_tY", "BtcIy1OkDL0", "KD2ya9ZPqjI", "ps0C2RDb_pY"];
-    const vk = ord.filter(k => P[k][1] === "VK"), vf = ord.filter(k => VFOK.includes(P[k][0])), ot = ord.filter(k => !vk.includes(k) && !vf.includes(k)), d = dow(t), w = weekOf(t); ord = [...vk, ...vf, ...ot];
-    pos = ((vk.length && d < 6 ? (w + d) % vk.length : vk.length + (w % Math.max(1, vf.length))) + swapOf(t, slot)) % L; }
-  let i = ord[pos];
-  const hid = mpGet("mp.hide", []); for (let k = 0; k < L && (FOOD.dead.includes(P[i][0]) || hid.includes("v:" + P[i][0])); k++) { pos = (pos + 1) % L; i = ord[pos]; } // a removed video is skipped
+function foodPick(pool, n, t, slot) { // Vamshi 12/23: the dishes from his own YouTube lists take turns, one a day; the older dishes come after them, for swaps
+  const P = DATA.food.pools[pool], L = P.length, sw = swapOf(t, slot), M = DATA.food.mine[pool]; let pos = ((((n % M) + sw) % L) + L) % L, i = pos;
+  const hid = mpGet("mp.hide", []); for (let k = 0; k < L && (FOOD.dead.includes(P[i][0]) || hid.includes("v:" + P[i][0])); k++) i = (i + 1) % L; // a removed video is skipped
   return vidMeal(P[i]);
 }
 // ---- Supper (12/22): the same home-style dish library and date rule as the Food plan page in Mana Illu, so both apps show one
@@ -549,7 +543,7 @@ function mpChange(t, slot, m) { // a change made on the Food plan page of this d
   if (/^v:/.test(k)) for (const pool of ["breakfast", "lunch"]) { const v = DATA.food.pools[pool].find(x => x[0] === k.slice(2)); if (v) return vidMeal(v); }
   return m;
 }
-const vidMeal = ([id, ch, name, kind]) => { const K = DATA.food.kind[kind]; return { id, key: "v:" + id, note: DATA.food.note[id] || "", ch: DATA.food.ch[ch], name, kind, plate: K.plate, prep: K.prep, buy: K.buy, n: K.n, url: `https://www.youtube.com/watch?v=${id}` }; };
+const vidMeal = ([id, ch, name, kind]) => { const K = DATA.food.kind[kind]; return { id, key: "v:" + id, note: DATA.food.note[id] || "", ch: DATA.food.ch[ch], name, kind, plate: K.plate, prep: K.prep, buy: DATA.food.buy[id] || K.buy, n: K.n, url: `https://www.youtube.com/watch?v=${id}` }; };
 function foodDay(t) {
   const n = Math.round(t / DAY);
   const b = mpChange(t, "b", foodPick("breakfast", n, t, "b")), l = mpChange(t, "l", foodPick("lunch", n, t, "l")), d = mpChange(t, "d", supPick(t));
