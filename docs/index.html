@@ -141,7 +141,7 @@ details[open] > summary::after { content: "−" }
 button.phadd { border: 0; font: inherit; font-weight: 700 } .phadd[hidden] { display: none } .phadd input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none }
 .phview { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 10px } .phview img { width: 100%; max-height: 70vh; object-fit: contain; border-radius: 12px }
 #phCard .chips button.chip { font: inherit; font-size: .9rem; min-height: 44px; cursor: pointer } #phCard .chip.on { background: var(--accent-soft); border-color: var(--accent) }
-ul.hp { list-style: none; padding-left: 0 } ul.hp input { width: 20px; height: 20px; vertical-align: -4px; margin: 0 6px 0 0; accent-color: var(--accent) } ul.hp li { margin-bottom: 12px }
+ul.hp { list-style: none; padding-left: 0 } ul.hp input { width: 26px; height: 26px; flex: none; vertical-align: -4px; margin: 0 6px 0 0; accent-color: var(--accent) } ul.hp li { margin-bottom: 12px }
 @media (max-width: 430px) { .bar { gap: 5px } .bar .nav { width: 40px; font-size: 1.2rem } .bar h1 { font-size: 1.12rem } .bar h1 small { font-size: .66rem; letter-spacing: -.02em } }
 .fig { display: flex; align-items: center; gap: 6px; margin: 10px 0 } .fig svg { height: 168px; width: auto; flex: none } .fig .sk { fill: var(--line) } .fig .off { fill: var(--line); opacity: .75 } .fig .on { fill: var(--accent) }
 .fig ul { list-style: none; margin: 0 0 0 8px; padding: 0; font-weight: 600; line-height: 1.7 }
@@ -399,7 +399,7 @@ function sparkHtml(t) {
 const chicagoHour = () => +new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", hour: "numeric", hourCycle: "h23" }).format(new Date());
 function coachCard(t) {
   const h = chicagoHour(), today = t === TODAY, weekday = dow(t) < 5;
-  const openWake = today && (h < 12 || h >= 19), openOffice = today && weekday && h >= 12 && h < 16;
+  const openWake = today && h < 12, openOffice = today && weekday && h >= 12 && h < 16;
   return `<section class="card"><details${openWake ? " open" : ""}><summary>Waking up</summary>
     <p class="note">The heavy feeling usually fades in 15–30 minutes. Never decide anything lying in bed.</p>
     <ul class="plain">
@@ -701,7 +701,7 @@ function guideHtml(t) {
   let open = true; try { open = localStorage.getItem("guideOpen") !== "0"; } catch (e) {}
   const nowM = t === TODAY ? (() => { const p = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date()); return +p.find(x => x.type === "hour").value * 60 + +p.find(x => x.type === "minute").value; })() : -1;
   let nowIdx = -1; items.forEach((x, k) => { if (x.m <= nowM) nowIdx = k; });
-  const wx = dw ? `☀ ${t12(dw.rise)} · 🌙 ${t12(dw.set)} · ${dw.hi}°/${dw.lo}°F · rain ${dw.rain}% · ${esc(S.location.label)}` : (WX ? "No forecast for this date (forecasts cover the next 16 days)." : "Weather loading…");
+  const wx = dw ? `☀ ${t12(dw.rise)} · 🌙 ${t12(dw.set)} · ${dw.hi}°/${dw.lo}°F · rain ${dw.rain}% · ${esc(S.location.label)}` : (WX ? "No forecast for this date (forecasts cover the next 16 days)." : performance.now() > 9000 ? "" : "Weather loading…");
   return `<section class="card" id="guide"><details${open ? " open" : ""} id="guideD"><summary>Hour by hour <small>${fmt(t, { weekday: "short", month: "short", day: "numeric" })}</small></summary>
     <p class="wx">${wx}</p><ol class="guide${GUIDE_ALL || nowM < 0 ? " all" : ""}">${items.map((x, k) => `<li class="t-${x.type}${k === nowIdx ? " now" : ""}${k < Math.min(nowIdx, items.length - 4) || k > Math.max(nowIdx, 0) + 3 ? " far" : ""}"><span class="gt">${t12(x.m)}</span><span>${x.label}${x.note ? `<small>${x.note}</small>` : ""}</span></li>`).join("")}</ol>${nowM < 0 ? "" : `<button type="button" class="gmore" id="gMore">${GUIDE_ALL ? "Show less" : "Show the whole day"}</button>`}</details></section>`;
 }
@@ -1275,7 +1275,7 @@ function shaolinCard(t) {
   const rows = D.list.map(x => { const m = x.m, lbl = x.label !== lastLabel ? `<li class="sec">${esc(x.label)}</li>` : ""; lastLabel = x.label;
     return `${lbl}<li><label><input type="checkbox" data-hp="${m[0]}"${ticks.includes(m[0]) ? " checked" : ""}> <span><b>${esc(m[1])}</b> · ${esc(m[5][D.lv - 1])}</span></label><details><summary>How to do it</summary><span class="note">${esc(m[4])} <i>${esc(m[2])}: ${esc(HP_SRC[m[3]] || "")}.</i><br>${m[7] ? `<a class="hpv" href="${m[7]}" target="_blank" rel="noopener">Video</a>` : ""}<button type="button" class="hpsw" data-hpsw="${x.sk}">Swap for another move</button></span></details></li>`; }).join("");
   const fit = awayOn(t) ? "Travel day: all of it works in a hotel room." : D.f.legs && D.f.push ? "Matched to today's gym: easy on the legs and the chest." : D.f.legs ? "Matched to today's gym: legs are trained there, so no low stances here." : D.f.push ? "Matched to today's gym: chest is trained there, so no push moves here." : dow(t) < 5 ? "Matched to today's gym: legs are fresh, so stances are in." : "No gym today: a longer set.";
-  return `<section class="card" id="hpCard"><details${cur === TODAY && hpDone(t) ? "" : " open"}><summary>Home practice: ${esc(trad)}</summary>
+  return `<section class="card" id="hpCard"><details${cur === TODAY && (hpDone(t) || chicagoHour() >= 10) ? "" : " open"}><summary>Home practice: ${esc(trad)}</summary>
     <p class="focus">${t12(hpAt(t))} · ${fit}</p>
     <p><b>${head}</b></p>
     ${D.hi ? `<p class="note">⚠ BP ${D.bp[0]}/${D.bp[1]} today: holds and head-down moves are left out; only moving parts and breathing.</p>` : ""}
@@ -1538,7 +1538,7 @@ function render() {
   const aw = awayOn(cur), S = (n, h) => h ? `<div class="sc" style="order:${n}">${h}</div>` : "";
   // Phone: one column in the order of the numbers. Laptop: two columns, the day on the left, training and body check on the right. Body check comes first only on Sunday or when something needs an answer.
   const top = cur === TODAY && (di === 6 || !!(PLAN.pending && PLAN.pending.urgent)) ? 0 : 8;
-  document.getElementById("main").innerHTML = `<div class="col">${S(1, gymToggleHtml(cur)) + S(2, guideHtml(cur)) + S(4, sparkHtml(cur) + coachCard(cur) + fastCard(cur)) + S(5, shaolinCard(cur)) + (aw ? "" : S(7, foodCard(cur, di >= 5))) + S(8, cur === TODAY ? tipsCard() : "")}</div><div class="col">${S(top, photoCard(cur) + bodyCard(cur)) + S(6, aw ? travelCard(cur) : workoutCard(cur) + gymTools()) + S(9, rulesCard())}</div>`;
+  document.getElementById("main").innerHTML = `<div class="col">${S(1, gymToggleHtml(cur)) + S(2, guideHtml(cur)) + S(4, sparkHtml(cur) + coachCard(cur) + fastCard(cur)) + S(5, shaolinCard(cur)) + (aw ? "" : S(7, foodCard(cur, di >= 5))) + S(8, cur === TODAY ? tipsCard() : "")}</div><div class="col">${S(top, photoCard(cur) + bodyCard(cur)) + S(3, aw ? travelCard(cur) : workoutCard(cur) + gymTools()) + S(9, rulesCard())}</div>`;
   updateProgress(); phFill();
   try { history.replaceState(null, "", "#d" + key(cur)); } catch (e) {}
 }
