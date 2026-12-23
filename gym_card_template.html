@@ -10,7 +10,7 @@
   --accent: #0d7a69; --accent-ink: #ffffff; --accent-soft: #dcf1ec; --anchor: #9a520a; --anchor-soft: #fbecd9; --warn: #a33b2b; --warn-soft: #fbe7e3;
   --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
   --body: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --mono: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #0d1311; --panel: #151e1b; --ink: #e6eeeb; --muted: #9aaaa5; --line: #27332f; --soft: #1a2420;
@@ -43,7 +43,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 .days button[aria-current="date"] span { color: var(--accent-ink) }
 .days button.today:not([aria-current="date"]) { border-color: var(--accent); border-width: 2px }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: grid; gap: 10px; min-width: 0 }
-.card h2 { font-family: var(--display); font-weight: 700; font-size: 1.9rem; margin: 0; line-height: 1; text-transform: uppercase }
+.card h2 { font-family: var(--display); font-weight: 700; font-size: 1.5rem; margin: 0; line-height: 1.15; letter-spacing: -.02em }
 .focus { color: var(--muted); font-size: .95rem; margin: 0 }
 .chips { display: flex; flex-wrap: wrap; gap: 6px }
 .chip { font-family: var(--mono); font-size: .78rem; padding: 4px 8px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); white-space: nowrap }
@@ -51,7 +51,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outlin
 .progress { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: .85rem; color: var(--muted) }
 .progress .track { flex: 1; height: 8px; background: var(--soft); border-radius: 99px; overflow: hidden; border: 1px solid var(--line) }
 .progress .fill { height: 100%; background: var(--accent); width: 0; transition: width .2s }
-.sec { font-family: var(--display); font-weight: 700; font-size: 1.05rem; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin: 6px 0 0 }
+.sec { font-family: var(--display); font-weight: 700; font-size: 1rem; color: var(--accent); margin: 6px 0 0 }
 ol.moves { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px }
 li.mv { display: grid; grid-template-columns: 26px 1fr 48px; gap: 10px; align-items: center; padding: 12px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft) }
 li.mv .n { font-family: var(--mono); font-weight: 600; color: var(--muted); text-align: center; font-size: .95rem }
@@ -66,7 +66,10 @@ li.mv .sets { font-family: var(--mono); font-weight: 600; font-size: .95rem }
 li.mv .log { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px }
 li.mv .log .hint { flex-basis: 100%; font-size: .8rem; opacity: .85 }
 li.mv .log input { width: 4.6em; font: inherit; font-size: .9rem; padding: 4px 6px; border: 1px solid currentColor; border-radius: 6px; background: transparent; color: inherit; opacity: .9 }
-button.swap { font: inherit; font-size: .78rem; padding: 2px 8px; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; opacity: .8; cursor: pointer }
+button.swap, button.hpsw { font: inherit; font-size: .85rem; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--soft); color: var(--ink); opacity: 1; cursor: pointer; margin-top: 6px }
+.hpv { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px } .hp details summary { font-family: var(--body); font-size: .9rem; font-weight: 600; color: var(--accent); letter-spacing: 0; justify-content: flex-start; gap: 8px } .hp li > label { display: flex; align-items: center; gap: 10px; min-height: 44px }
+main button.chip, main .rest[role] { min-height: 44px !important } main .rest[role] { display: inline-flex; align-items: center } main details > summary { min-height: 44px !important } .mv .name a { display: inline-flex; align-items: center; min-height: 36px } .hp li + li:not(.sec) { margin-top: 2px } .hp li.sec { margin-top: 12px }
+ol.guide:not(.all) .far { display: none } .gmore { min-height: 44px; margin-top: 8px; width: 100%; border: 0; background: none; color: var(--accent); font-weight: 600 } header > #hbToday { min-height: 44px; width: 100%; background: var(--accent); color: var(--accent-ink); border: 0; font-weight: 700 }
 .src { opacity: .75; font-size: .85rem }
 details.sub { margin-top: 8px } details.sub > summary { font-size: .92rem } ul.news { padding-left: 1.1em; margin: 6px 0 } ul.news li { margin: 6px 0 }
 li.mv .wt { font-family: var(--mono); font-weight: 600; font-size: .92rem; color: var(--accent); background: var(--accent-soft); padding: 1px 7px; border-radius: 6px }
@@ -78,7 +81,7 @@ li.mv.done .tick { background: var(--accent); border-color: var(--accent); color
 table { width: 100%; border-collapse: collapse; font-size: .95rem }
 td { padding: 8px 4px; border-bottom: 1px solid var(--line); vertical-align: top }
 td:first-child { font-family: var(--mono); font-size: .82rem; color: var(--muted); white-space: nowrap; width: 1%; padding-right: 10px }
-details > summary { cursor: pointer; font-family: var(--display); font-weight: 700; font-size: 1.25rem; text-transform: uppercase; list-style: none; display: flex; justify-content: space-between; align-items: center; min-height: 32px }
+details > summary { cursor: pointer; font-family: var(--display); font-weight: 700; font-size: 1.15rem; letter-spacing: -.01em; list-style: none; display: flex; justify-content: space-between; align-items: center; min-height: 44px }
 details > summary::-webkit-details-marker { display: none }
 details > summary::after { content: "+"; color: var(--accent); font-size: 1.5rem }
 details[open] > summary::after { content: "−" }
@@ -119,8 +122,8 @@ details[open] > summary::after { content: "−" }
 .phadd { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-weight: 700; cursor: pointer } .phst { border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; margin: 8px 0 12px } .phst p { margin: 4px 0 } .phst ol { list-style: none; margin: 6px 0; padding: 0 } .phst li { display: flex; gap: 10px; padding: 6px 0 } .phst small { color: var(--muted); font-size: .85rem } .phst .nx small { color: inherit } #phSee { margin: 8px 0 }
 button.phadd { border: 0; font: inherit; font-weight: 700 } .phadd[hidden] { display: none } .phadd input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none }
 .phview { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 10px } .phview img { width: 100%; max-height: 70vh; object-fit: contain; border-radius: 12px }
-#phCard .chips button.chip, #hpCard button.hpsw { font: inherit; font-size: .85rem; min-height: 36px; cursor: pointer } #phCard .chip.on { background: var(--accent-soft); border-color: var(--accent) }
-button.hpsw { padding: 2px 10px; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; opacity: .8; margin-left: 4px } ul.hp { list-style: none; padding-left: 0 } ul.hp input { width: 20px; height: 20px; vertical-align: -4px; margin: 0 6px 0 0; accent-color: var(--accent) } ul.hp li { margin-bottom: 12px }
+#phCard .chips button.chip { font: inherit; font-size: .9rem; min-height: 44px; cursor: pointer } #phCard .chip.on { background: var(--accent-soft); border-color: var(--accent) }
+ul.hp { list-style: none; padding-left: 0 } ul.hp input { width: 20px; height: 20px; vertical-align: -4px; margin: 0 6px 0 0; accent-color: var(--accent) } ul.hp li { margin-bottom: 12px }
 @media (max-width: 430px) { .bar { gap: 5px } .bar .nav { width: 40px; font-size: 1.2rem } .bar h1 { font-size: 1.12rem } .bar h1 small { font-size: .66rem; letter-spacing: -.02em } }
 .fig { display: flex; align-items: center; gap: 6px; margin: 10px 0 } .fig svg { height: 168px; width: auto; flex: none } .fig .sk { fill: var(--line) } .fig .off { fill: var(--line); opacity: .75 } .fig .on { fill: var(--accent) }
 .fig ul { list-style: none; margin: 0 0 0 8px; padding: 0; font-weight: 600; line-height: 1.7 }
@@ -209,15 +212,17 @@ ol.guide small { display: block; color: var(--muted); font-size: .82rem }
   </div>
   <header>
     <div class="days" id="days" aria-label="Days of this week"></div>
+    <button id="hbToday" hidden>Back to today</button>
     <div class="score" id="score"></div>
   </header>
   <main class="wrap" id="main"></main>
-  <div class="hb"><a id="hbMana" hidden>‹ Mana Illu</a><button id="hbToday" hidden>Today</button></div>
+  <div class="hb"><a id="hbMana" hidden>‹ Mana Illu</a></div>
 </div>
 
 <div id="printPick" hidden></div><div id="printArea"></div>
 <script>
 const DATA = /*__DATA__*/null;
+try { const th = localStorage.getItem("fdTheme"); if (th === "dark" || th === "light") document.documentElement.dataset.theme = th; } catch (e) {} // same light or dark choice as Mana Illu
 const DAYS = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
 const SHORT = ["M","T","W","T","F","S","S"];
 const W1 = Date.UTC(2026, 9, 26), DAY = 86400000;
@@ -686,8 +691,10 @@ function guideHtml(t) {
   let nowIdx = -1; items.forEach((x, k) => { if (x.m <= nowM) nowIdx = k; });
   const wx = dw ? `☀ ${t12(dw.rise)} · 🌙 ${t12(dw.set)} · ${dw.hi}°/${dw.lo}°F · rain ${dw.rain}% · ${esc(S.location.label)}` : (WX ? "No forecast for this date (forecasts cover the next 16 days)." : "Weather loading…");
   return `<section class="card" id="guide"><details${open ? " open" : ""} id="guideD"><summary>Hour by hour <small>${fmt(t, { weekday: "short", month: "short", day: "numeric" })}</small></summary>
-    <p class="wx">${wx}</p><ol class="guide">${items.map((x, k) => `<li class="t-${x.type}${k === nowIdx ? " now" : ""}"><span class="gt">${t12(x.m)}</span><span>${x.label}${x.note ? `<small>${x.note}</small>` : ""}</span></li>`).join("")}</ol></details></section>`;
+    <p class="wx">${wx}</p><ol class="guide${GUIDE_ALL || nowM < 0 ? " all" : ""}">${items.map((x, k) => `<li class="t-${x.type}${k === nowIdx ? " now" : ""}${k < Math.min(nowIdx, items.length - 4) || k > Math.max(nowIdx, 0) + 3 ? " far" : ""}"><span class="gt">${t12(x.m)}</span><span>${x.label}${x.note ? `<small>${x.note}</small>` : ""}</span></li>`).join("")}</ol>${nowM < 0 ? "" : `<button type="button" class="gmore" id="gMore">${GUIDE_ALL ? "Show less" : "Show the whole day"}</button>`}</details></section>`;
 }
+let GUIDE_ALL = false;
+document.getElementById("main").addEventListener("click", e => { if (e.target.id !== "gMore") return; GUIDE_ALL = !GUIDE_ALL; const g = document.getElementById("guide"); if (g) g.outerHTML = guideHtml(cur); });
 function gymToggleHtml(t) {
   const on = loadGym(t);
   return `<button type="button" class="gymtog${on ? " on" : ""}" id="gymTog" aria-pressed="${on}">${on ? "✅ I went to the gym" : "💪 Did I go to the gym? Tap if yes"}</button>`;
@@ -1254,7 +1261,7 @@ function shaolinCard(t) {
   const head = `${started ? `Week ${wk} · level ${D.lv} of 3` : "Preview (week 1 starts Tuesday 12/22)"} · about ${dow(t) >= 5 ? 20 : 15} minutes · ${done}/${D.list.length} done`;
   let lastLabel = "";
   const rows = D.list.map(x => { const m = x.m, lbl = x.label !== lastLabel ? `<li class="sec">${esc(x.label)}</li>` : ""; lastLabel = x.label;
-    return `${lbl}<li><label><input type="checkbox" data-hp="${m[0]}"${ticks.includes(m[0]) ? " checked" : ""}> <b>${esc(m[1])}</b> · ${esc(m[5][D.lv - 1])}</label><br><span class="note">${esc(m[4])} <i>${esc(m[2])}: ${esc(HP_SRC[m[3]] || "")}.</i>${m[7] ? ` <a href="${m[7]}" target="_blank" rel="noopener">Video</a>` : ""} <button type="button" class="hpsw" data-hpsw="${x.sk}">Swap</button></span></li>`; }).join("");
+    return `${lbl}<li><label><input type="checkbox" data-hp="${m[0]}"${ticks.includes(m[0]) ? " checked" : ""}> <span><b>${esc(m[1])}</b> · ${esc(m[5][D.lv - 1])}</span></label><details><summary>How to do it</summary><span class="note">${esc(m[4])} <i>${esc(m[2])}: ${esc(HP_SRC[m[3]] || "")}.</i><br>${m[7] ? `<a class="hpv" href="${m[7]}" target="_blank" rel="noopener">Video</a>` : ""}<button type="button" class="hpsw" data-hpsw="${x.sk}">Swap for another move</button></span></details></li>`; }).join("");
   const fit = awayOn(t) ? "Travel day: all of it works in a hotel room." : D.f.legs && D.f.push ? "Matched to today's gym: easy on the legs and the chest." : D.f.legs ? "Matched to today's gym: legs are trained there, so no low stances here." : D.f.push ? "Matched to today's gym: chest is trained there, so no push moves here." : dow(t) < 5 ? "Matched to today's gym: legs are fresh, so stances are in." : "No gym today: a longer set.";
   return `<section class="card" id="hpCard"><details${cur === TODAY && hpDone(t) ? "" : " open"}><summary>Home practice: ${esc(trad)}</summary>
     <p class="focus">${t12(hpAt(t))} · ${fit}</p>
@@ -1314,9 +1321,11 @@ async function phShrink(file) { // -> JPEG Blob, longest side 1280 px; the origi
     const g = c.getContext("2d"); if (!g) return file; g.drawImage(img, 0, 0, c.width, c.height);
     const b = await new Promise(res => c.toBlob(x => res(x), "image/jpeg", 0.82)); return b && b.size ? b : file;
   } catch (e) { return file; } finally { if (url) URL.revokeObjectURL(url); } }
+let PH_OPEN = false;
+document.getElementById("main").addEventListener("toggle", e => { const p = e.target.parentNode; if (p && p.id === "phCard") PH_OPEN = e.target.open; }, true);
 function photoCard(t) {
   const sun = dow(TODAY) === 6, f = FOCUS && FOCUS.by === "me" && focusOn(TODAY) ? FOCUS.areas : [];
-  return `<section class="card" id="phCard"><details open><summary>📸 Progress photos <small id="phCount"></small></summary>
+  return `<section class="card" id="phCard"><details${sun || PH_OPEN ? " open" : ""}><summary>📸 Progress photos <small id="phCount"></small></summary>
     <p class="note">${sun ? "Sunday: front and side, same spot, same light." : "Best on Sundays: front and side, same spot, same light."} </p><div id="phSteps" aria-live="polite"></div>
     <div class="chips" id="phPoses">${PH_POSES.map(p => `<button type="button" class="chip${p === PH_POSE ? " on" : ""}" data-phpose="${p}">${p}</button>`).join("")}</div>
     <p class="${PH_PC ? "phdrop" : ""}"><label class="phadd">${esc(phAddTxt())}<input type="file" accept="image/*" multiple id="phIn"></label>${PH_PC ? "<span>or drop your photos here</span>" : ""}</p>
@@ -1516,7 +1525,7 @@ function render() {
   if (view === "month") { document.getElementById("main").innerHTML = monthHtml(); return; }
   const aw = awayOn(cur), S = (n, h) => h ? `<div class="sc" style="order:${n}">${h}</div>` : "";
   // Phone: one column in the order of the numbers. Laptop: two columns, the day on the left, training and body check on the right. Body check comes first only on Sunday or when something needs an answer.
-  const top = cur === TODAY && (di === 6 || !!(PLAN.pending && PLAN.pending.urgent)) ? 0 : 3;
+  const top = cur === TODAY && (di === 6 || !!(PLAN.pending && PLAN.pending.urgent)) ? 0 : 8;
   document.getElementById("main").innerHTML = `<div class="col">${S(1, gymToggleHtml(cur)) + S(2, guideHtml(cur)) + S(4, sparkHtml(cur) + coachCard(cur) + fastCard(cur)) + S(5, shaolinCard(cur)) + (aw ? "" : S(7, foodCard(cur, di >= 5))) + S(8, cur === TODAY ? tipsCard() : "")}</div><div class="col">${S(top, photoCard(cur) + bodyCard(cur)) + S(6, aw ? travelCard(cur) : workoutCard(cur) + gymTools()) + S(9, rulesCard())}</div>`;
   updateProgress(); phFill();
   try { history.replaceState(null, "", "#d" + key(cur)); } catch (e) {}
