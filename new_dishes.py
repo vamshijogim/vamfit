@@ -63,19 +63,36 @@ def fits(pool, n):
     return {"veg": d in (0, 3), "pan": d == 1 and w % 2 == 1, "egg": d == 2, "chk": d == 6}.get(pool, True)
 
 
+HNO = re.compile(r"\bforget\b|instead of|better than|bored of|\bno more\b|less time|in minutes|never |secret|\bflour chilla|magic|revealed .* reason|\btop \d|\d+ (recipes|types|varieties)|contest|\bft\.", re.I)
+HTAIL = re.compile(r"\s+(from .*|by .*|age old.*|marriage.*|for winter.*|traditional.*|style$)", re.I)
+
+
 def main():
     P = json.load(open(os.path.join(D, "lists.json"), encoding="utf-8")); fn = os.path.join(D, "added.json"); L = {x["id"]: x for x in P["L"]}
+    # new videos of the hosts he follows, also when they are in no playlist (asked 12/24); at most 4 a day so the menu keeps its shape
+    try: host = {x["id"]: dict(id=x["id"], t=x["t"], ch=x.get("cn") or F.CH.get(x["ch"], [x["ch"]])[0], host=1) for x in json.load(open(os.path.join(D, "food.json"), encoding="utf-8"))["new"] if x["id"] not in L}
+    except Exception: host = {}
     A = json.load(open(fn, encoding="utf-8")) if os.path.exists(fn) else dict(seen=sorted(L), L=[], skipped=[])
     ch = {v: k for k, v in F.CH.items()}; seen, menu = set(A["seen"]) | set(F.ids()), {key(v[2]) for p in list(F.POOLS.values()) + list(F.SUP.values()) for v in p} | {key(x["name"]) for x in A["L"]}
-    if len(L) > .8 * len(A["seen"]): A["L"] = [x for x in A["L"] if x["id"] in L]  # taken out of the playlist or deleted on YouTube
+    if len(L) > .8 * len(A["seen"]): A["L"] = [x for x in A["L"] if x["id"] in L or x.get("host")]  # taken out of the playlist or deleted on YouTube
     today = (dt.date.today() - EPOCH).days; start = today + 7 - (today - 4) % 7; used = {}
     for x in A["L"]: used.setdefault("d" if x["pool"] not in PER else x["pool"], set()).add(x["day"])
-    for i, x in L.items():
+    late = 0
+    for i, x in list(L.items()) + list(host.items()):
         if i in seen: continue
-        g, n = sort(x["t"]), short(x["t"]); why = "not clear which meal it is" if not g else "no clear name" if not n else "the same dish is already on the menu" if key(n) in menu else ""
+        if x.get("host"):
+            if late >= 4: continue
+            A["seen"].append(i)
+        g, n = sort(x["t"]), short(x["t"])
+        if x.get("host"):
+            n = HTAIL.sub("", n).strip(" .,&-")
+            if HNO.search(x["t"]) or HNO.search(n) or len(n.split()) < 2: g = None  # "Forget lemon rice, try this" is not a lemon rice video
+            if n: n = n[0].upper() + n[1:]
+        why = "not clear which meal it is" if not g else "no clear name" if not n else "the same dish is already on the menu" if key(n) in menu else ""
         if why: A["skipped"] = ([dict(id=i, t=clean(x["t"])[:90], why=why)] + A["skipped"])[:40]; continue
         p = PER.get(g[0], 182); u = used.setdefault("d" if g[0] not in PER else g[0], set()); day = next(d for d in range(start, start + 4000) if fits(g[0], d) and all((d - q) % p for q in u)); u.add(day)
-        A["L"].append(dict(id=i, ch=clean(x["ch"]), name=clean(n), kind=g[1], pool=g[0], buy=F.shop(n, g[1]), day=day, per=p, on=dt.date.today().isoformat())); menu.add(key(n))
+        late += x.get("host", 0)
+        A["L"].append(dict(id=i, ch=clean(x["ch"]), name=clean(n), kind=g[1], pool=g[0], buy=F.shop(n, g[1]), day=day, per=p, on=dt.date.today().isoformat(), **({"host": 1} if x.get("host") else {}))); menu.add(key(n))
     A["seen"] = sorted(set(A["seen"]) | set(L)); A["at"] = dt.date.today().isoformat()
     json.dump(A, open(fn, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, separators=(",", ":")); print("added", len(A["L"]), "skipped", len(A["skipped"]))
 

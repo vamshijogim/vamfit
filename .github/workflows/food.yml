@@ -34,7 +34,7 @@ jobs:
           echo "$TODAY" > docs/ran.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in food lists added; do [ -f docs/$f.json ] && git add docs/$f.json; done
+          for f in food lists added follow; do [ -f docs/$f.json ] && git add docs/$f.json; done
           git add docs/ran.txt; [ -f docs/videos.js ] && git add docs/videos.js
           git diff --cached --quiet || git commit -m "Daily food refresh"
           git push || { git pull --rebase && git push; }

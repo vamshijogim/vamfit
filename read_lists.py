@@ -2,7 +2,7 @@
 """Reads the cooking playlists Vamshi chose (12/23) and writes docs/lists.json: every dish that passes the food rules, with the ingredient lines from the video's own text.
 Runs on GitHub (free, no key). Egg and chicken dishes are marked (nv); no noodles, sweets, deep-fried or refined flour (rules in refresh_food.py)."""
 import concurrent.futures as cf, datetime as dt, json, os, re, sys, urllib.request
-from refresh_food import BLOCK, CHICKEN, EGG, UA
+from refresh_food import BLOCK, CHICKEN, EGG, UA, followed
 LISTS = """PLqEV-_y3ouuHbnTt4TBYc-cUh_Dxujg6j PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_ PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk PLoGT--WQaVu9deafcPZ9IPLj_V-SC432k PL2k7M1jkTJsRE-A0U6_5puYc8eCEXA92w
 PLoGT--WQaVu_LX8PKAE3R9onBLM9_K0E- PL6U083AGYOa6pC5KGQhiw29trqPNXNKsr PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb PLoGT--WQaVu89x_klwpKVXP43hfM_WiCC PLeIkk6W4FhGRiVfcFHa7K9lzweVVSvieY PLnj9UGe965p3F-5OTqaQzQl3FyG7ts6fa
 PLTZrezt5S--7svu-U9VSf1yxoLYVJL1_h PL9SjlvUytNc42GHgXmqEUZcY6CVhOf5EA PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub PL2PW-jonkigJ4tWXUfhMseoqSyQxhNfXI PL6U083AGYOa5ZyyG5pskR7KQ5xKahXTvU PL6U083AGYOa7DpGXXSYl93JhlDSqvdio_
@@ -108,7 +108,7 @@ def about(v):
 def main():
     seen, meta = {}, {}
     with cf.ThreadPoolExecutor(5) as ex:
-        for p, name, L in ex.map(plist, LISTS):
+        for p, name, L in ex.map(plist, LISTS + [p for p in followed()[1] if p not in LISTS]):
             meta[p] = [name[0], len({x[0] for x in L}), name[1]]
             for i, (v, t, ch, s) in enumerate(L):
                 if v and t and v not in seen:

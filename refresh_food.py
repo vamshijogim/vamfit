@@ -21,7 +21,7 @@ BLOCK = re.compile("|".join([
     r"barfi", r"burfi", r"holige", r"obbattu", r"kesari", r"juice", r"milkshake", r"bajji", r"bonda", r"pakod", r"pakor", r"\bvad[ae]", r"punug", r"poori", r"\bpuri\b",
     r"fry\b", r"fried", r"65\b", r"manchur", r"kabab", r"kebab", r"chakli", r"chakkuli", r"murukku", r"mixture", r"maida", r"parotta", r"paratha", r"noodles", r"pizza", r"samosa",
     r"butter", r"ghee roast", r"pickle", r"papad", r"mutton", r"lamb", r"beef", r"pork", r"\bfish", r"prawn", r"shrimp", r"crab", r"kheema", r"\bmoon?glet", r"pesarat", r"pesara attu", r"moong dosa",
-    r"giveaway", r"unbox", r"vlog", r"tour", r"interview", r"review", r"hotel visit", r"cooker", r"gadget", r"trailer", r"competition",
+    r"giveaway", r"contest", r"unbox", r"vlog", r"tour", r"interview", r"review", r"hotel visit", r"cooker", r"gadget", r"trailer", r"competition",
     # Telugu / Kannada: mutton, fish, prawn, sweet, jaggery
     "మటన్", "చేప", "రొయ్య", "స్వీట్", "లడ్డు", "లడ్డూ", "హల్వా", "పాయసం", "బజ్జి", "వడలు", "పకోడ", "పెసరట్టు",
     "ಮಟನ್", "ಮೀನು", "ಸಿಗಡಿ", "ಸಿಹಿ", "ಲಡ್ಡು", "ಉಂಡೆ", "ಹಲ್ವಾ", "ಪಾಯಸ", "ಬಜ್ಜಿ", "ವಡೆ", "ಪಕೋಡ", "ಹೋಳಿಗೆ"]), re.I)
@@ -74,8 +74,25 @@ def status(v):
         return v, 0
 
 
+FOLLOW = "https://raw.githubusercontent.com/vamshijogim/learn-hub/main/follow/list.json"  # one list for every app: any host behind a shared link
+KEEP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs", "follow.json")
+
+
+def followed():
+    """({code or channel id: (name, channel id)}, [playlist ids]); the last good copy when the list can't be read"""
+    try:
+        D = json.loads(get(FOLLOW)[1]); assert D["L"]; json.dump(dict(L=[x for x in D["L"] if x["kind"] == "food"], lists=D["lists"]), open(KEEP, "w", encoding="utf-8"), ensure_ascii=False)
+    except Exception as e:
+        print("follow list", type(e).__name__); D = json.load(open(KEEP, encoding="utf-8")) if os.path.exists(KEEP) else dict(L=[], lists=[])
+    have = {v[1] for v in CH.values()}
+    return {**CH, **{x["id"]: (x["name"], x["id"]) for x in D["L"] if x["kind"] == "food" and x["id"] not in have and re.fullmatch(r"UC[\w-]{22}", x["id"])}}, [x["id"] for x in D["lists"] if re.fullmatch(r"PL[\w-]{10,60}", x["id"])]
+
+
+HOSTS = dict(CH)
+
+
 def feed(ch):
-    u = "https://www.youtube.com/feeds/videos.xml?channel_id=" + CH[ch][1]
+    u = "https://www.youtube.com/feeds/videos.xml?channel_id=" + HOSTS[ch][1]
     out = []
     try:
         root = ET.fromstring(get(u)[1])
@@ -86,7 +103,7 @@ def feed(ch):
                 continue
             c = classify(title)
             if c:
-                out.append(dict(id=vid, ch=ch, t=re.sub(r"\s+", " ", re.sub(r"[#@]\S+", "", title)).strip(" |")[:110], meal=c[0], days=c[1], d=when[:10]))
+                out.append(dict(id=vid, ch=ch, cn=HOSTS[ch][0], t=re.sub(r"\s+", " ", re.sub(r"[#@]\S+", "", title)).strip(" |")[:110], meal=c[0], days=c[1], d=when[:10]))
         return ch, out, True
     except Exception as e:
         print("feed", ch, type(e).__name__, e)
@@ -98,9 +115,10 @@ def main():
         old = json.load(open(OUT, encoding="utf-8"))
     except Exception:
         old = {}
+    HOSTS.update(followed()[0])
     with cf.ThreadPoolExecutor(6) as ex:
         st = dict(ex.map(status, ALL))
-        feeds = list(ex.map(feed, CH))
+        feeds = list(ex.map(feed, HOSTS))
     print("not 200:", {v: c for v, c in st.items() if c != 200})
     gone = sorted(v for v, c in st.items() if c in (400, 403, 404))
     good = sum(c == 200 for c in st.values())
@@ -119,10 +137,10 @@ def main():
         for x in items:
             if x["id"] not in have:
                 new[x["id"]] = x
-    new = sorted(new.values(), key=lambda x: x["d"], reverse=True)[:25]
+    new = sorted(new.values(), key=lambda x: x["d"], reverse=True)[:60]
     json.dump(dict(checked=dt.date.today().isoformat(), live=good, total=len(st), feeds=len(ok), dead=dead, suspect=gone, unsure={v: c for v, c in st.items() if c != 200}, new=new),
               open(OUT, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
-    print(f"live {good}/{len(st)}, dead {len(dead)}, feeds {len(ok)}/5, new dishes {len(new)}")
+    print(f"live {good}/{len(st)}, dead {len(dead)}, feeds {len(ok)}/{len(HOSTS)}, new dishes {len(new)}")
 
 
 if __name__ == "__main__":
