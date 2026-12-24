@@ -1,8 +1,8 @@
 {
  "checked": "2026-12-24",
- "live": 539,
- "total": 549,
- "feeds": 5,
+ "live": 629,
+ "total": 639,
+ "feeds": 1,
  "dead": [],
  "suspect": [],
  "unsure": {
@@ -129,14 +129,6 @@
    "meal": "Lunch or dinner",
    "days": "any day",
    "d": "2026-10-26"
-  },
-  {
-   "id": "2VamiAzMcHI",
-   "ch": "CT",
-   "t": "ರುಚಿಯಾದ ಪೆಪ್ಪರ್‌ ಚಿಕನ್ ರೆಸ್ಟೋರೆಂಟ್ ಸ್ಟೈಲ್ ನಲ್ಲಿ | Pepper Chicken | How to Make Pepper Chicken",
-   "meal": "Dinner",
-   "days": "Fri / Sun",
-   "d": "2026-10-06"
   }
  ]
 }
