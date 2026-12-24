@@ -2,7 +2,7 @@
  "checked": "2026-12-24",
  "live": 629,
  "total": 639,
- "feeds": 5,
+ "feeds": 12,
  "dead": [],
  "suspect": [],
  "unsure": {
@@ -21,6 +21,7 @@
   {
    "id": "NuRQGc-9xMM",
    "ch": "MM",
+   "cn": "Mane Mane Rasadoota",
    "t": "Thothapuri MAAVINA THOVVE age old Tradiitonal RAAMARASAM Recipe by Smt Soumya Raghav",
    "meal": "Lunch or dinner",
    "days": "any day",
@@ -29,30 +30,97 @@
   {
    "id": "j3Sfg3xGhqo",
    "ch": "MM",
+   "cn": "Mane Mane Rasadoota",
    "t": "Hirekayi Avare HULI THOVVE Marriage Recipe REVEALED FIRST TIME by Sri Gopal Krishna of SGK Catering",
    "meal": "Lunch or dinner",
    "days": "any day",
    "d": "2026-12-22"
   },
   {
-   "id": "xs2H9-ArDSQ",
-   "ch": "AC",
-   "t": "Heritage Everyday Yummy Contest Season 2 Is Here🎉Cook, Share & Win Gold🤩Paneer Stuffed Gutti Vankaya",
-   "meal": "Dinner",
-   "days": "Tue",
-   "d": "2026-12-20"
+   "id": "hpgcWGia6F4",
+   "ch": "UCPPIsrNlEkaFQBk-4uNkOaw",
+   "cn": "Hebbars Kitchen",
+   "t": "Forget Lemon Rice! Try This Amla Chitranna | Winter Special Flavoured Rice - Quick & Healthy Rice",
+   "meal": "Lunch or dinner",
+   "days": "any day",
+   "d": "2026-12-22"
+  },
+  {
+   "id": "w4L70DHshVM",
+   "ch": "UCVv3Ea7XDVkn2ip9DSdEQJg",
+   "cn": "Bhusanur.cooking",
+   "t": "One Pot Lentils & Rice Recipe | Healthy, Protein-Rich One Pot Meal | Easy Indian Lunch & Dinner",
+   "meal": "Lunch or dinner",
+   "days": "any day",
+   "d": "2026-12-21"
+  },
+  {
+   "id": "X8sfis4971M",
+   "ch": "UCY2pz-Oz34HSDP6-1mgz7Hg",
+   "cn": "Namma Adige I Kannada Cooking Channel",
+   "t": "No Vegetables Sambar ಪ್ಲೇಟ್ ಪೂರ್ತಿ ಖಾಲಿ ಆಗೋದು ಗ್ಯಾರಂಟಿ Tomato saaru",
+   "meal": "Lunch or dinner",
+   "days": "any day",
+   "d": "2026-12-19"
+  },
+  {
+   "id": "zYeXtn3nqmc",
+   "ch": "UCVv3Ea7XDVkn2ip9DSdEQJg",
+   "cn": "Bhusanur.cooking",
+   "t": "Plantain(Banana)Flour Chilla | Healthy Gluten-Free Vegan Breakfast | High Fibre & Grain-Free Recipe",
+   "meal": "Breakfast",
+   "days": "any day",
+   "d": "2026-12-19"
   },
   {
    "id": "FTzyOGV0oUI",
    "ch": "CT",
+   "cn": "Colour Talkies",
    "t": "ದೇವಸ್ಥಾನದಲ್ಲಿ ಸಿಗುವ ರುಚಿಯ ಉಡುಪಿ ಸಾರು | Authentic Temple Style Udupi Rasam Recipe from RVR Caterers",
    "meal": "Lunch or dinner",
    "days": "any day",
    "d": "2026-12-18"
   },
   {
+   "id": "bh_5_5DyFlM",
+   "ch": "UCVv3Ea7XDVkn2ip9DSdEQJg",
+   "cn": "Bhusanur.cooking",
+   "t": "Healthy Ragi Mixed Dal Dosa | Protein-Rich No Rice Dosa",
+   "meal": "Breakfast",
+   "days": "any day",
+   "d": "2026-12-16"
+  },
+  {
+   "id": "W23agronxoA",
+   "ch": "UCPPIsrNlEkaFQBk-4uNkOaw",
+   "cn": "Hebbars Kitchen",
+   "t": "Magic Rasam for Winter | Ajwain Leaves & Toor Dal Rasam - Warm & Comforting South Indian Doddapatre",
+   "meal": "Lunch or dinner",
+   "days": "any day",
+   "d": "2026-12-15"
+  },
+  {
+   "id": "CCwpRVBD60s",
+   "ch": "UCA7fAu_z_hYW1YGAnGkKGXg",
+   "cn": "Sudha's Kitchen",
+   "t": "ಒಂದೇ ರೀತಿ ಎಣ್ಣೆಗಾಯಿ ತಿಂದು ಬೇಜಾರಾಗಿದ್ಯಾ ಈ ರೀತಿ ಹೊಸ ರುಚಿ ಮಾಡಿ ನೋಡಿ Badanekayi Ennegayi",
+   "meal": "Lunch or dinner",
+   "days": "any day",
+   "d": "2026-12-14"
+  },
+  {
+   "id": "9tswcKupR24",
+   "ch": "UCVv3Ea7XDVkn2ip9DSdEQJg",
+   "cn": "Bhusanur.cooking",
+   "t": "Dill Leaves Moong Dal Curry | Healthy Protein-Rich Vegan Indian Curry | No Onion No Garlic",
+   "meal": "Lunch or dinner",
+   "days": "any day",
+   "d": "2026-12-13"
+  },
+  {
    "id": "DtwXEIv4QHE",
    "ch": "AC",
+   "cn": "Amma Chethi Vanta",
    "t": "Something BIG Is Cooking ! 👀 | Heritage Foods ft. Amma Chethi Vanta",
    "meal": "Lunch or dinner",
    "days": "any day",
@@ -61,14 +129,34 @@
   {
    "id": "tXTfe7m7QbA",
    "ch": "VF",
+   "cn": "Vismai Food",
    "t": "Protein Packed Curry in Less Time | వేడి వేడి రోటీ జీరా రైస్‌లోకి హరియాలీ రాజ్మా మసాలా",
    "meal": "Lunch or dinner",
    "days": "any day",
    "d": "2026-12-10"
   },
   {
+   "id": "ekiq6i9k3X4",
+   "ch": "UCVv3Ea7XDVkn2ip9DSdEQJg",
+   "cn": "Bhusanur.cooking",
+   "t": "Black Eyed Peas Curry | Easy One-Pot Lobia Masala | Healthy Vegan Indian Curry",
+   "meal": "Lunch or dinner",
+   "days": "any day",
+   "d": "2026-12-10"
+  },
+  {
+   "id": "A6v4b93bkuA",
+   "ch": "UCPPIsrNlEkaFQBk-4uNkOaw",
+   "cn": "Hebbars Kitchen",
+   "t": "Instant Moong Dal Appe - Soft Inside, Crispy Outside | Healthy Protein-Rich Breakfast Recipe",
+   "meal": "Breakfast",
+   "days": "any day",
+   "d": "2026-12-10"
+  },
+  {
    "id": "NDxzFHJzKNU",
    "ch": "MM",
+   "cn": "Mane Mane Rasadoota",
    "t": "THOGARI Kalu SAARU Season's Recipe by Brahmins Swadisht Aahara Smt Nagalakshmi",
    "meal": "Lunch or dinner",
    "days": "any day",
@@ -77,6 +165,7 @@
   {
    "id": "hdYShpzuOec",
    "ch": "MM",
+   "cn": "Mane Mane Rasadoota",
    "t": "Healthy PEPPER TEA Unseen RECIPE & HIgh Diabetic gets Hb1Ac down by Dr S M Raju IAS (Rtd)",
    "meal": "Lunch or dinner",
    "days": "any day",
@@ -89,6 +178,24 @@
    "meal": "Dinner",
    "days": "Tue",
    "d": "2026-12-05"
+  },
+  {
+   "id": "hBTc_GDt5CA",
+   "ch": "UCA7fAu_z_hYW1YGAnGkKGXg",
+   "cn": "Sudha's Kitchen",
+   "t": "ಜೋಳದ ರೊಟ್ಟಿ, ಚಪಾತಿಗೆ ಪರ್ಫೆಕ್ಟ್—ಕೇವಲ 10 ನಿಮಿಷದಲ್ಲಿ ಖಾನಾವಳಿ ಶೈಲಿಯ ಚವಳಿಕಾಯಿ ಪಲ್ಯ | Chavalikayi Palya",
+   "meal": "Breakfast",
+   "days": "any day",
+   "d": "2026-12-04"
+  },
+  {
+   "id": "mKKIydLuRrc",
+   "ch": "UCsQAFQVtv3G5c7r5ymJVWLA",
+   "cn": "Udupi-Recipes",
+   "t": "ಹೂರಣ ನೀರಾಗಿ ಹೋದ್ರೆ ತಕ್ಷಣಕ್ಕೆ ಪರಿಹಾರ | ಆಲೂ ಪರಾಟಾದ ಹೂರಣ ನೀರಾದ್ರೆ ಏನು ಮಾಡಬೇಕು? Soggy Stuffing Solution",
+   "meal": "Lunch or dinner",
+   "days": "any day",
+   "d": "2026-12-01"
   },
   {
    "id": "gUmtBUNI2Jc",
@@ -123,8 +230,18 @@
    "d": "2026-11-23"
   },
   {
+   "id": "Y1vqmyPLXeA",
+   "ch": "UCA7fAu_z_hYW1YGAnGkKGXg",
+   "cn": "Sudha's Kitchen",
+   "t": "ಗಂಟಲು ನೋವು, ಕೆಮ್ಮು, ನೆಗಡಿಗೆ, ಜೀರ್ಣಕ್ರಿಯೆಗೆ ಈ 1 ಬಟ್ಟಲು ಬಿಸಿ ರಸಂ ಸಾಕು👌 ಘಮಘಮ ವೀಳ್ಯದೆಲೆ ರಸಂ | Rasam",
+   "meal": "Lunch or dinner",
+   "days": "any day",
+   "d": "2026-11-19"
+  },
+  {
    "id": "pRjCJYZhvUA",
    "ch": "CT",
+   "cn": "Colour Talkies",
    "t": "ಆರೋಗ್ಯದ ಅಮೃತ ಅಜ್ಜಿ ಕಾಲದ ರುಚಿ ಬೆಳ್ಳುಳ್ಳಿ ರಸಂ| Belluli Rasam Recipe in Kannada | Pepper Garlic Rasam",
    "meal": "Lunch or dinner",
    "days": "any day",
@@ -133,6 +250,7 @@
   {
    "id": "U_t4B_L8kdw",
    "ch": "CT",
+   "cn": "Colour Talkies",
    "t": "ಆಹಾ! ಸೂಪರ್ ರುಚಿ ಬೆಂಡೆಕಾಯಿ ಗೊಜ್ಜು| Palak Bhindi masala| Bendekayi Gojju Recipe By RVR Vinay Srinivas",
    "meal": "Lunch or dinner",
    "days": "any day",
@@ -141,10 +259,20 @@
   {
    "id": "2VamiAzMcHI",
    "ch": "CT",
+   "cn": "Colour Talkies",
    "t": "ರುಚಿಯಾದ ಪೆಪ್ಪರ್‌ ಚಿಕನ್ ರೆಸ್ಟೋರೆಂಟ್ ಸ್ಟೈಲ್ ನಲ್ಲಿ | Pepper Chicken | How to Make Pepper Chicken",
    "meal": "Dinner",
    "days": "Fri / Sun",
    "d": "2026-10-06"
+  },
+  {
+   "id": "2m99C0O0qnU",
+   "ch": "UC5l-eh67aEzNyjMmDasWG4g",
+   "cn": "Shri Krishna Leelaamrutha",
+   "t": "ಜೋಳದ ಅಂಬಲಿ |Jolada Ambli recipe | Jolada Ambali recipe in Kannada |ಉತ್ತರ ಕರ್ನಾಟಕದ ಸ್ಪೆಷಲ್",
+   "meal": "Lunch or dinner",
+   "days": "any day",
+   "d": "2026-07-28"
   }
  ]
 }
