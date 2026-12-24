@@ -125,7 +125,7 @@ def main():
             old = {x["id"]: x for x in json.load(open(OUT, encoding="utf-8"))["L"]}
         except Exception:
             pass
-        todo = [x["id"] for x in ok if not old.get(x["id"], {}).get("g")][:900]
+        todo = [x["id"] for x in ok if x["id"] not in old or (dt.date.today().weekday() == 6 and not old[x["id"]].get("g"))][:900]  # new videos every day; the ones without text again on Sundays
         ing = dict(ex.map(about, todo))
     for x in ok:
         x["g"] = ing.get(x["id"]) or old.get(x["id"], {}).get("g") or []

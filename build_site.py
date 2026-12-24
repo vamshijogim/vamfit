@@ -42,7 +42,7 @@ APPLE_LAYER = '<style id="apple-layer">:root{--bg:#f5f5f7;--panel:#fff;--ink:#1d
 open(page, "w", encoding="utf-8").write(head + body + APPLE_LAYER + sw)
 
 open(os.path.join(out, "sw.js"), "w", encoding="utf-8").write("""// Offline copy for the gym: network first, cached copy when there's no signal.
-const C = "vamfit-v51";
+const C = "vamfit-v52";
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(["./", "index.html", "icon.svg", "help.js", "help.json", "help.css", "moves.js", "cook.js"].map(u => new Request(u, { cache: "reload" }))))); });
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {
