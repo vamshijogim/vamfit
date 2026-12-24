@@ -1,80 +1,533 @@
 {
-"read": "2026-12-23",
+"read": "2026-12-24",
 "lists": {
 "PLqEV-_y3ouuHbnTt4TBYc-cUh_Dxujg6j": [
 "",
-0
+0,
+""
 ],
 "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_": [
 "Breakfast Recipes In Telugu",
-100
+215,
+""
 ],
 "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk": [
 "Breakfast Recipes",
-100
+164,
+""
 ],
 "PLoGT--WQaVu9deafcPZ9IPLj_V-SC432k": [
 "Uppittu Recipes",
-5
+5,
+""
 ],
 "PL2k7M1jkTJsRE-A0U6_5puYc8eCEXA92w": [
 "Avalakki /Poha Recipes",
-22
+22,
+""
 ],
 "PLoGT--WQaVu_LX8PKAE3R9onBLM9_K0E-": [
 "Millet Recipes",
-22
+22,
+""
 ],
 "PL6U083AGYOa6pC5KGQhiw29trqPNXNKsr": [
 "Millet Recipes In Telugu",
-38
+38,
+""
 ],
 "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb": [
 "veg breakfast recipes",
-100
+176,
+""
 ],
 "PLoGT--WQaVu89x_klwpKVXP43hfM_WiCC": [
 "Diabetic Friendly Recipes",
-82
+82,
+""
 ],
 "PLeIkk6W4FhGRiVfcFHa7K9lzweVVSvieY": [
 "Snacks recipe",
-100
+135,
+""
 ],
 "PLnj9UGe965p3F-5OTqaQzQl3FyG7ts6fa": [
 "Soup recipes - healthy & tasty vegetarian soup",
-58
+58,
+""
 ],
 "PLTZrezt5S--7svu-U9VSf1yxoLYVJL1_h": [
 "BREAKFAST DISHES",
-43
+42,
+""
 ],
 "PL9SjlvUytNc42GHgXmqEUZcY6CVhOf5EA": [
 "Rice Flakes (Avalakki) Recipes",
-17
+17,
+""
 ],
 "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub": [
 "Veg Recipes",
-100
+283,
+""
 ],
 "PL2PW-jonkigJ4tWXUfhMseoqSyQxhNfXI": [
 "Siridhanya Recipes / Millet Recipes",
-46
+46,
+""
 ],
 "PL6U083AGYOa5ZyyG5pskR7KQ5xKahXTvU": [
 "Quick Evening Snacks Recipes",
-79
+79,
+""
 ],
 "PL6U083AGYOa7DpGXXSYl93JhlDSqvdio_": [
 "Weight Loss Recipes",
-23
+23,
+""
 ],
 "PLHZSpdftDWvu-I_XydhhKPS3HTbXN65z5": [
 "snacks",
-84
+84,
+""
 ]
 },
+"total": 1365,
+"out": [
+"చల్లని సాయంత్రం వేడి వేడి సూప్ నూడిల్స్ ఇలా చిటికెలో చేసేయండి😋Instant Soupy Noodles Recipe In Telugu",
+"మినప వడలు కరకరలాడుతూ హోటల్ స్టైల్లో రావాలంటే👉 New Trick👌 Medu Vada😋 Minapa Vadalu Recipe In Telugu",
+"ఇంట్లో పిల్లలకి అప్పటికప్పుడు వేడివేడిగా ఇలా10ని||ల్లో స్నాక్స్ చేసి పెట్టేయండి😋 Palak Pakoda Recipe",
+"అప్పటికప్పుడు 10ని||ల్లో చేసుకొనే పోషకాలతో నిండిన👉 Instant Dosa😋 Healthy Breakfast Recipe👌 Moonglet",
+"మాఇంట్లో ఎంతో ఇష్టంగాతినే ఉల్లి పరటా ఒక్కదాంతో ఆగరు😋 Onion Paratha Recipe👌 Instant Breakfast👍 Dinner",
+"స్ట్రీట్ స్టైల్ ఎగ్ మ్యాగీ ఇలాచేస్తే ఒక ప్లేట్ ఎక్కువే తింటారు😋 Egg Maggi Recipe👌Instant Egg Noodles",
+"ఉదయాన్నే ఎక్కువ కష్టపడకుండా ఈజీగాచేసుకొనే హెల్దీ పరాటాలు😋 Lauki Ka Paratha👌 Healthy Breakfast Recipe",
+"పెరుగు వడ ఇంట్లో చేసినా దూదిలా హోటల్ స్టైల్లో రావాలంటే😋Perugu Vada Recipe In Telugu👌Dahi Vada Recipe",
+"కరకరలాడే ఇడ్లీపిండి పునుగులు పిండి మిగిలితే ఇలాచేయండి😋 Idli Pindi Punugulu With Quick Tomato Chutney",
+"అప్పటికప్పుడు చేసుకొనే చిట్టిచిట్టి చల్ల పునుగునులు చట్నీ😋 Challa Punugulu In Telugu👌 Tomato Chutney",
+"గోధుమపిండితో మైసూర్ బోండా ఈ టిప్స్ తో చేస్తే ఎన్నైనా హెల్దీగా తినేయొచ్చు😋 Mysore Bonda Recipe Telugu",
+"అన్ని పోషకాలతో కమ్మగా లాగించాలంటే ఇలా ఈజీగా పరాటాలు చేయండి😋 Mixed Vegetable Paratha Recipe In Telugu",
+"అస్సలు నూనె పీల్చకుండా వేడి వేడిగా కారంగా కరకరలాడే వడలు😋Crispy Alasanda Vadalu Recipe👌Evening Snacks",
+"పిల్లల లంచ్ బాక్స్ లోకి ఈజీగా త్వరగా చేసుకొనే ఆరు పరాటాలు😋 6 Healthy Paratha Recipes For Lunch Box 👌",
+"స్ట్రీట్ స్టయిల్లో ఆలూపరాఠా😋సూపర్ టేస్ట్👌ఇలా ఈజీగా చేయండి👍 Stuffed Aloo Paratha Recipe In Telugu",
+"ఉదయాన్నే బ్రేక్ఫాస్ట్ ఎం వండాలో తోచనపుడు 10ని||ల్లో చేసే👉 Instant Breakfast Recipe👌 Crispy Rava Vada",
+"మిగిలిన అన్నంతో అప్పటికప్పుడు చేసుకొనే క్రిస్పీ వడలు😋Instant Breakfast Snack👌Leftover Rice Recipe",
+"చేసే ప్రతీపూరి పొంగాలన్నా పూరికూర హోటల్ రుచి రావాలన్నా ఇదే సీక్రెట్ రెసిపీ👌Poori Recipe😋 Poori Curry",
+"ఉదయాన్నే బ్రేక్ఫాస్ట్ కైనా సాయంత్రానికి హెల్దీగా స్నాక్స్ చేయాలన్న ఇవి ట్రై చేయండి😋👌Pesara Punugulu",
+"హోటల్ స్టైల్ ఉప్మా పెసరట్టు👉ఇంతవరకు ఎవ్వరు చెప్పని సీక్రెట్ రెసిపీ😋👌 Pesarattu Upma Recipe In Telugu",
+"మైసూర్ బోండా ఇలాచేస్తే పిండి పిండిలా లేకుండా రౌండ్ గా హోటల్లో లాగావస్తాయి😋👌 Mysore Bonda In Telugu",
+"కొంచంకూడా మైదాలేని వేడివేడి చల్ల పునుగులు😋చిటికెలో చట్నీ👌Saggubiyyam Challa Punugulu With Chutney",
+"Instant Idlis with Oats😃😋Masala Fried Idli for the evening👍Instant Breakfast",
+"స్ట్రీట్ స్టైల్ చట్నీలతో బండిమీద దొరికే ఇడ్లీ పిండి బొండాలు👉సూపర్ టిఫిన్😋👌Onion Bonda With Chutney👍",
+"ఎప్పుడూతినే పూరీ బోర్ కొడితే ఇంకా తినాలనిపించేలా ఆలూ మసాలా పూరి చేయండి😋Fluffy Aloo Poori Recipe👌",
+"కూరతో పనిలేకుండా గోధుమపిండితో అన్ని పోషకాలు కలగలిపిన ముగులై వెజ్ పరాఠా👌😋Mughlai Veg Paratha Recipe👍",
+"గోధుమపిండితో ఇలా మైసూర్ బోండా చేస్తే ఇక బయట దొరికే బోండా జోలికి పోరు😋👌Mysore Bonda With Wheat Flour",
+"పక్కా రాయలసీమ స్టైల్ ఉగ్గాని,బజ్జీ తయారీ విధానం | Uggani Mirapakaya Bajji Recipe | Instant Breakfast",
+"ఎలాంటి కష్టం లేకుండా కేవలం ఐదే ని||ల్లో పిజ్జా చేసిపెట్టండి | Bread Pizza Recipe With Instant Sauce",
+"మిక్సీలో రుబ్బిన పిండితో చేసే వడలు Grinderలో రుబ్బినట్టు రావాలంటే👌😋 Crispy Medu Vada Recipe In Mixie",
+"చికెన్ ఫ్రైడ్ రైస్ ఇలాచేస్తే హోటల్లో తిన్నట్టే ఉంటుంది😋Restaurant Style Chicken Fried Rice In Telugu",
+"Onion Chutney | Try making this chutney once for rice, idli, dosa, or vada—you'll keep coming bac...",
+"ఇంట్లోనే హోటల్ కన్నా రుచిగా మృదువుగా బట్టర్ నాన్👉సాఫ్టుగా నోట్లో అలా కరిగిపోతాయి😋Garlic Butter Naan👌",
+"మిగిలిన దోశ పిండితో కరకరలాడే పునుగులు😋Punugulu With Leftover Dosa Batter-Punugulu Recipe In Telugu",
+"ఆలూ పరాటా ఈసారి ఇలా చేయండి నోట్లో ఇట్టే కరిగిపోతుంది | Mouth Melting Aloo Paratha Recipe In Telugu",
+"ఎప్పుడు చేసినా పూరి పొంగుతూ నూనె పీల్చకుండా మృదువుగా రావాలంటే😋Soft Fluffy Poori & Poori Curry Telugu",
+"మినప గారెలు హోటల్ స్టైల్ లో రావాలంటే ఈ టిప్స్ పాటించండి | Minapa Vada In Telugu | Medu Vada Recipe",
+"ఎగ్ నూడుల్స్ ఇలా ఇంట్లోనే చేసి పెట్టండి ఇక బయట తినమన్నా తినరు | Chinese Egg Noodles Recipe In Telugu",
+"10ని||లో వేడి వేడిగా కరకరలాడే రుచికరమైన వడలు//Quick Evening Snack Masala Vada Recipe//Chana Dal Vada",
+"హోటల్ స్టైల్లో ఉల్లి పెసరట్టు,అల్లం చట్నీ//Crispy Onion Pesarattu & Ginger Chutney//Breakfast Recipe",
+"వెజ్ నూడుల్స్ ఇలా చేస్తే రెస్టారెంట్ టేస్ట్ వస్తుంది | How To Make Veg Noodles At Home In Telugu",
+"మిగిలిన ఇడ్లీ పిండితో కరకరలాడే పునుగులు | Punugulu With Idli Batter In Telugu | Idli Pindi Punugulu",
+"హోటల్ పూరి కూర తయారీ విధానం-Poori Curry Recipe-Andhra Hotel Puri Kura-How To Make Puri Curry Telugu",
+"హోటల్ పూరి తయారీ విధానం | Soft & Fluffy Poori Recipe In Telugu | How To Make Hotel Puri At Home",
+"మిగిలిన అన్నం పునుగులు తయారీ😋 Punugulu With Leftover Rice👌 Rice Punugulu👍 Leftover Rice Punugulu",
+"Sweet Red Chutney For Idli Dosa Vada In Telugu (Eng Sub) How To Make Sweet Red Chutney For Breakfast",
+"మైసూర్ బోండా,కొబ్బరి చట్నీ | Mysore Bonda Recipe With Coconut Chutney In Telugu | Instant Breakfast",
+"Vegetable Fried Rice Recipe In Telugu | How To Prepare Veg Fried Rice | Hotel Style Veg Fried Rice",
+"Instant Gunta Ponganalu Recipe In Telugu-Sooji Gunta Punugulu Preparation-How To Make Instant Appam",
+"Egg Fried Rice Recipe In Telugu (ఎగ్ ఫ్రైడ్ రైస్) How To Make Restaurant Style Egg Fried Rice",
+"Aloo Paratha Recipe In Telugu (Easy Way) ఆలూ పరాటా | How To Make Aloo Paratha At Home | Alu Paratha",
+"ఆంధ్రా పల్లెటూరి బెల్లం గుమ్మడికాయ కూర తయారీ | Sweet Pumpkin Curry In Telugu | Gummadi Kaya Koora",
+"How To Make Soft Dough For Chapathi Or Paratha Recipes | Tips To Easy Kneading And Storage (Eng Sub)",
+"పూరి కూర తయారీ విధానం | Puri Curry Recipe With Onions | Side Dish For Poori | Poori Curry In Telugu",
+"దోశ పిండి తో ఆరోగ్యకరమైన పునుగులు తయారీ | Punugulu With Dosa Batter | Dosa Pindi Bondalu In Telugu",
+"రాగి పిండి తో దోస తయారీ విధానం | Finger Millet Dosa Recipes | Sweet Ragi Dosa Recipe In Telugu",
+"హోటల్ స్టైల్ లో కొబ్బరి చట్నీ తయారీ | Coconut Chutney For Idli Dosa Vada | Kobbari Pachadi In Telugu",
+"ఉల్లికారం దోస తయారీ విధానం | Crispy Ulli Karam Dosa In Telugu/Sweet & Spicy Erra Karam  Dosa Recipe",
+"How to Make Minapa Vadalu | Ganesh Chaturthi Prasadam Medu Vada | How to Make Minapa Vadalu in Te...",
+"ఆంధ్రా పెరుగు వడ తయారీ | Perugu Vada | Curd Vada | Dahi Vada Recipe In Telugu (Avada) Perugu Garelu",
+"Alasanda Vadalu In Telugu | Bobbarlu Vadalu Recipe | Bobbara Pappu Garelu | Cow peas Vada (Eng Sub)",
+"Rava Vada Recipe In Telugu | Instant Breakfast Recipe Sooji Vada | Semolina Donut Recipe",
+"Saggubiyyam Vada Recipe In Telugu | Sabudana Vada | Tapioca Vada Preparation By Amma cheti vanta",
+"How to Make Mysore Bonda | Mysore Bonda In Telugu | Instant Breakfast Recipe Mysore Bajji Prepara...",
+"Egg Fried Rice In Telugu | Instant Breakfast Recipe Andhra Style Egg Fried Rice By Amma Chethi Vanta",
+"Chana Vada Recipe (Vada with Green Chickpeas) Bengal Gram Vada By Amma Cheti Vanta",
+"పూరి బాగా పొంగి మృదువుగా రావాలంటే | Soft Puri Recipe Preparation In Telugu//Puffed Puri Dough Recipe",
+"Sweet Red Chutney Recipe In Telugu | Sweet Chutney preparation In Telugu By Amma Cheti Vanta",
+"Soft and Delicious Onion Pesarattu | How To Make Onion Pesarattu Recipe (Amma Chethi Vanta)",
+"Delicious Tomato Chutney for Breakfast | Tomato Chutney Recipe for Idli, Dosa, and Vada",
+"ఇడ్లి పిండితో బొండాలు | Punugulu With Idli Batter In Telugu | Ulli Bajji By Amma Chethi Vanta",
+"సోయా బీన్స్ తో రుచికరమైన వడలు | Soya Bean Vada Recipe In Telugu(Anuvula Vadalu) By Amma Chethi Vanta",
+"Popcorn Vada Recipe In Telugu | Crispy Corn Vada Recipe | Pelala Vadalu By Amma Cheti Vanta",
+"బూందీ దహి వడ - Boondi Dahi vada  - పెరుగు వడ - vahchef Telugu",
+"మేతి క్యారెట్ పరాఠా- Methi Carrot Paratha",
+"పోట్టు రొయ్యలు రసం - POTTU ROYYALA RASAM",
+"బంగాళాదుంప కోడి గుడ్డు కూర- Egg Potato Curry- Curry For Puri",
+"కూరగాయల రసం & ఆరోగ్యకరమైన రోటీ - Vegetable Juice & Healthy Roti",
+"బచ్చలి కూర పకోడీ మరియు మజ్జిగ పులుసు - Bachali Kura Pakodi Majjiga Pulusu",
+"స్ప్రింగ్ ఆనియన్ పాన్ కేక్  - Korean Style Pan Cake",
+"ఆరెంజ్ హనీ రవ్వ లడ్డు- Honey Orange Rava Laddu- Rava Laddu",
+"మలబార్ పరాతాలతో ఆలూ చెన్నా ఖీమా - Aloo Channa Kheema with Malabar Paratha",
+"తోటకూర వడ మరియు తోటకూర పప్పు - Tea Snack Thottakura Vada & Thottakura Pappu Telugu",
+"నెయ్యి వంకాయ పొంగల్ - Ghee roast brinjal pongal",
+"ఆలూ పరాటా మరియు వంకాయ పచ్చడి - Aloo paratha with tomato dough and brinjal chutney",
+"ఎగ్ ఊతప్పం ఫ్రై మరియు గన్ పౌడర్- Egg Uttapam Fry And Gun Powder",
+"గోంగూరతో శెనగల కూర మరియు పూరి- Sorrel leaves chole with poori",
+"గుమ్మడికాయతో తీపి ఊత్తప్పం- Pumpkin Sweet Uttapam",
+"పాలకూరతో తీయటి పూరి- sweet poori with palak",
+"కాలీఫ్లవర్ మెంతి కురా పరాటా - CAULIFLOWER METHI PARATHA",
+"ఇడ్లీ మంచూరియన్- Idly Manchurian",
+"ముల్లంగి కాకరకాయ ఓపెన్ పరాటా - Radish Bittergourd Open Paratha",
+"ఆలూ శెనగల మసాలా కర్రీ విత్ పూరి- Aloo Chana Curry With Poori.",
+"మిక్స్డ్ వెజ్ బోండా- Mixed Veg Bonda- Aloo Bonda",
+"బంగాళాదుంప సొరకాయ కూర మరియు రవ్వ పూరీలు- Potato and Bottle Gourd Curry And Rava Poori",
+"అరటిపండు పాన్ కేక్- BANANA PANCAKE",
+"బీట్రూట్ పూరి మరియు మిక్స్డ్ వెజిటల్ కర్రీ- Beetroot Poori And Mixed Vegetable Curry",
+"మైసూర్ బజ్జి- Mysore bonda recipe | How to make bonda | Instant bonda",
+"Instant Poha Uttapam Recipe | Poha Pancake Recipe | Quick Breakfast Recipe",
+"సేమియా మసాలా వడ- SEMIYA MASLA VADA",
+"స్ప్రౌట్స్ వడ- Sprouts Vada",
+"మలబార్ పరాఠా మరియు మఖ్ని సాస్- MALABAR PARATHA WITH MAKHINI SAUCE",
+"అరటిపండు వడలు- స్వీట్ వడ - Banana Vada- Sweet Vada",
+"Learn how to eat paratha like a Punjabi with Watchef - Morning Breakfast Alu Parata - Aloo Paratha",
+"స్వీట్ వంకయ పచ్చడితో  ముల్లంగి పరాతా  - Sweet Vankaya Pachadi with Radish Paratha",
+"Red Velvet Cup Cakes",
+"Golden milk with fresh turmeric best tasty with Methi Paratha - For all-round health",
+"Upma Pesarattu with Amazing Ginger Chutney - MLA Pesarattu",
+"Garlic Egg Fry - Masala Egg Bhurji - Masala Egg Bhurji with Garlic",
+"Chilli Garlic Prawn Sandwich - Cafe Style Cheese Sandwich - Prawn Sandwich",
+"Pancakes - Instant Breakfast Recipe - Easy Fluffy American Pancake Recipe",
+"Java Plum / Kala Jamun Jam - Guaranteed to last for 6 months - Java Plum / Kala Jamun Jam",
+"Mutton Nalli Curry - Delicious Mutton Curry - Best Nalli Mutton Curry",
+"Egg Fried Rice - ఎగ్ ఫ్రైడ్ రైస్ - Instant Fried Rice Recipe with Eggs",
+"Veg Chowmein Noodles - Veg Hakka Noodles - Easy and Simple Recipe",
+"Onion Bonda: Crispy Bonda with Leftover Idli Batter - Street Style Onion Bonda Recipe & Spicy Chu...",
+"Paneer Paratha - Paneer Cheese Stuffed Paratha - Must Try Breakfast Recipe - Easy Paratha Recipe",
+"ఆలూ మసాలా కూర with Poori - Dum Aloo Masala Curry - Telangana Style Aloo - Potato Farming",
+"Chana Masala - Poori - Breakfast Combo - Poori Chana Masala - Easy Chana Masala Recipe by Powerchef",
+"పెసరట్టు - Pessarattu Upma breakfast Dosa with green moong, healthy breakfast with lipstick, Chutney",
+"చనా మసాలా, అజ్ కలోన్ జి పూరి - Chana Masala Curry - Ajwain - Kalonji Poori",
+"Duck Roast - Kerala Style with Kothu Parotta",
+"\"Hot and Fresh Paratha!\" For the Perfect Paratha! | 5 Tricks to Master Your Favourite Paratha Lik...",
+"Railway Station Taste – Bombay Chutney with Puri | Minar Flour -Indian Comfort recipe",
+"I Ate 2 Parathas + 2 Eggs + 100g Paneer… and STILL Lost Weight! | Minar for Fitness",
+"ಅವಲಕ್ಕಿ ಬೆಲ್ಲದ ಒಬ್ಬಟ್ಟು 10 ದಿನ ಕೆಡುವುದಿಲ್ಲ/ರವೆ ಮತ್ತು ಯಾವುದೇ ಬೇಳೆ ಬೇಡ/Avalakki Holige/Poha Puran poli",
+"ಹೋಳಿಗೆ ಫ್ಯಾಕ್ಟರಿ-ಹಲವಾರು ಬಗೆಯ ಹೋಳಿಗೆ ರೆಸಿಪಿಗಳು/Different Types of Holige/Obbattu",
+"ಉದ್ದಿನಬೇಳೆ ಇಲ್ಲದೆ ಮೆದು ವಡೆ 5 ನಿಮಿಷ ಸಾಕು/Medu Vada Without Urad dal/Easy Evening Snacks",
+"ಗರಿಗರಿಯಾದ ಅವಲಕ್ಕಿ ಮಸಾಲ ವಡೆ/Crispy Avalakki Wada/Avalakki Vada/Poha Wada/Evening Snacks",
+"ಜಡಿ ಮಳೆ ಚಳಿಗೆ ಗರಿಗರಿಯಾದ ಮಸಾಲ ಬೂಂಡ/Super Crispy Veg Bonda/Evening Snacks in Kannada",
+"ಗರಿಗರಿ ಮೆದು ವಡೆ-ಅಕ್ಕಿ ಉದ್ದಿನಬೇಳೆ ಅವಲಕ್ಕಿ ಇಲ್ಲದೆ/Super Crispy Medu Wada/Evening Snacks in Kannada",
+"ಅವಲಕ್ಕಿ ವಿಶೇಷ ಸಿಹಿ ರೆಸಿಪಿ ಕೃಷ್ಣ ಜನ್ಮಾಷ್ಟಮಿ ಪ್ರಯುಕ್ತ/ಬಾಯಲ್ಲಿ ನೀರು ಬರೋದು ಗ್ಯಾರಂಟಿ/Avalakki Prasada",
+"ಅವಲಕ್ಕಿ ಬೆಲ್ಲದ ಪಾಯಸ ಕಡಿಮೆ ಪದಾರ್ಥಗಳು ಮತ್ತು ಸುಲಭ/Avalakki Payasa/Avalakki Payasa",
+"ರಾಗಿ ಉಂಡೆ|Ragi Laadu |Ragi Laddu |Ragi Unde |Healthy Nutritious Ragi Ladu | Finger millet recipes",
+"ರಾಗಿ ಡ್ರೈಫ್ರೂಟ್ಸ್ ಉಂಡೆ | Ragi Dry Fruits Unde | Finger Millet Dry Fruits Laddu | ladu",
+"ಗಂಟಲಲ್ಲಿ ಜಾರುವ, ಬಳುಕುವ ರಾಗಿ ಹಾಲುಬಾಯಿ Ragi Halbai | Ragi Halubai | Raagi Manni Recipe | Ragi Sweet",
+"ಇಷ್ಟು ಆರೋಗ್ಯಕರವಾದ ಹಲ್ವಾ ನೀವೆಂದಾದ್ರೂ ಮಾಡಿದ್ದೀರಾ|ಸಿರಿಧಾನ್ಯಗಳ ಹುರಿ ಹಿಟ್ಟಿನ ಹಲ್ವಾ|Sprouted Millets Halwa",
+"పసి పిల్లల నుండి పండు ముసలి వాళ్ళ వరకు ఎన్నో ప్రయోజనాలు కలిగిన పాతవంటకం😋 Ragi Payasam Recipe Telugu",
+"ఈ లడ్డు రోజుకొకటి తింటే చాలు పిల్లల్లో 100రెట్లు బుద్దీ ఇంకా బలం😋 Ragi Laddu👌Finger Millet Recipes",
+"Jonna Chekkalu Recipe In Telugu | Sweet Jonna Appalu | Village Style Jonna Burelu | Jowar Atta",
+"ಮೂರು ರೀತಿಯ ಕೋಸಂಬರಿ , ಕರಬೂಜ ಹಣ್ಣಿನ ಪಾನಕ ಮತ್ತು ಮಜ್ಜಿಗೆ | 3 types of salad , muskmelon juice buttermilk",
+"ಮಾವಿನಕಾಯಿ ಕಾಯಿಸಾಸಿವೆ ಅನ್ನ ಹಾಗೂ ಕಡಲೆಬೇಳೆ ಪಾಯಸ | mango rice and chana dal payasam recipes",
+"ರುಚಿಕರ ಕಾಯಿವಡೆ ಜೊತೆಗೆ ಸೋರೆಕಾಯಿ ಸಾಗು ರೆಸಿಪಿ | Kaayi Vada with Bottle gourd Saagu",
+"ಉಬ್ಬುವ ಹಾಗೂ ಮೃದುವಾದ ಆಲೂ ಪೂರಿ ಜೊತೆಗೆ ಚನ್ನ ಮಸಾಲಾ(no onion no garlic) Aloo Poori & Channa Masala recipe",
+"ಹೋಟೆಲ್ ಶೈಲಿಯ ದಾವಣಗೆರೆ ಬೆಣ್ಣೆ ದೋಸೆಗೆ ಹಿಟ್ಟು ಮಾಡುವ ವಿಧಾನ/batter of hotel style davanagere butter dosa",
+"ಕಾಬುಲ್ ಕಡಲೆ ಉಸ್ಲಿ ಮತ್ತು ಪಂಚಕಜ್ಜಾಯ ಮಾಡುವ ವಿಧಾನ | channa usli (sundal) & panchakajjaya (sweet) recipes",
+"ಗರಿಗರಿಯಾದ ರವೆ ವಡೆ ಹಾಗೂ ಕಾಯಿ ಚಟ್ನಿ ಮಾಡುವ ವಿಧಾನ | crispy rava vada and coconut chutney recipes",
+"ರುಚಿಕರ ಮೆಂತ್ಯ - ಪಾಲಾಕ್ ಪೂರಿ ಹಾಗೂ ಚನ್ನ ಮಸಾಲ ಮಾಡುವ ವಿಧಾನ | methi - palak poori & channa masala recipes",
+"ಸಬ್ಬಕ್ಕಿ - ಹೆಸರುಬೇಳೆ ಪಾಯಸ ಹಾಗೂ ಸಬ್ಬಕ್ಕಿ ಉಪ್ಪಿಟ್ಟು | sabudana - moong dal payasam & sabudana kichdi",
+"ಉಬ್ಬುವ ಹಾಗೂ ಮೃದುವಾದ ಪೂರಿ ಹಾಗೂ ಈರುಳ್ಳಿ ಸಾಗು ಮಾಡುವ ವಿಧಾನ | Puffy Poori and Onion saagu recipe",
+"ಹೆಸರುಬೇಳೆ ಪಾಯಸ ಹಾಗೂ ಮಾವಿನಕಾಯಿ ಚಿತ್ರಾನ್ನ ಮಾಡುವ ವಿಧಾನ | mango chitranna and moong dal payasam",
+"ಹೆಸರು ಕಾಳು ( ಪೆಸರಟ್ಟು ) ದೋಸೆ ಹಾಗೂ ಶುಂಠಿ ಚಟ್ನಿ ಮಾಡುವ ವಿಧಾನ | Pesarattu Dosa & Ginger Chutney recipes",
+"ರುಚಿಕರ ಮೂಲಂಗಿ ಪರಾಟ , ಮೂಲಂಗಿ ಚಟ್ನಿ ಮತ್ತು ಮೂಲಂಗಿ ರಾಯ್ತ ರೆಸಿಪಿ | radish  paratha chutney and raitha",
+"ರುಚಿಕರ ಅವಲಕ್ಕಿ ಮಸಾಲೆ ರೊಟ್ಟಿ (ಪರಾಟ) ಮಾಡುವ ವಿಧಾನ | tasty poha masala roti (paratha) & cucumber raita",
+"ರುಚಿಕರ ದಾವಣಗೆರೆ ಶೈಲಿಯ ಬೆಣ್ಣೆ ದೋಸೆ ಮಾಡುವ ವಿಧಾನ | tasty Davangere butter dosa recipe",
+"ರುಚಿಕರ ಶಾವಿಗೆ ಉಪ್ಪಿಟ್ಟು ಮತ್ತು ಕೇಸರಿ ಬಾತ್ ಮಾಡುವ ವಿಧಾನ / tasty vermicelli upma & kesari bath recipe",
+"ನಾಗ ಪಂಚಮಿಗೆ ಸಿಹಿ ಕಡುಬು ಮತ್ತು ಉದ್ದಿನ ಕಡುಬು ಮಾಡುವ ವಿಧಾನ / sweet and khara steam kadubu recipe",
+"ರುಚಿಕರ ಹಾಗೂ ಮೃದುವಾದ ಬಿಳಿ ಹೋಳಿಗೆ & ಚಟ್ನಿ ಮಾಡುವ ವಿಧಾನ / smooth & tasty stuffed roti & chutni recipe",
+"ರುಚಿಕರವಾದ ಆಲೂಗಡ್ಡೆ ಪರಾಟ ಮಾಡುವ ವಿಧಾನ / tasty potato / aloo paratha recipe",
+"ರಾಗಿ ಹುರಿಹಿಟ್ಟಿನಿಂದ ಮಾಡುವ ಆರೋಗ್ಯಕರ ಮೂರು ಅಡುಗೆಗಳು | 3 healthy & tasty recipes using fried ragi flour",
+"ಆರೋಗ್ಯಕರವಾದ ರಾಗಿ ಹುರಿಹಿಟ್ಟು ಮಾಡುವ ವಿಧಾನ | healthy fried ragi flour recipe",
+"ರುಚಿಕರವಾದ ನುಚ್ಚಿನ ಉಂಡೆ ಹಾಗೂ ಉಂಡೆ ಹುಳಿ ರೆಸಿಪಿ ಮಾಡುವ ವಿಧಾನ | nucchina unde and unde sambar recipe",
+"ಅವಲಕ್ಕಿ ಉಪಯೋಗಿಸಿ ಖಾರ ಪೊಂಗಲ್ ಹಾಗೂ ಸಿಹಿ ಪೊಂಗಲ್ ಮಾಡುವ ವಿಧಾನ | poha khara pongal & sweet pongal recipes",
+"ಉದ್ದಿನ ವಡೆ ಹಾಗೂ ಕಾಯಿ ಚಟ್ನಿ ರೆಸಿಪಿ | urad dal vada with coconut chutney recipe",
+"ರುಚಿಕರ ಮಾವಿನಕಾಯಿ ಚಿತ್ರಾನ್ನ ಹಾಗೂ ಮಾವಿನಕಾಯಿ ಬಿಸಿ ಉಪ್ಪಿನಕಾಯಿ | mango chitranna and instant mango pickle",
+"ಹೋಟೆಲ್ ಸ್ಟೈಲ್ ಉಬ್ಬುವ ಪೂರಿ ಹಾಗೂ ತರಕಾರಿ ಸಾಗು | puffy Hotel style Poori with Vegetable Saagu",
+"100 % ಹೋಟೆಲ್ ಸ್ಟೈಲ್ ತರಕಾರಿ ಪಲಾವ್ ಹಾಗೂ ಮೋಸರುಬಜ್ಜಿ  | VEGETABLE PULAO AND RAITHA | VEG RICE BATH",
+"ಹಾಗಲಕಾಯಿ ಉಪ್ಪಿನಕಾಯಿ |Hagalakayi Uppinakayi |Hagala kayi Uppinakayi|Bitter Gourd Pickle Recipe",
+"ಸೌತೆಕಾಯಿ ರಾಯ್ತ|ಮೊಸರು ಬಜ್ಜಿ|Southekayi Raitha |Southekayi Mosaru bajji|Cucumber raitha|Raitha recipe",
+"Hagalakayi Chips |ಹಾಗಲಕಾಯಿ ಚಿಪ್ಸ್|Bitter gourd Chips| Bitter gourd fry| Hagalakai Recipe",
+"Menthya soppina Ambode |ಮೆಂತ್ಯ ಸೊಪ್ಪಿನ ಆಂಬೊಡೆ|Menthya Soppina Recipes |Vade |Vada",
+"ಕೆಮ್ಮು ನೆಗಡಿಗೆ ಶುಂಠಿ ಲೇಹ್ಯGinger Jaggery Candy for Cough ||Ginger candy with Jaggery|Ginger recipe",
+"Sweet Corn Kosambari Recipe |ಜೋಳದ ಕೋಸಂಬರಿ | Sweet Corn recipe |Healthy corn salad",
+"ಗರಿ ಗರಿ ಪಾಲಕ್ ಪೂರಿ Palak Poori Recipe | Spinach Poori",
+"ಗೋಭಿ ಆಲೂ ಪರಾಠ Gobhi Alu Paratha Recipe| gobhi paratha recipe in kannada",
+"ತೊಂಡೆಕಾಯಿ ಪಲ್ಯ ಮಾಡುವ ವಿಧಾನ | Thondekayi Palya Kannada | Ivygourd Fry Recipe | Ivygourd Recipes",
+"Wheat Flour Pancakes | Eggless Pancakes | Basic Eggless Pancakes recipe",
+"Rice flour poori | Kayi Vade Recipe | Snacks within 30 minutes | Tasty Tea Time Snacks Recipe",
+"How to cut and peel sugarcane | Sugarcane cutting | Peel sugarcane | DIY sugarcane cutting",
+"Crispy Verki Puri Recipe | Seven Layer Puri | Diwali Special Snacks | Tea Time Snacks",
+"Ragi Laddu - Protein-Iron Rich & Healthy Laddu | No Sugar/jaggery/ghee/oil | Finger millet Ladoo",
+"Pressure cooked urad dal chakli recipe | Urad dal chakli recipe | Instant murukku recipe",
+"Ragi Smoothie Recipe | No Milk - No Sugar - No Banana Ragi Smoothie | Ragi Breakfast/Dinner Recipe",
+"Vattayappam  Kerala Traditional Recipe Without Yeast and Soda  | Steamed RICE CAKE",
+"Poha Chivda | Poha Namkeen Recipe | Poha Mixture | Poha Tea Time Snacks Recipe",
+"Methi Pakoda Recipe | Methi pakora | Snacks recipe",
+"Ariyunda (no sugar, no ghee) | Kerala traditional recipe | Brown rice ladoo | Ari unda",
+"5 Minute Easy Snacks Recipe| Sweet Potato Pakora Recipe | Sweet potato bajji or pakora",
+"Banana bonda! never waste overripe bananas | easy snacks recipe | Banana Snacks Recipe",
+"Onion Potato Samosa Recipe with homemade sheet | Mini Samosa Recipe | Easy Snacks recipe",
+"Sanjeera recipe | Sweet Puri recipe | Mangalore Style Sweet Kachori",
+"Wheat flour Mysore Bonda | Wheat Flour Bonda |  Evening Snacks Recipe  | Tea Time Snacks Recipes",
+"Sweet chutney for chaat | Tamarind chutney recipe | Chaat chutney recipe",
+"How to Make the Perfect Dal Vada | Crispy Outside, Soft Inside",
+"Palak Pakoda | No onion No garlic Palak pakoda | Few ingredient quick pakoda",
+"3 Ingredient Wheat Flour Biscuit | Atta Biscuit | Tea Biscuit Recipe",
+"Black Chana Stir Fry | Kala Chana Recipe | Kadlekalu Usli | Black Chickpea  Recipe",
+"Moong Dal Pakoda  | No Flour - No Soda Moong Pakoda Recipe | Easy Tea Time Snacks | Crispy Pakoda",
+"New Rice Flour Snacks  | Rice Flour Snacks | Instant Snacks Recipe | Rice flour pakoda",
+"Aloo Bonda Recipe | Batata Vada | Potato Bonda | Potato Stuffed Dumplings | Aloo vada | Bonda Recipe",
+"Breadfruit Fritters| Jeegujje podi | Deegujje podi | Pakoda Recipe | Quick teatime snacks recipe",
+"1cup Rava  Instant Vada Recipe  | Sooji vada | Instant Ssooji Snacks | Tea Time Snacks",
+"Moong Dal Murukku Recipe | Instant Murukku With Moong dal and Rice flour | Moong Dal Chakli Recipe",
+"Rava Laddu | Suji Ladoo | Soft Suji Ke Laddu | Suji ke ladoo Recipe",
+"Eggless Oats Banana Pancake | The Best OATS BANANA PANCAKES Recipe | Easy Breakfast Recipe",
+"I combined Oats with Makhana and Peanut & Make This Delicious Laddoo | Oats Ladoo | Healthy Laddu",
+"Wheat Rava Halwa With Jaggery | Broken Wheat Rava Sweet | Cracked Wheat Sweet Recipe",
+"Black Chana Pakoda | Tasty and Simple Tea Time Snacks Recipe | Evening snacks recipe",
+"Steamed Sweet Potato – Sweet, Spicy sweet potato!",
+"Sweet Dosa Recipe(Surnoli) - Without Urad Dal | Tasty Dosa For Breakfast Or Snacks",
+"Masoor Dal Pancake - Instant Breakfast Recipe - No Rice No Soda",
+"Protein Laddu | Protein/Energy Balls | Healthy And Nutritious Balls | Plant Based Protein Snacks",
+"Falafel Recipe – Perfect Deep-Fried Chickpea Fritters | Easy Middle Eastern Snack!",
+"Malabar Spinach Pakoda | Basale Bhajji | Indian Spinach Pakode | Tea time snacks",
+"Millet Ada | Steamed Millet Cakes in Banana Leaf or Banana Leaf Steamed Dumplings",
+"Poha snacks | Poha bonda | poha cutlet | Quick and easy snacks recipe",
+"Mysore Bonda Recipe | How to Make Mysore Bonda | Snacks recipe",
+"Maddur Vada Recipe - The Perfect Crispy Snack You Must Try! South Indian snack",
+"Madli recipe using left over chapathi | North karnataka special recipe | Chapathi sweet recipe",
+"Sweet Potato Stir Fry Recipe |  Sweet Potato Recipe | How to cook Sweet Potato Perfectly",
+"Veg Hakka Noodles Recipe: Restaurant-Style in 15 Minutes!",
+"Banana Sweet  Fritters 🍌Banana crispy balls",
+"Eggless Banana Cake Recipe | Soft, Moist & Fluffy Banana Cake Recipe",
+"Sugar-Free Dry Fruits Laddu | Healthy Dry Fruits Laddu | No Sugar No Jaggery Laddu",
+"Sesame Seeds Ladoo(Til ladoo) | Til Gud Ladoo | Sankrathi Special Ladoo |Laddu |Ellunde",
+"Masala sweet corn recipe | Spicy Corn Recipe | Sweetcorn chat recipe",
+"Microgreen puri recipe | Masala puri recipe | Microgreen recipe",
+"Lobia vada | Black eyed beans vada | Alasanda wada | Tasty evening snacks",
+"CRISPY Brahmi Onion Pakoda Recipe | Thimare Bajji | Memory Boosting Tea Time Snack!",
+"Cauliflower Fried snacks | Gobi Pakoda | Spicy Gobi Fry | Tasty Evening Snacks | Tea time snacks",
+"Don't Throw Leftover Chapati! Make This Delicious Noodles Recipe.",
+"sweet corn soup recipe | स्वीट कॉर्न सूप रेसिपी | sweet corn veg soup | chinese sweet corn soup",
+"bonda soup recipe | ಬೊಂಡ ಸೂಪ್ ಮಾಡುವ ವಿಧಾನ | urad dal fritters in a moong dal soup",
+"veg manchow recipe with deep fried noodles | रेस्टोरेंट जैसा वेज मनचाओ सूप | vegetable manchow soup",
+"manchurian momos gravy street style | veg momos in spicy manchurian sauce | dumpling manchuri sauce",
+"Healthy Veg Soup in Cooker | Ultimate Fat Burning Weight loss Vegetable Soup from Kitchen Scrap",
+"New Healthy Weight Loss Soup Recipe | Instant Sago Soup in Cooker - NO SOAKING Sabudana Veg Soup",
+"Railway Style Tomato Soup Recipe - Healthy No Cream, No Sugar, No Color | Cream Of Tomato Soup",
+"Healthy Veg Soup in Cooker - Nutritious Soup For Kids | Fat Burning Vegetable Soup",
+"Sweet Corn Soup Recipe | Veg Sweet Corn Soup | Chinese Style Sweet Corn Soup at Home",
+"ಅಜ್ಜಿ ಮಟನ್ ಡ್ರೈ ಚಟ್ನಿ ಈಗ ನಿಮ್ಮ ಮುಂದೆ Grandma special Mutton Dry chutney",
+"4 Softest Idlis 1 Crispy Vada for Rs.45  Full recipe shown  Best ever @ Sri Raghavendra Hotel",
+"SANGANNA HOTEL (Subtitles)Nati IDLI & Alasandhi VADA full recipes by Mr Sanganna Hosapete",
+"1+1 Dosa FREE  Dosa Bellandur Tasty Palak dosa, Pizza dosa, Mushroom Dosa Watch now",
+"LIVE MANGALURU BAJJI by Sri Vishweshwar Udupa Father of Sri Krishna Udupa HOTEL RECIPE",
+"Public Demand UDDINA BONDA SOUP Mega recipe by Sri Krishna Udupa REAL TASTE",
+"Halli Hatti MASALE VADE (Kadle Bele) by Sri Chandranna a complete recipe tutorial",
+"ಗೆಣಸಿನ ಹೋಳಿಗೆ GENESINA HOLIGE (OBBATTU) Kalbarugi style by Smt Sharadamma",
+"Musical UDDINA VADE & Coriander Chutney Unique way with Music & Cooking by Smt Madhushree",
+"Schezwan NOODLES North East Style at SURUCHI VEG",
+"ಇರುಳ್ಳಿ ದೋಸೆ  ರೆಸಿಪಿ High Demand ONION DOSAE recipe and review by Ms Shubha of SURUCHI VEG",
+"Padengi Bajil Recipe | Green Gram Stirfry and Spiced Rice Flakes | ಅವಲಕ್ಕಿ, ಹೆಸರು ಕಾಳಿನ ಒಗ್ಗರಣೆ",
+"POHA BALLS RECIPE | ಅವಲಕ್ಕಿ ಖಾರ ಉಂಡೆ  | 5 MIN TIFFIN BOX RECIPE",
+"పన్నీర్ శెనగలతో  కోఫ్తా కూర మరియు ఫ్రైడ్  పరాటా - Panner kofta, channa curry with fried paratha",
+"బంగాళాదుంప ఫ్రై ఇన్స్టెంట్ ఆవకాయ మరియు కర్డ్ రైస్  - potato fry, curd rice and  Mango Pickle",
+"Vada - Veg  Dhanshak Recipe - Golden Pulao - Pumpkin Masala Vada - Veg Parsi Dhansak -  Vegetarian",
+"కర్ర పెండలం వేపుడు- Tapioca Fry",
+"రైస్ కుక్కర్ వెజ్ బిర్యానీ మరియు ఇన్స్టెంట్ పనీర్ కర్రీ - Rice Cooker Veg Biryani with Paneer Curry",
+"కొబ్బరి అన్నం మరియు కందగడ్డ ఫ్రై - Coconut  Rice And Yam fry",
+"ప్రోటీన్ రిచ్ పనీర్ వెజిటల్ బిర్యానీ- Protein Rich Rice cooker Vegetarian Biryani",
+"గులాబ్ జామూన్ కోఫ్తా బిర్యానీ- Gulab Jamun Koftha Biryani",
+"స్వీట్ కార్న్ కొబ్బరి పెరుగు కురా - SWEETCORN KOBBARI PERUGU THO KURA",
+"చైనీస్ స్టైల్ ఫ్రైడ్ రైస్-  Chinese Style Fried Rice",
+"దోండకాయ పకోడి -Dondakaya Pakodi",
+"కందగడ్డ ఫ్రై- Kandagadda fry- Yamm fry",
+"మునగాకు సొయా ఖీమా కర్రీ- Mungaku Soya Kheema Curry- Drumstick Leaves Soya Granules Curry",
+"కోడిగుడ్డు ఫ్రై- Egg Fry - Palak Egg",
+"పచ్చి సెనగలు పొట్లకాయ వేపుడు - Pachi Chenagalu Potlakayatho Vepudu-Snake Gourd Fry",
+"పొడి వంకాయ ఫ్రై - Dry Vankaya Salan- Brinjal Fry",
+"కర్రపెండలం ఫ్రైడ్ రైస్- Tapioca Fried Rice",
+"మామిడికాయ కడి పకోడి- MAMIDIAKAYA KADI PAKODI",
+"మునగాకు పకోడీ మరియు కాప్సికం రసం- Drumstick Leafs Sambar ANd Capsicun Rasam - Pakodi",
+"పన్నీర్ టిక్కా- PANEER KABAB TIKKA",
+"పండు మిరపకాయలతో కడి పకోడీ కర్రీ- PANDU MIRAPA KAYALATHO KADI PAKODI",
+"పండు మిరపకాయ కడి పకోడీ-  KADI PAKODI",
+"రొయ్యల స్టూ- PRAWN STEW",
+"చిలగడదుంప సాంబార్- SWEET POTATO SAMBAR",
+"ఆ కాకరకాయ వేపుడు- Spiny Gours Fry- Bitter Gourd Fry",
+"బ్రొకోలి నూడుల్స్- INSTANT BROCCOLI NOODLES",
+"పొట్లకాయ ఫ్రై- POTLAKAYA FRY",
+"క్రిస్పీ కాకరకాయ ఫ్రై- CRISPY KAKARAKAYA  FRY",
+"Why నేను వచ్చే జన్మలో అమ్మాయి - అందరికి ఇష్టమయిన ఆలూ బోండా - కొబ్బరి చట్నీ  Crispy Tasty Aloo Bonda",
+"Aloo Fry Kara Kara Kara Karanga Super Side Dish - Bangala Dumpa Fry - Crispy Potato Fry in Telugu",
+"Instant Breakfast - Gobi Paratha - Punjabi Cauliflower Paratha - Cauliflower Paratha - Gobi Paratha",
+"Kurkure bhendi fry with peanuts - Functions Special - Kurkure bhendi fry with peanuts",
+"Potato Fry - Crispy Crunchy Potatoes - Aloo Fry",
+"మీరు వడలు  తింటే ఇలా తినండి - మినప గారెలు - Medu Vada And Perugu Vada - Medu Vada Recipe",
+"Sitaphal Milk Shake with Crispy Baby Corn Fry - Custard Apple Milk Shake",
+"Dosakaya pickle recipe -",
+"Peri Peri Spinach Pakoda - Malbar Spinach - Bachala Kurra bajji -పాలకూర పప్ప - బచ్చలి ఆకు తో బజ్జీలు",
+"అమ్మాయిలు సోరకాయలా పెరుగుతారు says my Telugu Teacher -  Farm Tour Sorakaya Perugu Pachadi - Vahchef",
+"Mojito Cupcakes, Lemon Mint Muffins",
+"Spinach soya Kemah and potato kebab, Hara Bhara kebab, best vegetarian snack recipe",
+"Freshly made Paneer butter masala, how to make home-made Paneer",
+"Chicken Biryani Rice With Spicy Stuffed Eggplant Fry - Eggplant Spice Mix - Brinjal Koora Karam",
+"Rava Kesari with MILKMAID",
+"Pushpa Gutti Vankaya - పుష్ప గుత్తి వంకాయ - Stuffed brinjal masala fry Telugu food Jabardasth",
+"Dosa Kaya Tomato Pappu - Banana fry Dosa Kaya tomato Pappu - ￼ Dal made regularly at my home ￼",
+"Milkshake Easy Milkshake Recipes - Delicious Milkshake Recipes to Make at Home",
+"Sweet Samosa - మీటా సమోసా - ఒకసారి చేసి చూడండి ఈ రుచికరమైన తీపి సమోసా - Mowa Samosa",
+"మిరియాలు వెల్లుల్లి tho అరటి కాయ వేపుడు - Raw Banana Pepper Garlic Fry - Raw Banana Fry",
+"జున్ను పాలు -  జున్ను కేక్ - Junnu Cake  - జున్ను తయారీ ప్రక్రియ తెలుగులో - Easy Steps To Make Junnu",
+"Easy Ghevar Recipe - Diwali Special Sweet - Dry Fruit Ghevar - Malai Ghevar - Art Of Ghevar Making",
+"Rose Milk Cake - Valentines Day Recipes - Rose Day - Rose Tres Leches Cake - Powerchef Pranav Recipe",
+"Mirchi Bajji - మిర్చి బజ్జీ -Easy Street Style Mirchi Bajji Recipe-Mirchi Bajji Recipe by Powerchef",
+"Gulab Jamun - Instant Gulab Jamun Mix - Tips and Tricks for Perfect Gulab Jamun - Powerchef Pranav",
+"Aloo Capsicum Fry - Aloo Shimla Mirchi Curry - Easy Potato Fry Recipe- Tasty Potato Capsicum Recipe",
+"Bhel Puri Recipe - Best Evening Snack Recipe Bhel Puri - Instant Bhel Puri Recipe by Powerchef Pr...",
+"Kadhu Kheer - Bottle Gourd Kheer - Hyderabadi Kadhu Ki Kheer - Powerchef Pranav Kadhu Ka Kheer",
+"Jabardasth Cooking, crispy corn and Bendakaya Fry  -----       Yes Yes Yes Yes or No No No No",
+"Onion Rings - Cheesy Onion Rings - Fresh Watermelon Juice -Easy Homemade Snack Recipe- Powerchef",
+"Veg Noodles In Telugu - Veg Chowmein Recipe - Veg Noodles Recipe In Telugu by Powerchef Pranav",
+"Crispy Masala Vada - Chana Dal Vada - Monsoon Special Masala Vada - Powerchef Pranav",
+"Sword Beans Fry - Tammakaya - Chamma Kaaya Veepu - Easy Beans Recipe",
+"Onion Pakodi - ఉల్లిపాయ పకోడీ - వర్షాకాలం కి Perfect Snack Recipe - Powerchef Pranav Onion Pakodi",
+"Onion Samosa - Irani Samosa- Crispy Samosa with Onion stuffing - Onion Samosa by Powerchef Pranav",
+"Palathalikala Payasam - పాలతాలికల పాయసం - Vinayaka Chavathi Special Payasam Recipe- Powerchef Pranav",
+"Paneer Butter Masala - Makhani Gravy Recipe - Paneer Butter Masala Recipe By Powerchef Pranav",
+"Chicken Pot - Chicken Barfi - Diwali Recipe - Chicken Pot By Powerchef Pranav",
+"Kalakand - Milk Kalakand Recipe By Powerchef Pranav - Diwali Sweet Recipe - Dessert Recipe with Milk",
+"Aloo Samosa - Crunchy Potato Samosa -Sweet Shop Style Aloo Samosa- Samosa Recipe By Powerchef Pranav",
+"Cashew-Garlic Bendakaya Fry -:Enjoying the Perfect Bendakaya Vepudu with Rice and Dal",
+"Corn Vada - \"A Taste of Ganesha: Homemade Corn Vada and Aromatic Chutney\"",
+"🔥 Double the taste of Gulab Jamun if you make it like this! Try it - Khova Gulab Jamun - original...",
+"“Love Strawberry Milk Cake, Tres Leches – A Love Dish Valentine’s Day! ❤️🎂”",
+"Biryani - Veg Manchurian Biryani – A Unique Twist to Classic Biryani with vegetables",
+"Instant Mango Pickle - Mango pickle from small fallen mangoes and 🎃 Pulusu",
+"It’s vegetarian, There’s no liver in this liver fry… but double the health!” vegetarian, liver fr...",
+"Think it's liver? No way! This is Amaranth stir-fry - 100% Vegetarian Treat!",
+"Spicy Boti Fry | Tangy Gongura Dal - Perfect Traditional Meal!",
+"ರಾಗಿ ಹಾಲುಬಾಯಿ | Ragi Halwa  | Ragi Kilsa | Finger Millet Recipes | Siridhanya / Millet Recipes",
+"ಜೋಳದ ಮಸಾಲಾ ಪೂರಿ | Jolada Vade | Jowar Poori | Siridhanya / Millet Recipes |Masale Puri |Khara Poori",
+"Saame Kesaribath | Little Millet Kesari Recipes | Siridhanya / Millet Recipes",
+"ಆರೋಗ್ಯಕರ  ನವಣೆ ಪೂರಿ ಮಾಡಿ ನೋಡಿ | Navane Poori | Kangni / Millet Puri",
+"ಜೋಳದ ಹಿಟ್ಟಿನ ಮಂಚೂರಿ  | Jowar Flour Manchurian | Sorghum / Great Millet Recipes",
+"ದಿಢೀರ್ ರಾಗಿ ನೀರ್ ದೋಸೆ - ಹುಳಿ ಸಿಹಿ ಟೊಮೇಟೊ ಚಟ್ನಿ | Ragi Neer Dose | Instant Ragi Dosa & Spicy Chutney",
+"నోట్లో వెన్నలా కరిగిపోయే బేకరీలో అమ్మే పిండి బిస్కెట్లు ఇలా కేవలం 10ని||ల్లో చేయండి😋 Biscuits Recipe",
+"అటుకుల మిక్సచర్ ఇలా చేసారంటే టేస్ట్ మామూలుగా ఉండదు😋 Poha Mixture Recipe👌 Atukula Mixture In Telugu👍",
+"స్వీట్ షాప్ స్టైల్లో ఇంట్లోనే తక్కువఖర్చుతో చేసుకొనే మసాలా కాజు😋Masala Kaju Namkeen Recipe In Telugu",
+"మసాలా గోబి రైస్👉ఒక్కసారి చేసి తిన్నారంటే వదిలిపెట్టరు😋 Gobi Fried Rice In Telugu👌 Gobi Rice Recipe👍",
+"కరకరలాడే పెసరపప్పు పకోడి👉తినడం మొదలుపెడితే అస్సలు ఆపరు😋 Moong Dal Pakoda👍 Evening Snacks Recipe",
+"మసాలా వడ ఇలా చేసారంటే ఒకటికి పది లాగించేస్తారు😋100% Street Style Crispy Masala Vada Recipe In Telugu",
+"ఈ సింపుల్ టిప్స్ తో గుల్ల బటానీ స్వీట్ షాప్ స్టైల్లో కరకరలాడేలా చేయండి😋 Crispy Batani👌 Matar Namkeen",
+"మీల్ మేకర్ తో బండిమీద రుచివచ్చేలా కరకరలాడే స్ట్రీట్ పకోడీ😋 Meal Maker Pakoda👌 Evening Snacks Recipes",
+"మా ఇంట్లో అందరూ ఇష్టపడే స్వీట్ షాప్ స్టైల్ దాల్మోత్ మిక్చర్😋 Dalmoth Mixture Recipe👌 Snacks Recipes",
+"మసాలా వడలు కరకరలాడుతూ స్ట్రీట్ టేస్ట్ తో రావాలంటే ఇవే సీక్రెట్ టిప్స్😋👌 Masala Vada Recipe In Telugu",
+"అసలైన గుంటూరు వంకాయ బజ్జీ తినాలంటే ఇది ట్రై చేయండి😋 Vankaya Bajji Recipe In Telugu👌  Brinjal Bajji",
+"ఇంట్లో పిల్లలు పెద్దలు స్నాక్స్ అడిగితే ఇలా10ని||ల్లో చేసేయండి😋 Poha Mixture Recipe👌 Evening Snacks",
+"ఎక్కువ కష్టపడకుండా కేవలం 15ని||ల్లో ఇంట్లో వాళ్ళకి ఇలా చేసి పెట్టండి😋 Keema Samosa Recipe In Telugu",
+"కారం బూందీ స్వీట్ షాప్ టేస్ట్ తో పూస పూసలా రావాలంటే👌 Boondi Mixture Recipe In Telugu 😋 Kara Boondi",
+"ఈవెనింగ్ కోసం స్నాక్స్ చేయాలంటే ఇంతకన్నా ఈజీ స్నాక్ ఉండదు😋👌 Spicy Atukula Mixture Recipe In Telugu",
+"లొట్టలేస్తూ లాగించే స్ట్రీట్ స్టైల్ ఎగ్ నూడుల్స్ ఇంట్లోనే ఈజీగా😋Egg Noodles Recipe In Telugu👌Snacks",
+"ఉడకబెట్టే పనిలేదు నానబెట్టే పనిలేదు అప్పటికప్పుడు చేసుకొనే మసాలా వడ😋 Crispy Sweet Corn Masala Vada 👌",
+"స్వీట్ షాప్ స్టైల్లో కరకరలాడే గట్టిపకోడీ👉ఒక్కసారి చేస్తే 15రోజులుతినొచ్చు😋Crispy Onion Pakoda Recipe",
+"బండిమీద మిర్చిబజ్జి😋తక్కువ పిండితో ఎక్కువ బజ్జీలు ఒకటికి పదిలాగిస్తారు👌Mirchi Bajji Recipe In Telugu",
+"మా ఊరి స్పెషల్ పిడతకింద పప్పు😋మరిచిపోలేని రుచి👌Muri Mixture In Telugu👍Muntha Masala😍Bhel Puri Recipe",
+"అమ్మ వాళ్ళింటి దగ్గర బండిమీద దొరికే టమాటో బజ్జి ఇది తినకుండా తిరిగిరాను😋👌Street Style Tomato Bajji",
+"ఇలా మిల్మేకర్ తో మంచురియా చేయటం చాలా ఈజీ😋👌Restaurant Style Soya Chilli Manchurian Recipe In Telugu",
+"స్నాక్స్ తినాలనిపిస్తే 10ని||ల్లో కారంగా కరకరలాడే మసాలా పల్లీ చేయండి👌😋Palli Pakoda👍Masala Peanuts",
+"పల్లీలతో చిటికెలో చేసుకొనే ఒక స్వీట్ ఒక స్నాక్ ఎలా చేయాలో చూద్దామా//Palli Bellam Pakam//Palli Pakodi",
+"బండిమీద అమ్మే కరకరలాడే వేడి వేడి మీల్ మేకర్ పకోడీ😋👌Quick Evening Snack Recipe👉Meal Maker Pakoda👍",
+"చికెన్ పకోడికి ఏమాత్రం తీసిపోని మష్రూమ్ పకోడీ తయారీ | How To Clean Mushrooms//Mushroom Pakora Recipe",
+"వేడివేడిగా కారంగా తినాలనిపిస్తే కేవలం 10ని||ల్లో స్నాక్ చేసిపెట్టండి😋Quick Evening Snack👌Poha Vada",
+"బండి మీద టేస్ట్ తో దహీ పూరిని ఇంట్లోనే ఈజీగా చేయండి😋Street Style Dahi Puri Recipe👌Golgappa In Telugu",
+"పానీ పూరిలో పూరీలు పొంగాలన్నా క్రిస్పీగా రావాలన్న ఈటిప్స్ పాటించండి👌😋Street Style Pani Puri Recipe",
+"మిరపకాయ బజ్జీ Perfectగా బండిమీద టేస్ట్ రావాలంటే పిండి ఇలా కలిపి వేయండి😋Mirchi Bajji Recipe In Telugu",
+"అప్పటికప్పుడు రెండేని||లో చేసుకొనే Corn flakes Mixture చుక్కనూనె పీల్చకుండా ఇలా చేయండి-Evening Snack",
+"ఈ టిప్స్ తో స్వీట్ షాప్ స్టైల్ లో కారం బూందీని ఇంట్లో ఈజీగా చేయొచ్చు | Perfect Kara Boondi In Telugu",
+"వేడి వేడిగా కారం కారంగా 5ని||ల్లో కరకరలాడే ఉల్లిపాయ పకోడీ (సీక్రెట్ రెసిపీ) Onion Pakoda In Telugu",
+"ఆలూ సమోసా ఇలా ఇంట్లో చేసి తింటే ఎప్పుడు బయట కొనరు | Crispy Aloo Samosa With Sauce At Home In Telugu",
+"(ఉల్లి సమోసా)Street Style Onion Samosa Recipe😋With Simple Folding Technique👌How To Make Onion Samosa",
+"Street Food Style అరటికాయ బజ్జి తయారీ | Stuffed Raw Banana Bajji | Aratikaya Bajji Recipe In Telugu",
+"ఎదిగే పిల్లల నుండి పెద్ద వాళ్ళ వరకు ఎంతో బలాన్ని ఆరోగ్యాన్ని ఇచ్చే లడ్డు😋👌Fiber Protein Rich Laddu",
+"When you're hungry, whip up this quick milkshake and watch them finish the whole glass 😋👌 Oats Ch...",
+"పిల్లలు తెలివిగా ఆరోగ్యంగా బలంగా ఎదిగేలా చేసే హెల్దీ లడ్డూ😋👌 Healthy Protein Laddu Recipe In Telugu",
+"పంచదార బెల్లం లేకుండా చేసే బలమైన హెల్దీ లడ్డూ😋No Sugar👉Healthy Laddu👌 Flax Seeds Laddu Recipe Telugu",
+"ಸ್ಪೆಷಲ್ ಕರಿಗಡುಬು ( NO MAIDA ) ಮತ್ತು ಎಳ್ಳುಂಡೆ ಮಾಡುವ ವಿಧಾನ/Special Kadubu and sesame laddu recipes",
+"ಸಾಂಪ್ರದಾಯಿಕ ಸಿಹಿ ಮತ್ತು ಖಾರ ಕಡುಬು ಮಾಡುವ ವಿಧಾನ | Traditional Sweets and Khara Kadubu recipes",
+"ಗರಿಗರಿ ಅವಲಕ್ಕಿ ಪಕೋಡ ಜೊತೆ  ಸಿಹಿ & ಖಾರ ಟೊಮೊಟೊ ಚಟ್ನಿ | Poha pakoda with sweet and spicy tomato chutney",
+"ಅತ್ಯಂತ ರುಚಿಕರ ಹಾಗೂ ಗರಿಗರಿಯಾದ ಈರುಳ್ಳಿ ಕೋಡುಬಳೆ ರೆಸಿಪಿ | tasty & crispy Onion kodubale recipe(no Maida)",
+"ಆರೋಗ್ಯಕರ ಸೊಪ್ಪುಗಳು ಹಾಗೂ ಬೇಳೆಗಳ ಗರಿಗರಿ ಮಸಾಲೆ ವಡೆ ರೆಸಿಪಿ | healthy greens and lentils Masala Vada",
+"ಅವಲಕ್ಕಿ ಮತ್ತು ಅಕ್ಕಿ ಹಿಟ್ಟಿನ ಗರಿ ಗರಿ ಚಕ್ಲಿ ಮಾಡುವ ವಿಧಾನ | easy and crispy poha chakli recipe",
+"ಗರಿ ಗರಿ ನಿಪ್ಪಟ್ಟು ( ಮೈದಾ ಇಲ್ಲದೆ ) ಮಾಡುವ ವಿಧಾನ / crispy nippattu ( without maida ) recipe",
+"ಗರಿಗರಿಯಾದ ಜೋಳದ ಪಕೋಡ ಹಾಗೂ ಪಾಲಾಕ್ ಪಕೋಡ ಮಾಡುವ ವಿಧಾನ | crispy corn pakoda and palak pakoda recipes",
+"ರುಚಿಕರವಾದ ಕಾರ್ನ್ ಫ್ಲೇಕ್ಸ್  ಮಿಕ್ಸ್ಚರ್ ಮಾಡುವ ವಿಧಾನ / tasty corn flakes mixture recipe",
+"ಗರಿಗರಿಯಾದ ಕೋಡುಬಳೆ ಮಾಡುವ ವಿಧಾನ ( ಮೈದಾ ಇಲ್ಲದೆ ) | crispy kodubale snack ( no maida recipe )",
+"ರುಚಿಕರ & ಗರಿಗರಿಯಾದ ರಾಗಿ ಮುರುಕು ( ಚಕ್ಕುಲಿ ) ಮಾಡುವ ವಿಧಾನ / tasty & crispy ragi murukku (chakli) recipe",
+"ಅಕ್ಕಿ ಹಪ್ಪಳ ( ಹಬೆ ವಿಧಾನ ) ಮಾಡುವ ವಿಧಾನ / rice papad ( steam method ) recipe",
+"ಮನೆಯಲ್ಲಿ ಮಾಡುವ ಬಾಳೆಕಾಯಿ & ಸಿಹಿಗೆಣಸಿನ ಚಿಪ್ಸ್ ರೆಸಿಪಿ/homemade banana chips & sweet potato chips recipe",
+"ಗರಿಗರಿ ಆಲೂಗೆಡ್ಡೆ ಸಮೋಸ & ಗ್ರೀನ್ ಚಟ್ನಿ ,ಸ್ವೀಟ್ ಚಟ್ನಿ | Aloo samosa with green chutney & sweet chutney",
+"ರುಚಿಕರ ಗರಿಗರಿ ಮಸಾಲೆ ವಡೆ ಮಾಡುವ ವಿಧಾನ | tasty and crispy masala vada (channa dal vada) recipe",
+"ರುಚಿಕರ ಆಲೂ ಮಸಾಲೆ ತುಂಬಿದ ಮೆಣಸಿನ ಕಾಯಿ ಬಜ್ಜಿ ರೆಸಿಪಿ / tasty potato masala stuffed mirchi bajji recipe",
+"ರುಚಿಕರ ಬಾಂಬೆ ಮಿಕ್ಸ್ಚರ್ ಮಾಡುವ ವಿಧಾನ / tasty and crispy bombay mixture recipe",
+"ರುಚಿಯಾದ ಗರಿ ಗರಿ ರವೆ ಚಕ್ಲಿ ಮಾಡುವ ವಿಧಾನ / tasty and crispy rava chakli recipe",
+"ಗರಿ ಗರಿ ಹಾಗೂ ರುಚಿಕರ ಸಬ್ಬಕ್ಕಿ ಬೋಂಡ ಮಾಡುವ ವಿಧಾನ | crispy and tasty sabudana bonda recipe",
+"ರುಚಿಕರವಾದ ಕೋಸಿನ ವಡೆ ಮಾಡುವ ವಿಧಾನ / a tasty evening snack  cabbage vada recipe",
+"ಗರಿ ಗರಿ ಹಾಗೂ ರುಚಿಕರ ಈರುಳ್ಳಿ ಸಮೋಸ ಮಾಡುವ ವಿಧಾನ | crispy and tasty onion samosa recipe",
+"ರುಚಿಕರವಾದ ಹೀರೇಕಾಯಿ ಮತ್ತು ಆಲೂಗಡ್ಡೆ ಬಜ್ಜಿ ಮಾಡುವ ವಿಧಾನ / tasty ridge gourd and potato bajji recipe",
+"ಗರಿಗರಿ ಅವರೆಬೇಳೆ ಮಿಕ್ಸ್ಚರ್ ಮಾಡುವ ವಿಧಾನ |tasty and crispy avarebele mixture recipe",
+"ತಿರುಪತಿ ಶೈಲಿಯ ವಡೆ ಪ್ರಸಾದ ಮಾಡುವ ವಿಧಾನ   | tirupati style vada recipe",
+"ರುಚಿಕರ ಆಲೂಗೆಡ್ಡೆ ಬೋಂಡ ಮಾಡುವ ವಿಧಾನ | tasty and easy Aloo Bonda recipe",
+"ಸುಲಭವಾಗಿ ಗರಿಗರಿಯಾದ ಚಕ್ಕುಲಿ ಮಾಡುವ ವಿಧಾನ | crispy and instant chakli recipe in Kannada",
+"ಸಾಂಪ್ರದಾಯಿಕ ಸಿಹಿ ಹಾಗೂ ಖಾರ ಶಂಕರಪೋಳೆ ಮಾಡುವ ವಿಧಾನ | sweet and khara shankarpali recipe in kannada",
+"ರುಚಿಕರ ಬೋಂಡ ಸೂಪ್ ಮಾಡುವ ವಿಧಾನ | tasty bonda soup recipe",
+"ಉಂಡೆ ಪಕೋಡ ಹಾಗೂ ಫಿಲ್ಟರ್ ಕಾಫಿ ರೆಸಿಪಿ |  unde pakoda and filter coffee recipes",
+"ಮೃದು ಹಾಗೂ ಗರಿಗರಿಯಾದ ಬೆಣ್ಣೆ ಮುರುಕು ಮಾಡುವ ವಿಧಾನ | crispy and tasty Butter murukku recipe",
+"ಗರಿಗರಿಯಾದ ಸ್ಪೆಷಲ್ ಮಿಕ್ಸ್ಚರ್ ರೆಸಿಪಿ  | crispy and tasty special mixture recipe",
+"ಈರುಳ್ಳಿ ಬೋಂಡ ಹಾಗೂ ಮೃದುವಾದ ಗುಲಾಬ್ ಜಾಮೂನ್ ಮಾಡುವ ವಿಧಾನ | Onion Bonda and Gulab Jamun recipe",
+"ಟೀ ಟೈಂ ತಿಂಡಿ ಮದ್ದೂರ್ ವಡೆ ಮಾಡುವ ವಿಧಾನ | tea time snack maddur vada recipe",
+"ಈರುಳ್ಳಿ ಪಕೋಡ ಹಾಗೂ ಶುಂಠಿ ಟೀ ಮಾಡುವ ವಿಧಾನ | Onion Pakoda and half masala tea recipe",
+"ಆಂಬೊಡೆ ಹಾಗೂ ಗಸಗಸೆ ಪಾಯಸ ಮಾಡುವ ವಿಧಾನ | channa dal vada and poppy seeds payasam",
+"ಗೋಳಿ ಬಜೆ ರೆಸಿಪಿ | ಮಂಗಳೂರು ಬಜ್ಜಿ  | GOLI BAJE RECIPE | MANGALORE BAJJI |  very spongy , easy to make",
+"ತರಕಾರಿ ಬೋಂಡ /ವೆಜಿಟಬಲ್ ಬೋಂಡ ರೆಸಿಪಿ | vegetable bonda / aloo + veg bonda in kannada | easy & tasty",
+"ಆರೋಗ್ಯಕರ ಹರಿವೆ ಸೊಪ್ಪಿನ ಬೋಂಡ ಟ್ರೈ ಮಾಡಿ ನೋಡಿ | harive soppina bonda recipe in Kannada",
+"ಚಕ್ಕುಲಿ ಹಿಟ್ಟು ಮತ್ತು ಚಕ್ಕುಲಿ ಮಾಡುವ ಸಾಂಪ್ರದಾಯಿಕ ವಿಧಾನ  CHAKLI POWDER AND CHAKLI IN TRADITIONAL METHOD"
+],
 "L": [
+{
+"id": "ZI_lzfUT9CE",
+"t": "10ని||ల్లో ఎగ్ సేమియా👉సేమియా ఉప్మా వద్దనే వాళ్ళు కూడా దీనికోసం క్యూలు కడతారు😋 Egg Semiya In Telugu👌",
+"ch": "Amma Chethi Vanta",
+"s": 244,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"nv": "egg",
+"g": [
+"• అప్పటికప్పుడు డీప్ ఫ్రై లేకుండా 10ని||ల్లో...",
+"• ఉదయాన్నే అప్పటికప్పుడు చేసుకొనే హోటల్ స్టై...",
+"• ఇడ్లీ పిండి దోస పిండి అయిపోతే👉అప్పటికప్పుడ...",
+"• పప్పు నానబెట్టకుండా అప్పటికప్పుడు చేసుకొనే...",
+"• నూనె లేకుండా అప్పటికప్పుడు 10ని||ల్లో చేసు...",
+"సేమియాతో ఇలా చేసి పెట్టారంటే తినడానికి క్యూలు కడతారు😋 Egg Semiya Recipe In Telugu👌 Instant",
+"Follow Me On Instagram"
+]
+},
 {
 "id": "hszvcecB0EI",
 "t": "అటుకుల ఉప్మా కొత్తగా ఈపొడి వేసిచేయండి రుచిఅదిరిపోద్ది😋 Poha Recipe In Telugu👌Atukula Upma👍Kanda Poha",
@@ -1077,6 +1530,1058 @@
 ]
 },
 {
+"id": "j_pxMPDWU8Y",
+"t": "రవ్వదోశ కొబ్బరి చట్నీ👉దోశ క్రిస్పీగా హోటల్లో లాగా రావాలంటే ఇలా చేయండి😋Rava Dosa With Coconut Chutney",
+"ch": "Amma Chethi Vanta",
+"s": 272,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": []
+},
+{
+"id": "nqLHU7RUTY4",
+"t": "హోటల్లో తినే రుమాలీ రోటిని ఇలా ఇంట్లోనే ఈజీగా చేయండి | Roomali Roti At Home | Rumali Roti In Telugu",
+"ch": "Amma Chethi Vanta",
+"s": 326,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": []
+},
+{
+"id": "oEG78XpgrEE",
+"t": "ఇడ్లీలు మిగిలిపోతే వేడివేడిగా ఇలా ఉప్మా చేసి పెట్టండి | Super Simple Quick Recipe With Leftover Idli",
+"ch": "Amma Chethi Vanta",
+"s": 111,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": []
+},
+{
+"id": "nyMZcu1_Jvo",
+"t": "బ్రేక్ ఫాస్ట్ లోకి ఇలా 10ని||ల్లో Healthyగా దోశలు వేసి పెట్టండి//Instant Breakfast Recipe//Ragi Dosa",
+"ch": "Amma Chethi Vanta",
+"s": 186,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": []
+},
+{
+"id": "4HsDd1NjENo",
+"t": "శెనగపిండితో ఓసారి ఇలా చేసి చూడండి రుచి మర్చిపోరు//Spongy & Juicy Besan Dhokla Recipe//Snacks Recipes",
+"ch": "Amma Chethi Vanta",
+"s": 385,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"Chana Dal Rice Murukulu",
+"Urad Dal Murukulu"
+]
+},
+{
+"id": "1WqSrONbwVM",
+"t": "బ్రెడ్ ఆమ్లెట్ Fluffyగా Softగా రుచిగా రావాలంటే ఇలా చేసి చూడండి😋👌Bread Omelette Recipe Street Style",
+"ch": "Amma Chethi Vanta",
+"s": 148,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"Chicken Fried Rice"
+]
+},
+{
+"id": "3Q6xt3qhr-Q",
+"t": "ఈ ఒక్కపిండి చేసి పెట్టుకుంటే ఇడ్లీ దోశ ఊతప్పం పునుగులు ఇలానచ్చిన టిఫిన్ ఫటాఫట్ రెడీ👉Breakfast Batter",
+"ch": "Amma Chethi Vanta",
+"s": 602,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": []
+},
+{
+"id": "6bYMxvzTLQM",
+"t": "రోగనిరోధక శక్తిని పెంచేHealthy పరోటా రెసిపీ//Rich In Vitamin-C Vitamin-K//Breakfast Recipe In Telugu",
+"ch": "Amma Chethi Vanta",
+"s": 262,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": []
+},
+{
+"id": "r_0QvhfMCKY",
+"t": "ఇలా చేసుకొని ఒక్కటి తిన్నా చాలు కడుపు నిండిపోతుంది😋Chapathi Egg Roll👌Quick Snack Recipe In Telugu",
+"ch": "Amma Chethi Vanta",
+"s": 299,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"nv": "egg",
+"g": [
+"Chicken Fried Rice"
+]
+},
+{
+"id": "1qeyc8DnG-k",
+"t": "Veg Sandwich Recipe 👉బయట కొనేబదులు ఇంట్లో ఇలా ఈజీగా చేసిపెట్టండి | How To Make Veg Sandwich At Home",
+"ch": "Amma Chethi Vanta",
+"s": 136,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"Chicken Fried Rice"
+]
+},
+{
+"id": "Eq6DfYM-EKg",
+"t": "ఎగ్ మ్యాగీ మసాలా నూడుల్స్😋Super Tasty & Quick Maggi Recipe//Egg Maggi//How To Make Egg Maggi Masala",
+"ch": "Amma Chethi Vanta",
+"s": 174,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"nv": "egg",
+"g": [
+"Garlic Butter Naan Recipe"
+]
+},
+{
+"id": "AOQ9VPzHJ1Q",
+"t": "Make dosa with wheat flour and tomato like this - Instant Breakfast Recipe Wheat Dosa",
+"ch": "Amma Chethi Vanta",
+"s": 219,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"Onion Chutney Recipe",
+"• Onion Chutney | రైస్ ఇడ్లి దోశ వడ ఎందులోకై..."
+]
+},
+{
+"id": "exvW9nO_XEU",
+"t": "పిల్లలకి పెద్దలకి అందరికి నచ్చేలా ఇలా కొంచం కొత్తగా దోశలు వేయండి | Healthy Breakfast Recipe",
+"ch": "Amma Chethi Vanta",
+"s": 211,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"పోషకాలు కలిగిన రుచికరమైన కొత్తరకం దోశలు | Breakfast Recipes In Telugu | Protein Rich Dosa ",
+"• Breakfast & Riceలోకి 4 రకాల కారం పొడులు-Id...",
+"#HealthyBreakfast #NewBreakfast #MultiDalDosa"
+]
+},
+{
+"id": "k1-aW0eG9WU",
+"t": "ఎప్పుడు తినే ఇడ్లి దోశ కాకుండా ఇలా కొత్తరకం దోశలు ఒకసారి ట్రై చేయండి😋New Breakfast Recipe In Telugu",
+"ch": "Amma Chethi Vanta",
+"s": 234,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"Onion Tomato Chutney",
+"Uggani/Puffed Rice Recipe",
+"Quick Tomato Chutney For Breakfast",
+"• Simple Tomato Chutney For Idli & Dosa In 1...",
+"Andhra Style Egg Fried Rice",
+"• Egg Fried Rice In Telugu | Instant Breakfa...",
+"Mamidikaya Pulihora/Mango Rice",
+"• మామిడికాయ పులిహోర | Mango Rice Recipe In T...",
+"Vegetable Fried Rice",
+"• Vegetable Fried Rice Recipe In Telugu | Ho...",
+"Senagala Vadalu",
+"Punugulu With Leftover Rice",
+"Chinese Style Egg Fried Rice",
+"• Egg Fried Rice Recipe In Telugu (ఎగ్ ఫ్రైడ...",
+"Idli With Boiled Rice",
+"Lemon Rice"
+]
+},
+{
+"id": "QtsTdxqsCcw",
+"t": "ఎప్పుడూలా కాకుండా ఇలా కొత్తగా ఇన్స్టంట్  పొంగనాలు ట్రై చేయండి😋Instant Ponganalu👌Poha Appam In Telugu",
+"ch": "Amma Chethi Vanta",
+"s": 166,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"Onion Tomato Chutney",
+"Uggani/Puffed Rice Recipe",
+"Quick Tomato Chutney For Breakfast",
+"• Simple Tomato Chutney For Idli & Dosa In 1...",
+"Andhra Style Egg Fried Rice",
+"• Egg Fried Rice In Telugu | Instant Breakfa...",
+"Mamidikaya Pulihora/Mango Rice",
+"• మామిడికాయ పులిహోర | Mango Rice Recipe In T...",
+"Vegetable Fried Rice",
+"• Vegetable Fried Rice Recipe In Telugu | Ho...",
+"Senagala Vadalu",
+"Punugulu With Leftover Rice",
+"Chinese Style Egg Fried Rice",
+"• Egg Fried Rice Recipe In Telugu (ఎగ్ ఫ్రైడ...",
+"Idli With Boiled Rice",
+"Lemon Rice"
+]
+},
+{
+"id": "k1R8Mb3f83Q",
+"t": "హోటల్ ధాబా స్టైల్ పరోటాలు ఈజీగా పొరలు పొరలుగా రావాలంటే😋Laccha Parata Recipe👌Layered Parota In Telugu",
+"ch": "Amma Chethi Vanta",
+"s": 231,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": []
+},
+{
+"id": "CVnZb8wc2Xc",
+"t": "Breakfastలోకి రుచికరమైన పల్లి కొబ్బరి చట్నీ//Peanut Coconut Chutney Recipe In Telugu//Palli Chutney",
+"ch": "Amma Chethi Vanta",
+"s": 118,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"• Breakfast & Riceలోకి 4 రకాల కారం పొడులు-Id..."
+]
+},
+{
+"id": "0mMo9P3zbNA",
+"t": "అచ్చమైన హోటల్ స్టైల్ సాంబార్ ఇడ్లీ😋మిక్సీలో మెత్తని ఇడ్లీలు | Soft Idli With Hotel Sambar In Telugu",
+"ch": "Amma Chethi Vanta",
+"s": 603,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"Onion Tomato Chutney",
+"Uggani/Puffed Rice Recipe",
+"Quick Tomato Chutney For Breakfast",
+"• Simple Tomato Chutney For Idli & Dosa In 1...",
+"Andhra Style Egg Fried Rice",
+"• Egg Fried Rice In Telugu | Instant Breakfa...",
+"Mamidikaya Pulihora/Mango Rice",
+"• మామిడికాయ పులిహోర | Mango Rice Recipe In T...",
+"Vegetable Fried Rice",
+"• Vegetable Fried Rice Recipe In Telugu | Ho...",
+"Senagala Vadalu",
+"Punugulu With Leftover Rice",
+"Chinese Style Egg Fried Rice",
+"• Egg Fried Rice Recipe In Telugu (ఎగ్ ఫ్రైడ...",
+"Idli With Boiled Rice",
+"Lemon Rice"
+]
+},
+{
+"id": "6M0LkiPRbcs",
+"t": "చిటికెలో చేసుకొనే రాయలసీమ స్పెషల్ ఉగ్గాని | Quick Breakfast Borugula Upma | Uggani Recipe In Telugu",
+"ch": "Amma Chethi Vanta",
+"s": 117,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"ఉగ్గాని తయారీ విధానం | Breakfast Recipe In Telugu | Borugula Upma Recipe | Uggani In Telug",
+"Onion Tomato Chutney",
+"Uggani/Puffed Rice Recipe",
+"Quick Tomato Chutney For Breakfast",
+"• Simple Tomato Chutney For Idli & Dosa In 1...",
+"Andhra Style Egg Fried Rice",
+"• Egg Fried Rice In Telugu | Instant Breakfa...",
+"Mamidikaya Pulihora/Mango Rice",
+"• మామిడికాయ పులిహోర | Mango Rice Recipe In T...",
+"Vegetable Fried Rice",
+"• Vegetable Fried Rice Recipe In Telugu | Ho...",
+"Senagala Vadalu",
+"Punugulu With Leftover Rice",
+"Chinese Style Egg Fried Rice",
+"• Egg Fried Rice Recipe In Telugu (ఎగ్ ఫ్రైడ...",
+"Idli With Boiled Rice",
+"Lemon Rice"
+]
+},
+{
+"id": "BCeiLbzDNns",
+"t": "ఇంట్లో ఎప్పుడైనా ఇలా వెజ్ ఫ్రాంకీ ట్రై చేశారా-Healthy Chapathi Roll For Lunch Box-Veg Frankie Recipe",
+"ch": "Amma Chethi Vanta",
+"s": 290,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"Onion Tomato Chutney",
+"Uggani/Puffed Rice Recipe",
+"Quick Tomato Chutney For Breakfast",
+"• Simple Tomato Chutney For Idli & Dosa In 1...",
+"Andhra Style Egg Fried Rice",
+"• Egg Fried Rice In Telugu | Instant Breakfa...",
+"Mamidikaya Pulihora/Mango Rice",
+"• మామిడికాయ పులిహోర | Mango Rice Recipe In T...",
+"Vegetable Fried Rice",
+"• Vegetable Fried Rice Recipe In Telugu | Ho...",
+"Senagala Vadalu",
+"Punugulu With Leftover Rice",
+"Chinese Style Egg Fried Rice",
+"• Egg Fried Rice Recipe In Telugu (ఎగ్ ఫ్రైడ...",
+"Idli With Boiled Rice",
+"Lemon Rice"
+]
+},
+{
+"id": "EoPUKNIuWgI",
+"t": "దోశ పిండి మిగిలితే ఇలా కొత్తగా ఒకసారి చేయండి అందరూ ఇష్టపడతారు-Dosa Batter Breakfast Recipe In Telugu",
+"ch": "Amma Chethi Vanta",
+"s": 120,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"Onion Tomato Chutney",
+"Uggani/Puffed Rice Recipe",
+"Quick Tomato Chutney For Breakfast",
+"• Simple Tomato Chutney For Idli & Dosa In 1...",
+"Andhra Style Egg Fried Rice",
+"• Egg Fried Rice In Telugu | Instant Breakfa...",
+"Mamidikaya Pulihora/Mango Rice",
+"• మామిడికాయ పులిహోర | Mango Rice Recipe In T...",
+"Vegetable Fried Rice",
+"• Vegetable Fried Rice Recipe In Telugu | Ho...",
+"Senagala Vadalu",
+"Punugulu With Leftover Rice",
+"Chinese Style Egg Fried Rice",
+"• Egg Fried Rice Recipe In Telugu (ఎగ్ ఫ్రైడ...",
+"Idli With Boiled Rice",
+"Lemon Rice"
+]
+},
+{
+"id": "ucD3o-8mf_w",
+"t": "ఇంట్లో గ్యాస్ అయిపోతే ఇలా చిటికెలో Breakfast రెడీ చేయండి(No Fire)Quick Veg Sandwich Recipe In Telugu",
+"ch": "Amma Chethi Vanta",
+"s": 180,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"Onion Tomato Chutney",
+"Uggani/Puffed Rice Recipe",
+"Quick Tomato Chutney For Breakfast",
+"• Simple Tomato Chutney For Idli & Dosa In 1...",
+"Andhra Style Egg Fried Rice",
+"• Egg Fried Rice In Telugu | Instant Breakfa...",
+"Mamidikaya Pulihora/Mango Rice",
+"• మామిడికాయ పులిహోర | Mango Rice Recipe In T...",
+"Vegetable Fried Rice",
+"• Vegetable Fried Rice Recipe In Telugu | Ho...",
+"Senagala Vadalu",
+"Punugulu With Leftover Rice",
+"Chinese Style Egg Fried Rice",
+"• Egg Fried Rice Recipe In Telugu (ఎగ్ ఫ్రైడ...",
+"Idli With Boiled Rice",
+"Lemon Rice"
+]
+},
+{
+"id": "OnT_8_ZqSRM",
+"t": "Breakfastలోకి 6 రకాల రుచికరమైన చట్నీలు చిటికెలో😋👌 Breakfast Chutney Recipes For Idli Dosa Telugu",
+"ch": "Amma Chethi Vanta",
+"s": 606,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"6 Easy Idli Dosa Chutney Recipes For Breakfast | Chutney For Idli Dosa Vada | Chutney Reci",
+"Onion Chutney👇",
+"• Onion Chutney | రైస్ ఇడ్లి దోశ వడ ఎందులోకై...",
+"How To Make Ginger Chutney",
+"Onion Tomato Chutney",
+"Uggani/Puffed Rice Recipe",
+"Quick Tomato Chutney For Breakfast",
+"• Simple Tomato Chutney For Idli & Dosa In 1...",
+"Andhra Style Egg Fried Rice",
+"• Egg Fried Rice In Telugu | Instant Breakfa...",
+"Mamidikaya Pulihora/Mango Rice",
+"• మామిడికాయ పులిహోర | Mango Rice Recipe In T...",
+"Vegetable Fried Rice",
+"• Vegetable Fried Rice Recipe In Telugu | Ho...",
+"Senagala Vadalu",
+"Punugulu With Leftover Rice",
+"Chinese Style Egg Fried Rice",
+"• Egg Fried Rice Recipe In Telugu (ఎగ్ ఫ్రైడ...",
+"Idli With Boiled Rice",
+"Lemon Rice"
+]
+},
+{
+"id": "0uH5RHE-Ahg",
+"t": "Breakfastలోకి కొత్తగా రుచికరమైన చట్నీ | How To Make Onion Tomato Chutney Recipe For Idli Dosa Telugu",
+"ch": "Amma Chethi Vanta",
+"s": 135,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"Tomato Onion Chutney Recipe In Telugu | Onion Chutney For Breakfast | Tomato Chutney For I",
+"Uggani/Puffed Rice Recipe",
+"Quick Tomato Chutney For Breakfast",
+"• Simple Tomato Chutney For Idli & Dosa In 1...",
+"Andhra Style Egg Fried Rice",
+"• Egg Fried Rice In Telugu | Instant Breakfa...",
+"Mamidikaya Pulihora/Mango Rice",
+"• మామిడికాయ పులిహోర | Mango Rice Recipe In T...",
+"Vegetable Fried Rice",
+"• Vegetable Fried Rice Recipe In Telugu | Ho...",
+"Senagala Vadalu",
+"Punugulu With Leftover Rice",
+"Chinese Style Egg Fried Rice",
+"• Egg Fried Rice Recipe In Telugu (ఎగ్ ఫ్రైడ...",
+"Idli With Boiled Rice",
+"Lemon Rice"
+]
+},
+{
+"id": "W4E1vSeIg6s",
+"t": "ఉప్మాలో ఇవి కలిపి చేస్తే ఇష్టం లేని వాళ్ళు కూడా ఇష్టంగా తింటారు | Breakfast Recipe//Bombay Rava Upma",
+"ch": "Amma Chethi Vanta",
+"s": 217,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"Uggani/Puffed Rice Recipe",
+"Quick Tomato Chutney For Breakfast",
+"• Simple Tomato Chutney For Idli & Dosa In 1...",
+"Andhra Style Egg Fried Rice",
+"• Egg Fried Rice In Telugu | Instant Breakfa...",
+"Mamidikaya Pulihora/Mango Rice",
+"• మామిడికాయ పులిహోర | Mango Rice Recipe In T...",
+"Vegetable Fried Rice",
+"• Vegetable Fried Rice Recipe In Telugu | Ho...",
+"Senagala Vadalu",
+"Punugulu With Leftover Rice",
+"Chinese Style Egg Fried Rice",
+"• Egg Fried Rice Recipe In Telugu (ఎగ్ ఫ్రైడ...",
+"Idli With Boiled Rice",
+"Lemon Rice"
+]
+},
+{
+"id": "xbmnNx7G41A",
+"t": "ఇడ్లీ, దోశ హోటల్ మాదిరిగా రావట్లేదా! సీక్రెట్ టిప్స్ తో పిండి ఇలా కలిపి చూడండి | Breakfast Recipe",
+"ch": "Amma Chethi Vanta",
+"s": 702,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"Onion Tomato Chutney",
+"Uggani/Puffed Rice Recipe",
+"Quick Tomato Chutney For Breakfast",
+"• Simple Tomato Chutney For Idli & Dosa In 1...",
+"Andhra Style Egg Fried Rice",
+"• Egg Fried Rice In Telugu | Instant Breakfa...",
+"Mamidikaya Pulihora/Mango Rice",
+"• మామిడికాయ పులిహోర | Mango Rice Recipe In T...",
+"Vegetable Fried Rice",
+"• Vegetable Fried Rice Recipe In Telugu | Ho...",
+"Senagala Vadalu",
+"Punugulu With Leftover Rice",
+"Chinese Style Egg Fried Rice",
+"• Egg Fried Rice Recipe In Telugu (ఎగ్ ఫ్రైడ...",
+"Idli With Boiled Rice",
+"Lemon Rice"
+]
+},
+{
+"id": "V6VbX7zXZgE",
+"t": "ఈ టిప్స్ పాటిస్తే సుతిమెత్తని రోటీలు పుల్కాలు మీ సొంతం-How To Make Soft Phulka At Home-Roti Recipe",
+"ch": "Amma Chethi Vanta",
+"s": 339,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"Uggani/Puffed Rice Recipe",
+"Quick Tomato Chutney For Breakfast",
+"• Simple Tomato Chutney For Idli & Dosa In 1...",
+"Andhra Style Egg Fried Rice",
+"• Egg Fried Rice In Telugu | Instant Breakfa...",
+"Mamidikaya Pulihora/Mango Rice",
+"• మామిడికాయ పులిహోర | Mango Rice Recipe In T...",
+"Vegetable Fried Rice",
+"• Vegetable Fried Rice Recipe In Telugu | Ho...",
+"Senagala Vadalu",
+"Punugulu With Leftover Rice",
+"Chinese Style Egg Fried Rice",
+"• Egg Fried Rice Recipe In Telugu (ఎగ్ ఫ్రైడ...",
+"Idli With Boiled Rice",
+"Lemon Rice"
+]
+},
+{
+"id": "8i9sJNmLdZU",
+"t": "ఇడ్లీ దోశ లోకి సూపర్ గా ఉండే టమాటా చట్నీ😋 Tomato Chutney Recipe In Telugu👌 Tomato Pachadi For Idli",
+"ch": "Amma Chethi Vanta",
+"s": 159,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"Tomato Chutney Recipe In Telugu | Tomato Chutney For Breakfast | Tomato Chutney For Idli D",
+"Uggani/Puffed Rice Recipe",
+"Quick Tomato Chutney For Breakfast",
+"• Simple Tomato Chutney For Idli & Dosa In 1...",
+"Andhra Style Egg Fried Rice",
+"• Egg Fried Rice In Telugu | Instant Breakfa...",
+"Mamidikaya Pulihora/Mango Rice",
+"• మామిడికాయ పులిహోర | Mango Rice Recipe In T...",
+"Vegetable Fried Rice",
+"• Vegetable Fried Rice Recipe In Telugu | Ho...",
+"Senagala Vadalu",
+"Punugulu With Leftover Rice",
+"Chinese Style Egg Fried Rice",
+"• Egg Fried Rice Recipe In Telugu (ఎగ్ ఫ్రైడ...",
+"Idli With Boiled Rice",
+"Lemon Rice"
+]
+},
+{
+"id": "2goOkF_dGDw",
+"t": "పల్లీ చట్నీ ఇడ్లీ దోశ లోకి ఎప్పుడూలా కాకుండా ఇలా కొత్తగా ట్రై చేయండి😋Peanut Chutney Recipe In Telugu",
+"ch": "Amma Chethi Vanta",
+"s": 188,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"Onion Tomato Chutney",
+"Uggani/Puffed Rice Recipe",
+"Quick Tomato Chutney For Breakfast",
+"• Simple Tomato Chutney For Idli & Dosa In 1...",
+"Andhra Style Egg Fried Rice",
+"• Egg Fried Rice In Telugu | Instant Breakfa...",
+"Mamidikaya Pulihora/Mango Rice",
+"• మామిడికాయ పులిహోర | Mango Rice Recipe In T...",
+"Vegetable Fried Rice",
+"• Vegetable Fried Rice Recipe In Telugu | Ho...",
+"Senagala Vadalu",
+"Punugulu With Leftover Rice",
+"Chinese Style Egg Fried Rice",
+"• Egg Fried Rice Recipe In Telugu (ఎగ్ ఫ్రైడ...",
+"Idli With Boiled Rice",
+"Lemon Rice"
+]
+},
+{
+"id": "5nGatT__d4k",
+"t": "Instant రాగి పిండితో రాగి మాల్ట్-Ragi Malt With Milk-Quick &Healthy Kids Recipe-Ragi Malt In Telugu",
+"ch": "Amma Chethi Vanta",
+"s": 126,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"Uggani/Puffed Rice Recipe",
+"Quick Tomato Chutney For Breakfast",
+"• Simple Tomato Chutney For Idli & Dosa In 1...",
+"Andhra Style Egg Fried Rice",
+"• Egg Fried Rice In Telugu | Instant Breakfa...",
+"Mamidikaya Pulihora/Mango Rice",
+"• మామిడికాయ పులిహోర | Mango Rice Recipe In T...",
+"Vegetable Fried Rice",
+"• Vegetable Fried Rice Recipe In Telugu | Ho...",
+"Senagala Vadalu",
+"Punugulu With Leftover Rice",
+"Chinese Style Egg Fried Rice",
+"• Egg Fried Rice Recipe In Telugu (ఎగ్ ఫ్రైడ...",
+"Idli With Boiled Rice",
+"Lemon Rice"
+]
+},
+{
+"id": "U4pY2eG4yTc",
+"t": "చపాతీలు దూదిలా మెత్తగా రుచిగా రావాలంటే😋Soft & Layered Chapathi In Telugu👌Soft Chapathi Dough Recipe",
+"ch": "Amma Chethi Vanta",
+"s": 255,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"Uggani/Puffed Rice Recipe",
+"Quick Tomato Chutney For Breakfast",
+"• Simple Tomato Chutney For Idli & Dosa In 1...",
+"Andhra Style Egg Fried Rice",
+"• Egg Fried Rice In Telugu | Instant Breakfa...",
+"Mamidikaya Pulihora/Mango Rice",
+"• మామిడికాయ పులిహోర | Mango Rice Recipe In T...",
+"Vegetable Fried Rice",
+"• Vegetable Fried Rice Recipe In Telugu | Ho...",
+"Senagala Vadalu",
+"Punugulu With Leftover Rice",
+"Chinese Style Egg Fried Rice",
+"• Egg Fried Rice Recipe In Telugu (ఎగ్ ఫ్రైడ...",
+"Idli With Boiled Rice",
+"Lemon Rice"
+]
+},
+{
+"id": "RJofnMbuP3U",
+"t": "ఇంట్లో ఇలా సులువుగా పిల్లలకి సాండ్ విచ్ చేసి పెట్టేయండి😋 Sandwich Recipe In Telugu👌 Veg Sandwich",
+"ch": "Amma Chethi Vanta",
+"s": 372,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"Uggani/Puffed Rice Recipe",
+"Quick Tomato Chutney For Breakfast",
+"• Simple Tomato Chutney For Idli & Dosa In 1...",
+"Andhra Style Egg Fried Rice",
+"• Egg Fried Rice In Telugu | Instant Breakfa...",
+"Mamidikaya Pulihora/Mango Rice",
+"• మామిడికాయ పులిహోర | Mango Rice Recipe In T...",
+"Vegetable Fried Rice",
+"• Vegetable Fried Rice Recipe In Telugu | Ho...",
+"Senagala Vadalu",
+"Punugulu With Leftover Rice",
+"Chinese Style Egg Fried Rice",
+"• Egg Fried Rice Recipe In Telugu (ఎగ్ ఫ్రైడ...",
+"Idli With Boiled Rice",
+"Lemon Rice"
+]
+},
+{
+"id": "WdKJugyjb58",
+"t": "Try this new recipe if you have leftover rice-Leftover Rice Popu Annam-Talimpu Annam Recipe In Te...",
+"ch": "Amma Chethi Vanta",
+"s": 139,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"Rice Varieties",
+"Bagara Rice",
+"• Hyderabadi Bagara Rice Recipe In Telugu | ...",
+"• కొబ్బరన్నం తయారీ విధానం//Coconut Milk Rice...",
+"Ghee Rice",
+"• Ghee Rice With Kurma Recipe In Telugu | Po...",
+"Tomato Rice",
+"• Tomato Rice Recipe With Curd Raita | Tomat...",
+"Veg Fried Rice",
+"• Vegetable Fried Rice Recipe In Telugu | Ho...",
+"Mango Rice",
+"• మామిడికాయ పులిహోర | Mango Rice Recipe In T...",
+"• కొబ్బరి అన్నం తయారీ విధానం | Coconut Rice ...",
+"Egg Fried Rice",
+"• Egg Fried Rice Recipe In Telugu (ఎగ్ ఫ్రైడ..."
+]
+},
+{
+"id": "rR6q1yiEORM",
+"t": "ఈసారి ఉప్మాని ఇలా చేయండి టేస్ట్ బావుంటుంది | Semiya Rava Upma Recipe In Telugu//Vermicelli Rava Upma",
+"ch": "Amma Chethi Vanta",
+"s": 182,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"Today in Amma chethi vanta we prepared a simple regular instant breakfast recipe semiya ra",
+"Rice rava/Wheat rava - 1:2",
+"Oil 1 Tbsp",
+"Ginger garlic paste 1 tsp",
+"Sliced onion 1",
+"Chopped green chilli 2",
+"Chana dal 1 tsp",
+"Urad dal 1 tsp",
+"Mustard seeds 1/2 tsp",
+"Cumin seeds 1/2 tsp",
+"Uggani/Puffed Rice Recipe",
+"Quick Tomato Chutney For Breakfast",
+"• Simple Tomato Chutney For Idli & Dosa In 1...",
+"Andhra Style Egg Fried Rice",
+"• Egg Fried Rice In Telugu | Instant Breakfa...",
+"Mamidikaya Pulihora/Mango Rice",
+"• మామిడికాయ పులిహోర | Mango Rice Recipe In T...",
+"Vegetable Fried Rice",
+"• Vegetable Fried Rice Recipe In Telugu | Ho...",
+"Senagala Vadalu",
+"Punugulu With Leftover Rice",
+"Chinese Style Egg Fried Rice",
+"• Egg Fried Rice Recipe In Telugu (ఎగ్ ఫ్రైడ...",
+"Idli With Boiled Rice",
+"Lemon Rice"
+]
+},
+{
+"id": "T0BcSV2Suiw",
+"t": "పుల్కా రోటి మెత్తగా రావాలంటే//Soft Pulka Recipe With Chole Masala Curry//Pulka Roti Recipe In Telugu",
+"ch": "Amma Chethi Vanta",
+"s": 604,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"Wheat flour 2 Cups",
+"Salt to taste",
+"Boiled water as required",
+"Kabuli Chana 1 Cup",
+"Salt to taste",
+"Oil 2 Tbsp",
+"Onion 2 medium",
+"Tomato 2 medium",
+"Ginger garlic paste 1 tsp",
+"Cumin seeds 1/2 tsp",
+"Green chilli 1",
+"Red chilli powder 1 tsp",
+"Turmeric powder 1/4 tsp",
+"Cumin powder 1/2 tsp",
+"Coriander powder 1 tsp",
+"Garam masala 1/2 tsp",
+"Uggani/Puffed Rice Recipe",
+"Quick Tomato Chutney For Breakfast",
+"• Simple Tomato Chutney For Idli & Dosa In 1...",
+"Andhra Style Egg Fried Rice",
+"• Egg Fried Rice In Telugu | Instant Breakfa...",
+"Mamidikaya Pulihora/Mango Rice",
+"• మామిడికాయ పులిహోర | Mango Rice Recipe In T...",
+"Vegetable Fried Rice",
+"• Vegetable Fried Rice Recipe In Telugu | Ho...",
+"Senagala Vadalu",
+"Punugulu With Leftover Rice",
+"Chinese Style Egg Fried Rice"
+]
+},
+{
+"id": "Uuc7z-4jwQY",
+"t": "కొబ్బరి అన్నం తయారీ విధానం | Coconut Rice Recipe In Telugu | How To Make Kobbari Annam In 10 Min",
+"ch": "Amma Chethi Vanta",
+"s": 194,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"అమ్మవారి నైవేద్యం Day5 కొబ్బరన్నం | Coconut Rice Recipe In Telugu | Dussehra Prasadam Kobb",
+"Today In amma chethi vanta we prepared a tasty and quick Prasadam recipe for Dussehra whic",
+"Kobbari Undalu/Coconut Laddu",
+"Lemon Rice",
+"Kobbari Annam/Coconut Rice",
+"• కొబ్బరి అన్నం తయారీ విధానం | Coconut Rice ..."
+]
+},
+{
+"id": "4KHeNXqyEmU",
+"t": "కట్టె పొంగలి గుడిలో పెట్టే ప్రసాదంలా రావాలంటే-Katte Pongali Recipe In Telugu-Temple Style Ven Pongal",
+"ch": "Amma Chethi Vanta",
+"s": 170,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"Rice 1 Cup",
+"Moong dal 1/2 Cup",
+"Water 6 Cups",
+"Ghee 3 Tbsp",
+"Green chilli 1",
+"Finely chopped ginger 1&1/2 Tsp",
+"Cumin seeds 1&1/2 Tsp",
+"Pepper 1&1/2 Tsp",
+"Dry red chilli 1",
+"Salt To Taste",
+"Kobbari Undalu/Coconut Laddu"
+]
+},
+{
+"id": "_tGOWmhozNw",
+"t": "హోటల్ స్టైల్ దోశ పిండితో ఇంట్లోనే రకరకాల దోశలు-Hotel Dosa Batter-Masala Dosa-Red Chutney In Telugu",
+"ch": "Amma Chethi Vanta",
+"s": 602,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"Today in this video we are going to learn how to make hotel style dosa Batter and masala d",
+"Urad dal 1 Glass",
+"Rice 3 Glasses",
+"Chana dal 1 Tbsp",
+"Fenugreek seeds 1 Tsp",
+"Poha 2 Tbsp",
+"Salt to taste",
+"2 medium sized onion",
+"4 to 5 red chillies",
+"Salt To Taste",
+"Sugar 1 tsp",
+"Boiled potatoes 2",
+"Oil",
+"Green chilli 1",
+"Tomato 1",
+"Onion 1",
+"Green Peas 1/4 cup",
+"Salt to taste",
+"Red chilli powder 1 tsp",
+"Turmeric 1/4 tsp",
+"Sambar Powder 1 tsp",
+"Ginger garlic paste 1/2 tsp",
+"Coriander powder 1/2 tsp",
+"Uggani/Puffed Rice Recipe",
+"Quick Tomato Chutney For Breakfast",
+"• Simple Tomato Chutney For Idli & Dosa In 1...",
+"Mamidikaya Pulihora/Mango Rice",
+"• మామిడికాయ పులిహోర | Mango Rice Recipe In T..."
+]
+},
+{
+"id": "dF889R2LwLg",
+"t": "మిగిలిన అన్నంతో మృదువైన ఇడ్లీలు | Instant Idli With Leftover Rice | Leftover Rice Recipes In Telugu",
+"ch": "Amma Chethi Vanta",
+"s": 159,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"Today In Amma Chethi Vanta,we prepared a tasty and quick instant Idli recipe with leftover",
+"Cooked Rice 2 Cups",
+"Idli Rava 2 Cups",
+"Curd 1 Cup",
+"Salt to taste",
+"Baking soda 1/4 Tsp",
+"Uggani/Puffed Rice Recipe",
+"Quick Tomato Chutney For Breakfast",
+"• Simple Tomato Chutney For Idli & Dosa In 1...",
+"Andhra Style Egg Fried Rice",
+"• Egg Fried Rice In Telugu | Instant Breakfa...",
+"Mamidikaya Pulihora/Mango Rice",
+"• మామిడికాయ పులిహోర | Mango Rice Recipe In T...",
+"Vegetable Fried Rice",
+"• Vegetable Fried Rice Recipe In Telugu | Ho...",
+"Senagala Vadalu",
+"Punugulu With Leftover Rice",
+"Chinese Style Egg Fried Rice",
+"• Egg Fried Rice Recipe In Telugu (ఎగ్ ఫ్రైడ..."
+]
+},
+{
+"id": "rndH-5uM9Rg",
+"t": "Instant Ragi Dosa Recipe In Telugu | How To Make Ragi Dosa | Healthy Breakfast Finger Millet Dosa",
+"ch": "Amma Chethi Vanta",
+"s": 181,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": []
+},
+{
+"id": "KKK6TPfmbUk",
+"t": "Oil-Free Peanut Chutney | Quick Breakfast Chutney Without Oil | Palli Chutney In Telugu",
+"ch": "Amma Chethi Vanta",
+"s": 90,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": []
+},
+{
+"id": "WEnNmyISkro",
+"t": "Onion Chutney Recipe In Telugu For Idli Dosa & Rice ఉల్లిపాయ పచ్చడి తయారీ How To Make Onion Chutney",
+"ch": "Amma Chethi Vanta",
+"s": 194,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"Today In Amma Chethi Vanta,we prepare a tasty chutney for breakfast as well as rice with o"
+]
+},
+{
+"id": "i8IlOP7s7L8",
+"t": "Rava Dosa Recipe In Telugu (రవ్వ దోస తయారీ) Instant Breakfast Recipe | How To Make Instant Rava Dosa",
+"ch": "Amma Chethi Vanta",
+"s": 169,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"Today In amma chethi vanta we prepared an instant breakfast item rava Dosa/sooji Dosa/semo"
+]
+},
+{
+"id": "nqYOCiXEBCY",
+"t": "Idli Karam Podi Recipe In Telugu | Nalla Karam Podi For Idli Dosa Upma | Idly Karapodi | Idli Podi",
+"ch": "Amma Chethi Vanta",
+"s": 160,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"Today In amma chethi vanta,we prepared very famous Andhra spicy powder for breakfast that "
+]
+},
+{
+"id": "-slhN6qBKyo",
+"t": "Vegetable Ragi Idli (Healthy Instant Breakfast Recipe) Instant Ragi Rava Idli Recipe In Telugu",
+"ch": "Amma Chethi Vanta",
+"s": 197,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": []
+},
+{
+"id": "MxUC3BE5Hp0",
+"t": "Tips To make Soft & Spongy Idli//Soft Idli Batter Preparation//How To Make Soft Idli Without Grinder",
+"ch": "Amma Chethi Vanta",
+"s": 134,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": []
+},
+{
+"id": "g4p0D3sOKBc",
+"t": "Dibba Rotti Recipe In Telugu | Dibba Rotte With Leftover Idli Batter | Healthy Breakfast Recipe",
+"ch": "Amma Chethi Vanta",
+"s": 212,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": []
+},
+{
+"id": "ufW7LOHP0xQ",
+"t": "మామిడికాయ పులిహోర | Mango Rice Recipe In Telugu | Mamidi Pulihora | How To Make Mango Pulihora",
+"ch": "Amma Chethi Vanta",
+"s": 170,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"Mango Rice,A Summer special rice recipe in Andhra style in simple method.we prepared this "
+]
+},
+{
+"id": "qbdosg3Xz3E",
+"t": "Simple Tomato Chutney For Idli & Dosa In 10 Min | Tomato Chutney Recipe In Telugu | Tomato Pachadi",
+"ch": "Amma Chethi Vanta",
+"s": 119,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"Simple and tasty tomato chutney recipe for breakfast with in 5 min.The main ingredients ar"
+]
+},
+{
+"id": "qMiSIXwn3EM",
+"t": "ఓసారి ఇలా Village Styleలో టమాటో కర్రీ చేసి చూడండి అందరు సూపర్ అంటారు | Tomato Curry Recipe In Telugu",
+"ch": "Amma Chethi Vanta",
+"s": 144,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"A simple and tasty masala tomato curry for chapathi and rice in village style.Quick tomato"
+]
+},
+{
+"id": "_TdVbxXuvJg",
+"t": "సజ్జ పిండితో రొట్టెలు ఈజీగా చేయటం ఎలా? | Sajja Rotte In Telugu | Soft Pearl Millet Roti | Bajra Roti",
+"ch": "Amma Chethi Vanta",
+"s": 232,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": []
+},
+{
+"id": "THF4OPsHNVE",
+"t": "Wheat Dosa Recipe  In 2 Ways | గోధుమ పిండి దోశలు | How To Make Atta Dosa | Instant Breakfast Recipe",
+"ch": "Amma Chethi Vanta",
+"s": 256,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": []
+},
+{
+"id": "qOQQjl-fVy8",
+"t": "Instant Dosa Mix In Telugu | Instant Ready Mix Powder For Dosa | Instant Dosa Flour Recipe",
+"ch": "Amma Chethi Vanta",
+"s": 188,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"Preparation of instant Dosa mix/instant Dosa flour can be prepared easy and can store more"
+]
+},
+{
+"id": "xtlyDVuMF6w",
+"t": "ఆంధ్రా పుల్లట్టు తయారీ విధానం | Instant Rice Flour Dosa In Telugu | Challa Attu | Biyyam Pindi Attu",
+"ch": "Amma Chethi Vanta",
+"s": 162,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"Instant Pullattu Recipe In Telugu | Andhra Style Challa Attu | Rice Flour Dosa | Biyyam Pi",
+"Instant Andhra pullattu recipe can be prepared very easily and quickly. So it is an instan"
+]
+},
+{
+"id": "IVGu07JAoAM",
+"t": "వెజిటబుల్ ఉప్మాని ఇలా చేస్తే రుచి బావుంటుంది | Mixed Vegetable Upma In Telugu | Bombay Rava Upma",
+"ch": "Amma Chethi Vanta",
+"s": 260,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"Vegetable Upma Recipe In Telugu | Tomato Bath Upma | Mixed Vegetable Upma | Bombay Rava Up",
+"Vegetable Tomato Bath Upma, It is an instant breakfast recipe which can be prepared very e"
+]
+},
+{
+"id": "JimiV5zTX2U",
+"t": "గ్రైండర్ లేకుండా దూదిలాంటి మెత్తని ఇడ్లీలు😋 Idli Batter Recipe In Telugu👌 How To Make Soft Idli",
+"ch": "Amma Chethi Vanta",
+"s": 228,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"Today In అమ్మ చేతి వంట, We Prepared A Break fast Item idli batter preparation for perfect ",
+"2.According to urad dal ferment quality we may add maximum 3 cups of idli rava for 1 cup o"
+]
+},
+{
+"id": "jRjLDHr3pdg",
+"t": "Perfect Dosa Batter Recipe (దోశ పిండి తయారీ) | Crispy Dosa Batter | Thin Dosa Preparation In Telugu",
+"ch": "Amma Chethi Vanta",
+"s": 225,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": []
+},
+{
+"id": "JckQdoRfWbY",
+"t": "జొన్న పిండి తో రుచికరమైన దోశలు | Instant Breakfast Jowar Dosa Recipe  In Telugu | Jonna Dosa Recipe",
+"ch": "Amma Chethi Vanta",
+"s": 130,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"Today In అమ్మ చేతి వంట, We Prepared A tasty and healthy (Instant breakfast Recipe) Instant"
+]
+},
+{
+"id": "Pns3zPzwg8U",
+"t": "అటుకులతో రుచికరంగా పులిహోర చేద్దామా | Atukula Pulihora In Telugu | Instant Breakfast | Atukula Upma",
+"ch": "Amma Chethi Vanta",
+"s": 160,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"Atukula Pulihora In Telugu | Instant Breakfast | Atukula Upma | Poha Recipe (Flattened Ric",
+"You should use thick poha for this recipe.It is a simple break fast Item and can be prepar"
+]
+},
+{
+"id": "kR9Bn0tmHaY",
+"t": "గుంత పునుగులు తయారీ విధానం | Gunta Ponganalu Recipe | Paniyaram Recipe | Gunta Pongadalu In Telugu",
+"ch": "Amma Chethi Vanta",
+"s": 148,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": [
+"• ఆంధ్రా బియ్యం పిండి చెక్కలు తయారీ | Rice F...",
+"Borugu Muddalu"
+]
+},
+{
+"id": "wTM3ESE-ovE",
+"t": "కారం జొన్న రొట్టెలు తయారీ | Spicy Jowar Roti In Simple Method | Jonna Rottelu Recipe In Telugu",
+"ch": "Amma Chethi Vanta",
+"s": 165,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": []
+},
+{
+"id": "1YlfgkOEi8k",
+"t": "Dosa Pindi Preparation In telugu | How To Make Dosa Batter At Home | Dosa Rubbu By Amma Chethi Vanta",
+"ch": "Amma Chethi Vanta",
+"s": 326,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": []
+},
+{
+"id": "EvAbDPqZaW0",
+"t": "సింపుల్ బోరుగుల ఉప్మా రెసిపీ...",
+"ch": "Amma Chethi Vanta",
+"s": 275,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": []
+},
+{
+"id": "sM9JW7Lxxcc",
+"t": "Delicious Spinach Dosa | Palak Dosa Recipe | Palak Egg Dosa | Spinach Dosa Varieties",
+"ch": "Amma Chethi Vanta",
+"s": 299,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"nv": "egg",
+"g": []
+},
+{
+"id": "4SvFP7y43ds",
+"t": "Mixed Veg Dosa Recipe In Telugu | Veg Dosa Recipe Making By Amma Cheti Vanta",
+"ch": "Amma Chethi Vanta",
+"s": 196,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": []
+},
+{
+"id": "zuC3AiTN4Lw",
+"t": "Vegetable Egg Dosa Recipe In Telugu | Egg Dosa Recipe Preparation By Amma Chethi Vanta",
+"ch": "Amma Chethi Vanta",
+"s": 215,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"nv": "egg",
+"g": []
+},
+{
+"id": "DSTRJZplVWA",
+"t": "Bombay Chutney Recipe Preparation In Telugu By Amma Chethi Vanta Recipes",
+"ch": "Amma Chethi Vanta",
+"s": 160,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": []
+},
+{
+"id": "uq5bkZez5eI",
+"t": "Healthy Mixed Vegetable Idli Recipe In Telugu | Mixed Veg Idli Preparation By Amma Chethi Vanta",
+"ch": "Amma Chethi Vanta",
+"s": 123,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": []
+},
+{
+"id": "FJKiagETdfY",
+"t": "How to Make Green Peas Upma | Upma Recipe With Peas In Telugu By Amma Chethi Vanta",
+"ch": "Amma Chethi Vanta",
+"s": 230,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": []
+},
+{
+"id": "0UYchmVTdik",
+"t": "Palli Chutney Recipe For Idli Dosa In Telugu | Peanut Chutney | Palli Pachadi | Groundnut Chutney",
+"ch": "Amma Chethi Vanta",
+"s": 105,
+"p": "PL6U083AGYOa4-d-SfdgY2Usyxh8XJKze_",
+"g": []
+},
+{
+"id": "Z8ebV3n8VFo",
+"t": "ఎగ్ పావ్ -  Egg Masala Tava Wala Pav",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 119,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"nv": "egg",
+"g": []
+},
+{
 "id": "8gDrB9YL-6g",
 "t": "కరకరలాడే దోస - Kaara Dosa",
 "ch": "Vahchef - Vahrehvah - Telugu",
@@ -1142,12 +2647,59 @@
 "g": []
 },
 {
+"id": "Fa3tE1rbXnA",
+"t": "ఆలూ చికెన్ కుర్మాతో దోస  - Dosa with Aloo Chicken Korma",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 130,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"nv": "chicken",
+"g": []
+},
+{
 "id": "Db875Ca_Lgw",
 "t": "ఇడ్లీ దోస బాటర్ - Idly Dosa Batter",
 "ch": "Vahchef - Vahrehvah - Telugu",
 "s": 111,
 "p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
 "g": []
+},
+{
+"id": "MIVxLcX3lis",
+"t": "జింజర్ చికెన్ తో  హనీ దోస - Ginger With Chicken Honey Dosa",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 222,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"nv": "chicken",
+"g": [
+"Chicken - 750 g",
+"Onion(chopped) - 200 g",
+"Cashew nuts - 25 g",
+"Corn Flour - 10 g",
+"Grated Ginger - 10 g",
+"Chill Powder - 10 g",
+"Coriander Powder - 10 g",
+"Flavouring Salt - Pinch",
+"Chilly Sauce - 1 tsp",
+"Vinegar - 1 tsp",
+"Sugar - 1 tsp",
+"Salt - As Required",
+"Red Food Colour - 1 tsp",
+"Green Chillies(chopped) - 10 g",
+"Jeera Powder - ½ tsp",
+"Ginger juliennes - ¼ cup",
+"Onion rings - 1 cup",
+"Oil - As Required",
+"Honey - 1 tsp",
+"Take a pan, add soaked cashew nuts, onions saute it for some time. Grind it into a fine pa",
+"In a mixing bowl take chicken & add grated ginger, egg white, chili powder, salt, and some",
+"Now deep fry the chicken pieces in oil and keep it aside.",
+"Take some oil in a pan, add onion-cashew paste, chili powder, coriander powder, cumin powd",
+"In that add some salt, chilly sauce, tomato ketchup and little amount of water and cook it",
+"Now add flavoring salt, green chilies, vinegar, check salt and add chicken pieces and mix ",
+"Transfer it into a serving bowl and add Brown onions and fried ginger juliennes and Spring",
+"Serve it hot with Ginger Chicken.",
+"#gingerchicken #dosa #tasty #breakfast"
+]
 },
 {
 "id": "r8gvtDALVd0",
@@ -1226,6 +2778,41 @@
 "Take brown onions crushed it and add cumin powder, salt, mashed potato mixed it and make d",
 "Delicious Kadai Matar Paneer brown onion ready to serve with potato kulcha",
 "#paneer #cottagecheese #kadaipaneer #onionalookulcha #vahchef #vahrehvah"
+]
+},
+{
+"id": "rzGK9rGJ2pU",
+"t": "Leftover Rice Roti and Chicken Curry",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 259,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"nv": "chicken",
+"g": [
+"These soft rotis made from leftover rice are very tasty and will save your time and energy",
+"Chicken with Curry Leaf Rice Roti",
+"Dry Coconut Pieces - ½ cup",
+"Chironji - ½ cup",
+"Oil - As required",
+"Cumin seeds - 1 tsp",
+"Onion - 1 no.",
+"Salt - As Per Taste",
+"Ginger garlic paste - 1 tsp",
+"Turmeric powder - ½ tsp",
+"Tomatoes - 2 nos.",
+"Chicken pieces - 500 gms",
+"Chilli powder - 1 tsp",
+"Coriander powder - 1 tsp",
+"Rice - 2 cups",
+"Wheat flour - 1 cup",
+"Curry leaves (finely chopped)- 5 tsp",
+"Cumin seeds - ½ tsp",
+"Garlic - 10 cloves",
+"2. Heat oil in a pan, add the cardamom, cloves, cinnamon, cumin seeds, onion, salt saute i",
+"3. Then add ginger garlic paste, add the coconut paste, turmeric powder saute it and until",
+"4. Now, add tomatoes, chicken pieces, chili powder, coriander powder, water and add green ",
+"6. Take rice paste in a bowl, add wheat flour, salt, finely chopped curry leaves, cumin se",
+"Tasty and healthy breakfast recipe rice roti ready to serve with chicken curry.",
+"#riceroti #chicken #extrarichgravy #vahchef #vahrehvah"
 ]
 },
 {
@@ -1565,6 +3152,23 @@
 ]
 },
 {
+"id": "OtrySDG5yXc",
+"t": "కోడిగుడ్డు పొంగణాలు- Egg Pongalu",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 197,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"nv": "egg",
+"g": [
+"Take a pan add 1 tsp of oil",
+"Add 1 tsp of chopped green chilies",
+"Add 1 tsp of chopped carrot",
+"Add 1 tsp of coriander leaves",
+"Add some salt",
+"Add 1 tsp of chickpea flour",
+"Add ½ tsp of pepper powder"
+]
+},
+{
 "id": "b36yea0jdYM",
 "t": "మిక్స్డ్ వెజిటల్ ఇడ్లీ మరియు వంకాయ చట్నీ- Mix Veg Idly And Brinjal Chutney",
 "ch": "Vahchef - Vahrehvah - Telugu",
@@ -1594,6 +3198,659 @@
 "ch": "Vahchef - Vahrehvah - Telugu",
 "s": 81,
 "p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": []
+},
+{
+"id": "RYJkfo-mohU",
+"t": "పాలక్ పనీర్ శాండ్విచ్- PALAK PANEER SANDWICH",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 139,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": []
+},
+{
+"id": "m9Leyys-9jw",
+"t": "Stuffed Egg Sandwich - Egg Sandwich - STUFFED EGG SANDWICH",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 206,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"nv": "egg",
+"g": []
+},
+{
+"id": "djnNB9DBb1s",
+"t": "Crispy Rava Dosa - My Favorite Recipe - Instant Rava Dosa - Restaurant Style Rava Dosa",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 366,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": [
+"1 pinch chopped ginger",
+"1 small chopped onion",
+"1 tsp ghee, butter or oil",
+"1/4 cup maida",
+"1 cup rice flour",
+"1 salt to taste",
+"1 cup sooji, rava, semolina",
+"Mix all ingredients as shown (or buttermilk) Make a thin batter and spread it on a non-hea",
+"1 pinch of chopped ginger",
+"1 pinch chopped gr chilli",
+"1 small chopped onion",
+"1 tsp ghee, butter or oil",
+"1/4 cup maida",
+"1 cup rice flour",
+"1 to taste salt",
+"1 cup sooji, rava, semolina",
+"chopped gr chilli",
+"• mix all ingredients as shown add water (or buttermilk) and make thin batter and sprinkle"
+]
+},
+{
+"id": "D7dD4XISMmU",
+"t": "Masala Dosa -వెన్న దోస - నా ఫేవరైట్ రెసిపీ - How to make  Masala Dosa - Crispy  Dosa kamala harris",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 494,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": [
+"Idli rice - 3 cups",
+"Urad dal - 1 cup",
+"Fenugreek seeds - ½ tsp",
+"2 tbsp cashewnuts",
+"1 tsp channa dal",
+"1 slice chopped ginger",
+"2 number chopped gr chilli",
+"1 tbsp lime juice",
+"2 tbsp oil",
+"3 small onion",
+"2 number red chilli whole",
+"1 to taste salt",
+"1 tsp urad dal",
+"• boil diced potatoes,till they are cooked soft.",
+"• Heat oil, add red chilli add mustard, when it splutters, add channa dal ,urad dal cashew",
+"• Add the onions and green chillies ,curry leaves and fry till onions are cooked. Add turm",
+"• Pour over the potatoes, add the salt, and lemon juice, and coriander leaves."
+]
+},
+{
+"id": "OkJg7TnJvyg",
+"t": "Doughnuts",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 599,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": []
+},
+{
+"id": "qmFPV-aE5GE",
+"t": "Aloo Cauliflower Masala Curry Aloo Methi Gobi Capsicum",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 488,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": []
+},
+{
+"id": "uznwi483c7g",
+"t": "Special Pot Idli with Croissant Dough and Sambhar Masla possible with This Kent  Wet Grinder Vahchef",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 622,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": []
+},
+{
+"id": "NxXfo5wbZNQ",
+"t": "Cooking Challenge @ Vahchef kitchen Gongura Upma served with Masterchef Type Presentation",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 352,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": []
+},
+{
+"id": "6TIxPsAzH2U",
+"t": "గ్రిల్డ్ వెజిటబుల్ శాండ్‌విచ్ మరియు దానికి తగిన పానీయం",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 231,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": []
+},
+{
+"id": "O06Ik5DHG3A",
+"t": "పచ్చి పసుపు పులిహోర  - Fresh turmeric Puli hora - రుచులు మైమరిపించే పులిహోర",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 273,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": []
+},
+{
+"id": "Flif7byM7vQ",
+"t": "Don’t be upset because you’re served Upma￼ - మీ కోసం ఉప్మా వడ్డిస్తే కోపం తెచ్చుకోకండి",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 331,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": []
+},
+{
+"id": "s0ZlPPlwZNY",
+"t": "Idli Team or Dosa Team ? Which Team are You. - Dosa Aloo Masala",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 246,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": [
+"Boiled Potatoes- 2",
+"Onion - 1(sliced)",
+"Mustard seeds- 1/4 tsp",
+"Cumin seeds- 1/4 tsp",
+"Chana dal - 1 tsp",
+"Urad dal - 1 tsp",
+"Ginger- 1 tsp",
+"Turmeric- 1/2 tsp",
+"Salt - to taste",
+"Oil - 2 tsp",
+"In a pan add oil, mustard, cumin, cashew, chana dal, urad dal, ginger, hing, green chillie"
+]
+},
+{
+"id": "Rp0MNXxd1gU",
+"t": "టమోటా పుదీనా చట్నీ - Tomato Pudina Chutney- నోరు ఊరుతుంది కదా చుస్తే",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 245,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": [
+"టమోటా పుదీనా చట్నీ - Tomato Pudina Chutney- నోరు ఊరుతుంది కదా చుస్తే",
+"Follow Us On Instagram 👇🏻",
+"Tomato - Pudina Chutney",
+"Tomatoes- 500g",
+"Garlic - 1 bulb",
+"Green chillies- 10",
+"Kashmiri Chilli powder- 1/2 tsp",
+"Salt - To Taste",
+"Oil - 2 tb spn",
+"In a pan add oil, green chillies, garlic and sauté it. Add chopped tomatoes, tamarind, sal",
+"Serve it with Rice/Rotis or even with Idly/Dosas.",
+"tomato pudina chutney,pudina chutney,tomato mint chutney,how to make pudina chutney,tomato"
+]
+},
+{
+"id": "jKYlcaQXnCw",
+"t": "షెజ్‌వాన్ ఫ్రైడ్ రైస్ - ప్రాష్ నాగ్ నటుడు - గాడ్సే సినిమా విలన్",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 889,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": [
+"తరిగిన వెల్లుల్లి - 1 టీస్పూన్",
+"తరిగిన అల్లం - 1 టీస్పూన్",
+"తరిగిన ఉల్లిపాయ - 1 టీస్పూన్",
+"తరిగిన క్యారెట్ - 2 టీస్పూన్లు",
+"తరిగిన బీన్స్ - 2 టీస్పూన్లు",
+"తరిగిన క్యాబేజీ - 2 టీస్పూన్లు",
+"తరిగిన క్యాప్సికమ్ - 1 టీస్పూన్",
+"చిన్న ముక్కలుగా కోసిన చికెన్ - 1 కప్పు",
+"చిల్లీ సాస్ - 1 టీస్పూన్",
+"సోయా సాస్ - 1 టీస్పూన్",
+"ఫ్లేవరింగ్ ఉప్పు - చిటికెడు",
+"ఉప్పు - రుచికి సరిపడా",
+"ఇప్పుడు నూనె, కూరగాయలు మరియు చిల్లీ పేస్ట్ వేసి వేయించండి. వేయించిన చికెన్ మరియు గుడ్లు, చ"
+]
+},
+{
+"id": "lPmLIYyiM04",
+"t": "Idly Karam - ఇడ్లీ కారం - Ghee Karam Idly - రుచికరమైన నెయ్యి కారం ఇడ్లీ",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 362,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": [
+"Follow Us On Instagram 👇🏻",
+"Red Chillies- 15-17",
+"Chana dal - 1 tsp",
+"Urad Dal - 1 tsp",
+"Pepper- 1 tsp",
+"Toor dal - 1/2 tsp",
+"Cumin - 1/2 tsp",
+"Rice - 1/2 tsp",
+"Mustard- 1/2 tsp",
+"Sesame seeds - 1 tsp",
+"In a pan add all the ingredients one by one . Slowly dry roast all the spices and let it c",
+"Serve it with Idly - Dosa or even with Rice"
+]
+},
+{
+"id": "9yDVMzqQ2ec",
+"t": "Spicy Sambar Recipe - Make this spicy sambar in the rain - Easy Sambar Recipe with Sambar Masala",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 356,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": [
+"Follow Us On Instagram 👇🏻",
+"Toor dal - 1 cup(boiled)",
+"Mustard- 1/2 tsp",
+"Red chillies- 3",
+"Cumin - 1/2 tsp",
+"Onion (small) - 5",
+"Turmeric- 1/2 tsp",
+"Hing - 1/4 tsp",
+"Ginger garlic paste- 1 tsp",
+"Green chillies- 5",
+"Chilli powder- 1 tb tsp",
+"Sambar Masala - 2 tsp",
+"Tomatoes- 3",
+"Jaggery- 1/2 tsp",
+"Salt - To Taste",
+"Oil - 2 tb spn"
+]
+},
+{
+"id": "bfh7BMr3sKs",
+"t": "Paneer Kathi Rolls - Paneer Wraps - సులభమైన పనీర్ రోల్స్ పక్కా ట్రై చేయాల్సిందే",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 601,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": [
+"Follow Us On Instagram 👇🏻",
+"Paneer - 200g",
+"Wheat Flour/ Atta - 1 cup",
+"Maida - 1 cup",
+"Onion sliced - 1",
+"Tomatoes sliced- 2",
+"Chilli powder- 1 tsp",
+"Coriander powder- 1/2 tsp",
+"Garam masala - 1/4 tsp",
+"Ginger garlic paste- 1/2 tsp",
+"Salt - to taste",
+"Mustard oil - 1 tsp",
+"Add 1 cup maida , 1 cup wheat flour, 1 tb spn ghee, salt and mix it well. Now add water an"
+]
+},
+{
+"id": "9vx7toepJls",
+"t": "Breakfast కోసం అదిరిపోయే చట్నీలు - 2 Easy and Tasty Chutney Recipes For Idly Dosa -Must Try Chutneys",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 490,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": [
+"Follow Us On Instagram 👇🏻",
+"Peanuts- 1/2 cup",
+"Roasted Chana Dal - 1/4 cup",
+"Green chillies- 5-6",
+"Cumin - 1/4 tsp",
+"Garlic cloves- 6",
+"Salt - To Taste",
+"In a add peanuts and dry roast it till they crack. Let them cool and remove the skin. Then",
+"Tomato- Onion Chutney",
+"Tomatoes- 4",
+"Onion- 1",
+"Ginger- 1 inch",
+"Garlic cloves- 8",
+"Green chillies- 4",
+"Chilli powder- 1/2 tsp",
+"Salt - To Taste",
+"Oil - 1 tsp",
+"In a pan add oil, cumin, garlic, ginger, green chillies, onion, salt, turmeric, chilli pow",
+"Oil - 1 tsp",
+"Mustard- 1/2 tsp",
+"Cumin - 1/2 tsp",
+"Red chillies- 3",
+"Urad dal - 1/2 tsp",
+"Chana dal - 1/2 tsp"
+]
+},
+{
+"id": "0ajRLDLUoDc",
+"t": "Chicken Curry - Spicy Gravy with Poppy seeds Coconut -కోబరి పసగాసాలు చెర్యు by Powerchef",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 365,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"nv": "chicken",
+"g": [
+"Follow Us On Instagram 👇🏻",
+"Shahi jeera - 1/2 tsp",
+"Onion- 2",
+"Tomato purée- 1 cup",
+"Green chillies- 4 slit",
+"Turmeric- 1/4 tsp",
+"Ginger garlic paste- 1 tb spb",
+"Chilli powder- 1 tb spn",
+"Coriander powder- 2 tsp",
+"Salt- To Taste",
+"Oil - 2 tb spn",
+"In a pan add oil, onion, salt and sauté it till onions turn pink, then add green chillies,",
+"Then add chilli powder, coriander powder, tomato purée, grounded paste, water and bring it"
+]
+},
+{
+"id": "n_cGpz-kHcg",
+"t": "Ghee Karam Dosa - காரம் ஡ாஸ - Andhra Style Karam Dosa Recipe - Dosa Batter Recipe - Instant Chutney",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 405,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": [
+"Follow Us On Instagram 👇🏻",
+"Urad Dal - 1 cup",
+"Rice - 2 cups",
+"Methi - 1/2 tsp",
+"Soya bean - 1/2 tsp",
+"Salt - To Taste",
+"Dried Red Chillies- 12 pcs",
+"Onion - 2",
+"Garlic- few cloves",
+"Cumin - 1/2 tsp",
+"Salt - To Taste"
+]
+},
+{
+"id": "LZh1q-j8yPM",
+"t": "3 Types of Cold Coffee - Caramel Frappuccino - Brownie Blend - Cafe Style Cold Coffee by Powerche...",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 505,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": [
+"Follow Us On Instagram 👇🏻",
+"Instant Coffee- 50g",
+"Sugar - 150g",
+"Boil all of them in a pot for 7-8 minutes then switch off the flame and let it cool comple",
+"Sugar - 50g",
+"Salt - Pinch",
+"Milk / Water - 1/2 cup",
+"Caramelise sugar in a pan then add condensed milk, and cook for 3-4 minutes. Then add butt",
+"Coffee brew - 1/4 cup",
+"Coffee brew - 1/4 cup",
+"Coffee brew - 1/4 cup",
+"Choco chips - 1 tsp"
+]
+},
+{
+"id": "I9JwGc8Wc14",
+"t": "Pongal- కట్టె పొంగల్ - కొబ్బరి చట్నీ - Ghee Pongal With Coconut Chutney- Pongal Recipe by Powerchef",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 294,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": [
+"Follow Us On Instagram 👇🏻",
+"Moon dal - 1/2 cup",
+"Rice - 1/2 cup",
+"Water - 4 cups",
+"Wash Dal and Rice together and add them to a pressure cooker and add 4 cups of water then ",
+"Pepper- 1 tsp",
+"Cumin - 1/2 tsp",
+"Ginger chopped- 1 tsp",
+"Green chillies chopped- 4",
+"Salt - To Taste",
+"Mix the boiled rice and dal into the tempering.",
+"Roasted chana dal - 1 tb spn",
+"Green chillies- 4",
+"Sugar - 1/2 tsp",
+"Salt - To Taste",
+"Coconut water - 1/2 cup"
+]
+},
+{
+"id": "j8EqbX3603w",
+"t": "Masala Chai - Tea Masala - Perfect Tea Recipe In Telugu - Chai Masala Recipe",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 334,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": [
+"Follow Us On Instagram 👇🏻",
+"Cardamom- 10g",
+"Cloves - 5g",
+"Cinnamon - 5g",
+"Pepper- 5g",
+"Fennel- 8g",
+"Dry Ginger- 2g(optional)",
+"Tea Recipe for 2 cups",
+"Water - 1 cup",
+"Tea Leaves - 2 tsp",
+"Sugar - 4 tsp",
+"Milk - 1 cup",
+"Ginger - 1/2 inch",
+"In pot boil water, add tea leaves, sugar and bring it to a boil. Then add crushed ginger, "
+]
+},
+{
+"id": "ybZXZiC8XMI",
+"t": "Kanda Poha - అటుకుల ఉప్మా - Poha Upma Recipe - Easy Breakfast Recipe Poha by Powerchef Pranav",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 276,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": [
+"Follow Us On Instagram 👇🏻",
+"Poha - 1 cup",
+"Onion - 2",
+"Peanut oil - 1 tb spn",
+"Mustard-1/2 tsp",
+"Saunf- 1/2 tsp",
+"Ginger- 1 tsp",
+"Green chillies- 2 tsp",
+"Turmeric- 1/4 tsp",
+"Lemon - 1 tsp",
+"Salt- To Taste",
+"In a pan add peanut oil, mustard, saunf, ginger, green chillies, curry leaves, peanuts and"
+]
+},
+{
+"id": "7-HBCXHUflY",
+"t": "Raw Turmeric Pulihora - Pulihora with freshly grated turmeric, a punch of hotness to die for",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 364,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": [
+"Pulihora is a South Indian dish made with rice, tamarind, and spices. It is a popular dish",
+"Boiled Rice - 300g",
+"Raw Turmeric- 50g",
+"Oil - 2 tb spn",
+"Mustard- 1 tsp",
+"Cumin - 1/2 tsp",
+"Red chilli - 4",
+"Hing - 1/2 tsp",
+"Chana dal - 1 tsp",
+"Urad dal - 1 tsp",
+"Tamarind juice - 1 cup",
+"Salt - To Taste"
+]
+},
+{
+"id": "UyDWHKX96bA",
+"t": "Upma Upgrade: Sprout Power Sprouty Upma: A Healthier Twist",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 235,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": []
+},
+{
+"id": "O7VBc8QO-zs",
+"t": "తోటకూర రోటీ పనీర్ కూర  - Thota koora Roti - Garlic Paneer",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 187,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": [
+"Thota Koora - 1 cup",
+"Wheat flour- 1/4 cup",
+"Green chillies - 5",
+"Salt - To Taste",
+"Oil - 1 tsp",
+"Paneer - 200g",
+"Garlic - 2 tb spn",
+"Chilli powder- 1 tsp",
+"Garam masala - 1/2 tsp",
+"Salt - To Taste"
+]
+},
+{
+"id": "81rECzBgFmk",
+"t": "Instant Khaman Dhokla - Easy Breakfast Recipe - Khaman Recipe in Telugu",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 214,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": [
+"Khaman is a soft, fluffy, and savory snack made from gram flour (besan), popular in Gujara",
+"1 tbsp semolina (optional, for added texture)",
+"1 tsp ginger-green chili paste",
+"1 tbsp lemon juice or citric acid",
+"1 tsp sugar",
+"1 tsp eno fruit salt or baking soda",
+"Salt to taste",
+"1 cup water",
+"1 tbsp oil",
+"1 tsp mustard seeds",
+"1 tbsp sugar (optional, for a sweeter taste)",
+"1/4 cup water",
+"1 tbsp lemon juice",
+"In a bowl, mix gram flour, semolina, ginger-chili paste, lemon juice, turmeric powder, sug",
+"Just before steaming, add eno fruit salt or baking soda and mix well. The batter will beco",
+"Grease a steaming dish or tray with oil. Pour the batter into the dish.",
+"Heat oil in a pan, add mustard seeds. When they splutter, add curry leaves, green chilies,"
+]
+},
+{
+"id": "TFNzC7tm0kY",
+"t": "Idli with side of refreshing Chutney  - Chukka Koora Pachadi - Vegetable Idly",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 187,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": [
+"Oil - 1 tb spn",
+"Cumin - 1/2 tsp",
+"Garlic cloves - 10",
+"Ginger - 1 inch",
+"Green chillies - 3",
+"Peanuts- 2 tbspn",
+"Salt - To Taste"
+]
+},
+{
+"id": "vULTBMmVFDo",
+"t": "For breakfast, lunch or dinner, this  Bhendi - Tomato Curry it’s one of my favourites",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 282,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": []
+},
+{
+"id": "_HAnO48HmiY",
+"t": "Nalli Khaas-e-Noor - Nalli Nihari Recipe By Vahchef - Goat Leg Shanks Curry",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 426,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": [
+"Nalli Khaas-E-Noor is a culinary masterpiece crafted from tender lamb shanks, slow-cooked "
+]
+},
+{
+"id": "re7WAbXD9nU",
+"t": "“Would you eat this?” - Moringa Flowers- Mushroom Curry - The fragrance in the air, the fire in t...",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 366,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": []
+},
+{
+"id": "uKQejfb6OeY",
+"t": "Love Story of Onion and Tomato, ప్రతి రుచికి ఒక కథ ఉంది. Onion Tomato Curry Recipe",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 381,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": [
+"Share the video with friends and do let us know how you feel about this video.“Now you kno"
+]
+},
+{
+"id": "mDdZqebrXBg",
+"t": "మెతి  పాలకూర మలై పనీర్ ఇలా చేస్తే చాలా రుచిగా ఉంటుంది!” Paneer Recipe for South Indian taste buds",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 357,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": [
+"Paneer - 200g",
+"Cumin - 1/2 tsp",
+"Ginger - 1 tsp",
+"Garlic - 1 tsp",
+"Onion - 1",
+"Turmeric- 1/4 tsp",
+"Coriander powder- 1 tsp",
+"Tomato puree - 1 cup(3 tomatoes)",
+"Green chillies - 3",
+"Cashews nut powder- 1 tsp",
+"Cherry Tomatoes- few pieces",
+"Salt - To Taste",
+"Oil - 1 tb spn"
+]
+},
+{
+"id": "q8lgNlqa-2E",
+"t": "Amrutha Idli❤️3000yr old Idli, soft Idly recipe in jackfruit leaf, steamed with grass and banana ...",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 537,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": [
+"Long before modern steel idli steamers existed, before even the idea of stainless steel pl",
+"• 2 cups idli rice",
+"• 1 cup urad dal (black gram, dehusked)",
+"• 1/2 tsp fenugreek seeds",
+"• Salt to taste",
+"• Jackfruit leaves (to make cups)",
+"1. Wash the idli rice and urad dal separately 3-4 times in fresh water.",
+"2. Soak the rice and fenugreek seeds together for 6 hours. Soak urad dal separately for th",
+"3. Grind the urad dal in a wet grinder until it becomes fluffy and light.",
+"4. Grind the rice into a smooth batter, adding water as needed.",
+"5. Mix both batters together in a large bowl, add salt, and leave it to ferment overnight ",
+"Step 2: Preparing Jackfruit Leaf Cups",
+"1. Take four fresh jackfruit leaves and form a cone-shaped cup, securing them with small w",
+"2. Lightly grease the inside of these leaf cups with oil to prevent sticking.",
+"2. Pour the fermented batter into the jackfruit leaf cups and place them inside the steame",
+"1. Gently open the jackfruit leaf cups to reveal soft, pillowy idlis infused with a mild e",
+"2. Serve hot with coconut chutney, ginger chutney, or a simple drizzle of ghee.",
+"Back then, clay pots were heated over wood fire. Freshly ground rice batter was poured int"
+]
+},
+{
+"id": "FXXX6UoyoIg",
+"t": "Pappu Charu local Sambar, Drumstick Pappu Charu – My Childhood Favorite!",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 427,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": [
+"Drumstick Pappu Charu is a light, tangy, and comforting dish that brings back childhood me",
+"During summers, this was my go-to meal—paired with steamed rice, a drizzle of ghee, and a "
+]
+},
+{
+"id": "M5QHeYBHkJ4",
+"t": "Love at First Bite! ❤️ Multi Dal Dosa Recipe | Crispy, Healthy & Romantic - Valentines Special",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 353,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": [
+"Introducing my Multi Dal Dosa—a delicious South Indian dosa made with a mix of protein-ric",
+"This multi dal dosa is lighter than heavy meals, super satisfying, and perfect for a Valen",
+"• Made with multiple dals for better protein + taste"
+]
+},
+{
+"id": "NO6tORvsRA0",
+"t": "Drumstick Sambar Khichdi For Weight Loss - No Rice, Wheat - Rava Used - Perfect Weight Loss Recipe",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 435,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"g": [
+"No Oil Drumstick Khichdi – Sambar Style – No Rice ✅",
+"Today I’m making a surprisingly comforting Rava Kesari Rava Khichdi with drumstick (munaga",
+"Drumstick, rava (Kesari/Fat rava), onion, tomato, green chilli, ginger, curry leaves, must",
+"Optional: moong dal / toor dal (for extra body), veggies like carrots/beans, and curd to s",
+"We build sambar-style flavour first, cook the drumstick till tender, then slowly add rava "
+]
+},
+{
+"id": "cBcECZZF6n0",
+"t": "Winner Recipe - Episode 3 Cook With Jati Ratnalu - Curry Leaves Chicken with Neeru Dosa - Best Combo",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 557,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"nv": "chicken",
+"g": []
+},
+{
+"id": "xfO2kyZ1QKs",
+"t": "Protein-Packed Coriander Chicken Kathi Roll 🌯💪",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 131,
+"p": "PLcPGv0F2G5CLm59KDTCmRNXITk8QhWJdk",
+"nv": "chicken",
 "g": []
 },
 {
@@ -2113,14 +4370,6 @@
 ]
 },
 {
-"id": "nyMZcu1_Jvo",
-"t": "బ్రేక్ ఫాస్ట్ లోకి ఇలా 10ని||ల్లో Healthyగా దోశలు వేసి పెట్టండి//Instant Breakfast Recipe//Ragi Dosa",
-"ch": "Amma Chethi Vanta",
-"s": 186,
-"p": "PL6U083AGYOa6pC5KGQhiw29trqPNXNKsr",
-"g": []
-},
-{
 "id": "hY906OGap6s",
 "t": "4 రకాల జొన్న వంటకాలు👉చిటికెలో జొన్నలతో Healthyగా Snacks-Jonna Pindi (Jowar Flour) Recipes In Telugu",
 "ch": "Amma Chethi Vanta",
@@ -2153,22 +4402,6 @@
 ]
 },
 {
-"id": "rndH-5uM9Rg",
-"t": "Instant Ragi Dosa Recipe In Telugu | How To Make Ragi Dosa | Healthy Breakfast Finger Millet Dosa",
-"ch": "Amma Chethi Vanta",
-"s": 181,
-"p": "PL6U083AGYOa6pC5KGQhiw29trqPNXNKsr",
-"g": []
-},
-{
-"id": "-slhN6qBKyo",
-"t": "Vegetable Ragi Idli (Healthy Instant Breakfast Recipe) Instant Ragi Rava Idli Recipe In Telugu",
-"ch": "Amma Chethi Vanta",
-"s": 197,
-"p": "PL6U083AGYOa6pC5KGQhiw29trqPNXNKsr",
-"g": []
-},
-{
 "id": "egLhJhJfS8Q",
 "t": "రాగి పిండితో బూరెలు తయారీ | Finger Millet (Ragi Pindi) Recipes | Ragi Boorelu (Burelu) In Telugu",
 "ch": "Amma Chethi Vanta",
@@ -2180,30 +4413,12 @@
 ]
 },
 {
-"id": "_TdVbxXuvJg",
-"t": "సజ్జ పిండితో రొట్టెలు ఈజీగా చేయటం ఎలా? | Sajja Rotte In Telugu | Soft Pearl Millet Roti | Bajra Roti",
-"ch": "Amma Chethi Vanta",
-"s": 232,
-"p": "PL6U083AGYOa6pC5KGQhiw29trqPNXNKsr",
-"g": []
-},
-{
 "id": "anVJVn-QrTk",
 "t": "సజ్జ పిండి తో బూరెలు తయారీ | Sajja Boorelu Recipe In Telugu | Sojjappalu | Pearl Millet Recipes",
 "ch": "Amma Chethi Vanta",
 "s": 236,
 "p": "PL6U083AGYOa6pC5KGQhiw29trqPNXNKsr",
 "g": []
-},
-{
-"id": "JckQdoRfWbY",
-"t": "జొన్న పిండి తో రుచికరమైన దోశలు | Instant Breakfast Jowar Dosa Recipe  In Telugu | Jonna Dosa Recipe",
-"ch": "Amma Chethi Vanta",
-"s": 130,
-"p": "PL6U083AGYOa6pC5KGQhiw29trqPNXNKsr",
-"g": [
-"Today In అమ్మ చేతి వంట, We Prepared A tasty and healthy (Instant breakfast Recipe) Instant"
-]
 },
 {
 "id": "nLxsJ_99Qak",
@@ -2216,14 +4431,6 @@
 "• ఆంధ్రా బియ్యం పిండి చెక్కలు తయారీ | Rice F...",
 "Borugu Muddalu"
 ]
-},
-{
-"id": "wTM3ESE-ovE",
-"t": "కారం జొన్న రొట్టెలు తయారీ | Spicy Jowar Roti In Simple Method | Jonna Rottelu Recipe In Telugu",
-"ch": "Amma Chethi Vanta",
-"s": 165,
-"p": "PL6U083AGYOa6pC5KGQhiw29trqPNXNKsr",
-"g": []
 },
 {
 "id": "3_7DpOco798",
@@ -4720,6 +6927,1015 @@
 ]
 },
 {
+"id": "LOoH0kL_TiI",
+"t": "ರುಚಿಕರ ರವೆ ರೊಟ್ಟಿ ಮತ್ತು ಟೊಮೆಟೋ ಚಟ್ನಿ ಮಾಡುವ ವಿಧಾನ / tasty rava rotti & spicy tomato chutney recipe",
+"ch": "Vishnu's Kitchen",
+"s": 532,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"ಚಿರೋಟಿ ರವೆ / chiroti sooji - 2 cup",
+"ಮೊಸರು / curd - 1 cup",
+"ಹೆಚ್ಚಿದ ಈರುಳ್ಳಿ / chopped onion - 3",
+"ಹೆಚ್ಚಿದ ಹಸಿ ಮೆಣಸಿನಕಾಯಿ / chopped green chilli - 5",
+"ಹೆಚ್ಚಿದ ಕೊತ್ತಂಬರಿ ಸೊಪ್ಪು / chopped coriander leaves - 1 cup",
+"ಸಣ್ಣಗೆ ಹೆಚ್ಚಿದ ಹಸಿ ಶುಂಠಿ / finely chopped ginger - 1/2 inch",
+"ಜೀರಿಗೆ / cumin seeds - 1 tbsp",
+"ಉಪ್ಪು / salt - as per taste",
+"ಎಣ್ಣೆ / oil - 4 tbsp",
+"ingredients for tomato chutney",
+"ಹೆಚ್ಚಿದ ಟೊಮೇಟೊ / chopped tomato - 3",
+"ಎಣ್ಣೆ / oil - 2 tbsp",
+"ಕಡಲೇ ಬೇಳೆ / chana dal - 1 tbsp",
+"ಗುಂಟೂರು ಮೆಣಸಿನಕಾಯಿ / gunturu chilli - 4",
+"ಬ್ಯಾಡಗಿ ಮೆಣಸಿನಕಾಯಿ / byadagi chilli - 4",
+"ಹಸಿ ಶುಂಠಿ / ginger - 1/2 Inch",
+"ಸಾಸಿವೆ / mustard seeds - 1 tsp",
+"ಒಗ್ಗರಣೆಗೆ ಮೆಣಸಿನ ಕಾಯಿ / dry chilli for seasoning - 4",
+"ಉಪ್ಪು / salt - as per taste",
+"veg rice recipes :",
+"• veg rice recipes",
+"#tomatochutney"
+]
+},
+{
+"id": "j8_Dp0wS71o",
+"t": "ರುಚಿಕರವಾದ ತೊಂಡೆಕಾಯಿ ಬಾತ್ ಮಾಡುವ ವಿಧಾನ | tasty ivy gourd rice ( thondekai rice ) recipe",
+"ch": "Vishnu's Kitchen",
+"s": 437,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"cloves ಲವಂಗ - 1/2 tsp",
+"channa dal ಕಡ್ಲೆ ಬೇಳೆ - 1 tbs",
+"urad dal ಉದ್ದಿನ ಬೇಳೆ - 1 tbs",
+"guntur chilli ಗುಂಟೂರು ಮೆಣಸಿನಕಾಯಿ - 6",
+"byadagi chilli ಬ್ಯಾಡಗಿ ಮೆಣಸಿನಕಾಯಿ - 12",
+"chopped ivy gourd ಹಚ್ಚಿದ ತೊಂಡೆಕಾಯಿ - 250 gms",
+"chopped onion ಹಚ್ಚಿದ ಈರುಳ್ಳಿ - 1",
+"chopped tomato ಹಚ್ಚಿದ ಟೊಮ್ಯಾಟೋ - 1",
+"mustard seeds ಸಾಸಿವೆ - 1 tsp",
+"jeera seeds ಜೀರಿಗೆ - 1/2 tsp",
+"chilli for seasoning - 4",
+"hing ಹಿಂಗ್ - 1/4 tsp",
+"turmeric powder ಅರಿಶಿಣ - 1/4 tsp",
+"salt ಉಪ್ಪು - as per taste",
+"oil ಎಣ್ಣೆ - 3 tbs",
+"veg rice recipes :",
+"• veg rice recipes",
+"#rice"
+]
+},
+{
+"id": "FDE586i6Omw",
+"t": "ಪುಳಿಯೋಗರೆ ಗೊಜ್ಜು ( 5 kg ಅನ್ನಕ್ಕೆ ) ಮತ್ತು ಪುಳಿಯೊಗರೆ ಮಾಡುವ ವಿಧಾನ / divine taste puliyogare recipe",
+"ch": "Vishnu's Kitchen",
+"s": 498,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"ingredients : ( 5 kg ಅಕ್ಕಿಯ ಅನ್ನಕ್ಕೆ / for 5 kg rice )",
+"ಹುಣಸೇ ಹಣ್ಣು / tamarind - 200 gram",
+"ಧನಿಯ / coriander seeds - 50 gram ( 1/2 cup in measuring cup )",
+"ಕಾಳು ಮೆಣಸು / black pepper - 1 tbsp",
+"ಮೆಂತ್ಯ ಕಾಳು / methi seeds - 1 tbsp",
+"ಕರಿ ಎಳ್ಳು / black sesame seeds - 50 gram",
+"ಉಪ್ಪು / salt - 100 gram",
+"ಬೆಲ್ಲ / jaggery - 100 gram",
+"ಹುರಿದು ಸಿಪ್ಪೆ ತೆಗೆದ ಕಡಲೇ ಬೀಜ / fried and peeled peanuts / 1 cup",
+"ಸಾಸಿವೆ / mustard seeds - 1 tbsp",
+"ಅರಿಶಿಣ ಪುಡಿ / turmeric powder - 1 tsp",
+"ಇಂಗು / hing - 2 tsp",
+"ಕಡಲೇ ಬೇಳೆ / chana dal - 2 tbsp",
+"ಉದ್ದಿನ ಬೇಳೆ / urad dal - 2 tbsp",
+"ಗುಂಟೂರು ಮೆಣಸಿನಕಾಯಿ / gunturu chilli - 50 gram",
+"ಬ್ಯಾಡಗಿ ಮೆಣಸಿನಕಾಯಿ / byadagi chilli - 100 gram",
+"ಶುದ್ದ ಎಳ್ಳೆಣ್ಣೆ / pure gingelly oil - 400 ml",
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "mkCUI2HBymA",
+"t": "ಗರಿ ಗರಿ ರವೆ ದೋಸೆ ಮತ್ತು ಕಡಲೇ ಬೀಜದ ಚಟ್ನಿ ಮಾಡುವ ವಿಧಾನ / crispy rava dosa & peanut chutney recipe",
+"ch": "Vishnu's Kitchen",
+"s": 474,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"ಚಿರೋಟಿ ರವೆ / chiroti rava ( fine sooji ) - 1 cup",
+"ಅಕ್ಕಿ ಹಿಟ್ಟು / rice flour - 1/2 cup",
+"ಗೋಧಿ ಹಿಟ್ಟು / wheat flour - 1/4 cup",
+"ಸಣ್ಣದಾಗಿ ಹೆಚ್ಚಿದ ಈರುಳ್ಳಿ / finely chopped onion - 1",
+"ಉಪ್ಪು / salt - as per taste",
+"ಜೀರಿಗೆ / cumin seeds - 1 tsp",
+"ಸಣ್ಣದಾಗಿ ಹೆಚ್ಚಿದ ಹಸಿ ಮೆಣಸಿನಕಾಯಿ / finely chopped green chilli - 2",
+"ಸಣ್ಣದಾಗಿ ಹೆಚ್ಚಿದ ಶುಂಠಿ / finely chopped ginger - 1/4 inch",
+"ಎಣ್ಣೆ / oil - 3 tbsp",
+"ಕಡಲೇ ಬೀಜ / peanuts - 1 cup",
+"ಕಾಯಿ ತುರಿ / grated coconut - 1/2 cup",
+"ಹಸಿ ಮೆಣಸಿನಕಾಯಿ ಅಥವಾ ಗುಂಟೂರು ಮೆಣಸಿನಕಾಯಿ / green chilli or gunturu chilli - 4",
+"ಬ್ಯಾಡಗಿ ಮೆಣಸಿನಕಾಯಿ / byadagi chilli - 5",
+"ಎಣ್ಣೆ / oil - 1 tbsp",
+"ಸಾಸಿವೆ / mustard seeds - 1 tsp",
+"ಒಗ್ಗರಣೆಗೆ ಒಣಮೆಣಸು / dry chilli for seasoning - 2",
+"ಶುಂಠಿ / ginger - 1/2 inch",
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "NEjnRROjBs8",
+"t": "ರುಚಿಕರವಾದ ತರಕಾರಿ ಬಿಳಿ ಸಾಗು ( ಕುರ್ಮ ) ಮಾಡುವ ವಿಧಾನ / tasty mixed vegetable white sagu ( kurma ) recipe",
+"ch": "Vishnu's Kitchen",
+"s": 300,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"ಹೆಚ್ಚಿದ ಈರುಳ್ಳಿ / chopped onion - 1",
+"ಹಸಿ ಬಟಾಣಿ / green peas - 1 cup",
+"ಹೆಚ್ಚಿದ ಹುರುಳಿ ಕಾಯಿ / chopped beans - 1 cup",
+"ಹೆಚ್ಚಿದ ಕ್ಯಾರೆಟ್ / chopped carrot - 1 cup",
+"ಹೆಚ್ಚಿದ ನವಿಲು ಕೋಸು / chopped knol khol - 1 cup ಹೆಚ್ಚಿದ ಆಲೂಗಡ್ಡೆ / chopped potato - 1",
+"ಹಸಿ ಮೆಣಸಿನಕಾಯಿ / green chilli - 4",
+"ಹಸಿ ಶುಂಠಿ / ginger - 1/2 inch",
+"ಹಸಿ ಕಾಯಿತುರಿ / grated fresh coconut - 1/2 cup",
+"ಉಪ್ಪು / salt - as per taste",
+"ಎಣ್ಣೆ / oil - 2 tbsp",
+"ಸೋಂಪು ಕಾಳು / fennel seeds - 1 tsp",
+"ಗಸಗಸೆ / poppy seeds - 1/2 tsp",
+"ಹುರಿಗಡಲೆ / fried gram - 1 tbsp",
+"ಗೋಡಂಬಿ / cashews - 1 tbsp",
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "WXJHT9MP-KQ",
+"t": "ರುಚಿಕರ ಹಾಗೂ ಆರೋಗ್ಯಕರ ನವಣೆ ಪಲಾವ್ ಮಾಡುವ ವಿಧಾನ / tasty & healthy foxtail millet (navane) pulav recipe",
+"ch": "Vishnu's Kitchen",
+"s": 327,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"ನವಣೆ / foxtail millet - 2 cup",
+"( add 3 cups of water 1: 1.5 ratio with millet and water )",
+"ಹೆಚ್ಚಿದ ಈರುಳ್ಳಿ / chopped onion - 1",
+"ಹಸಿ ಬಟಾಣಿ / green peas - 1 cup",
+"ಹೆಚ್ಚಿದ ಹುರುಳಿ ಕಾಯಿ / chopped beans - 1/2 cup",
+"ಹೆಚ್ಚಿದ ಕ್ಯಾರೆಟ್ / chopped carrot - 1/2 cup",
+"ಹೆಚ್ಚಿದ ನವಿಲು ಕೋಸು / chopped knol khol - 1/2 cup",
+"ಹೆಚ್ಚಿದ ಟೊಮೆಟೋ / chopped tomato - 1",
+"ಹಸಿ ಮೆಣಸಿನಕಾಯಿ / green chilli - 6",
+"ಹಸಿ ಶುಂಠಿ / ginger - 1/2 inch",
+"ಎಣ್ಣೆ / oil - 2 tbsp",
+"ತುಪ್ಪ / ghee - 2 tbsp",
+"ಧನಿಯ ಪುಡಿ / coriander powder 1 tsp",
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "VjAfmbTZWd0",
+"t": "ರುಚಿಕರವಾದ ಹಾಗೂ ಗುಂಡಗಿನ ಪಡ್ಡು ಮಾಡುವ ವಿಧಾನ / tasty and round paddu recipe",
+"ch": "Vishnu's Kitchen",
+"s": 351,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"ಉದ್ದಿನಬೇಳೆ / urad dal ( split or round ) - 3/4 cup",
+"ದೋಸೆ ಅಕ್ಕಿ / dosa ( ration ) rice - 2.5 cup",
+"ಮೆಂತ್ಯ ಕಾಳು / fenugeeek seeds - 1/2 tsp",
+"ಸಣ್ಣದಾಗಿ ಹೆಚ್ಚಿದ ಈರುಳ್ಳಿ / finely chopped onion - 1 cup",
+"ಸಣ್ಣದಾಗಿಹೆಚ್ಚಿದಹಸಿಮೆಣಸಿನಕಾಯಿ / finely chopped green chilli - 5",
+"ಉಪ್ಪು / salt - as per taste",
+"ಸಕ್ಕರೆ / sugar - 1/2 tsp",
+"ಎಣ್ಣೆ / oil - 2 tbsp",
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "Y9TQaFHjYyE",
+"t": "ರುಚಿಕರ ಹಾಗೂ ಆರೋಗ್ಯಕರ ಗೋಧಿನುಚ್ಚಿನ ಬಿಸಿಬೇಳೆಬಾತ್ ಮಾಡುವ ವಿಧಾನ  healthy & tasty broken wheat bisibelebath",
+"ch": "Vishnu's Kitchen",
+"s": 533,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"ಹೆಸರು ಬೇಳೆ / moong dal - 1/2 cup",
+"ಗೋಧಿ ನುಚ್ಚು / broken wheat - 1/2 cup ( wash and soak for 30 minutes )",
+"ಬಿಸಿಬೇಳೆ ಬಾತ್ ಪುಡಿ / bisibele bath powder - 2 tbsp",
+"ಹೆಚ್ಚಿದ ಹುರುಳಿ ಕಾಯಿ / chopped beans - 1/4 cup",
+"ಹೆಚ್ಚಿದ ಕ್ಯಾರೆಟ್ / chopped carrot - 1/4 cup",
+"ಹೆಚ್ಚಿದ ನವಿಲುಕೋಸು / chopped knol khol - 1/2 cup",
+"ಹಸಿ ಬಟಾಣಿ / green peas - 1 cup",
+"ಹೆಚ್ಚಿದ ಟೊಮೆಟೋ / chopped tomato - 1",
+"ಕಡಲೇ ಬೀಜ / raw peanuts - 1/4 cup",
+"ಗೋಡಂಬಿ / cashews - 2 tbsp",
+"ತುರಿದ ಒಣ ಕೊಬ್ಬರಿ / grated dry coconut - 1/4 cup",
+"ಎಣ್ಣೆ / oil - 2 tbsp",
+"ತುಪ್ಪ / ghee - 2 tbsp",
+"ಒಣ ಮೆಣಸು / dry chilli - 4 to 5 ( for seasoning )",
+"ಉಪ್ಪು / salt - as per taste",
+"ಬೆಲ್ಲ / jaggery - 1 tsp",
+"ಅರಿಶಿಣ ಪುಡಿ / turmeric powder - 1/4 tsp",
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "RfBQMGvFWrM",
+"t": "ರುಚಿಕರ ಹಾಗೂ ಆರೋಗ್ಯಕರ ನೆಲ್ಲಿಕಾಯಿಯ ಎರಡು ಅಡುಗೆಗಳು / two healthy and tasty gooseberry recipes",
+"ch": "Vishnu's Kitchen",
+"s": 581,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"ಅರಿಶಿಣ ಪುಡಿ / turmeric powder - 1/4 tsp",
+"ಇಂಗು / hing - 1/4 tsp",
+"ಸಾಸಿವೆ / mustard seeds - 1 tsp",
+"ಬ್ಯಾಡಗಿ ಮೆಣಸಿನಕಾಯಿ / byadagi chilli - 5",
+"ಹಸಿ ಮೆಣಸಿನಕಾಯಿ / green chilli - 12",
+"ಉಪ್ಪು / salt - 1 tbsp",
+"ಮೆಂತ್ಯ / Fenugreek seeds - 1/2 tsp",
+"ಜೀರಿಗೆ / cumin seeds - 1/2 tsp",
+"ಎಣ್ಣೆ / oil - 4 tbsp",
+"ಎಣ್ಣೆ / oil - 4 tbsp",
+"ಬೆಲ್ಲ / jaggery - 1 tbsp",
+"ಕಾಯಿತುರಿ / grated coconut - 1/2 cup",
+"ಸಾಸಿವೆ / mustard seeds - 1 tsp",
+"ಒಣ ಮೆಣಸು / dry chilli - 4 to 5 for seasoning",
+"ಹಸಿ ಮೆಣಸಿನಕಾಯಿ / geeen chilli - 15",
+"ಅರಿಶಿಣ ಪುಡಿ / turmeric powder - 1/4 tsp",
+"ಇಂಗು / hing - chickpea size or 1/4 tsp",
+"ಕಡಲೇ ಬೀಜ / raw peanuts - 4 tbsp",
+"ಕಡಲೇ ಬೇಳೆ / chana dal - 2 tsp",
+"ಉದ್ದಿನ ಬೇಳೆ / urad dal - 2 tsp",
+"ಜೀರಿಗೆ / cumin seeds - 1 tbsp",
+"ಉಪ್ಪು / salt - as per taste",
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "jXKnPRVO_IM",
+"t": "ರುಚಿಕರವಾದ ಬಿಸಿಬೇಳೆ ಬಾತ್ ಮಾಡುವ ವಿಧಾನ / tasty bisibele bath recipe",
+"ch": "Vishnu's Kitchen",
+"s": 530,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"ತೊಗರಿ ಬೇಳೆ / toor dal - 1/2 cup",
+"ಅಕ್ಕಿ / raw rice - 1/2 cup",
+"( rice and dal in equal proportion is gives the best taste )",
+"ಬಿಸಿಬೇಳೆಬಾತ್ ಪುಡಿ / bisibele bath powder - 1.5 to 2 tbsp",
+"ಹಸಿ ಬಟಾಣಿ / green peas - 1 cup",
+"ಟೊಮೆಟೊ / tomato - 1",
+"ಗೋಡಂಬಿ / cashews - little ( 3 tbsp )",
+"ತುರಿದ ಒಣ ಕೊಬ್ಬರಿ / grated dry coconut - 1/2 cup",
+"ಉಪ್ಪು / salt - as per taste",
+"ಬೆಲ್ಲ / jaggery - 1 tbsp",
+"ಇಂಗು / hing - a chickpea size or 1/4 tsp of powder hing",
+"ಎಣ್ಣೆ /oil - 2 tbsp",
+"ತುಪ್ಪ / ghee - 2 tbsp",
+"ಅರಿಶಿಣ ಪುಡಿ / turmeric powder - 1/4 tsp",
+"ಒಣ ಮೆಣಸು / dry chilli for seasoning - 4",
+"( add 1: 6 ratio of water with rice and dal )",
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "3BYXXHElBQY",
+"t": "ರುಚಿಕರ ಹಾಗೂ ಆರೋಗ್ಯಕರ ಮಿಶ್ರ ಬೇಳೆ - ಕಾಳುಗಳ ದೋಸೆ ರೆಸಿಪಿ / healthy mixed pulses ( protein ) dosa recipe",
+"ch": "Vishnu's Kitchen",
+"s": 318,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"ದೋಸೆ ಅಕ್ಕಿ / dosa rice - 1 cup",
+"ಹೆಸರು ಕಾಳು / whole moong - 1/4 cup",
+"ಉದ್ದಿನ ಬೇಳೆ / urad dal - 1/4 cup",
+"ಹೆಸರು ಬೇಳೆ / moong dal - 1/4 cup",
+"ರಾಗಿ / ragi - 1/4 cup",
+"ತೊಗರಿ ಬೇಳೆ / toor dal - 1/4 cup",
+"ಗಟ್ಟಿ ಅವಲಕ್ಕಿ / thick poha - 1/4 cup",
+"ಮೆಂತ್ಯ / Fenugreek seeds - 2 tsp",
+"( all measurements done using measurement cup. 1 cup = 250 gram )",
+"ಎಣ್ಣೆ ಅಥವಾ ತುಪ್ಪ / oil or ghee - 2 to 3 tbsp",
+"ಉಪ್ಪು / salt - as per taste",
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "zi1r_zhybdY",
+"t": "ರುಚಿಕರ ಹಾಗೂ ಆರೋಗ್ಯಕರ ಪಾಲಾಕ್ ಪಲಾವ್ ಮಾಡುವ ವಿಧಾನ | healthy and tasty palak pulao recipe",
+"ch": "Vishnu's Kitchen",
+"s": 497,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"ಸೋನಾ ಮಸೂರಿ ಅಕ್ಕಿ / sona masoori raw rice - 2 cup ( 500 gram )",
+"ಹೆಚ್ಚಿದ ಹುರುಳಿ ಕಾಯಿ / chopped beans - 1/2 cup",
+"ಹಸಿ ಬಟಾಣಿ / green peas - 1 cup",
+"ಹೆಚ್ಚಿದ ಈರುಳ್ಳಿ / chopped onion - 1",
+"ಹೆಚ್ಚಿದ ಟೊಮೆಟೋ / chopped tomato - 1",
+"ಉಪ್ಪು / salt - as per taste",
+"ಕಾಯಿತುರಿ / grated coconut - 1/2 cup",
+"ಹಸಿ ಮೆಣಸಿನಕಾಯಿ / green chilli - 6",
+"ಹಸಿ ಶುಂಠಿ / ginger - 1 inch",
+"ತುಪ್ಪ / ghee - 2 tbsp",
+"ಎಣ್ಣೆ / oil - 2 tbsp",
+"ಧನಿಯ ಪುಡಿ / coriander powder - 2 tsp",
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "252iK_A49AY",
+"t": "ರುಚಿಕರ ಹುಳಿಯನ್ನ ಮಾಡುವ ವಿಧಾನ | tamarind rice (huliyanna ) recipe",
+"ch": "Vishnu's Kitchen",
+"s": 302,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"ಎಣ್ಣೆ / oil - 4 tbsp",
+"ಸಾಸಿವೆ / mustard seeds - 1 tsp",
+"ಗುಂಟೂರು ಮೆಣಸಿನ ಕಾಯಿ / guntur chilli - 4",
+"ಬ್ಯಾಡಗಿ ಮೆಣಸಿನಕಾಯಿ / byadagi chilli - 5",
+"ಕಡಲೇ ಬೇಳೆ / chana dal - 2 tsp",
+"ಉದ್ದಿನ ಬೇಳೆ / urad dal - 1 tsp",
+"ಕಡಲೇ ಬೀಜ / raw peanuts - 2 tsp",
+"ಧನಿಯ / coriander seeds - 1 tbsp",
+"ಜೀರಿಗೆ / cumin seeds - 1 tsp",
+"ಇಂಗು / hing - 1/2 tsp",
+"ಅರಿಶಿಣ ಪುಡಿ / turmeric powder - 1/4 tsp",
+"ಉಪ್ಪು / salt - as per taste",
+"ಬೆಲ್ಲ / jaggery - 1 tbsp",
+"veg rice recipes :",
+"• veg rice recipes",
+"#tamarindrice"
+]
+},
+{
+"id": "EzZ2-9kTGTQ",
+"t": "ದಿಡೀರ್ ಅವರೆಕಾಳು ಮಸಾಲೆ ಇಡ್ಲಿ ರೆಸಿಪಿ | instant avarekalu masala idli recipe",
+"ch": "Vishnu's Kitchen",
+"s": 431,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"ಗಟ್ಟಿ ಅವಲಕ್ಕಿ / thick poha - 1.5 cup",
+"ಉಪ್ಪಿಟ್ಟು ರವೆ / medium / bombay rava - 2 cup",
+"ಬೇಯಿಸಿದ ಎಳೆ ಅವರೆಕಾಳು / cooked hyacinth beans - 1 cup",
+"ಉಪ್ಪು / salt - as per taste",
+"ಸಾಸಿವೆ / mustard seeds - 1 tsp",
+"ಕಡಲೆಬೇಳೆ / chana dal - 2 tsp",
+"ಎಣ್ಣೆ / oil - 1 tbsp",
+"ಹೆಚ್ಚಿದ ಹಸಿ ಮೆಣಸಿನಕಾಯಿ / chopped green chilli - 3",
+"ತುರಿದ ಹಸಿ ಶುಂಠಿ / grated ginger - 1 inch",
+"ಇನೋ ಸಾಲ್ಟ್ / eno fruit salt - 1/2 tsp",
+"ಹೆಚ್ಚಿದ ಕೊತ್ತಂಬರಿ ಸೊಪ್ಪು / chopped coriander leaves - 1 cup",
+"ಮೊಸರು / curd - 2 cup",
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "62brSlH5ayE",
+"t": "ಇನ್ಸ್ಟಂಟ್ ಪೊಂಗಲ್ ಮಿಕ್ಸ್ ಮಾಡುವ ವಿಧಾನ | instant pongal mix recipe",
+"ch": "Vishnu's Kitchen",
+"s": 332,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"ಸೋನಾ ಮಸೂರಿ ಅಕ್ಕಿ / sona masoori raw rice - 500 gram",
+"ಹೆಸರು ಬೇಳೆ / moong dal - 500 gram",
+"ತುಪ್ಪ / ghee - 1 tbsp",
+"ಸಾಸಿವೆ / mustard seeds - 1 tsp",
+"ಜೀರಿಗೆ / cumin seeds - 1 tsp",
+"ಕುಟ್ಟಿದ ಕಾಳು ಮೆಣಸು / crushed black pepper - 1 tsp",
+"ಒಣ ಮೆಣಸು / dry chilli - 6",
+"ಉಪ್ಪು / salt - 1 tbsp",
+"ಸಣ್ಣದಾಗಿ ತುರಿದ ಶುಂಠಿ / grated ginger - 1 inch",
+"ಇಂಗು / hing - 1/4 tsp",
+"ಅರಿಶಿಣ ಪುಡಿ / turmeric powder - 1/4 tsp",
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "OHaxA4b3thc",
+"t": "ಸುಲಭ ಹಾಗೂ ರುಚಿಕರ ಪಾಲಾಕ್ ರೈಸ್ ಬಾತ್ ಮಾಡುವ ವಿಧಾನ | tasty and easy palak rice bath recipe",
+"ch": "Vishnu's Kitchen",
+"s": 379,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"ಬಾಸುಮತಿ ಅಕ್ಕಿ / ( davat ) basmati rice - 2 cup ( 500 gram )",
+"ಹೆಚ್ಚಿರುವ ಈರುಳ್ಳಿ / chopped onion - 1",
+"ಸೋಂಪು / fennel seeds - 1 tsp",
+"ಜೀರಿಗೆ / cumin seeds - 1 tsp",
+"ಧನಿಯ ಪುಡಿ / coriander powder - 1 tsp",
+"ಗರಂ ಮಸಾಲ / garam masala - 1/2 tsp",
+"ಹಸಿಮೆಣಸು ( ಸೀಳಿರುವುದು ) / green chilli - 4",
+"ತುರಿದಿರುವ ಶುಂಠಿ / grated ginger - 1 inch",
+"ತುಪ್ಪ / ghee - 1 tbsp",
+"ಎಣ್ಣೆ / oil - 2 tbsp",
+"ಹಸಿ ಬಟಾಣಿ / green peas - 1 cup",
+"veg rice recipes :",
+"• veg rice recipes",
+"#palakrice"
+]
+},
+{
+"id": "-vRY5yKY9xg",
+"t": "ಅತ್ಯಂತ ರುಚಿಕರವಾದ ಟೊಮೆಟೊ ಬಾತ್ ಮಾಡುವ ವಿಧಾನ | easy and tasty special tomato rice /tomato bath recipe",
+"ch": "Vishnu's Kitchen",
+"s": 482,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes",
+"#tomatobath",
+"#tomatorice"
+]
+},
+{
+"id": "27GnP6FA0v0",
+"t": "ರುಚಿಕರ ಹಾಗೂ ಮೃದುವಾದ ಬಿಡದಿ ತಟ್ಟೆ ಇಡ್ಲಿ ಹಾಗೂ ಕೆಂಪು ಚಟ್ನಿ ರೆಸಿಪಿ | Soft Thatte idli and red chutney",
+"ch": "Vishnu's Kitchen",
+"s": 627,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "Y1CmksQ8KxM",
+"t": "ಸುಲಭ ಮತ್ತು ರುಚಿಕರ ಮಸಾಲ (ಪುಡಿ) ಚಿತ್ರಾನ್ನ ರೆಸಿಪಿ | easy and tasty masala (pudi) rice recipe",
+"ch": "Vishnu's Kitchen",
+"s": 440,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "QndrTvZIEO8",
+"t": "ಸುಲಭ ಮತ್ತು ರುಚಿಕರವಾದ ಪುದೀನಾ ರೈಸ್ ಮಾಡುವ ವಿಧಾನ | very easy and tasty pudina rice recipe",
+"ch": "Vishnu's Kitchen",
+"s": 415,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes",
+"#mintrice",
+"#pudinarice"
+]
+},
+{
+"id": "nhlAP-Conm8",
+"t": "ಸುಲಭವಾದ ಹಾಗೂ ರುಚಿಕರ ಪಲಾವ್ ರೆಸಿಪಿ | easy and tasty pulav recipe | aloo and peas pulav recipe",
+"ch": "Vishnu's Kitchen",
+"s": 447,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "sAHHrldEfqs",
+"t": "ರುಚಿಕರ ತಿಂಡಿ ರೆಸಿಪಿ ಬದನೆಕಾಯಿ ಎಣ್ಣೆಗಾಯಿ ಹಾಗೂ ಅಕ್ಕಿ ರೊಟ್ಟಿ stuffed brinjal curry & masala rice rotti",
+"ch": "Vishnu's Kitchen",
+"s": 731,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "c9KOc9bdn60",
+"t": "ಆರೋಗ್ಯಕರ ರಾಗಿ ರೊಟ್ಟಿ ಹಾಗೂ ತರಕಾರಿ ಪಲ್ಯ ರೆಸಿಪಿ | healthy and tasty ragi rotti & vegetable palya recipe",
+"ch": "Vishnu's Kitchen",
+"s": 530,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "QGM5mpiNdds",
+"t": "ದೇವಸ್ಥಾನ ಪ್ರಸಾದ ಶೈಲಿಯ ಕಾಯನ್ನ ಮಾಡುವ ವಿಧಾನ | Temple Style Coconut Rice recipe",
+"ch": "Vishnu's Kitchen",
+"s": 312,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": []
+},
+{
+"id": "ziw9oGaLMxs",
+"t": "ಹುಗ್ಗಿ ಹಾಗೂ ಹುಣಸೆಹಣ್ಣಿನ ಗೊಜ್ಜು ಮಾಡುವ ವಿಧಾನ | huggi and tamarind gojju recipe",
+"ch": "Vishnu's Kitchen",
+"s": 360,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "uQPqG8Iek1Q",
+"t": "ಸಾಂಪ್ರದಾಯಿಕ ಕದಂಬ ಮಾಡುವ ವಿಧಾನ | traditional Kadamba rice recipe",
+"ch": "Vishnu's Kitchen",
+"s": 653,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "zKei-elGMf4",
+"t": "ಹೋಟೆಲ್ ಸ್ಟೈಲ್ ತರಕಾರಿ ಕುರ್ಮ ಮಾಡುವ ವಿಧಾನ | hotel style vegetable kurma recipe",
+"ch": "Vishnu's Kitchen",
+"s": 382,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "fTd6Dj2gCpk",
+"t": "ಅತ್ಯಂತ ರುಚಿಕರ ಆಲೂ ಕ್ಯಾಪ್ಸಿಕಂ ರೈಸ್ ರೆಸಿಪಿ | tasty aloo capsicum rice recipe",
+"ch": "Vishnu's Kitchen",
+"s": 456,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes",
+"#capsicumrice"
+]
+},
+{
+"id": "EnMr33Mbm4U",
+"t": "ರುಚಿಕರ ರವೆ ವಾಂಗಿಬಾತ್ / ಮಸಾಲೆ ಉಪ್ಪಿಟ್ಟು ಮಾಡುವ ವಿಧಾನ | tasty rava vangibath / masala upma recipe",
+"ch": "Vishnu's Kitchen",
+"s": 474,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "CChTSHu4FFI",
+"t": "ಸುಲಭವಾದ ರುಚಿಕರ ಬಟಾಣಿ ಪಲಾವ್ ಮಾಡುವ ವಿಧಾನ | easy and tasty green peas pulao recipe | tiffin box recipes",
+"ch": "Vishnu's Kitchen",
+"s": 351,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "DRi4h0EkU9g",
+"t": "ರುಚಿಕರ ಮತ್ತು ಆರೋಗ್ಯಕರ ಸಬ್ಬಕ್ಕಿ ಇಡ್ಲಿ ಹಾಗೂ ಚಟ್ನಿ ರೆಸಿಪಿ | tasty & healthy sabudana idli and chutney",
+"ch": "Vishnu's Kitchen",
+"s": 435,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "I6B-BOCEisQ",
+"t": "ಹಬ್ಬಗಳಿಗೆ ಮಾಡುವ ಕಡ್ಲೆಬೇಳೆ ಉಸ್ಲಿ ಹಾಗೂ ಪಂಚಕಜ್ಜಾಯ ರೆಸಿಪಿ | channa dal usli and pancha kajjaya recipes",
+"ch": "Vishnu's Kitchen",
+"s": 378,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "_E_n0BzrFxE",
+"t": "ರುಚಿಕರ ಒರಳು ಚಿತ್ರಾನ್ನ ಮಾಡುವ ವಿಧಾನ | traditional oralu chitranna recipe",
+"ch": "Vishnu's Kitchen",
+"s": 229,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "AudADIjcfFw",
+"t": "ಸಾಂಪ್ರದಾಯಿಕ ಹಾಗೂ ರುಚಿಕರವಾದ ಕಾಯಿ ಸಾಸಿವೆ ಅನ್ನ ಮಾಡುವ ವಿಧಾನ |Traditional Coconut and Mustard rice recipe",
+"ch": "Vishnu's Kitchen",
+"s": 292,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "ul1IPl_09xQ",
+"t": "ತೆಳು ಅವಲಕ್ಕಿಯ ಮೂರು ತಿಂಡಿ ರೆಸಿಪಿಗಳು | 3 simple and tasty recipes using thin poha",
+"ch": "Vishnu's Kitchen",
+"s": 535,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "H5-qIsg8-as",
+"t": "ಆರೋಗ್ಯಕರ ಹಾಗು ರುಚಿಕರ ಹೆಸರುಕಾಳಿನ ಎರಡು ರೆಸಿಪಿಗಳು | 2 healthy and tasty green gram recipes",
+"ch": "Vishnu's Kitchen",
+"s": 553,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "CJS2HHPFFk4",
+"t": "ದಿಡೀರ್ ರವೆ ಮಸಾಲೆ ದೋಸೆ ಮಾಡುವ ವಿಧಾನ | easy and instant rava masala dosa recipe",
+"ch": "Vishnu's Kitchen",
+"s": 437,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "G3rPROEGFak",
+"t": "ಪುಳಿಯೋಗರೆ ಪುಡಿ ಮಾಡುವ ವಿಧಾನ |  instant Puliyogare mix recipe | Puliyogare powder | tamarind rice",
+"ch": "Vishnu's Kitchen",
+"s": 610,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"tomato puliyogare : • ಟೊಮ್ಯಾಟೋ ಪುಳಿಯೋಗರೆ | ಟೊಮ್ಯಾಟೋ ಎಳ್ಳು ಚಿತ್ರಾ...",
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "bHMaVK1W_4Y",
+"t": "ಮಾವಿನಕಾಯಿ ನೀರುಗೊಜ್ಜು ಹಾಗೂ ಮಾವಿನಕಾಯಿ ಚಟ್ನಿ ಮಾಡುವ ವಿಧಾನ | mango rasam and mango chutney recipes",
+"ch": "Vishnu's Kitchen",
+"s": 431,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "tR6BvgcbaIY",
+"t": "ರಾಜ್ಮ ಮಸಾಲ ಗ್ರೇವಿ  ಹಾಗು flavoured ರೈಸ್ ರೆಸಿಪಿ | rajma masala and flavoured rice recipe",
+"ch": "Vishnu's Kitchen",
+"s": 487,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes",
+"#flavoured_rice"
+]
+},
+{
+"id": "jScAm2UWJ0s",
+"t": "ಅತ್ಯಂತ ರುಚಿಕರ ಮೆಂತ್ಯ ಸೊಪ್ಪಿನ ವಾಂಗಿಬಾತ್ ರೆಸಿಪಿ | fenugreek leaves vangibath recipe",
+"ch": "Vishnu's Kitchen",
+"s": 386,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "f4hlapS5Cik",
+"t": "ಟೊಮ್ಯಾಟೋ ಪುಳಿಯೋಗರೆ | ಟೊಮ್ಯಾಟೋ ಎಳ್ಳು ಚಿತ್ರಾನ್ನ | tomato puliyogare | tomato chitranna",
+"ch": "Vishnu's Kitchen",
+"s": 368,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "ocGQGEtly0U",
+"t": "ಹೋಟೆಲ್ ಸ್ಟೈಲ್ ಜೀರ ರೈಸ್ ಹಾಗೂ ದಾಲ್ ಮಾಡುವ ವಿಧಾನ | hotel style jeera rice and dal recipe",
+"ch": "Vishnu's Kitchen",
+"s": 524,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"ingridients for jeera rice :",
+"jeera rice = 500 g",
+"ghee - 2 tbsp",
+"jeera seeds - 1 tbsp",
+"chilli - 2 chopped",
+"salt - as per taste",
+"ingredients for dal :",
+"toor dal - 1cup",
+"moong dal - 1 cup",
+"onion - 1 chopped",
+"tomato - 2 - chopped",
+"chilli - 3 -chopped",
+"oil - 2 tbsp",
+"ghee - 1 tbsp",
+"jeera - 1 tsp",
+"red chilli powder - 1.5 tsp",
+"garam masala - 1 tsp",
+"salt - as per taste",
+"hing - 1/2 tsp",
+"turmeric powder - 1/4 tsp",
+"ginger - 1/2 inch fine chopped",
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "G4h-Xwgfq5w",
+"t": "ಸ್ಪೆಷಲ್ ಬಾಸ್ಮತಿ ರೈಸ್ ತರಕಾರಿ ಪಲಾವ್ ರೆಸಿಪಿ | special basmati rice vegetable pulao recipe |unique taste",
+"ch": "Vishnu's Kitchen",
+"s": 530,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "l4xMooGN8ns",
+"t": "ದೇವಸ್ಥಾನ ಪ್ರಸಾದ ಶೈಲಿಯ ಹುಳಿ ಅವಲಕ್ಕಿ ಹಾಗೂ ಮೊಸರವಲಕ್ಕಿ | temple style Huli Avalakki and Curd Avalakki",
+"ch": "Vishnu's Kitchen",
+"s": 501,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "VJ_5eGgn7Ug",
+"t": "ಅತ್ಯಂತ ರುಚಿಕರ ಘೀ ರೈಸ್ ಹಾಗೂ ತರಕಾರಿ ಕುರ್ಮ | tasty ghee rice and vegetable kurma recipe",
+"ch": "Vishnu's Kitchen",
+"s": 710,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes",
+"#ghee_rice #veg_kurma"
+]
+},
+{
+"id": "O4LT4U7NTzw",
+"t": "ಸರಳವಾದ ರಾಗಿ ದೋಸೆ ಹಾಗೂ ರವೆ ದೋಸೆ ರೆಸಿಪಿ | very easy and tasty raagi dosa and rava dosa recipe",
+"ch": "Vishnu's Kitchen",
+"s": 482,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "D_qzapLmA6g",
+"t": "ಸ್ಪೆಷಲ್ ಚಿತ್ರಾನ್ನ ಹಾಗೂ ಮೊಸರನ್ನ | special lemon rice and curd rice",
+"ch": "Vishnu's Kitchen",
+"s": 548,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "IHczyBPkTkE",
+"t": "ಅತ್ಯಂತ ರುಚಿಕರ ಧಂ ವಾಂಗಿಬಾತ್ | ಬದನೆಕಾಯಿ ರೈಸ್ ಬಾತ್ | brinjal rice bath | tasty vangibath recipe",
+"ch": "Vishnu's Kitchen",
+"s": 372,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes",
+"#ಧಂ_ವಾಂಗಿಬಾತ್ #brinjal_rice_bath"
+]
+},
+{
+"id": "Vpb0qxbHIsA",
+"t": "ಹೋಟೆಲ್ ಸ್ಟೈಲ್ ಸೆಟ್ ದೋಸೆ ಹಾಗೂ ಹಿದುಕಿದ ಅವರೆಕಾಳಿನ ಕುರ್ಮ | hotel style set dosa and hidukida avare kurma",
+"ch": "Vishnu's Kitchen",
+"s": 636,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "SxE-yqY9zp4",
+"t": "ರುಚಿಕರ ಅಕ್ಕಿ ಶಾವಿಗೆ ಉಪ್ಪಿಟ್ಟು | ಅನಿಲ್ ಅಕ್ಕಿ ಶಾವಿಗೆ ಬಾತ್ | tasty rice vermicelli recipe in Kannada",
+"ch": "Vishnu's Kitchen",
+"s": 408,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "lxXL6-VHRrY",
+"t": "ರುಚಿಕರ ಅಕ್ಕಿತರಿ ಅವರೆಕಾಳಿನ ಉಪ್ಪಿಟ್ಟು | rice rava and avarekaalu upma | ಸೂಪರ್ ತಿಂಡಿ ರೆಸಿಪಿ",
+"ch": "Vishnu's Kitchen",
+"s": 436,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "5lZYqsqvjQI",
+"t": "ಅತ್ಯಂತ ರುಚಿಕರ ಅವರೆಕಾಳು ಪಲಾವ್ | super tasty avarekaalu pulao | ಅವರೆಕಾಳು ರೈಸ್ ಬಾತ್ | easy pulao recipe",
+"ch": "Vishnu's Kitchen",
+"s": 374,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "CI0NRkk9rME",
+"t": "ಅವರೆಕಾಳು ಮತ್ತು ಮೆಂತ್ಯಸೊಪ್ಪಿನ ರೊಟ್ಟಿ ಜೊತೆಗೆ ಕಡ್ಲೆಬೇಳೆ ಚಟ್ನಿ| avarekaalu and menthya rotti",
+"ch": "Vishnu's Kitchen",
+"s": 597,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"hyacinth beans and fenugreek leaves rotti with channa dal chutney",
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "PVgVFSQWGlQ",
+"t": "ಅವಲಕ್ಕಿ ಬಿಸಿಬೇಳೆಬಾತ್ ಈ ರೀತಿ ಟ್ರೈ ಮಾಡಿ | POHA BISIBELEBATH | AVALAKKI BISIBELEBATH",
+"ch": "Vishnu's Kitchen",
+"s": 613,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "MTHRccWYPAA",
+"t": "ಹೋಟೆಲ್ ಸ್ಟೈಲ್ ಮಸಾಲೆ ದೋಸೆ ಮಾಡುವ ವಿಧಾನ | HOTEL STYLE MASALA DOSA | ಎರಡು ರೀತಿ ಕೆಂಪು ಮಸಾಲೆ | CRISPY DOSA",
+"ch": "Vishnu's Kitchen",
+"s": 705,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "TbQg5nP7l6U",
+"t": "ಎರಡು ಆರೋಗ್ಯಕರ ಪಲ್ಯ ರೆಸಿಪಿ | TWO TYPES OF PALYA RECIPES IN KANNADA | HEALTHY PALYA RECIPES",
+"ch": "Vishnu's Kitchen",
+"s": 383,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "y_eXqElyNKU",
+"t": "ಆಲೂ ಮೆಂತ್ಯ ರೈಸ್ ಬಾತ್ | ಆಲೂಗೆಡ್ಡೆ ಹಾಗು ಮೆಂತ್ಯಸೊಪ್ಪಿನ ಪಲಾವ್ | ALOO METHI RICE | ALOO METHI PULAO",
+"ch": "Vishnu's Kitchen",
+"s": 389,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "OczdvO35Rjc",
+"t": "ಗೂಡು ಗೂಡಾಗಿರುವ ಹೋಟೆಲ್ ಸ್ಟೈಲ್ ಇಡ್ಲಿ ಹಾಗೂ ಹೋಟೆಲ್ ಸ್ಟೈಲ್ ಸಾಂಬಾರ್ ಚಟ್ನಿ IDLI SAMBAR CHUTNEY HOTEL STYLE",
+"ch": "Vishnu's Kitchen",
+"s": 664,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "_RfGjG8Ijiw",
+"t": "ದೇವಸ್ಥಾನ ಪ್ರಸಾದ ಸ್ಟೈಲ್ ಪುಳಿಯೋಗರೆ  |  Temple style Puliyogare | temple style tamarind rice",
+"ch": "Vishnu's Kitchen",
+"s": 466,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"Tamarind - 125 grams",
+"Salt - 2 handfull",
+"Hing - 1 tbsp",
+"Mustard seeds - 1 tbsp",
+"Urad dal - 2 tbsp",
+"Red / dry chilli - 3",
+"Turmeric powder - 1 tbsp",
+"Channa dal - 3 tbsp",
+"Peanuts - 100 grams",
+"Jaggery - 100 grams",
+"Oil - 200 ml",
+"White sesame seeds - 50 grams",
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "MOcA-cmxvhs",
+"t": "ರುಚಿಕರವಾದ ಖಾರ ಪೊಂಗಲ್ ರೆಸಿಪಿ | KHARA PONGAL | VEN PONGAL | TEMPLE STYLE PONGAL BEST AND TASTY METHOD",
+"ch": "Vishnu's Kitchen",
+"s": 417,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "GutPz87dC0g",
+"t": "ಹೋಟೆಲ್ ಸ್ಟೈಲ್ ಧಂ ಟೊಮೋಟೊ ಬಾತ್ ಮಾಡುವ ವಿಧಾನ | hotel style dhum Tomato Bath | rice bath | Tomato rice",
+"ch": "Vishnu's Kitchen",
+"s": 449,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "c758_sr_00s",
+"t": "ಹೋಟೆಲ್ ಸ್ಟೈಲ್ ಬಿಸಿಬೇಳೆಬಾತ್ ರೆಸಿಪಿ | hotel style Bisibelebath recipe | In Kannada | easy method",
+"ch": "Vishnu's Kitchen",
+"s": 550,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "qkxddwPACRo",
+"t": "ಮೃದುವಾದ ರವೆ ಇಡ್ಲಿ ಹೋಟೆಲ್ ಸ್ಟೈಲ್ ನಲ್ಲಿ ಮಾಡಿ ನೋಡಿ |fluffy  rava idli recipe in hotel style in Kannada",
+"ch": "Vishnu's Kitchen",
+"s": 450,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "teKwCSQRzFI",
+"t": "ಇಡ್ಲಿ ಹಾಗೂ ದೋಸೆಗೆ ಸಾಂಬಾರ್ ಮಾಡುವ ವಿಧಾನ  Sambar recipe | Sambar for idli and dosa   hotel style sambar",
+"ch": "Vishnu's Kitchen",
+"s": 183,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "l6vb4msqQVk",
+"t": "ಬಿಸಿ ಬಿಸಿ ಅಕ್ಕಿ ರೊಟ್ಟಿ ರೆಸಿಪಿ | ಮಸಾಲ ರೊಟ್ಟಿ tasty akki rotti recipe | rice roti | masala rotti",
+"ch": "Vishnu's Kitchen",
+"s": 217,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
+"id": "BEBHE3gM1bM",
+"t": "ಬನ್ಸಿ ರವೆ ಉಪ್ಪಿಟ್ಟು / ತರಕಾರಿ ಉಪ್ಪಿಟ್ಟು Bansi rava upma / Vegetable upma recipe in kannada, no onion",
+"ch": "Vishnu's Kitchen",
+"s": 411,
+"p": "PLHZSpdftDWvstaSIIHkEREHuKroe5uaUb",
+"g": [
+"veg rice recipes :",
+"• veg rice recipes"
+]
+},
+{
 "id": "WjIblx529aI",
 "t": "ಜೋಳದ ಅವಲಕ್ಕಿ ಒಗ್ಗರಣೆ|Gluten free Guilt free |Jolada Avalakki Oggarane |Sorghum Flakes Chivda",
 "ch": "Shri Krishna Leelaamrutha",
@@ -6502,6 +9718,300 @@
 ]
 },
 {
+"id": "kUyh3pW3kMU",
+"t": "Poha Chivda Recipe | Poha Namkeen Recipe | 5 minutes Healthy Snacks Recipe",
+"ch": "Bhusanur.cooking",
+"s": 168,
+"p": "PLeIkk6W4FhGRiVfcFHa7K9lzweVVSvieY",
+"g": [
+"Please watch: \"1 cup raw rice - dosa recipe | Breakfast recipe\""
+]
+},
+{
+"id": "lJQTgmzUr3c",
+"t": "The secret to the perfect crispy Zucchini Potato Patty! You need to try this",
+"ch": "Bhusanur.cooking",
+"s": 267,
+"p": "PLeIkk6W4FhGRiVfcFHa7K9lzweVVSvieY",
+"g": [
+"1/2 onion",
+"2–3 garlic cloves",
+"1-inch ginger",
+"1/2 cup chickpea flour/Besan",
+"2 tbsp rice flour",
+"1/4 tsp turmeric",
+"½ tsp black pepper",
+"½ tsp cumin powder",
+"Salt to taste",
+"Oil for pan-frying",
+"Add a little salt.",
+"In a bowl transfer Squeezed zucchini, squeezed potato, grated carrot, onion, ginger, garli",
+"Add your spices and salt. Shape into thin patties."
+]
+},
+{
+"id": "vA44gztJE0Q",
+"t": "Healthy Ragi Flakes & Puffed Rice Chivda recipe—a perfect tea-time snack!",
+"ch": "Bhusanur.cooking",
+"s": 127,
+"p": "PLeIkk6W4FhGRiVfcFHa7K9lzweVVSvieY",
+"g": [
+"Crunchy, nutritious, and packed with flavors, this Ragi Flakes & Puffed Rice Chivda is the",
+"2 cup ragi (finger millet) flakes",
+"1 cup puffed rice (murmura)",
+"1/4 cup peanuts",
+"1/4 cup roasted chana dal",
+"1/4 cup peanuts",
+"1/4 cup cashewnuts",
+"1/2 tsp cumin seeds",
+"2-3 cloves of garlic, finely chopped",
+"1/4 tsp turmeric powder",
+"1 tsp chili powder(adjust to taste)",
+"1/4 tsp mango powder",
+"½ tsp red chili powder",
+"Salt and sugar to taste"
+]
+},
+{
+"id": "_ypsCu5jhuk",
+"t": "Quick and Tasty 5 minutes snacks Recipe | Crispy Idli Snacks | Evening Snacks Recipe",
+"ch": "Bhusanur.cooking",
+"s": 123,
+"p": "PLeIkk6W4FhGRiVfcFHa7K9lzweVVSvieY",
+"g": [
+"6 rice idli (used leftover)",
+"2tbsp ghee( or butter/oil)",
+"Salt to taste",
+"Sugar 1/2 tsp",
+"Chilli powder 1/2tsp",
+"Chat masala 1/4 tsp",
+"Please watch: \"1 cup raw rice - dosa recipe | Breakfast recipe\""
+]
+},
+{
+"id": "8LVkLtCpyy4",
+"t": "Soaked, mixed, and ready in minutes – try this Kacha Poha today! 🌾",
+"ch": "Bhusanur.cooking",
+"s": 151,
+"p": "PLeIkk6W4FhGRiVfcFHa7K9lzweVVSvieY",
+"g": [
+"Medium-thick poha - cup",
+"Grated coconut - 1/2 cup",
+"Lemon juice - 1-2 tsp",
+"Salt & sugar to taste",
+"Peanuts - 2-3 tbsp",
+"Oil - 1.5 tbsp",
+"Mustard seeds - 1tsp",
+"raw peanut 3 tbsp"
+]
+},
+{
+"id": "sCjTTeRk0l8",
+"t": "Karjikayi recipe | Gujiya Recipe | Karanji Recipe |How to make gujiya",
+"ch": "Bhusanur.cooking",
+"s": 386,
+"p": "PLeIkk6W4FhGRiVfcFHa7K9lzweVVSvieY",
+"g": [
+"Karjikayi, Gujiya, or Karanji, they're all delightful treats! To make them, you'll need a ",
+"Maida/all pupose flour - 1 cup",
+"Fine rava/sooji - 1/4 cup",
+"Ghee(clarrified butter) - 2 tbsp",
+"Sugar - 1 tsp",
+"Pinch of salt",
+"Oil for deep frying",
+"Dry coconut - 1 cup",
+"Jaggery - 3/4 cup to 1 cup",
+"Roasted gram dal - 1/4 cup",
+"Sesame seed - tbsp",
+"Poppy seeds - 1tbsp",
+"Dry nuts - 1/4 cup(optional)",
+"Cardamom powder - 1/2 tsp"
+]
+},
+{
+"id": "HQ6AEE21hbQ",
+"t": "Namak Pare | Crispy Namak Pare Recipe | How to Make Namak Pare | Crispy Snacks Recipe",
+"ch": "Bhusanur.cooking",
+"s": 241,
+"p": "PLeIkk6W4FhGRiVfcFHa7K9lzweVVSvieY",
+"g": [
+"1 cup all-purpose flour (maida)",
+"3 teaspoons oil",
+"1/2 teaspoon carom seeds (ajwain)",
+"1/2 teaspoon salt or to taste",
+"Oil for frying"
+]
+},
+{
+"id": "tAc2-PqTmEo",
+"t": "Zucchini & Oats Tikki - Gluten-Free Protein Snack | Weight Loss Friendly Veggie Patties",
+"ch": "Bhusanur.cooking",
+"s": 224,
+"p": "PLeIkk6W4FhGRiVfcFHa7K9lzweVVSvieY",
+"g": [
+"½ cup rolled oats (powdered)",
+"2 tbsp besan (gram flour)",
+"1 onion (finely chopped)",
+"1-2 green chilli (minced)",
+"1-inch ginger (grated)",
+"½ tsp turmeric powder",
+"½ tsp cumin powder",
+"½ tsp pepper powder",
+"Salt to taste",
+"1 -2 tbsp oil (optional for frying)",
+"Prep Veggies: Grate zucchini & carrot, sprinkle a pinch of salt. Let it sit 5 min. Squeeze",
+"Chop onion, coriander leaves, green chilli and grate ginger.",
+"Pan-fry: Heat oil, cook on medium low flame until golden (3-4 mins/side).",
+"✅ Oil-free, gluten-free, weight-loss snacks.",
+"#HealthySnacks #VeggieTikki #OilFreeRecipe #WeightLossFood #IndianHealthyRecipes #OatsReci"
+]
+},
+{
+"id": "nxpNiiKLE-Y",
+"t": "Tasty and Easy snacks using moong dal, potato and onion | Tea time snacks recipe",
+"ch": "Bhusanur.cooking",
+"s": 187,
+"p": "PLeIkk6W4FhGRiVfcFHa7K9lzweVVSvieY",
+"g": [
+"1/2 cup moong dal (mung beans)",
+"1 Onion, finely chopped",
+"1 inch Ginger, chopped",
+"1 teaspoon Cumin seeds",
+"1/2 teaspoon Coriander powder",
+"1/2 teaspoon Red chili powder",
+"1/4 teaspoon Turmeric powder",
+"2 to 3 table spoon Rice flour",
+"Salt to taste",
+"Oil for deep frying"
+]
+},
+{
+"id": "jeXnqrLJZHA",
+"t": "Raw Banana Chips Recipe | Banana Chips using slicer | Homemade Banana Chips",
+"ch": "Bhusanur.cooking",
+"s": 266,
+"p": "PLeIkk6W4FhGRiVfcFHa7K9lzweVVSvieY",
+"g": []
+},
+{
+"id": "pQL5TagVNqc",
+"t": "Bulgur Wheat Chickpea Salad - Vegan Salad Recipe!",
+"ch": "Bhusanur.cooking",
+"s": 223,
+"p": "PLeIkk6W4FhGRiVfcFHa7K9lzweVVSvieY",
+"g": [
+"Bulgur Wheat Chickpea Salad is a mix of bulgur wheat, chickpea, nuts and cranberries and f",
+"1 cup cracked bulgur wheat (~220g)",
+"2 garlic cloves, chopped",
+"2 tbsp olive oil or vegetable oil",
+"1+1/4 cup water or vegetable stock",
+"1.5 cup Cooked chickpea",
+"1/2 cup roasted salted cashews, coarsely chopped",
+"1/2 cup dried craneberries (or use raisins)",
+"salt and freshly ground black pepper, to taste",
+"2 tbsp extra virgin olive oil",
+"1 tsp chilli flakes",
+"1 tbsp maple syrup or honey",
+"Salt to taste"
+]
+},
+{
+"id": "YUvt0x3-3Bs",
+"t": "Black chana chaat recipe | Chana Chaat Recipe | Street Style Chana Chat | Chickpea Recipe",
+"ch": "Bhusanur.cooking",
+"s": 251,
+"p": "PLeIkk6W4FhGRiVfcFHa7K9lzweVVSvieY",
+"g": [
+"1 cup(200 gm) Black Chana",
+"Salt to taste",
+"2 cups Water + extra for soaking",
+"1/2 tsp Kashmiri mirch powder",
+"1/2 tsp Cumin powder",
+"1 tsp Coriander powder",
+"1/2 tsp Chaat masala",
+"1 tsp black salt",
+"1 tsp oil",
+"1/2 tsp cumin seeds",
+"1 medium onion",
+"1 medium tomato",
+"1 boiled potato",
+"2 tsp lemon juice"
+]
+},
+{
+"id": "_kzcQCnIP78",
+"t": "Thukudi recipe | Crispy and salty namak para recipe | 5 minutes snacks recipe",
+"ch": "Bhusanur.cooking",
+"s": 162,
+"p": "PLeIkk6W4FhGRiVfcFHa7K9lzweVVSvieY",
+"g": [
+"Thukudi recipe. Crispy and salty namkeen.",
+"#crispynamkeen #crispysnacks #saltyshankarpalirecipe",
+"Please watch: \"1 cup raw rice - dosa recipe | Breakfast recipe\""
+]
+},
+{
+"id": "3iOAsdzlFlQ",
+"t": "Tutti Frutti Recipe | How To Make Tutti Frutti At Home |Diy Papaya Tutti Fruitti |Candied Raw Papaya",
+"ch": "Bhusanur.cooking",
+"s": 265,
+"p": "PLeIkk6W4FhGRiVfcFHa7K9lzweVVSvieY",
+"g": [
+"Please watch: \"1 cup raw rice - dosa recipe | Breakfast recipe\""
+]
+},
+{
+"id": "jFPgH9v-MMc",
+"t": "Tender Jowar Recipe: Authentic Seethni Jolada Guggari from Uttara Karnataka",
+"ch": "Bhusanur.cooking",
+"s": 307,
+"p": "PLeIkk6W4FhGRiVfcFHa7K9lzweVVSvieY",
+"g": [
+"1/2 cup tender jowar grains(green Sorghum/Ponk), soaked overnight",
+"1/4 cup peanuts, soaked 1 hour",
+"1/2 cup lobia(black-eyed peas), soaked 1 hour",
+"1 small onion, finely chopped",
+"1/2 teaspoon ginger chopped",
+"1/2 teaspoon mustard seeds",
+"1/2 teaspoon jeera(cumin seeds)",
+"1/4 teaspoon turmeric powder",
+"Salt to taste",
+"1 tablespoons oil",
+"1/2 cup Grated coconut",
+"1-2 teaspoon lemon juice"
+]
+},
+{
+"id": "i-UNA2aUIR8",
+"t": "Tropical fruits🍓🍌🍎🥭 and yogurt parfait! easy grab-and-go breakfast for busy mornings",
+"ch": "Bhusanur.cooking",
+"s": 120,
+"p": "PLeIkk6W4FhGRiVfcFHa7K9lzweVVSvieY",
+"g": []
+},
+{
+"id": "pDrZArCVEX4",
+"t": "5-Minute Crunchy Rainbow Salad! | Healthy Raw Vegetable Salad Recipe",
+"ch": "Bhusanur.cooking",
+"s": 137,
+"p": "PLeIkk6W4FhGRiVfcFHa7K9lzweVVSvieY",
+"g": [
+"No cooking, no complicated ingredients and no oil! A wonderful addition to your everyday h",
+"Fresh coriander leaves - 2 tbsp",
+"Green chilli - 1",
+"Roasted peanuts - 2tbsp",
+"Roasted Sesame seeds (if using) - 1tbsp",
+"Fresh grated coconut - 2tbsp",
+"Fresh lemon juice - 1 tbsp",
+"Roasted cumin powder - 1/4 tsp",
+"Fresh lemon zest (skin) - 1/4tsp, grated",
+"Black Salt - 1/4 tsp",
+"Salt to taste",
+"✔ Easy and quick to prepare ✔ Colourful and naturally refreshing ✔ Crunchy and flavourful ",
+"#RadishSalad #CucumberSalad #CarrotSalad #HealthySalad #VeganSalad #IndianSalad #NoOilSala"
+]
+},
+{
 "id": "lBhwjjUiFk4",
 "t": "tomato soup recipe | creamy tomato soup recipe",
 "ch": "Hebbars Kitchen",
@@ -7759,6 +11269,70 @@
 ]
 },
 {
+"id": "A1_SuaTG4pI",
+"t": "ఆకుపచ్చ మసాలా గుడ్డు బిర్యానీ - Hariyali Egg Biryani  - Home Made Biryani",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 239,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"nv": "egg",
+"g": [
+"Kabab chini - 1tsp",
+"Garlic Pods - 8no’s",
+"Green chillies - 4no’s",
+"Ginger - ½ inch",
+"Oil - as required",
+"Boiled eggs - 6",
+"Basmati rice - 3cups",
+"Ginger garlic paste - 1tsp",
+"Shahjeera - 1tsp",
+"Curd - 1cup",
+"Brown onions - 1/2cup",
+"Saffron water - 1tsp",
+"Oil - as required",
+"Salt - to taste",
+"Heat apan add oil, kabab chini, garlic, green chillies, mint,",
+"Coriander leaves, ginger, and roast it.",
+"Take another pan add oil, whole garam masala, ginger garlic paste,",
+"Brown onions, salt, and cook in a slow flame. Add turmeric powder,",
+"In hot water, add oil, some salt, soaked basmati rice, and cook it.",
+"In the gravy, add boiled eggs, boiled rice, brown onions, some"
+]
+},
+{
+"id": "bchS7BT3BE8",
+"t": "హైదరాబాదీ గుడ్డు సలాన్ - Hydarabadi Egg  Salan with Instant Bagara Biryani",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 261,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"nv": "egg",
+"g": [
+"Green chillies( bajji) - 10no’s",
+"Mustard seeds - 1tsp",
+"Red chillies - 5 no’s",
+"Fenugreek seeds - 1/2tsp",
+"Kalonji - 1tsp",
+"Chop onions - 1cup",
+"Ginger garlic paste - 2tsp",
+"Curd -1cup",
+"Tamarind juice - 1cup",
+"Jaggery - 1tsp",
+"Oil - as required",
+"Salt - to taste",
+"Heat oil in a pan add mustard seeds, red chillies, fenugreek seeds,",
+"Kalonji, chop onions, curry leaves, add some salt and cook for a minute.",
+"Now add ginger garlic paste, turmeric powder, red chilli powder,",
+"Then add green chillies, boiled eggs, jaggery, and put on lid cook some more",
+"Boiled rice - 2cups",
+"Slice onions - 1cup",
+"Salan gravy - 1cup",
+"Saffron water - 1tsp",
+"Salt - to taste",
+"Heat a pan add ghee, slice onions, salt and cook it slightly brown.",
+"Some salt and mix it.",
+"Now add salan gravy, boiled rice, and mix it again. In the last"
+]
+},
+{
 "id": "PAVkWbH2oeE",
 "t": "రాజ్మా చావల్ మరియు పన్నీర్ బూర్జి- Rajma Chawal and Paneer Burji",
 "ch": "Vahchef - Vahrehvah - Telugu",
@@ -8180,6 +11754,1521 @@
 "s": 245,
 "p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
 "g": []
+},
+{
+"id": "k2IbZYuz_gQ",
+"t": "Coriander Rice",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 290,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"In a mixie jar add 1 cup of coriander leaves",
+"Add 1 tsp of garlic",
+"Add 1 tsp of lime juice",
+"Add 1 tsp of cumin seeds",
+"Add some salt and grind into a fine paste",
+"Heat a pan add 1 tb spn of oil",
+"½ tsp of shahi jeera",
+"Add 1tb spn of sliced onions",
+"Add some salt add 1 tsp of red chili flakes",
+"Add ½ tsp of pepper powder",
+"Add 1 tsp of chopped ginger",
+"Add ½ cup of green peas",
+"Add boiled rice and mix it."
+]
+},
+{
+"id": "cKMLZUfhVyA",
+"t": "బొప్పాయి కూటు - Papaya Kootu",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 62,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": []
+},
+{
+"id": "1A6IQSRJWAY",
+"t": "Protein Biryani",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 289,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": []
+},
+{
+"id": "A4ZfaG7Qiv8",
+"t": "Masala Gutti Vankaya Curry - Andhra Special - Stuffed Eggplant Curry",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 629,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"nv": "egg",
+"g": [
+"1 tbsp channa dal",
+"1 tbsp coriander seeds",
+"5 number garlic cloves",
+"1 tbsp oil",
+"4 number red chilli dry",
+"2 tbsp urad dal",
+"1 tbsp jeera",
+"• First slit the brinjal in the center and put the salt water.",
+"• In a pan heat oil and fry the brinjal for 30sec and remove.",
+"• Take a pan add little oil, add red chilly dry, chana dal,urad dal,fennel seeds.coriander",
+"• Now in another pan add little oil spread the stuffed brinjal close it with the lid and c"
+]
+},
+{
+"id": "KfEZeW6Jf18",
+"t": "కోడి గుడ్డు బిర్యానీ - బాగరన్నం ఆమ్లెట్  రైస్ రెసిపీ - కోడి గుడ్డు కుష్కా Biryani - Egg Kushka Pulao",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 497,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"nv": "egg",
+"g": [
+"#biryani #eggrecipe #pulao #bagararice #ricerecipe #eggbiryani #eggpulao #vahchef"
+]
+},
+{
+"id": "qYvQF2W-8d8",
+"t": "Lemon Rice నిమ్మకాయ పులిహోర - ఎలా చేస్తే ఎక్కువ పుణ్యం - Nimmakaya pulihora - Easy Lunch Box Recipe",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 388,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Lime or Lemon Rice:",
+"Lemon rice is a delicious south Indian dish made with steam rice and flavored with the tan",
+"Boiled Rice 1 Cup",
+"Mustard seeds 1/4 tsp.",
+"Chana dal 1/2 tsp.",
+"Black gram 1/2 tsp.",
+"Cashew nuts 10 g.",
+"Ginger (chopped) 1/2 tsp.",
+"Turmeric powder 1/4 tsp.",
+"Salt to taste",
+"Lime juice 1/4 cup",
+"Sugar 1/2 tsp.",
+"1. Heat the oil in a pan add Red Chili, mustard seeds, when mustard seeds splutter add cha",
+"2. Add chopped ginger, curry leaves, hing, green chilli, turmeric powder, sugar , salt and",
+"Lemon Rice | Quick Lunch | Easy Lunch Box Recipe | Indian Recipes",
+"#lemonrice #lunchrecipes #vahchef"
+]
+},
+{
+"id": "BkKvhQfez5Y",
+"t": "వినాయక చవితి ఉండ్రాళ్ళు - పండుగ రోజు  చేసుకునే  ప్రసాదం ఉండ్రాళ్ళు Undrallu Recipe rice flour/ rava",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 291,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": []
+},
+{
+"id": "FO9QmR0Zj7s",
+"t": "చింతపండుతో పులిహోర మసాలా - Tamarind Rice - Chinthapandu Pulihora - Masala Puliyodharai",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 327,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"#pulihora #tamarindrice #telugurecipes #vahchef"
+]
+},
+{
+"id": "Ybzn4foNMls",
+"t": "సాంబార్  మసాల పేస్ట్ నా పద్ధతిలో  చేయండి   Traditional Sambhar with Instant Sambhar Masala Paste",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 619,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Coriander seeds - 3 tsp",
+"Fenugreek Seeds - ½ tsp",
+"Hing - ½ tsp",
+"Chana Dal - 1 tsp",
+"Pepper - 1 tsp",
+"Urad dal - 1 tsp",
+"Dried Chillies - 7-8",
+"Cumin seeds - 1 tsp",
+"Rice - 1 tsp",
+"Poppy seeds - 1 tsp",
+"Garlic - 2 cloves",
+"Rock Salt - As Required",
+"Mustard seeds - 1 tsp",
+"Cumin seeds - 1 tsp",
+"Coriander seeds - 1 tsp",
+"Pepper - 1 tsp",
+"Chana Dal - 1 tsp",
+"Rock Hing - 1 g",
+"Red Chillies - 4-5",
+"Fenugreek Seeds - ½ tsp",
+"Ginger - 5 g",
+"Garlic - 6-7 cloves",
+"Turmeric - 1 tsp",
+"Shallots - ½ cup",
+"Tomatoes - 1 cup",
+"Grated Coconut - 1 cup",
+"In a pan add oil,mustard seeds,cumin seeds,coriander seeds,pepper,chana dal,cinnamon,clove",
+"Chilli powder - 1 tsp"
+]
+},
+{
+"id": "xUa11DME-YE",
+"t": "మిక్స్ వెజిటబుల్ కొబ్బరి థాలింపూ - Thali Bojanam lo Mix Vegetable  Recipe poriyal Healthy For Salad",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 321,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Mix Vegetable poriyal is mix of all vegetables cooked and tossed with freshly grated cocon",
+"200 grams Beans",
+"1 tbsp oil",
+"200 grams Carrots",
+"2 tbsp cashew nuts",
+"1 tbsp channa dal split bengal gram",
+"1 tsp cumin",
+"1 tsp green chillies",
+"1 tsp Mustard seeds",
+"2 number Onions",
+"3 piece red chilli",
+"1 to taste salt",
+"1 tsp Turmeric powder",
+"1 tsp urad dal",
+"• Wash carrots and beans properly. and boil till half done (optional you can cook directly",
+"• heat oil add mustard ,red chilli,cumin channa dal cashew urad dal",
+"• Add turmeric powder, onion chopped chillies curry leaves and salt.",
+"• with rice or pulka"
+]
+},
+{
+"id": "pIyXPWqDD-8",
+"t": "Must-Try Telangana Feast Dish - Brinjal Potato Curry",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 332,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": []
+},
+{
+"id": "n-07xvjd-64",
+"t": "Restaurant Sambar Recipe సాంబార్ పౌడర్ - మునక్కాయ సాంబర్ - Sambhar Powder - Drumstick Sambar",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 494,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Coriander seeds - 3 tsp",
+"Fenugreek Seeds - ½ tsp",
+"Hing - ½ tsp",
+"Chana Dal - 1 tsp",
+"Pepper - 1 tsp",
+"Urad dal - 1 tsp",
+"Dried Chillies - 7-8",
+"Cumin seeds - 1 tsp",
+"Rice - 1 tsp",
+"Poppy seeds - 1 tsp",
+"Garlic - 2 cloves",
+"Rock Salt - As Required"
+]
+},
+{
+"id": "kjL3t7JIVfM",
+"t": "Gutti Eggplant Curry - You can make this for 500 people -Restaurant Style Of Gooti Vankaya - Gutti",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 394,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"nv": "egg",
+"g": [
+"1 tbsp channa dal",
+"1 tbsp coriander seeds",
+"5 number garlic cloves",
+"1 tbsp oil",
+"4 number red chilli dry",
+"2 tbsp urad dal",
+"1 tbsp jeera",
+"• First slit the brinjal in the center and put the salt water.",
+"• In a pan heat oil and fry the brinjal for 30sec and remove.",
+"• Take a pan add little oil, add red chilly dry, chana dal,urad dal,fennel seeds.coriander",
+"• Now in another pan add little oil spread the stuffed brinjal close it with the lid and c"
+]
+},
+{
+"id": "MC5OWqhcfbg",
+"t": "జీడిపప్పు బెండకాయ వేపుడు జైపురి - Bhendi Jaipuri with Red Dal - Kurkuri Bhindi Recipe",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 510,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": []
+},
+{
+"id": "vwzSe4YDik8",
+"t": "Taro Root Stew - Chamadumpala Pulusu with Coconut - Taro Root Curry - Arbi Sabzi",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 333,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": []
+},
+{
+"id": "prfNhaKEiFA",
+"t": "పచ్చి మామిడికాయ పప్పు  - Mango Dal - Pappu mamidikaya Recipe",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 304,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Mango Dal",
+"1 large chopped onion",
+"1/2 tsp cumin",
+"4 slice garlic",
+"2 piece gr chilli",
+"1/4 tsp mustard",
+"2 tbsp oil",
+"2 piece red chilli",
+"1 to taste salt",
+"1 cup toor dal",
+"• heat oil in a panadd mustard seeds, broken red chilli ,and cumin add 4 sliced garlic and",
+"#vahchef #mangodal #mangopappu"
+]
+},
+{
+"id": "Akak8r2VUos",
+"t": "టమాటో వంకాయ రోటి పచ్చడి - Brinjal Chutney with  Tomatoes",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 246,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": []
+},
+{
+"id": "AtxgMhQoj9Q",
+"t": "సొరకాయ పులుసు - Sorakaya Pulusu Bottle Guard with Tamarind curry",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 348,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": []
+},
+{
+"id": "U-p8YdW3smk",
+"t": "వంకాయ టమాటో కూర -  Vankaya Tomato Curry - Easy Brinjal Tomato Curry Recipe",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 459,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": []
+},
+{
+"id": "yXDZ3useDkQ",
+"t": "పాలకోవా - కాకరకాయ వేపుడు /చేదులేకుండా Pala KovaTho Kakarkaya Vepudu",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 375,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": []
+},
+{
+"id": "_FFllpc-SKs",
+"t": "Beerakaya Perugu Charu with Yogurt - Very Delicious and Healthy Recipe - Beerakaya Perugu Charu -...",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 373,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": []
+},
+{
+"id": "X5BBfOwJQFU",
+"t": "Palak Paneer Style Thotakura Paneer - Amaranth Paneer - Cottage Cheese Recipe with Greens",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 325,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": []
+},
+{
+"id": "b5JpwwM5SJE",
+"t": "Drumstick Egg Masala Curry Recipe",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 265,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"nv": "egg",
+"g": []
+},
+{
+"id": "SITx_y6G_4w",
+"t": "తోటకూర పప్పు తయారీ విధానం - Thotakoora pappu vahrehvah chefs garden",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 379,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": []
+},
+{
+"id": "cvv2FgzMYjY",
+"t": "Thotalo Vankaya Masala - మసాలా గుత్తి వంకాయ కూర - స్పెషల్ - Masala Gutti Vankaya  - Stuffed Brinjal",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 794,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": []
+},
+{
+"id": "YTatIswm75s",
+"t": "Junnu palatho Tomato chilli Makhani",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 663,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": []
+},
+{
+"id": "7YNosAwxyEQ",
+"t": "Chicken Pattice with leftover Gravy",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 348,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"nv": "chicken",
+"g": []
+},
+{
+"id": "u3wvsR_sy4w",
+"t": "Summer Special Spicy Green Onion and Peanut Masala Curry",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 395,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": []
+},
+{
+"id": "3AzzHOoFGsU",
+"t": "Everyday Tomato Chutney Recipe",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 382,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": []
+},
+{
+"id": "_0TXJSf_CJA",
+"t": "My First Onion Harvest - Berakay Menthi Koora Recipe",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 459,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": []
+},
+{
+"id": "okOqG_R-Gvk",
+"t": "Potlakay Milk Curry - Potlakay Milk Curry Healthy Farm recipe",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 248,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": []
+},
+{
+"id": "kA4M6GhzmpA",
+"t": "బెండకాయ పచ్చిమిర్చి వేపుడు  - Bhendakay Mirrapakaya vepudu",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 320,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": []
+},
+{
+"id": "InLoD18JB3o",
+"t": "Dosakaya Pappu - దోసకాయ పప్పు - Dosakaya Pappu Recipe",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 217,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": []
+},
+{
+"id": "n1B7UXrQYRg",
+"t": "Super Food Kale 🥬 My Farm Grown Healthy Veggie 🥗 Salad",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 363,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Cucumber- 1/2 cup",
+"Onion - 1/4 cup",
+"Cherry Tomatoes- 10-12",
+"Boiled eggs- 2",
+"Green chillies- 3",
+"Toasted nuts - 1/4 cup",
+"Crushed pepper- 1/2 tsp",
+"Oil - 1 tsp",
+"Lemon juice- 1 tsp",
+"Salt - As Required"
+]
+},
+{
+"id": "6ehLwsyV41k",
+"t": "Potato Cheese Balls , potato cheese bombs , potato cheese nuggets",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 410,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Boiled Potato - 1",
+"Chilli Flakes - 1 tsp",
+"Mixed Herbs - 1/2 tsp",
+"Dried Garlic - Pinch",
+"Bread crumbs- 1 cup",
+"Corn flour- 1 tsp",
+"Maida - 1 tsp",
+"Salt - To Taste"
+]
+},
+{
+"id": "LiH0BjWa5cc",
+"t": "Palak Paneer - Dhaba style delicious results Palak Paneer - Dhaba style Palak Paneer delicious re...",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 392,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Follow Us On Instagram for all the behind the scenes and funny videos.."
+]
+},
+{
+"id": "C2fUiI_NW6A",
+"t": "Andhra style brinjal curry, Easy cooking of brinjal with mild masalas",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 270,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Brinjal- 250g",
+"Onions - 2",
+"Tomatoes- 2",
+"Oil - 2 tsp",
+"Mustard- 1/2 tsp",
+"Red Chillies- 3",
+"Cumin - 1/2 tsp",
+"Turmeric- 1/2 tsp",
+"Ginger garlic paste- 1 tsp",
+"Coconut- Sesame powder - 1 tsp",
+"Chilli powder- 1 tsp",
+"Coriander powder- 1 tsp",
+"Garam masala - 1/2 tsp"
+]
+},
+{
+"id": "Nd11bWmn1Ro",
+"t": "Ugadi pachadi  ఉగాది పచ్చడి - celebrate telugu new year Ugadi with Ugadi pachadi",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 519,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": []
+},
+{
+"id": "viFlSgLyXOQ",
+"t": "Try this vegetable biryani if you want special Hyderabadi style vegetable biryani with soya chunks￼",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 397,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Mixed Veg Pulao Rice / Biringi / Veg Biryani",
+"Basmati Rice - 1 cup",
+"Onion (chopped) - 1",
+"Soya Chunks - ¼ cup",
+"Tomatoes (chopped) - 1",
+"Green Chillies (slit) - 3",
+"Turmeric - ½ tsp",
+"Coriander Powder - 1 tsp",
+"Chilli Powder - 1 tsp",
+"Ginger Garlic - 1 tsp",
+"Cumin seeds - 1 tsp",
+"Salt - To Taste",
+"Take a pan, Add Oil",
+"Add ½ tsp Fennel Seeds",
+"Add 1 tsp Ginger Garlic paste",
+"Add 1 sliced Onion",
+"Add Salt to taste",
+"Add 3 Slit Green Chillies",
+"Add 2 chopped Tomatoes",
+"Add Boiled Soya Chunks",
+"Add 1 tsp Chilli powder",
+"Add 1 tsp Coriander powder",
+"Add 1 tsp Garam Masala",
+"Add Water Double the Quantity of Rice",
+"For 1 Cup of Rice Add 2 Cups of Water",
+"Bring it to boil & add few drops lemon",
+"Add Soaked Basmati rice"
+]
+},
+{
+"id": "f9X-_d1uP14",
+"t": "Penne Arrabbiata Pasta - Tomato Sauce Pasta - తెలుగు వారికి నచ్చే పాస్తా - తయారు చేయడం సులభం",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 401,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Penne Pasta - 1 cup",
+"Tomatoes- 500g",
+"Olive oil - 2 tsp",
+"Garlic- 1 bulb peeled",
+"Red Chilli flakes- 1 tsp",
+"Pepper- 1/2 tsp",
+"Mixed herbs - 1/4 tsp",
+"Tomato sauce- 1 tb spn",
+"Mayo - 1 tsp",
+"Bell pepper- 1/4 cup",
+"Salt - to taste",
+"Blanch tomatoes ,deseed and remove skin and chop it. Now in boiling water add salt,penne p",
+"In a pan add oil, garlic, chilli flakes, tomatoes, salt and cook it. Now add mixed herbs, "
+]
+},
+{
+"id": "3v01EIEuixE",
+"t": "Pulihora.",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 189,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Boiled Rice - 1 Cup",
+"Oil - 1 laddle",
+"Peanuts- 1/2 cup",
+"Cashew nuts- 1/4 cup",
+"Mustard seeds - 1/2 tsp",
+"Cumin seeds- 1/2 tsp",
+"Red chillies- 7",
+"Chana dal - 1 tsp",
+"Urad dal - 1 tsp",
+"Hing - 1/4 tsp",
+"Turmeric- 1 tsp",
+"Green chillies- 4",
+"Salt - To Taste",
+"In a pan add oil, peanuts, cashew nuts and fry it. Then add mustard seeds, cumin seeds, re"
+]
+},
+{
+"id": "1pJJZRInfLo",
+"t": "Jackfruit Biryani",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 391,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Basmati Rice - 2 cups",
+"Chilli Powder - 1 tb spn",
+"Cumin powder - 1 tsp",
+"Garam masala - 1 tsp",
+"Ginger garlic paste- 1 tsp",
+"Brown onions - 1/2 cup",
+"Curd - 1 cup",
+"Green chillies- 4",
+"Mint leaves- 1/2 cup",
+"Coriander leaves- 1/2 cup",
+"Whole Garam masala - 1 tsp",
+"Oil - 2 tb spn",
+"Salt - to taste",
+"jackfruit biryani,jack fruit biryani,raw jackfruit biryani,cook jackfruit biryani,raw jack"
+]
+},
+{
+"id": "Ao_vyynBXqA",
+"t": "How To Make Chilli Paneer - Easy Paneer Starter Recipe - Chilli Paneer",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 355,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Follow Us On Instagram 👇🏻",
+"Chilli Paneer Recipe:-",
+"Paneer - 250g",
+"Chilli flakes - 1 tsp",
+"Ginger chopped - 1 tsp",
+"Garlic chopped- 1 tsp",
+"Spring onion- 2 tsp",
+"Red chilli sauce- 1 tsp",
+"Green chilli sauce- 1 tsp",
+"Light Soy Sauce- 1 tsp",
+"Vinegar- 1/2 tsp",
+"Sugar - 1/2 tsp",
+"Flavouring salt- pinch",
+"Capsicum(green,yellow) - 1/4 cup",
+"Onion (diced) - 1",
+"Salt - to Taste",
+"Oil - for deep fry",
+"Marinate paneer with salt and pepper and toss them in cornflour and keep aside",
+"In a bowl add cornflour, maida , salt and make it into a batter.",
+"Dip the marinated paneer in this batter and deep fry in medium hot oil. Remove them and pl",
+"In a pan add oil, chilli flakes, ginger, garlic, spring onion, red chilli sauce, green chi",
+"Garnish it with Sesame seeds and spring onion."
+]
+},
+{
+"id": "J1eqW1I8_EI",
+"t": "పాలతాలికలు - Paala Talikalu - చిన్ననాటి జ్ఞాపకాలు - Easy Paala Talikala Recipe",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 465,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Follow Us On Instagram 👇🏻",
+"Rice Flour- 1 cup",
+"Jaggery- 1 cup",
+"Milk - 3 cup",
+"Water - 3/4 cup",
+"Ghee - 1 tsp",
+"In a pan add ghee , dry fruits. Fry them and keep aside. Same pan add 2 tsp jaggery, rice ",
+"Now same pan add 1 cup jaggery 1/4 cup water to make jaggery syrup. Bring it to a boil, st",
+"Now boil milk in a pan add soaked sabudhana and bring it to a boil. Then make taalikalu us"
+]
+},
+{
+"id": "UqPaklECY5M",
+"t": "Tandoori Malai Soya Chaap -వెజ్ ఐటమ్ తో చికెన్ లాంటి టేస్టీ కబాబ్ -తందూరి మలై సోయా చాప్- Veg Chicken",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 412,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"nv": "chicken",
+"g": [
+"Follow Us On Instagram 👇🏻",
+"Curd - 1/2 cup",
+"Chill powder- 1 1/2 tsp",
+"Ginger garlic paste- 1/2 tsp",
+"Garam masala - 1/2 tsp",
+"Coriander powder- 1 tsp",
+"Crushed pepper- 1/2 tsp",
+"Chaat Masala - 1/4 tsp",
+"Salt - As Required",
+"Lemon juice- 1 tsp",
+"Now serve it by tossing them in butter, fresh cream , onion slices, green chillies, corian"
+]
+},
+{
+"id": "YaCVBHAckYc",
+"t": "Mushroom Kaju Masala - Restaurant Style Mushroom Kaju Masala Recipe with easy steps",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 432,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Follow Us On Instagram 👇🏻",
+"Mushrooms - 200g",
+"Cashew nuts- 1/2 cup",
+"Oil - 2 tsp",
+"Cumin - 1/2 tsp",
+"Onion chopped- 1",
+"Turmeric- 1/4 tsp",
+"Ginger garlic paste- 1 tsp",
+"Tomato purée- 1 cup",
+"Curd - 1/2 cup",
+"Chilli powder- 1 tsp",
+"Coriander powder- 1 tsp",
+"Garam masala - 1/4 tsp",
+"Kasoori Methi - 1/4 tsp",
+"Salt - To Taste",
+"In a pan add oil, cumin, onion, salt and sauté till golden brown.",
+"Now add turmeric, ginger garlic paste, tomatoes puree and cook it closed for 5 minutes. In",
+"In a pan add Ghee, cashew nuts and fry them till golden colour then add mushrooms and saut",
+"Add the prepared gravy and cook it along with mushrooms for 1-2 minutes. Add coriander lea"
+]
+},
+{
+"id": "6kUFCxD5SmI",
+"t": "గంగవల్లి కూర పప్పు ఇలా వెన్న వేసి చేసుకొండి- Gangavalli Kura Pappu Most Tastiest Dal Recipe",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 311,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Follow Us On Instagram 👇🏻",
+"గంగవల్లి కూర Dal",
+"Toor Dal (Boiled) - 1 cup",
+"Onion - 1",
+"Tomato- 1",
+"Tamarind juice - 1/4 cup",
+"Mustard- 1/2 tsp",
+"Cumin- 1/2 tsp",
+"Red chillies- 2",
+"Garlic - 5 cloves",
+"Green chillies- 6",
+"Oil - 2 tsp",
+"Salt - To Taste"
+]
+},
+{
+"id": "PgzAi2ovncI",
+"t": "Paneer Lababdar - Restaurant Style Paneer Lababdar Recipe - Creamy Paneer Lababdar - Powerchef Pr...",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 459,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Follow Us On Instagram 👇🏻",
+"Paneer - 250g",
+"Tomatoes- 6",
+"Onion- 3",
+"Whole garam masala - 1 tsp",
+"Garlic - 8 cloves",
+"Ginger - 1 inch",
+"Chilli powder- 1 tsp",
+"Coriander powder- 1 tsp",
+"Garam masala - 1/2 tsp",
+"Onion diced - 1",
+"Salt - To Taste"
+]
+},
+{
+"id": "E-9lIhv3nGc",
+"t": "Capsicum Masala Curry - రుచికరమైన క్యాప్సికమ్ మసాలా కూర - Onion Capsicum Masala Curry for Rotis",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 348,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Follow Us On Instagram 👇🏻",
+"Capsicum- 300g",
+"Onion cubes - 1",
+"Mustard- 1/2 tsp",
+"Cumin - 1/2 tsp",
+"Red chillies- 3",
+"Onion chopped- 1",
+"Tomato purée- 1 cup",
+"Turmeric- 1/2 tsp",
+"Ginger garlic paste- 1 tsp",
+"Chilli powder- 1 tsp",
+"Coriander powder- 1 tsp",
+"Roasted chana dal powder- 1 tsp",
+"Salt - To Taste",
+"Oil - 2 Tb spns",
+"In a pan add 1 tb spn of oil, capsicum, onion cubes sauté it for 2-3 minutes and keep asid",
+"In the same pan, add oil, mustard, cumin, red chillies, curry, onion, salt and sauté it ti",
+"Serve it hot with rice / rotis."
+]
+},
+{
+"id": "d1MIGgq_itg",
+"t": "Tomato Rasam - Tomato Rasam with Pepper - Spicy Tomato Rasam-Must Rasam Recipe for Winter by Powe...",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 366,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Follow Us On Instagram 👇🏻",
+"Tomato Rasam :",
+"Tomatoes - 6",
+"Onion- 1",
+"Pepper- 1 tsp",
+"Garlic- few cloves",
+"Chilli powder- 1 tsp",
+"Coriander powder- 1 tsp",
+"Turmeric- 1/2 tsp",
+"Green chillies- 3",
+"Mustard- 1/2 tsp",
+"Cumin- 1/2 tsp",
+"Red chillies- 2",
+"Oil - 1 tb spn",
+"Salt - To Taste",
+"In a pressure cooker add tomatoes, onion, green chillies, coriander, tamarind, turmeric, c",
+"Now in a pestle add pepper, cumin, garlic, coriander leaves and crush and keep aside.",
+"In a pan add oil , mustard, cumin, red chillies, curry leaves, methi, strained rasam, pinc",
+"Serve it hot with Rice"
+]
+},
+{
+"id": "0xg3qLL18CQ",
+"t": "Mac n Cheese | Easy No Bake Mac N Cheese Recipe by Powerchef Pranav | Ultimate Cheese Loaded Recipe",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 475,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Follow Us On Instagram 👇🏻",
+"Macaroni Pasta- 1 cup",
+"Cheese - 2 cups",
+"Milk - 2 cups",
+"Mustard powder- 1/4 tsp",
+"Kashmiri Chilli powder - 1/4 tsp",
+"Now add milk little by little till it forms into a thick sauce. Then add mustard powder, c",
+"In a large pot bring water to a boil, add macaroni pasta and boil it for 5-6 minutes. Then",
+"Garlic- 1 tsp",
+"Bread crumbs- 1/2 cup",
+"In a pan melt butter add garlic, mixed herbs and sauté it. Then add bread crumbs and toss "
+]
+},
+{
+"id": "9-bxoCvj9HE",
+"t": "Mushroom Biryani - Restaurant Style Biryani Recipe - Mushroom Dum Biryani by Powerchef Pranav",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 496,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Follow Us On Instagram 👇🏻",
+"Mushrooms- 300g",
+"Basmati Rice - 2 cups",
+"Onion- 2",
+"Curd - 1 cup",
+"Chilli powder- 1 tb spn",
+"Cumin powder- 1 tsp",
+"Garam masala - 1 tsp",
+"Ginger garlic paste- 1 tsp",
+"Saffron- 1 tsp",
+"Salt - To Taste",
+"Oil - 2 tsp",
+"Ghee - 2 tsp",
+"In a pan add ghee and sauté mushrooms, then add salt, pinch of Garam masala. Toss it for 3",
+"Same pan add oil, onion slices and salt. Sauté it till onions turn into golden brown colou",
+"In a pot boil 5 cups of water for 2 cups of Basmati Rice. Bring it to a boil, add oil, sal"
+]
+},
+{
+"id": "HW_Ue_-qT2g",
+"t": "Instant Jalebi Recipe - Mawa Jalebi Recipe - Paneer Jalebi Recipe by Powerchef Pranav - Easy Jalebi",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 514,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Follow Us On Instagram 👇🏻",
+"Paneer - 200g",
+"Maida - 50g",
+"Corn Flour - 20g",
+"Baking Soda - 1/2 tsp",
+"Milk - 1/2 cup",
+"Sugar - 400g",
+"Oil - For Deep Fry",
+"In a mixer grinder add 200g paneer, maida , corn flour, baking soda, milk, saffron and gri",
+"Deep fry in medium hot oil on low flame for 6-8 minutes till you get a nice golden brown c",
+"In a pan add sugar , water and boil for 8-9 minutes. Check syrup it has be in consistency "
+]
+},
+{
+"id": "RWqGaoGHRm8",
+"t": "మునకాడ మసాలా కూర - Drumstick Masala Curry - Party Style Drumstick Gravy by Powerchef Pranav",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 407,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Follow Us On Instagram 👇🏻",
+"Sesame seeds - 1 tsp",
+"Jeera - 1/2 tsp",
+"Onion- 1",
+"Tomato - 1",
+"Green chillies- 4",
+"Ginger garlic paste- 1 tsp",
+"Turmeric- 1/4 tsp",
+"Chilli powder- 1 tsp",
+"Oil - 2 tb spn",
+"Salt - to taste",
+"In a kadai add oil, onion, salt and sauté it till transparent. Then add turmeric, ginger g",
+"Serve it hot with rice/rotis"
+]
+},
+{
+"id": "c1oT92njPHI",
+"t": "Restaurant Style Paneer Tikka - Smoked Paneer Tikka with easy Mint Chutney by Powerchef Pranav",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 509,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Follow Us On Instagram 👇🏻"
+]
+},
+{
+"id": "K5NGjDbN0wI",
+"t": "పూర్ణం బూరెలు - Purnam Boorelu - Poornam Boorelu Recipe in Telugu - Ugaadi Special Recipe Powerchef",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 526,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Follow Us On Instagram 👇🏻"
+]
+},
+{
+"id": "uBm7t4yv4U8",
+"t": "Kulfi ఇలా ఈజీ గా ఇంట్లో నే చేసుకోండి - Instant Kulfi Recipe - Dry Fruits loaded Kulfi Recipe",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 487,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Follow Us On Instagram 👇🏻",
+"Condensed Milk - 100g"
+]
+},
+{
+"id": "He653vX_wTg",
+"t": "Paneer Masala Curry - Andhra Style Paneer Curry - Paneer Capsicum Curry by Powerchef Pranav",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 386,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Follow Us On Instagram 👇🏻",
+"Paneer - 200g",
+"Cumin - 1/2 tsp",
+"Ginger- 1 tsp",
+"Garlic- 1 tsp",
+"Onion- 1",
+"Turmeric- 1/4 tsp",
+"Chilli powder- 1 tsp",
+"Tomatoes- 2",
+"Coriander powder- 1 tsp",
+"Cumin powder- 1/2 tsp",
+"Green chillies- 4",
+"Cashew nut paste- 2 tsp",
+"Salt - To Taste",
+"Oil - 2 tsp"
+]
+},
+{
+"id": "pVEFjnan0uc",
+"t": "Aloo Matar Masala Curry - Aloo Matar Recipe - Easy Potato Green Peas Curry - Powerchef Pranav Alo...",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 295,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": []
+},
+{
+"id": "kc0uaoy2CfY",
+"t": "Ice Pops - Mango Popsicles- Kala Katta Popsicles- Lemon Gola - 3 Types Ice pop recipes",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 320,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Follow Us On Instagram 👇🏻",
+"Sugar - 1/4 cup",
+"Chilled Water - 1/2 cup",
+"Black brerry - 1 cup(seed removed)",
+"Sugar - 1/2 cup",
+"Black salt - 1/2 tsp",
+"Water - 1/4 cup",
+"Sugar - 1/4 cup"
+]
+},
+{
+"id": "hvFz9Exl87Y",
+"t": "ప్రతి వంటకాన్ని ఆస్వాదించండి - Bumba Dal Egg curry Traditional way of eating egg curry with dal",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 834,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"nv": "egg",
+"g": [
+"Toor dal - 1 cup",
+"Water - 3 cups",
+"Cook toor dal till it’s soft with adequate amount of water and keep aside",
+"Mustard- 1/2 tsp",
+"Cumin - 1/2 tsp",
+"Red chillies- 3",
+"Turmeric- 1/4 tsp",
+"Ginger garlic paste- 1 tb spn",
+"Onions - 3",
+"Crushed pepper- 1/2 tsp",
+"Chilli powder- 2 tsp",
+"Coriander powder- 2 tsp",
+"Jaggery- 1/2 tsp",
+"Salt - To Taste",
+"Oil - 2 tb spn",
+"Rice In Straining Method",
+"Rice",
+"In large pot boil water, add washed rice and let boil. Once the rice is done strain out ex"
+]
+},
+{
+"id": "ZMF2nf6sC8M",
+"t": "Restaurant Style Dal Makhani Recipe -Garlic Naan - Dal Makhani by Powerchef Pranav- Tawa Garlic Naan",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 519,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Follow Us On Instagram 👇🏻",
+"Dal Makhani",
+"Black Urad Dal - 1 cup",
+"Butter - 1/2 cup",
+"Cumin - 1/2 tsp",
+"Garlic chopped - 1 tb spn",
+"Ginger chopped- 1 tb spn",
+"Onion chopped - 1/2(optional)",
+"Chilli powder- 1 tb spn",
+"Turmeric- 1/4 tsp",
+"Coriander powder- 1 tsp(optional)",
+"Tomato purée- 1 cup",
+"Fresh Cream - 1 cup",
+"Salt - To Taste",
+"Wash and clean black urad dal and soak them overnight. Then pressure cook the dal till it’",
+"In a kadai add ghee, cumin, ginger, garlic, onion sauté it till golden brown. Now add chil"
+]
+},
+{
+"id": "V4BncNalOXw",
+"t": "చిట్టి ముత్యాల బిర్యానీ - చామదుంప పులుసు - Bagara Rice With Chamadumpa Pulusu Excellent Combination",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 138,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Follow Us On Instagram 👇🏻",
+"Chitti Mutayala Bagara Rice in Rice Cooker.",
+"Wash and soak the rice in water for 30 minutes.",
+"In a pan add oil, whole garam masala, cashew nuts and sauté it.",
+"When cashew nuts turn slight golden brown colour add sliced onion and fry it. Now add salt",
+"Wait till the rice cooker turns off by itself and serve it hot .",
+"Clean Arbi, and boil it in water till it’s softly cooked. Strain it and peel the skin off ",
+"In a pan add oil, mustard, cumin, fennel, red chillies, curry leaves, onion, salt and saut",
+"Add turmeric, ginger garlic paste, chilli powder, coriander powder, garam masala and sauté",
+"Add this paste to the onion masala. And cook without adding any water. After oil oozes out"
+]
+},
+{
+"id": "xPy2gnK4Oec",
+"t": "Garlic Naan - Restaurant Style Mixed Veg Curry - Naan Recipe - Mixed Veg Curry by Powerchef Pranav",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 537,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Follow Us On Instagram 👇🏻",
+"Maida - 250g",
+"Salt - 1/2 tsp",
+"Sugar - 1/4 tsp",
+"Baking powder- 1 tsp",
+"Make naan as shown, add garlic coriander, butter as toppings.",
+"Carrot - 1 cup",
+"Beans - 1/2 cup",
+"Baby corn- 1 cup",
+"Cumin - 1/2 tsp",
+"Onion - 1",
+"Turmeric- 1/2 tsp",
+"Ginger garlic paste- 1 tsp",
+"Chilli powder- 1 tsp",
+"Coriander powder- 1 tsp",
+"Curd - 1 cup",
+"Green chillies- 4",
+"Kasuri methi - 1/2 tsp",
+"Garam masala - 1/4 tsp",
+"Oil - 2 tsp",
+"Salt - To Taste",
+"In the same pan add oil, cumin, onion, salt and sauté it. Once it turns transparent add tu"
+]
+},
+{
+"id": "vOKMQ4p0_p8",
+"t": "Crispy Baby Corn - Salt & Pepper Baby Corn Recipe - Crunchy & Tasty Baby Corn Snack Recipe Powerchef",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 294,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Follow Us On Instagram 👇🏻",
+"Salt & Pepper Baby Corn",
+"Crushed Pepper- 1/2 tsp",
+"Flavouring salt - Pinch",
+"Salt - 1/4 tsp",
+"Ginger- 1 tsp",
+"Garlic- 1 tsp",
+"Onion - 1 tsp",
+"Green chillies- 1/2 tsp",
+"Red chillies- 1/2 tsp",
+"Spring onion - few sprigs",
+"Peel the skin of baby corn and microwave it for 1 min in half submerged water. In a bowl a",
+"Then fry coated baby corn in medium hot oil till they turn golden brown and crispy.",
+"In a pan add oil, ginger, garlic, onion, green chillies, red chillies, and add fried baby "
+]
+},
+{
+"id": "eci0nmN6Pws",
+"t": "Palak Gongura Dal - Tasty Dal Recipe - Palak Dal by Powerchef Pranav - Easy Dal Recipe",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 265,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Follow Us On Instagram 👇🏻",
+"Palak - Gongura Dal",
+"For Dal :",
+"Chana dal - 1/2 cup",
+"Toor Dal - 1/2 Cup",
+"Turmeric- 1/2 tsp",
+"Hing - 1/4 tsp",
+"Water - 3 cups",
+"Add all the above ingredients in a pressure cooker and cook for 3 whistles on medium flame",
+"Garlic cloves- 7",
+"Green chillies- 5",
+"Mustard- 1/2 tsp",
+"Cumin - 1/2 tsp",
+"Red chillies- 3",
+"Onion - 1",
+"Salt - To Taste",
+"Oil - 1 tb spn",
+"In kadai add oil, mustard, red chillies and let them splutter then add cumin, curry leaves",
+"Serve it with Hot Rice"
+]
+},
+{
+"id": "jwjI24w5kEs",
+"t": "Tamarind Rice - Prasadam Pulihora For Ganesh Chaturthi - Powerchef Pranav",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 358,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Follow Us On Instagram 👇🏻",
+"Tamarind Rice",
+"Rice - 2 cup",
+"Water - 4 cups",
+"Turmeric- 1/4 tsp",
+"In a pressure cooker add washed 2 cups rice, 4 cups water and 1/4 tsp turmeric and cook th",
+"Sesame seeds - 2 tsp",
+"Pepper- 1 tsp",
+"Coriander seeds - 1/2 tsp",
+"Cumin - 1/2 tsp",
+"Mustard seeds- 1/2 tsp",
+"Peanut oil - 1 tb spn",
+"Mustard- 1/2 tsp",
+"Cumin - 1/2 tsp",
+"Red chillies - 5",
+"Urad dal - 1 tsp",
+"Chana dal - 1 tsp",
+"Turmeric- 1/4 tsp",
+"Green chillies- 4",
+"Tamarind pulp - 1 cup",
+"Salt - To Taste",
+"Water - 1/4 cup",
+"In a large pot add peanut oil, mustard, cumin, red chillies, methi, chana dal, urad dal, p"
+]
+},
+{
+"id": "x-RDZMADX_I",
+"t": "Daddojanam - Curd Rice - Daddojanam Recipe - Vinayaka Chavathi Prasadam Recipe - Cool Curd Rice R...",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 339,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Follow Us On Instagram 👇🏻",
+"Curd Rice",
+"Rice - 1 cup",
+"Water - 3 cups",
+"Curd - 500g",
+"Pomegranate seeds- 1 cup",
+"Mustard seeds - 1/2 tsp",
+"Chana dal - 1 tsp",
+"Urad dal - 1 tsp",
+"Cumin - 1/2 tsp",
+"Curd chillies- 5",
+"Green chillies- 4",
+"Salt - 1 tsp",
+"In a pressure cooker add 1 cup washed rice & 3 cups water and pressure cook it for 2-3 whi",
+"While it’s still warm to that add salt, 1.5 cups of milk, and mix it well",
+"Now add 500g of thick curd to it.",
+"In a pan add ghee, mustard, chana dal, urad dal, and fry till they get nice colour. Now ad",
+"Serve this curd rice chilled and enjoy."
+]
+},
+{
+"id": "z0eO-rr11g0",
+"t": "Raw Tamarind Pappu Chaatu - Pappu Chaatu Recipe by Powerchef Pranav",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 283,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Follow Us On Instagram 👇🏻",
+"Raw Tamarind- 100g",
+"Toor dal - 1 cup",
+"Oil - 1 tb spn",
+"Mustard- 1/2 tsp",
+"Red chillies- 2",
+"Cumin - 1/2 tsp",
+"Turmeric- 1/2 tsp",
+"Ginger garlic paste- 1 tsp",
+"Onion- 2",
+"Bottle gourd- 1 cup",
+"Tomatoes- 2",
+"Chilli powder- 1 tsp",
+"Coriander powder- 1 tsp",
+"Cumin - 1/2 tsp",
+"Jaggery- 1/2 tsp",
+"Salt - To Taste",
+"In a pressure cooker 1 cup",
+"Toor dal, 3 cups water and boil it till dal is softly cooked.",
+"In a large pot add oil, mustard, red chillies, cumin, Methi, curry leaves, onion slices, s"
+]
+},
+{
+"id": "AcaT9RcRK0Q",
+"t": "Nalleru Pachadi - Veld Grape Chutney - Tangy Chutney Recipe with Nalleru Stem - Powerchef Pranav",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 345,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Follow Us On Instagram 👇🏻",
+"Nalleru / Veld Grape - 250g",
+"Tomatoes- 2",
+"Green chillies- 6",
+"Garlic- 6 cloves",
+"Oil - 1 tb spn",
+"Mustard- 1/4 tsp",
+"Chana dal - 1/2 tsp",
+"Urad dal - 1/2 tsp",
+"Red chillies- 2",
+"Salt - To Taste",
+"In a pan dry roast peanuts and sesame seeds and transfer it to mixer and grind into fine p",
+"Now for tempering add oil, mustard, chana dal, urad dal, red chilli, cumin and fry till it"
+]
+},
+{
+"id": "5sZOkPhBStY",
+"t": "Veg Dum Biryani - Hyderabadi Style Vegetable Dum Biryani by Powerchef Pranav - Mix Veg Biryani",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 533,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Follow Us On Instagram 👇🏻",
+"Cauliflower- 1/2 cup",
+"Potatoes- 1/2 cup",
+"Carrot - 1/2 cup",
+"Beans - 1/4 cup",
+"Green peas- 1/4 cup",
+"Paneer - 200g",
+"Basmati rice- 2 cups",
+"Ginger garlic paste- 1 tb spn",
+"Chilli powder- 1 tb spn",
+"Coriander powder- 2 tsp",
+"Garam masala - 1/2 tsp",
+"Brown onions- 1 cup",
+"Curd - 1 cup",
+"Green chillies- 4 slit",
+"Saffron water - 1 tsp",
+"Oil - For Deep Fry",
+"Salt - To Taste",
+"Fry them vegetables one by one in hot oil till they’re half done and transfer to a bowl, a",
+"Transfer this to the biryani pan and add some oil and mix it again.",
+"For Rice",
+"In a large pot of boiling water add oil, whole garam masala, salt and mix it.",
+"Then add soaked basmati rice and cook for 8-9 minutes. Once the rice is 80% done strain an"
+]
+},
+{
+"id": "9R6TXuagMuw",
+"t": "Paneer Power Up! 5-Leaf Green Explosion : The Ultimate Protein & Green Dream (Paneer Veg Delight)",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 253,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": []
+},
+{
+"id": "IRdalJjGlQ8",
+"t": "Super Mix Vegetable - Mukkala Pulusu: Easy & DeliciousAndhra-Style Mixed Veggie Curry Recipe",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 444,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Ghee - 1 tbsp",
+"Mustard- 1/2 tsp",
+"Cumin - 1/2 tsp",
+"Garlic cloves- 1 bulb",
+"Ginger - 1/4 tsp",
+"Curry leaves — 2 tablespoons",
+"Onion - 2 chopped",
+"Turmeric- 1/2 tsp",
+"Ginger garlic paste — 1 tsp",
+"Taro Root - 1 cup",
+"Okra - 1 cup",
+"Brinjal - 1 cup",
+"Pumpkin- 1 cup",
+"Coriander powder- 1 tsp",
+"Chilli powder- 1 tsp",
+"Green tomatoes-",
+"Jaggery — 1 tsp",
+"Garam masala - 1/2 tsp",
+"Salt - To Taste",
+"Raw Rawa - 1 cup",
+"Water - 2.5 cups",
+"Boiled Rice — 2 tbsp",
+"Salt - 1/2 tsp",
+"Ghee - 1 tsp"
+]
+},
+{
+"id": "Cyt7cfK2kbU",
+"t": "Sprouts Sundaal -This One Snack Can Change Your Diet ForeverSay Goodbye to Cravings with Superfood",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 244,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Mixed Sprouts- 2 cups(moong, chana, peas)",
+"Coconut oil- 1 tsp",
+"Mustard- 1/2 tsp",
+"Cumin - 1/4 tsp",
+"Fennel - 1/4 tsp",
+"Onion - 1",
+"Green chillies- 5",
+"Hing - 1/4 tsp",
+"Fresh Coconut 1 cup(grated)",
+"Salt - To Taste",
+"Sundal: The Craving-Crushing Powerhouse",
+"sundal, healthy snack, weight loss, sprouted beans, protein-packed, fiber-rich, satiety, h",
+"Tired of endless cravings sabotaging your weight loss goals? Look no further than sundal, ",
+"Sundal is incredibly versatile. Experiment with different types of sprouted beans, such as",
+"Portion Control: While sundal is nutritious, it's essential to practice portion control. E",
+"Mindful Eating: Pay attention to your body's hunger cues. Sundal can help bridge the gap b",
+"By incorporating sundal into your diet, you're taking a proactive step towards a healthier"
+]
+},
+{
+"id": "g2H4l5UwyRs",
+"t": "Mixi Jar Masala Sambhar - Okra - Onion Sambar, no need to boil Dal super instant Sambar",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 313,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"*Ah, an instant sambar without the fuss of boiling dal!* A symphony of flavors awaits. Ima",
+"Okra - Onion Sambaar",
+"Chana dal - 1 tb spn",
+"Toor dal - 1 tb spn",
+"Urad dal - 1 tb spn",
+"Mustard- 1 tsp",
+"Fenugreek - 1/4 tsp",
+"Cumin - 1 tsp",
+"Fennel- 1 tsp",
+"Red chillies- 6-7",
+"Ginger - 1 inch",
+"Garlic- 5 cloves",
+"Salt - 1/2 tsp",
+"Oil - 1 tb spn",
+"Cumin - 1/2 tsp",
+"Red chillies- 2",
+"Turmeric - 1/2 tsp",
+"Hing - 1/2 tsp",
+"Onion - 5(small size cut into halves)",
+"Okra - 250g",
+"Tomatoes- 3",
+"Jaggery powder- 1 tsp",
+"Salt - To Taste"
+]
+},
+{
+"id": "teg7rIxpxlo",
+"t": "తుమ్మి కూర పచ్చడి - కలగూర పప్పు - వినాయక చవితి స్పెషల్ - Tummi Kura Recipes In Telugu",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 212,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": []
+},
+{
+"id": "Aa28pu1jfM4",
+"t": "This Rasam is the secret! Try it once, you won’t forget it!” Rasam, Soup, Mother of All Rasams Ca...",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 291,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Rasam is a traditional dish from the south India and is more like a soup. Rasam is prepare",
+"It is said that in South India one of the Southern Indian Maharaja threw a grand party whe",
+"Rasam is very light, tasty, spicy, sometimes only sour or sometimes sweet and sour too! Th",
+"The garlic used in the rasam is good for digestion problems. It has properties as an anti-",
+"tamarind paste 1/4 Teaspoons",
+"turmeric powder 1/4 Teaspoons",
+"urad dal 1 Teaspoons",
+"medium sized tomato 1 Pinch",
+"chilli pdr 1/2 Teaspoons",
+"coriander pdr 5 Grams",
+"cumin pdr 5 Grams",
+"garlic 1 Piece",
+"green chillies 2 Pint",
+"jeera 1 Teaspoons",
+"salt 1 To Taste",
+"red chillis 2 Numbers",
+"peppers 3/4 Teaspoons",
+"onion optional 1 Small",
+"Mustard 2 Grams"
+]
+},
+{
+"id": "EspZcQqc1dI",
+"t": "Paneer Bhurji with Farm-Fresh Spring Onions | How to Grow & Cook with Onions Like a Pro!",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 544,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"“Join me, Vahchef, as I make a mouthwatering Paneer Bhurji using fresh spring onions, juic"
+]
+},
+{
+"id": "ntDvUAEcTc4",
+"t": "Paneer Makhani - Paneer Makhani Recipe In Telugu by Vahchef",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 316,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"“Paneer Makhani is not just a dish; it’s a symphony of flavors where each ingredient plays",
+"Whether paired with naan, roti, or a bowl of fragrant basmati rice, Paneer Makhani is a ce"
+]
+},
+{
+"id": "Y4qjXNIIAfQ",
+"t": "Sambar: A Recipe You’ll Love, ❤️Pumpkin Sambar: A Comedy Feast with a Delicious Twist!",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 548,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": []
+},
+{
+"id": "TKL94UFQZhY",
+"t": "Drumsticks Tomato Cashew Curry 🌿 Mouthwatering Drumsticks Curry with Tomato & Cashews! 🍛",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 355,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Drumsticks (మునగకాయలు) aren’t just a regular vegetable – they are a powerhouse of nutritio",
+"✅ Aromatic spices blending with juicy tomatoes 🍅",
+"✅ Perfect with rice, roti, or even dosa! 🍽️"
+]
+},
+{
+"id": "jZb119tCxWw",
+"t": "This super flavorful Dal menthi koora Pappu Most flavorful loved Dal recipe.",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 224,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": []
+},
+{
+"id": "qGvMJ26apSE",
+"t": "Milk and drumstick curry, మునగకాయ కూర – తెలుగు వంటకం- Pan lo Gangabayalu - Village Feast!",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 533,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Telugu vaallaki chala special—Moringa (drumsticks) cooked in paalu for that sweet, earthy,"
+]
+},
+{
+"id": "_jB2GlpN6j4",
+"t": "Just Love It-Mood-boosting, hopeful mulakkada rasam! Hottest Rasam for body and soul drumstick Rasam",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 321,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"This is not a juice… it is a feeling! Every drop dipped in the buttermilk of Mulakkada tak",
+"• Tomatoes – finely chopped",
+"• Garlic – crushed",
+"• Salt – to taste",
+"• Oil or ghee – for tempering",
+"1. Boil Drumsticks",
+"• Boil the chopped drumsticks in water with a pinch of turmeric until soft. Set aside.",
+"• Soak tamarind and extract the juice. Add chopped tomatoes, crushed garlic, green chilies",
+"• Let it boil until raw smell goes away.",
+"• Add the boiled drumsticks into the tamarind base and allow them to cook together to abso",
+"• In a separate pan, heat oil/ghee, add mustard seeds, cumin seeds, crushed garlic, curry ",
+"• Sprinkle chopped coriander leaves and simmer briefly. Adjust salt or spice as needed.",
+"• Appetizing and Healthy: Light, tasty, and full of medicinal benefits from garlic"
+]
+},
+{
+"id": "KgVuOFlHb5M",
+"t": "వెన్న + ఆకుకూర = వేసవి కూల్! Cool Summers with Greens & Ghee: A Bowl of Health! Beat the summer",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 248,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"In the heart of summer, when nature blesses us with vibrant green Amaranth leaves, there’s"
+]
+},
+{
+"id": "toZEnRaquyk",
+"t": "Beerakaya Meal – Beerakai with ghee, dal, and chutney… Nethi tho - Loofah Love - Beerakai pachadi...",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 419,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"In every traditional Telugu kitchen, there are humble ingredients that quietly create magi",
+"In this recipe, I’ve honored tradition by preparing a light and flavorful dal with Nethi B",
+"Perfect with hot rice and a drizzle of ghee—this is soft, subtle, and deeply satisfying fo"
+]
+},
+{
+"id": "GlhbgzlByOs",
+"t": "Drumstick- Brinjal Sambar",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 259,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"Serve this with hot rice and a spoon of ghee, or with idli/dosa for a summer meal that fee"
+]
+},
+{
+"id": "qGJRBgYPL9M",
+"t": "Egg Pulusu + Stuffed Bendakaya Vepudu 🔥 Curry Leaf Powder Magic!",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 354,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"nv": "egg",
+"g": [
+"Sometimes the best meals are not complicated — two simple dishes, plenty of flavour, and h"
+]
+},
+{
+"id": "tl2zqTk0zEU",
+"t": "Gongura Onion Biryani - Cook With Jatiratnalu - Episode 4 Winning Recipe 🍚🌿",
+"ch": "Vahchef - Vahrehvah - Telugu",
+"s": 281,
+"p": "PLcPGv0F2G5CI3-ZodjdYN5CvZff506_ub",
+"g": [
+"🌿 Cook With Jathi Ratnalu – Episode 4 | Rocking Rakesh’s Winning Gongura Onion Biryani! 🔥",
+"🍚 Gongura Onion Biryani 🌿🧅",
+"The magic starts with our beautiful Telugu favourite — Gongura. Rakesh combined fresh gong",
+"The tanginess of gongura, sweetness of onion, punch of garlic and green chilli, all absorb",
+"🧅 Why whole onions make this dish special",
+"Try this Gongura Onion Biryani at home and tell me in the comments how it turned out!"
+]
 },
 {
 "id": "I3wESDjYDfk",
@@ -9092,31 +14181,6 @@
 ]
 },
 {
-"id": "BCeiLbzDNns",
-"t": "ఇంట్లో ఎప్పుడైనా ఇలా వెజ్ ఫ్రాంకీ ట్రై చేశారా-Healthy Chapathi Roll For Lunch Box-Veg Frankie Recipe",
-"ch": "Amma Chethi Vanta",
-"s": 290,
-"p": "PL6U083AGYOa5ZyyG5pskR7KQ5xKahXTvU",
-"g": [
-"Onion Tomato Chutney",
-"Uggani/Puffed Rice Recipe",
-"Quick Tomato Chutney For Breakfast",
-"• Simple Tomato Chutney For Idli & Dosa In 1...",
-"Andhra Style Egg Fried Rice",
-"• Egg Fried Rice In Telugu | Instant Breakfa...",
-"Mamidikaya Pulihora/Mango Rice",
-"• మామిడికాయ పులిహోర | Mango Rice Recipe In T...",
-"Vegetable Fried Rice",
-"• Vegetable Fried Rice Recipe In Telugu | Ho...",
-"Senagala Vadalu",
-"Punugulu With Leftover Rice",
-"Chinese Style Egg Fried Rice",
-"• Egg Fried Rice Recipe In Telugu (ఎగ్ ఫ్రైడ...",
-"Idli With Boiled Rice",
-"Lemon Rice"
-]
-},
-{
 "id": "DepoaTxlCig",
 "t": "సాయంత్రం పూట వేడివేడిగా కారంగా తినాలనిపిస్తే ఇలా బఠాణి చాట్ ట్రై చేయండి😋👌Street Style Chaat Recipe",
 "ch": "Amma Chethi Vanta",
@@ -9574,25 +14638,6 @@
 ]
 },
 {
-"id": "VjAfmbTZWd0",
-"t": "ರುಚಿಕರವಾದ ಹಾಗೂ ಗುಂಡಗಿನ ಪಡ್ಡು ಮಾಡುವ ವಿಧಾನ / tasty and round paddu recipe",
-"ch": "Vishnu's Kitchen",
-"s": 351,
-"p": "PLHZSpdftDWvu-I_XydhhKPS3HTbXN65z5",
-"g": [
-"ಉದ್ದಿನಬೇಳೆ / urad dal ( split or round ) - 3/4 cup",
-"ದೋಸೆ ಅಕ್ಕಿ / dosa ( ration ) rice - 2.5 cup",
-"ಮೆಂತ್ಯ ಕಾಳು / fenugeeek seeds - 1/2 tsp",
-"ಸಣ್ಣದಾಗಿ ಹೆಚ್ಚಿದ ಈರುಳ್ಳಿ / finely chopped onion - 1 cup",
-"ಸಣ್ಣದಾಗಿಹೆಚ್ಚಿದಹಸಿಮೆಣಸಿನಕಾಯಿ / finely chopped green chilli - 5",
-"ಉಪ್ಪು / salt - as per taste",
-"ಸಕ್ಕರೆ / sugar - 1/2 tsp",
-"ಎಣ್ಣೆ / oil - 2 tbsp",
-"veg rice recipes :",
-"• veg rice recipes"
-]
-},
-{
 "id": "Qjm9_67qyGk",
 "t": "ಸಾಂಪ್ರದಾಯಿಕ ವಿಧಾನದಲ್ಲಿ ಮುಚ್ಚೋರೆ ಮಾಡುವ ವಿಧಾನ | crispy and tasty traditional snack mucchore recipe",
 "ch": "Vishnu's Kitchen",
@@ -9604,43 +14649,10 @@
 ]
 },
 {
-"id": "I6B-BOCEisQ",
-"t": "ಹಬ್ಬಗಳಿಗೆ ಮಾಡುವ ಕಡ್ಲೆಬೇಳೆ ಉಸ್ಲಿ ಹಾಗೂ ಪಂಚಕಜ್ಜಾಯ ರೆಸಿಪಿ | channa dal usli and pancha kajjaya recipes",
-"ch": "Vishnu's Kitchen",
-"s": 378,
-"p": "PLHZSpdftDWvu-I_XydhhKPS3HTbXN65z5",
-"g": [
-"veg rice recipes :",
-"• veg rice recipes"
-]
-},
-{
 "id": "bKWCT05lZp4",
 "t": "ಗಣೇಶ ಹಬ್ಬಕ್ಕೆ ಎರಡು ರೀತಿಯ ಮೋದಕ ಹಾಗೂ ಕರ್ಜೀಕಾಯಿ ಮಾಡುವ ವಿಧಾನ | 2 types of Modaka and Karjikaayi recipes",
 "ch": "Vishnu's Kitchen",
 "s": 669,
-"p": "PLHZSpdftDWvu-I_XydhhKPS3HTbXN65z5",
-"g": [
-"veg rice recipes :",
-"• veg rice recipes"
-]
-},
-{
-"id": "ul1IPl_09xQ",
-"t": "ತೆಳು ಅವಲಕ್ಕಿಯ ಮೂರು ತಿಂಡಿ ರೆಸಿಪಿಗಳು | 3 simple and tasty recipes using thin poha",
-"ch": "Vishnu's Kitchen",
-"s": 535,
-"p": "PLHZSpdftDWvu-I_XydhhKPS3HTbXN65z5",
-"g": [
-"veg rice recipes :",
-"• veg rice recipes"
-]
-},
-{
-"id": "H5-qIsg8-as",
-"t": "ಆರೋಗ್ಯಕರ ಹಾಗು ರುಚಿಕರ ಹೆಸರುಕಾಳಿನ ಎರಡು ರೆಸಿಪಿಗಳು | 2 healthy and tasty green gram recipes",
-"ch": "Vishnu's Kitchen",
-"s": 553,
 "p": "PLHZSpdftDWvu-I_XydhhKPS3HTbXN65z5",
 "g": [
 "veg rice recipes :",
