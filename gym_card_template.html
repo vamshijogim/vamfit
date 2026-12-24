@@ -228,6 +228,7 @@ main select, main input:not([type=checkbox]):not([type=radio]):not([type=file]):
 <script src="videos.js"></script>
 <script src="moves.js?v=5"></script>
 <script src="cook.js?v=5"></script>
+<script src="pref.js?v=1"></script>
 <script>
 const DATA = /*__DATA__*/null;
 try { const th = localStorage.getItem("fdTheme"); if (th === "dark" || th === "light") document.documentElement.dataset.theme = th; } catch (e) {} // same light or dark choice as Mana Illu
@@ -516,11 +517,14 @@ const swapOf = (t, slot) => { try { return +(localStorage.getItem(swapKey(t, slo
 // 12/24: dishes that are new in his playlists. GitHub sorts them each morning (new_dishes.py) and gives each a fixed day; the rest of the plan does not move.
 let ADDED = {}; const setAdded = j => { ADDED = {}; ((j && j.L) || []).forEach(x => { if (/^[\w-]{11}$/.test(x.id) && (DATA.food.kind[x.kind] || SUPD.t[x.kind]) && x.day > 0 && x.per > 0) ADDED[x.id] = x; }); };
 try { setAdded(JSON.parse(localStorage.getItem("foodAdded") || "null")); } catch (e) {}
+// 12/24: "About me now" in Mana Illu: egg and meat days, and words never to show. Same rule as the Food page (pref.js).
+let PH = []; const hidAll = () => mpGet("mp.hide", []).concat(PH);
+function foodPrefs() { if (window.PREF) { PH = PREF.hide(DATA.food, SUPD, Object.values(ADDED)); PREF.week(SUPD, DATA.food); } }
 const addedMeal = x => { const s = v => String(v || "").replace(/[<>"`&]/g, ""), m = vidMeal([x.id, "", s(x.name), x.kind]); return { ...m, ch: s(x.ch) + " · new in your list", buy: s(x.buy) || m.buy, type: { veg: "Veg", pan: "Veg (paneer)", egg: "Egg", chk: "Chicken" }[x.pool] || "Veg" }; };
-const addedOn = (n, ok) => { const H = mpGet("mp.hide", []), x = Object.values(ADDED).find(x => ok(x.pool) && n >= x.day && (n - x.day) % x.per === 0 && !H.includes("v:" + x.id) && !FOOD.dead.includes(x.id)); return x ? addedMeal(x) : null; };
+const addedOn = (n, ok) => { const H = hidAll(), x = Object.values(ADDED).find(x => ok(x.pool) && n >= x.day && (n - x.day) % x.per === 0 && !H.includes("v:" + x.id) && !FOOD.dead.includes(x.id)); return x ? addedMeal(x) : null; };
 function foodPick(pool, n, t, slot) { // Vamshi 12/23: the dishes from his own YouTube lists take turns, one a day; the older dishes come after them, for swaps
   const P = DATA.food.pools[pool], L = P.length, sw = swapOf(t, slot), M = DATA.food.mine[pool], nw = sw ? null : addedOn(n, p => p === pool); if (nw) return nw; let pos = (((((n - DATA.food.n0) % M + M) % M + sw) % L) + L) % L, i = pos;
-  const hid = mpGet("mp.hide", []); for (let k = 0; k < L && (FOOD.dead.includes(P[i][0]) || hid.includes("v:" + P[i][0])); k++) i = (i + 1) % L; // a removed video is skipped
+  const hid = hidAll(); for (let k = 0; k < L && (FOOD.dead.includes(P[i][0]) || hid.includes("v:" + P[i][0])); k++) i = (i + 1) % L; // a removed video is skipped
   return vidMeal(P[i]);
 }
 // ---- Supper (12/22): the same home-style dish library and date rule as the Food plan page in Mana Illu, so both apps show one
@@ -530,6 +534,7 @@ const SUPD = {"v":1,"week":["veg-E","pan-A|pan-E","egg-E","veg-E","chk-A","veg-A
 function vidOf(u) { return window.VFVID ? VFVID(u) : u; }
 DATA.lib.forEach(m => { if (m.l) m.l = vidOf(m.l); });
 const mpGet = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
+foodPrefs();
 const supHash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h >>> 0; };
 const supRnd = seed => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let x = a; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; };
 function supRaw(k, c) { const p = SUPD.pools[k].slice(), r = supRnd(supHash("sup1:" + k + ":" + c)); for (let i = p.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } return p; }
@@ -541,7 +546,7 @@ const supMeal = id => { const d = SUPD.d[id], p = SUPD.t[d[2]], plain = d[0].rep
 function supPick(t) {
   const dn = Math.round(t / DAY), tpl = mpGet("mp.sea", false) ? SUPD.weekSea : SUPD.week, w = Math.floor((dn - 4) / 7), di = dn - 4 - 7 * w, s = tpl[di].split("|"), k = s.length > 1 ? s[w % 2] : s[0]; let n = 0;
   tpl.forEach((x, i) => { const o = x.split("|"); if (o.length > 1) { if (o[0] === k) n += Math.floor((w + 1) / 2); if (o[1] === k) n += Math.floor(w / 2); if (i < di && o[w % 2] === k) n++; } else if (o[0] === k) n += w + (i < di ? 1 : 0); });
-  const L = SUPD.pools[k].length, H = mpGet("mp.hide", []), his = /-E$/.test(k) && DATA.food.sup[k.slice(0, 3)] || [], nw = /-E$/.test(k) && !swapOf(t, "d") && addedOn(dn, p => p === k.slice(0, 3)); if (nw) return nw;
+  const L = SUPD.pools[k].length, H = hidAll(), his = /-E$/.test(k) && DATA.food.sup[k.slice(0, 3)] || [], nw = /-E$/.test(k) && !swapOf(t, "d") && addedOn(dn, p => p === k.slice(0, 3)); if (nw) return nw;
   // 12/24: dinners from his own YouTube lists first (one turn each), then the older dinners, then around again
   const W0 = Math.floor((DATA.food.n0 - 4) / 7); let n1 = 0; if (his.length) tpl.forEach(x => { const o = x.split("|"); if (o.length > 1) { if (o[0] === k) n1 += Math.floor((W0 + 1) / 2); if (o[1] === k) n1 += Math.floor(W0 / 2); } else if (o[0] === k) n1 += W0; });
   const A = his.length + L, m = n - n1, c = his.length ? Math.floor(m / A) : Math.floor(n / L), dk = his.map(v => "v:" + v[0]).concat(supDeck(k, his.length ? c + 100 : c).map(x => "s:" + x)); let pos = (his.length ? m - c * A : n - c * L) + swapOf(t, "d"); pos = ((pos % A) + A) % A;
@@ -622,7 +627,7 @@ document.getElementById("main").addEventListener("click", async e => { const id 
     const l = document.createElement("a"); l.href = u; l.download = f.name; l.click(); msg.textContent = "Saved as a picture in Downloads. Attach it in WhatsApp or email."; }
   catch (x) { if (!x || x.name !== "AbortError") await copy(); } });
 function loadFood() {
-  fetch("added.json?t=" + Math.floor(Date.now() / 3600e3), { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => { if (!j || !Array.isArray(j.L)) return; const was = JSON.stringify(ADDED); setAdded(j); try { localStorage.setItem("foodAdded", JSON.stringify({ L: j.L })); } catch (e) {} if (JSON.stringify(ADDED) !== was && view === "day") render(); }).catch(() => {});
+  fetch("added.json?t=" + Math.floor(Date.now() / 3600e3), { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => { if (!j || !Array.isArray(j.L)) return; const was = JSON.stringify(ADDED); setAdded(j); foodPrefs(); try { localStorage.setItem("foodAdded", JSON.stringify({ L: j.L })); } catch (e) {} if (JSON.stringify(ADDED) !== was && view === "day") render(); }).catch(() => {});
   fetch("food.json?t=" + Math.floor(Date.now() / 3600e3), { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => {
     if (!j || !Array.isArray(j.dead)) return;
     const was = JSON.stringify(FOOD); FOOD = { dead: j.dead, new: j.new || [], checked: j.checked || "" };
