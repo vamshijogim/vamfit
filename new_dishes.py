@@ -64,7 +64,7 @@ def fits(pool, n):
 
 
 HNO = re.compile(r"\bforget\b|instead of|better than|bored of|\bno more\b|less time|in minutes|never |secret|\bflour chilla|magic|revealed .* reason|\btop \d|\d+ (recipes|types|varieties)|contest|\bft\.", re.I)
-HTAIL = re.compile(r"\s+(from .*|by .*|age old.*|marriage.*|for winter.*|traditional.*|style$)", re.I)
+HTAIL = re.compile(r"\s+(from .*|by .*|age old.*|marriage.*|for winter.*|traditional.*|season.*|style$)", re.I)
 
 
 def main():
