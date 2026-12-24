@@ -93,6 +93,7 @@ def main():
         p = PER.get(g[0], 182); u = used.setdefault("d" if g[0] not in PER else g[0], set()); day = next(d for d in range(start, start + 4000) if fits(g[0], d) and all((d - q) % p for q in u)); u.add(day)
         late += x.get("host", 0)
         A["L"].append(dict(id=i, ch=clean(x["ch"]), name=clean(n), kind=g[1], pool=g[0], buy=F.shop(n, g[1]), day=day, per=p, on=dt.date.today().isoformat(), **({"host": 1} if x.get("host") else {}))); menu.add(key(n))
+    for x in A["L"]: x["name"] = re.sub(r"\s+", " ", x["name"])
     A["seen"] = sorted(set(A["seen"]) | set(L)); A["at"] = dt.date.today().isoformat()
     json.dump(A, open(fn, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, separators=(",", ":")); print("added", len(A["L"]), "skipped", len(A["skipped"]))
 
