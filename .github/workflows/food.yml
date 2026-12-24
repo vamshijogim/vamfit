@@ -1,11 +1,15 @@
 name: Daily food refresh
 on:
   schedule:
-    - cron: "17 9 * * *"   # about 3:17-4:17 AM Central, before the 5:40 AM start
+    # GitHub skips or delays clock times when it is busy, so there are four. The first one that runs does the work; the others see today's date and stop.
+    - cron: "17 7 * * *"
+    - cron: "47 9 * * *"
+    - cron: "33 13 * * *"
+    - cron: "9 19 * * *"
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["refresh_food.py", "food_library.py", "more_dishes.py", "plan_library.py", "read_lists.py", "new_dishes.py", ".github/workflows/food.yml"]
+    paths: ["refresh_food.py", "food_library.py", "more_dishes.py", "plan_library.py", "read_lists.py", "new_dishes.py", "pick_videos.py", ".github/workflows/food.yml"]
 permissions:
   contents: write
 concurrency: food
@@ -20,11 +24,17 @@ jobs:
         run: |
           git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" app
           cd app
+          TODAY=$(TZ=America/Chicago date +%F)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(cat docs/ran.txt 2>/dev/null)" = "$TODAY" ]; then echo "Already done today"; exit 0; fi
           python3 refresh_food.py
           timeout 420 python3 read_lists.py || true   # every day (asked 12/24): a dish added to a playlist reaches the menu by itself
           python3 new_dishes.py || true
+          timeout 200 python3 pick_videos.py all 100 || true   # a video for every new dish or exercise
+          timeout 120 python3 pick_videos.py || true           # and 25 old choices checked: a video that was taken down is replaced
+          echo "$TODAY" > docs/ran.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for f in food lists added; do [ -f docs/$f.json ] && git add docs/$f.json; done
+          git add docs/ran.txt; [ -f docs/videos.js ] && git add docs/videos.js
           git diff --cached --quiet || git commit -m "Daily food refresh"
           git push || { git pull --rebase && git push; }
