@@ -26,3 +26,5 @@
 @media (min-width:900px){.vh-g{grid-template-columns:repeat(4,minmax(0,1fr))}.vh-two{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.vh-in{padding:20px 16px}}
 
 #vhT{outline:0}
+
+.vh-days{margin-top:8px}.vh-days>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #8883}.vh-days span{flex:1 0 100%;font-weight:600}@media(min-width:600px){.vh-days span{flex:0 0 120px}}.vh-days .vh-b{min-height:44px}

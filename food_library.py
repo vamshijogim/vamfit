@@ -4,6 +4,7 @@ The page picks each day's breakfast, lunch and dinner from these pools by date, 
 Calories come from the PLATE (what goes on it), not from the video, so a dish can change without breaking the plan.
 check() proves every possible combination stays at or under CAP kcal and at or over MIN_P g protein."""
 from meals import DB, tot
+from more_dishes import MORE
 
 CAP, MIN_P = 2050, 150
 CH = {"VK": ("Vishnu's Kitchen", "UCJSoaKB2xkZNgbjBBDvHccg"), "CT": ("Colour Talkies", "UCVimgcUG-RO2sZ8nSSEh_Lw"),
@@ -15,7 +16,8 @@ DB.update({
     "Chutney, 1 tbsp": (30, 1), "Salad, 1 cup": (30, 1), "Khichdi/millet bath, 1 cup": (230, 8), "Legume curry, 1 cup": (200, 13),
     "Legume curry, 1.5 cup": (300, 19.5), "Rice, cooked, 1/2 cup": (100, 2), "Tofu, firm, 150 g": (216, 25.5), "Paneer, 100 g": (265, 18),
     "Chicken breast, cooked, 150 g": (248, 46), "Millet biryani, 1 cup": (220, 7), "Apple, 1 medium": (95, 0.5),
-    "Sprout salad, 1.5 cup": (160, 10),
+    "Sprout salad, 1.5 cup": (160, 10), "Rice bath, 1 cup": (260, 5), "Vegetable soup, 2 cups": (120, 4), "Paddu, 7 small": (250, 9),
+    "Whole wheat bread, 2 slices": (160, 8), "Vegetable filling": (70, 3), "Java/porridge, 1.5 cup": (170, 5),
 })
 GY, GH = "Greek yogurt, plain nonfat, 1 cup", "Greek yogurt 1/2 cup"
 GRAVY, DAL, SOYA = "Gravy base (onion-tomato-spice, 1 tsp oil)", "Dal (toor/moong), cooked, 1 cup", "Soya chunks/granules, dry 75 g"
@@ -61,6 +63,21 @@ KIND = {
                 prep="boil the eggs, soak dal", buy="Eggs, tomatoes, onions, toor dal"),
     "chicken": dict(plate="150 g cooked chicken, 1 ragi mudde, 1 cup vegetable palya, 1/2 cup raita", items=[("Chicken breast, cooked, 150 g", 1), (GRAVY, 1), (MUDDE, 1), (VEG, 1), (GH, 1)],
                     prep="marinate the chicken in the fridge", buy="Chicken breast, ragi flour, beans or cabbage"),
+    # added 12/24 for the dishes in more_dishes.py
+    "paddu": dict(plate="7 small paddu (1 tsp oil in all), 1 tbsp chutney, 1/2 cup Greek yogurt", items=[("Paddu, 7 small", 1), ("Chutney, 1 tbsp", 1), (GH, 1)],
+                  prep="soak or grind the batter", buy="Dosa rice, urad dal, onions"),
+    "sandwich": dict(plate="2 slices whole wheat bread with the filling, 1/2 cup Greek yogurt", items=[("Whole wheat bread, 2 slices", 1), ("Vegetable filling", 1), (GH, 1)],
+                     prep="wash and cut the vegetables", buy="Whole wheat bread, cucumber, tomatoes"),
+    "java": dict(plate="1.5 cups, 1 cup Greek yogurt", items=[("Java/porridge, 1.5 cup", 1), (GY, 1)], prep="mix the flour with water", buy="Ragi flour, buttermilk"),
+    "bath": dict(plate="1 cup, 1 cup Greek-yogurt raita, 1 cup salad", items=[("Rice bath, 1 cup", 1), (GY, 1), ("Salad, 1 cup", 1)],
+                 prep="soak the rice, chop the vegetables", buy="Rice, mixed vegetables"),
+    "vegrice": dict(plate="1 cup, 150 g tofu, 1 cup raita", items=[("Rice bath, 1 cup", 1), ("Tofu, firm, 150 g", 1), (GY, 1)], prep="soak the rice, press the tofu", buy="Basmati rice, tofu"),
+    "soupd": dict(plate="2 cups soup, 150 g tofu, 1 roti, 1/2 cup dal, 1 cup Greek-yogurt raita", items=[("Vegetable soup, 2 cups", 1), ("Tofu, firm, 150 g", 1), (ROTI, 1), (DAL, 0.5), (GY, 1)],
+                  prep="chop the vegetables, press the tofu", buy="Tofu, jowar flour, toor dal"),
+    "eggrice": dict(plate="3 eggs + 4 whites in the rice, 1 cup rice, 1 cup raita", items=[("Boiled egg", 3), ("Egg white", 4), (RICE, 1), (OIL, 1), (GY, 1)],
+                    prep="soak the rice, boil the eggs", buy="Eggs, basmati rice"),
+    "eggo": dict(plate="3 eggs + 4 whites, 1 roti, 1/2 cup dal, 1 cup raita", items=[("Boiled egg", 3), ("Egg white", 4), (OIL, 1), (ROTI, 1), (DAL, 0.5), (GY, 1)],
+                 prep="soak dal, chop onion and coriander", buy="Eggs, onions, coriander"),
 }
 GANJI = [(GH, 1)]  # Week 1 of 16:8 (Vamshi 12/14): no 5:40 AM ragi ganji; ½ cup Greek yogurt with breakfast keeps protein ≥150 g
 WHEY = [("Whey, 1 scoop in water", 1)]
@@ -69,7 +86,7 @@ DB.setdefault("Orange, 1 medium", (62, 1.2))
 
 # (video id, channel, name, kind). Order is mixed on purpose so neighbours differ in kind and channel.
 # Dishes from the YouTube playlists Vamshi sent (12/23), first in line for breakfast and lunch; the older dishes stay as choices under Change.
-SRC = {"SK": "Shri Krishna Leelaamrutha", "SU": "Sudha's Kitchen", "VA": "Vahchef Telugu", "NA": "Namma Adige"}
+SRC = {"BH": "Bhusanur.cooking", "HK": "Hebbars Kitchen", "UR": "Udupi-Recipes", "SK": "Shri Krishna Leelaamrutha", "SU": "Sudha's Kitchen", "VA": "Vahchef Telugu", "NA": "Namma Adige"}
 MINE = {
  "breakfast": [
   ("sBwEieGUu4k", "SK", "Proso millet (baragu) dosa", "dosa"),
@@ -228,8 +245,40 @@ POOLS = {
   ("Sc9LlEZ0MAc", "MM", "Kundapura koli saaru", "chicken"), ("pcfn6q-0Hd8", "VF", "Gongura chicken", "chicken"), ("LKsi_KYft2A", "VF", "Natukodi pulusu", "chicken"),
   ("g8soMvNe03U", "VF", "Chicken rasam", "chicken"), ("N9s_OVdbhBk", "CT", "Chicken sambar", "chicken"), ],
 }
+# 12/24: hundreds more from his lists come first, so no dish returns until every other one had its turn
+SUP = {k: MORE[k] for k in ("veg", "pan", "egg", "chk")}   # his dinners; after them come the dinners already in the page (SUPD)
+SUPK = {"vtofu": (716, 58.5), "vsoy": (633, 58), "dal": (696, 65.5), "pcur": (695, 53), "papp": (665, 56), "egg": (643, 55.9), "ccur": (653, 66.5), "capp": (593, 64.5)}  # plates kept in SUPD
+N0 = 20811  # day number of 2026-12-24: turn one starts here
+for _p in MINE:
+    MINE[_p] = MORE[_p] + MINE[_p]
 for _p, _v in MINE.items():
     POOLS[_p] = _v + POOLS[_p]
+# what to buy, read from the dish name; the kind's own list fills in when the name says too little
+WORDS = [("little millet|saame", "Little millet"), ("foxtail|navane", "Foxtail millet"), ("korale|browntop", "Browntop millet"), ("multi-millet|millet masala|millet vegetable", "Mixed millets"), ("bajra|sajj", "Bajra flour"), ("ragi", "Ragi flour"),
+ ("jowar|jolada|jonna", "Jowar flour"), ("maize", "Maize flour"), ("rice rotti|akki rotti|challa attu|sarvapindi", "Rice flour"), ("wheat and tomato|atta|chapathi|chapati|phulka|kathi|wrap|paneer tikka roll", "Whole wheat flour"), ("broken wheat|dalia", "Broken wheat"), ("bulgur", "Bulgur wheat"), ("barley", "Barley"), ("quinoa", "Quinoa"), ("couscous", "Couscous"), ("oat", "Oats"),
+ ("mandakki|uggani|girmit|puffed", "Puffed rice"), ("poha|avalakki|atukula|bajil", "Thick poha"), ("sago|sabudana", "Sabudana"), ("rava|khara bath|uppittu|upma, ch|vegetable upma|peas upma|lemon upma|tamarind upma|gongura upma|sprouts upma|sajjige", "Upma rava"), ("besan", "Besan"),
+ ("pongal|dal\\b|pappu|khichdi|bisibele|\\bsambar|charu|kootu", "Toor dal, moong dal"), ("avare", "Avarekalu"), ("chole|kadala|chickpea|chana", "Chana"), ("kadle bele", "Chana dal"), ("green gram|moong(?! dal)", "Moong"), ("sprout", "Moong sprouts"), ("rajma", "Rajma"), ("horsegram", "Horsegram"), ("adai|multi-dal|mixed pulses", "Mixed dals, dosa rice"),
+ ("puliyogare|tamarind|pulusu", "Tamarind"), ("lemon|chitranna|kosambari", "Lemon"), ("mango", "Raw mango"), ("coconut|oralu", "Coconut"), ("peanut|shenga", "Peanuts"), ("tomato", "Tomatoes"), ("onion", "Onions"), ("brinjal|vankaya|vangi", "Brinjal"), ("okra|bhendi", "Okra"), ("capsicum|pepper soup", "Capsicum"), ("cauliflower", "Cauliflower"), ("cabbage", "Cabbage"),
+ ("carrot", "Carrot"), ("beet", "Beetroot"), ("pumpkin", "Pumpkin"), ("bottle gourd|sorekayi|lauki", "Bottle gourd"), ("bitter gourd", "Bitter gourd"), ("ridge gourd", "Ridge gourd"), ("snake gourd", "Snake gourd"), ("ivy gourd", "Ivy gourd"), ("ash gourd", "Ash gourd"), ("drumstick(?! leaves)|mulakkada", "Drumstick"), ("drumstick leaves", "Drumstick leaves"),
+ ("mushroom", "Mushrooms"), ("palak|spinach|five-greens", "Palak"), ("methi|menth", "Methi leaves"), ("gongura", "Gongura"), ("dill", "Dill leaves"), ("thotakura|dantina", "Amaranth leaves"), ("pudina", "Mint"), ("coriander", "Coriander"), ("curry lea", "Curry leaves"), ("radish", "Radish"), ("cucumber|dosakaya", "Cucumber"), ("jackfruit", "Raw jackfruit"), ("papaya", "Raw papaya"), ("taro", "Taro root"),
+ ("kohlrabi", "Kohlrabi"), ("cluster", "Cluster beans"), ("green beans", "Green beans"), ("peas|matar", "Green peas"), ("garlic", "Garlic"), ("ginger", "Ginger"), ("avocado", "Avocado"), ("banana oat", "Banana"), ("kale", "Kale"), ("mixed vegetable|vegetable (saagu|pulao|biryani|dum|soup|idli|gunta|sandwich)", "Mixed vegetables"), ("paneer", "Paneer"), ("soya", "Soya chunks"), ("egg|omelette", "Eggs"), ("chicken", "Chicken breast"), ("bread|sandwich|toast", "Whole wheat bread")]
+BASE = {"idli": "Urad dal, idli rava", "dosa": "Dosa rice, urad dal", "paddu": "Dosa rice, urad dal", "bath": "Rice", "vegrice": "Basmati rice, tofu", "soupd": "Tofu, jowar flour, toor dal", "salad": "Tofu, cucumber", "legume": "Jowar flour", "vtofu": "Tofu, ragi flour", "dal": "Tofu, jowar flour, toor dal", "pcur": "Paneer, jowar flour, toor dal", "papp": "Paneer, toor dal",
+        "paneerrice": "Paneer, basmati rice, toor dal", "egg": "Eggs, toor dal, jowar flour", "eggrice": "Eggs, basmati rice", "eggo": "Eggs, toor dal, jowar flour", "ccur": "Chicken breast, ragi flour, green beans", "capp": "Chicken breast, green beans", "vsoy": "Soya chunks, jowar flour", "rajma": "Rajma, rice, tomatoes", "sandwich": "Whole wheat bread", "khichdi": "Moong dal, mixed vegetables", "java": "Buttermilk"}
+def shop(name, kind):
+    import re
+    w = []
+    for rx, item in WORDS:
+        if re.search(rx, name, re.I): w += item.split(", ")
+    w += [x for x in BASE.get(kind, "").split(", ") if x]
+    out = []
+    for x in w:
+        x = x[0].upper() + x[1:]
+        if x not in out: out.append(x)
+    return ", ".join(out[:5])
+for _v in MORE.values():
+    for v in _v:
+        b = shop(v[2], v[3])
+        if b: BUY[v[0]] = b
 # RULE: no video goes in a pool until its ingredients were read. WRITTEN = ingredient list in the video description; SPOKEN = scanned spoken captions.
 WRITTEN = """_FOeR3D7L_Y VbHvX2YWH6s _dVtJP53FJ4 hfjzb6vr62M 2FQrRbymX_8 BtcIy1OkDL0 fGFk960sLzs 5bE1ETeF_tY FGUFYsD4fCU KD2ya9ZPqjI ps0C2RDb_pY aCa_CI4I7cQ 9-pwOiHs3yE nDQ-ogxKZZw HjpPW3nQDjs BlHO_scRl68 UNJEhwH8CAY WXJHT9MP-KQ 5hT15GlcPdQ Y9TQaFHjYyE FrJ1UtLFPcM zLizfgc7ANA nVYZa-dbZCU 1erhUOGotZI 9DY7Gnu2yp8 -V0-pBoECTk 2-8Qqq_7FJQ BAxwmGD8y-o JFL7Hom2JZM jSY-Do5TbpI 4Da84HvE9cQ dPwrKWPWT10 DKev9aLdh6g EaDUwRS4_C8 5H9gN75dNPw EpNErKU58BU n3pvo6oPyZk 2Ys0Xhibn4g pt6xRr57emA QlaDvndcL6o yoa_L9cfkaw mpP2qWa9jBQ 3ZNqpWiFbv4 8DUJXi80nac -oPcqzW-L8U 1p8UUar-PqI j8ITE2zf9-0 mW-x2nwYTQI m8ncF348nQo kD_SZKhwDuU 6I-Exwqarqk 9JwATWPguwc pcfn6q-0Hd8 LKsi_KYft2A g8soMvNe03U N9s_OVdbhBk""".split()
 SPOKEN = """m9ALI5ec_7E hryvv4nv4sc gGUeiQulfTw QbAVT_W8EMY -6xh9CX3VLw omdnHA10JN0 MI9A0Dhkeq8 SYd5l_paVYE 7AWQd-McJ5I halBK7sXqMI ahoX-g4k6Cs iA23xbQPqBE Lt0YKbh37e8 QOIc3VQ1igA 44wISVI4lYc pyGMp-f-P8k YPguVoYJrHI lDJZNLskJcM amHOSM9Lbro w8AzKxEjSec -FlNtb6rxIo lUZmOnRbllI 7HHYUioJtnc pf_uI_oY_x8 cjGDsV6FvNE LkMr5G_2Q-s XBQ0UROJ8tU znb0M_RJVow FLSkB6B5Jiw P3HxDc48-Ec Sc9LlEZ0MAc""".split()
@@ -377,24 +426,26 @@ DINNER = ["veg", "paneer", "egg", "veg", "chicken", "veg", "chicken"]
 
 
 def ids():
-    return [v[0] for p in POOLS.values() for v in p]
+    return [v[0] for p in list(POOLS.values()) + list(SUP.values()) for v in p]
 
 
 def check():
     assert len(ids()) == len(set(ids())), "a video is used twice"
-    assert set(ids()) == set(WRITTEN) | set(SPOKEN) | {v[0] for p in MINE.values() for v in p}, "unchecked video in a pool"
+    assert set(ids()) == set(WRITTEN) | set(SPOKEN) | {v[0] for p in list(MINE.values()) + list(SUP.values()) for v in p}, "unchecked video in a pool"
     for name, p in POOLS.items():
         for v in p:
             assert (v[1] in CH or v[1] in SRC) and v[3] in KIND, v
+    assert all((v[1] in CH or v[1] in SRC) and (v[3] in KIND or v[3] in SUPK) for p in SUP.values() for v in p)
     fixed = [tot(GANJI), tot(WHEY)]
     snack = [tot([(GY, 1), (f, 1)]) for f, _ in FRUITS]
     k = lambda pool: {v[3]: tot(KIND[v[3]]["items"]) for v in POOLS[pool]}.values()
     lo_p, hi_c, lo_c = 999, 0, 9999
-    for pool in set(DINNER):
+    sup = {v[3]: SUPK.get(v[3]) or tot(KIND[v[3]]["items"]) for p in SUP.values() for v in p}.values()
+    for pool in list(set(DINNER)) + ["his"]:
         for s in snack:
             for b in k("breakfast"):
                 for l in k("lunch"):
-                    for d in k(pool):
+                    for d in (sup if pool == "his" else k(pool)):
                         c = sum(x[0] for x in fixed + [s, b, l, d]); p = sum(x[1] for x in fixed + [s, b, l, d])
                         lo_p, hi_c, lo_c = min(lo_p, p), max(hi_c, c), min(lo_c, c)
     assert hi_c <= CAP and lo_p >= MIN_P, (hi_c, lo_p)
@@ -404,7 +455,7 @@ def check():
 def page_data():
     check()
     t = lambda items: [round(x, 1) for x in tot(items)]
-    return dict(note=NOTE, pools=POOLS, dinner=DINNER, ch={**{k: v[0] for k, v in CH.items()}, **SRC}, mine={k: len(v) for k, v in MINE.items()}, buy=BUY,
+    return dict(note=NOTE, note1="Use 1 tsp oil; leave out any sugar, jaggery, butter, ghee or potato the video adds", sup=SUP, n0=N0, pools=POOLS, dinner=DINNER, ch={**{k: v[0] for k, v in CH.items()}, **SRC}, mine={k: len(v) for k, v in MINE.items()}, buy=BUY,
                 kind={k: dict(plate=v["plate"], prep=v["prep"], buy=v["buy"], n=t(v["items"])) for k, v in KIND.items()},
                 fixed=[round(tot(GANJI + WHEY)[0]), round(tot(GANJI + WHEY)[1], 1)],
                 snacks=[dict(t=f"1 cup Greek yogurt + {w}", n=t([(GY, 1), (f, 1)])) for f, w in FRUITS])

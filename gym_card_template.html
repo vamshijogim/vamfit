@@ -224,9 +224,9 @@ main select, main input:not([type=checkbox]):not([type=radio]):not([type=file]):
 </div>
 
 <div id="printPick" hidden></div><div id="printArea"></div>
-<script src="help.js?v=2"></script>
+<script src="help.js?v=3"></script>
 <script src="moves.js?v=4"></script>
-<script src="cook.js?v=4"></script>
+<script src="cook.js?v=5"></script>
 <script>
 const DATA = /*__DATA__*/null;
 try { const th = localStorage.getItem("fdTheme"); if (th === "dark" || th === "light") document.documentElement.dataset.theme = th; } catch (e) {} // same light or dark choice as Mana Illu
@@ -513,7 +513,7 @@ function walkAdvice(t, mins) {
 const swapKey = (t, slot) => `swap${key(t)}${slot}`;
 const swapOf = (t, slot) => { try { return +(localStorage.getItem(swapKey(t, slot)) || 0); } catch (e) { return 0; } };
 function foodPick(pool, n, t, slot) { // Vamshi 12/23: the dishes from his own YouTube lists take turns, one a day; the older dishes come after them, for swaps
-  const P = DATA.food.pools[pool], L = P.length, sw = swapOf(t, slot), M = DATA.food.mine[pool]; let pos = ((((n % M) + sw) % L) + L) % L, i = pos;
+  const P = DATA.food.pools[pool], L = P.length, sw = swapOf(t, slot), M = DATA.food.mine[pool]; let pos = (((((n - DATA.food.n0) % M + M) % M + sw) % L) + L) % L, i = pos;
   const hid = mpGet("mp.hide", []); for (let k = 0; k < L && (FOOD.dead.includes(P[i][0]) || hid.includes("v:" + P[i][0])); k++) i = (i + 1) % L; // a removed video is skipped
   return vidMeal(P[i]);
 }
@@ -532,18 +532,22 @@ const supMeal = id => { const d = SUPD.d[id], p = SUPD.t[d[2]], plain = d[0].rep
 function supPick(t) {
   const dn = Math.round(t / DAY), tpl = mpGet("mp.sea", false) ? SUPD.weekSea : SUPD.week, w = Math.floor((dn - 4) / 7), di = dn - 4 - 7 * w, s = tpl[di].split("|"), k = s.length > 1 ? s[w % 2] : s[0]; let n = 0;
   tpl.forEach((x, i) => { const o = x.split("|"); if (o.length > 1) { if (o[0] === k) n += Math.floor((w + 1) / 2); if (o[1] === k) n += Math.floor(w / 2); if (i < di && o[w % 2] === k) n++; } else if (o[0] === k) n += w + (i < di ? 1 : 0); });
-  const L = SUPD.pools[k].length, c = Math.floor(n / L), dk = supDeck(k, c), H = mpGet("mp.hide", []); let pos = n - c * L + swapOf(t, "d");
-  for (let q = 0; q < L && H.includes("s:" + dk[pos % L]); q++) pos++; return supMeal(dk[pos % L]);
+  const L = SUPD.pools[k].length, H = mpGet("mp.hide", []), his = /-E$/.test(k) && DATA.food.sup[k.slice(0, 3)] || [];
+  // 12/24: dinners from his own YouTube lists first (one turn each), then the older dinners, then around again
+  const W0 = Math.floor((DATA.food.n0 - 4) / 7); let n1 = 0; if (his.length) tpl.forEach(x => { const o = x.split("|"); if (o.length > 1) { if (o[0] === k) n1 += Math.floor((W0 + 1) / 2); if (o[1] === k) n1 += Math.floor(W0 / 2); } else if (o[0] === k) n1 += W0; });
+  const A = his.length + L, m = n - n1, c = his.length ? Math.floor(m / A) : Math.floor(n / L), dk = his.map(v => "v:" + v[0]).concat(supDeck(k, his.length ? c + 100 : c).map(x => "s:" + x)); let pos = (his.length ? m - c * A : n - c * L) + swapOf(t, "d"); pos = ((pos % A) + A) % A;
+  for (let q = 0; q < A && (H.includes(dk[pos % A]) || FOOD.dead.includes(dk[pos % A].slice(2))); q++) pos++; const id = dk[pos % A]; return id[0] === "s" ? supMeal(id.slice(2)) : supVid(his.find(v => v[0] === id.slice(2)), k);
 }
+const supVid = (v, k) => ({ ...vidMeal(v), type: { veg: "Veg", pan: "Veg (paneer)", egg: "Egg", chk: "Chicken" }[k.slice(0, 3)] });
 const mpKey = (t, slot) => "mp.ch." + new Date(t).toISOString().slice(0, 10) + (slot === "d" ? "s" : slot);
 function mpChange(t, slot, m) { // a change made on the Food plan page of this device
   const c = mpGet(mpKey(t, slot), null); if (!c) return m;
-  if (typeof c.own === "string" && c.own) return { ...m, id: "", key: "", name: c.own.slice(0, 80), ch: "Your own dish", plate: "your usual portion (numbers are the planned dish's)", note: "", how: "", prep: "check the recipe", buy: "", url: "https://www.youtube.com/results?search_query=" + encodeURIComponent(c.own + " recipe") };
+  if (typeof c.own === "string" && c.own) return { ...m, id: "", key: "", name: c.own.slice(0, 80), ch: c.u ? "From your list" : "Your own dish", plate: "your usual portion (numbers are the planned dish's)", note: "", how: "", prep: "check the recipe", buy: "", url: /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(c.u) ? c.u : "https://www.youtube.com/results?search_query=" + encodeURIComponent(c.own + " recipe") };
   const k = String(c.k || ""); if (/^s:/.test(k) && SUPD.d[k.slice(2)]) return supMeal(k.slice(2));
-  if (/^v:/.test(k)) for (const pool of ["breakfast", "lunch"]) { const v = DATA.food.pools[pool].find(x => x[0] === k.slice(2)); if (v) return vidMeal(v); }
+  if (/^v:/.test(k)) { for (const pool of ["breakfast", "lunch"]) { const v = DATA.food.pools[pool].find(x => x[0] === k.slice(2)); if (v) return vidMeal(v); } for (const q in DATA.food.sup) { const v = DATA.food.sup[q].find(x => x[0] === k.slice(2)); if (v) return supVid(v, q); } }
   return m;
 }
-const vidMeal = ([id, ch, name, kind]) => { const K = DATA.food.kind[kind]; return { id, key: "v:" + id, note: DATA.food.note[id] || "", ch: DATA.food.ch[ch], name, kind, plate: K.plate, prep: K.prep, buy: DATA.food.buy[id] || K.buy, n: K.n, url: `https://www.youtube.com/watch?v=${id}` }; };
+const vidMeal = ([id, ch, name, kind]) => { const Q = SUPD.t[kind], K = DATA.food.kind[kind] || { plate: Q[0], prep: "soak or chop what the video needs", buy: "", n: [Q[1], Q[2]] }; return { id, key: "v:" + id, note: DATA.food.note[id] || DATA.food.note1, ch: DATA.food.ch[ch], name, kind, plate: K.plate, prep: K.prep, buy: DATA.food.buy[id] || K.buy, n: K.n, url: `https://www.youtube.com/watch?v=${id}` }; };
 function foodDay(t) {
   const n = Math.round(t / DAY);
   const b = mpChange(t, "b", foodPick("breakfast", n, t, "b")), l = mpChange(t, "l", foodPick("lunch", n, t, "l")), d = mpChange(t, "d", supPick(t));
@@ -846,7 +850,7 @@ function foodCard(t, open) {
   const row = (when, label, slot, f) => `<tr><td>${when}</td><td><b>${label}: ${esc(f.name)}</b><br>
     ${window.VFCOOK ? `<button type="button" class="swap" ${VFCOOK.attr({ name: f.name, kind: f.kind, how: f.how, note: f.note, plate: f.plate, buy: f.buy, url: f.url })}>▶ How to make it</button> ` : ""}${f.url ? `<a class="ytb" href="${esc(f.url)}" target="_blank" rel="noopener" aria-label="${esc(f.name)} on YouTube">YouTube ↗</a><br>` : ""}<span class="src">${esc(f.ch)}</span> · your plate: ${esc(f.plate)}${f.how ? `<br><b>How:</b> ${esc(f.how)}.` : ""}${f.note ? `<br><b>Change:</b> ${esc(f.note)}.` : ""}${window.VFHELP ? VFHELP.addonHtml(slot, f.name + " " + (f.buy || "")) : ""} <button type="button" class="swap" data-t="${t}" data-slot="${slot}" aria-label="Swap ${label.toLowerCase()} for another dish">↻ swap</button></td></tr>`;
   const news = FOOD.new.slice(0, 8).map(v => `<li><a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">${esc(v.t)}</a><br><span class="src">${esc(DATA.food.ch[v.ch] || "")} · ${esc(v.meal)} · ${esc(v.days)}</span></li>`).join("");
-  return `<section class="card"><details${open ? " open" : ""}><summary>Food · ${esc(m.type)} · ~${(m.kcal + (window.VFHELP ? VFHELP.kcal() : 0)).toLocaleString()} kcal / ${m.p} g</summary><table><tbody>
+  return `<section class="card"><details${open ? " open" : ""}><summary>${window.VFHELP && VFHELP.plan() ? "🌿 " : ""}Food · ${esc(m.type)} · ~${(m.kcal + (window.VFHELP ? VFHELP.kcal() : 0)).toLocaleString()} kcal / ${m.p} g</summary>${window.VFHELP ? VFHELP.planHtml() : ""}<table><tbody>
     ${i === 4 ? `<tr><td>5:10 AM</td><td>Optional weigh-in</td></tr>` : ""}
     <tr><td>5:40 AM</td><td>Saunf water only · fasting until ${T(R.breakfast)} (${FAST[PLAN.fast].h}-hour fast)</td></tr>
     ${row(T(R.breakfast), "Breakfast", "b", m.b)}<tr><td></td><td>+ ½ cup Greek yogurt with breakfast (replaces the ganji's protein)</td></tr>${row(T(R.lunch), "Lunch", "l", m.l)}
@@ -1516,7 +1520,7 @@ document.getElementById("main").addEventListener("click", e => { const b = e.tar
 // "What should I do?" (12/23): type any health problem and get tested remedies, food, what to buy and doctors. Lives in help.js, shared with Mana Illu.
 function helpCard() {
   const a = window.VFHELP && VFHELP.active();
-  return `<section class="card" id="vhCard"><h2>What should I do?</h2><p class="focus">${a ? "In your food plan now: <b>" + esc(a.t) + "</b>" : "Write any problem in your own words. Get the steps, food, what to buy, and doctors if you want one."}</p><form id="vhAsk" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"><textarea id="vhT0" rows="2" maxlength="300" enterkeyhint="go" aria-label="What is bothering you?" placeholder="Type it here. Example: my eyes are blurry and dry" style="flex:1 1 260px;min-width:0;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.4;padding:12px;border-radius:12px;border:1px solid var(--line,#8886);background:transparent;color:inherit"></textarea><button type="submit" class="tl" style="min-height:48px;padding:8px 18px;font-weight:700;align-self:center;background:var(--accent);color:var(--accent-ink);border-color:var(--accent)">Get the steps</button></form><button type="button" class="tl" id="vhOpen" style="min-height:48px;padding:8px 16px;font-weight:700;margin-top:10px">${a ? "Open my problem" : "See all problems"}</button></section>`;
+  return `<section class="card" id="vhCard"><h2>What should I do?</h2>${a ? VFHELP.planHtml() : ""}<p class="focus">${a ? "Another problem? Write it in your own words." : "Write any problem in your own words. Get the steps, food, what to buy, and doctors if you want one."}</p><form id="vhAsk" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"><textarea id="vhT0" rows="2" maxlength="300" enterkeyhint="go" aria-label="What is bothering you?" placeholder="Type it here. Example: my eyes are blurry and dry" style="flex:1 1 260px;min-width:0;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.4;padding:12px;border-radius:12px;border:1px solid var(--line,#8886);background:transparent;color:inherit"></textarea><button type="submit" class="tl" style="min-height:48px;padding:8px 18px;font-weight:700;align-self:center;background:var(--accent);color:var(--accent-ink);border-color:var(--accent)">Get the steps</button></form><button type="button" class="tl" id="vhOpen" style="min-height:48px;padding:8px 16px;font-weight:700;margin-top:10px">${a ? "Open my problem" : "See all problems"}</button></section>`;
 }
 document.addEventListener("vfhelp", () => { if (view === "day") render(); });
 document.getElementById("main").addEventListener("submit", e => { if (e.target.id !== "vhAsk") return; e.preventDefault(); const t = e.target.querySelector("textarea"), q = t.value.trim(); if (!q) { t.focus(); return; } t.blur(); if (window.VFHELP) VFHELP.open("", q); });
