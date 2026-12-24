@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["refresh_food.py", "food_library.py", "plan_library.py", "read_lists.py", ".github/workflows/food.yml"]
+    paths: ["refresh_food.py", "food_library.py", "more_dishes.py", "plan_library.py", "read_lists.py", ".github/workflows/food.yml"]
 permissions:
   contents: write
 concurrency: food
