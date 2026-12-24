@@ -596,6 +596,9 @@ const shopD = t => new Date(t).toLocaleDateString("en-US", { timeZone: "UTC", mo
 function shopRow(item) {
   const G = (SHOPD && SHOPD.groceries || []).find(x => String(x.g).toLowerCase() === item.toLowerCase());
   const o = (G && Array.isArray(G.o) ? G.o : []).filter(x => x.p > 0 && SHOPD.stores[x.st] && (!x.b || shopDay(x.b) <= TODAY) && (x.e ? shopDay(x.e) >= TODAY : TODAY - shopDay(x.c || SHOPD.updated) <= 45 * DAY));
+  // Prices he paid himself (Mana Illu, Deals, Food, "Prices from a receipt"; same website, this device, 90 days) come after a running sale and before older shelf prices.
+  let paid = []; try { paid = JSON.parse(localStorage.getItem("mana.paid.v1") || "[]").filter(x => x && x.g === (G && G.g) && x.p > 0 && SHOPD.stores[x.st] && TODAY - shopDay(x.d) <= 90 * DAY && TODAY >= shopDay(x.d) - DAY).sort((x, y) => shopDay(y.d) - shopDay(x.d)).map(x => ({ st: x.st, p: +x.p, u: String(x.u || "").slice(0, 30), n: "You paid this " + shopD(shopDay(x.d)) })); } catch (e) {}
+  if (paid.length) { const old = o.splice(0); o.push(...old.filter(x => x.e), ...paid, ...old.filter(x => !x.e && !paid.some(q => q.st === x.st))); }
   const f = x => ({ st: SHOPD.stores[x.st].n, p: "$" + x.p.toFixed(2), n: x.p, u: x.u || "", sale: x.e ? "sale to " + shopD(shopDay(x.e)) : "", note: x.n || "" });
   return { item, a: o[0] ? f(o[0]) : null, b: (z => z ? f(z) : null)(o.find(x => x.st !== o[0].st)), x: !!(G && G.x) };
 }
