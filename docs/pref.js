@@ -3,7 +3,8 @@
 (function () {
   'use strict';
   var STD = '0,3,5';
-  function me() { try { var o = JSON.parse(localStorage.getItem('mana.me.v1') || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
+  var GV = /[?&]view=1(?:&|$)/.test(location.search) && /\/food\//.test(location.pathname); // the family's reading view of the menu
+  function me() { try { var o = GV ? (JSON.parse(localStorage.getItem('gm.menu') || '{}').me) : JSON.parse(localStorage.getItem('mana.me.v1') || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
   function re() { var L = String(me().no || '').toLowerCase().split(/[,;\n]+|\band\b/).map(function (w) { return w.trim().replace(/[^a-z0-9 ]/g, '').replace(/(ies|es|s)$/, ''); }).filter(function (w) { return w.length > 2; }); return L.length ? new RegExp('(' + L.join('|') + ')', 'i') : null; }
   function hide(food, sup, added) { var r = re(), out = [], k; if (!r) return out; function t(id, a) { if (r.test(a.join(' '))) out.push(id); }
     for (k in food.pools) food.pools[k].forEach(function (x) { t('v:' + x[0], [x[2], (food.buy || {})[x[0]] || '']); }); for (k in food.sup) food.sup[k].forEach(function (x) { t('v:' + x[0], [x[2], (food.buy || {})[x[0]] || '']); });
