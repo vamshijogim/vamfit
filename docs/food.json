@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "live": 629,
  "total": 639,
  "feeds": 12,
@@ -18,6 +18,24 @@
   "ws-EP8_D-OU": 401
  },
  "new": [
+  {
+   "id": "ilIe7pS2gG8",
+   "ch": "MM",
+   "cn": "Mane Mane Rasadoota",
+   "t": "Mysuru Egg Palace EGG RICE Recipe of Shown LIVE | Father's LEGACY continues Daily here",
+   "meal": "Dinner",
+   "days": "Wed / Sun",
+   "d": "2026-12-26"
+  },
+  {
+   "id": "wWK3K1FflsQ",
+   "ch": "UCVv3Ea7XDVkn2ip9DSdEQJg",
+   "cn": "Bhusanur.cooking",
+   "t": "Homemade Ragi Milk + 3 Healthy Recipes | Finger Millet Milk",
+   "meal": "Lunch or dinner",
+   "days": "any day",
+   "d": "2026-12-25"
+  },
   {
    "id": "NuRQGc-9xMM",
    "ch": "MM",
