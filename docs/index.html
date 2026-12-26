@@ -238,7 +238,7 @@ main select, main input:not([type=checkbox]):not([type=radio]):not([type=file]):
 <div id="printPick" hidden></div><div id="printArea"></div>
 <script src="help.js?v=3"></script>
 <script src="videos.js"></script>
-<script src="moves.js?v=5"></script>
+<script src="moves.js?v=5"></script><script src="gym.js?v=1"></script>
 <script src="../mana-illu/addons/brands.js?v=2"></script>
 <script src="cook.js?v=5"></script>
 <script src="pref.js?v=1"></script>
@@ -1726,7 +1726,7 @@ let GT = { day: "", undo: null, msg: "", open: {} };
 function gymTools() {
   const A = allDays(), ds = Object.keys(A).sort().reverse(), d = A[GT.day] ? GT.day : ds[0] || "", op = k => GT.open[k] ? " open" : "";
   return `<section class="card" id="gymTools"><h2>Gym tools</h2>
-    <p class="note">Rest timer: tap the ⏱ next to any exercise above.</p>
+    <p class="note">Rest timer: tap the ⏱ next to any exercise above.</p><div class="chips"><button type="button" class="chip on" data-gmore="form">Check my form</button><button type="button" class="chip on" data-gmore="ride">Cardio ride</button></div>
     <details data-gt="p"${op("p")}><summary>Plate calculator</summary><div class="gtg"><label>Total weight (lb)<input id="plT" inputmode="decimal" placeholder="135"></label><label>Bar<select id="plB"><option value="45">Olympic bar, 45 lb</option><option value="35">Light bar, 35 lb</option><option value="0">Machine, count plates only</option></select></label></div><p class="note" id="plO" aria-live="polite">Type the total weight you want to lift.</p></details>
     <details data-gt="l"${op("l")}><summary>My logged weights: fix or delete</summary>${ds.length ? `<label>Day<select id="lgD">${ds.map(x => `<option value="${x}"${x === d ? " selected" : ""}>${nice8(x)} · ${A[x].length} logged</option>`).join("")}</select></label>
       ${A[d].map(x => `<div class="lrow" data-n="${esc(x.n)}"><span>${esc(x.n)}</span><input data-g="lb" inputmode="decimal" aria-label="Weight, lb" value="${x.lb}"><input data-g="r" inputmode="numeric" aria-label="Reps" value="${x.r}"><button type="button" class="chip" data-gdel aria-label="Delete ${esc(x.n)}">Delete</button></div>`).join("")}
