@@ -227,7 +227,7 @@ main select, main input:not([type=checkbox]):not([type=radio]):not([type=file]):
 <script src="help.js?v=3"></script>
 <script src="videos.js"></script>
 <script src="moves.js?v=5"></script>
-<script src="../mana-illu/addons/brands.js?v=1"></script>
+<script src="../mana-illu/addons/brands.js?v=2"></script>
 <script src="cook.js?v=5"></script>
 <script src="pref.js?v=1"></script>
 <script>
@@ -620,7 +620,7 @@ function shopPic(t) {
   const put = (s, X, Y, font, col, max, al) => { x.font = font + " " + F; x.fillStyle = col; x.textAlign = al || "left"; let q = String(s); if (max && x.measureText(q).width > max) { while (q && x.measureText(q + "…").width > max) q = q.slice(0, -1); q += "…"; } x.fillText(q, X, Y); };
   x.fillStyle = "#fff"; x.fillRect(0, 0, W, H); put("Shopping for the week", 48, 88, "700 50px", "#1c1c1e"); put(shopWhen(t), 48, 138, "400 32px", "#6b6b70"); put("One pack of each: about " + shopTot(R), 48, 192, "600 32px", "#0d7a69"); let y = 240;
   R.forEach(g => { x.fillStyle = "#eef6f4"; x.fillRect(32, y, W - 64, 62); put(g.st, 48, y + 42, "700 32px", "#1c1c1e", 700); if (g.sum) put(shopSum(g), W - 48, y + 42, "700 32px", "#1c1c1e", 0, "right"); y += 62;
-    g.L.forEach(r => { put(r.item, 48, y + 34, "400 29px", "#1c1c1e", 455); if (shopBrT(r)) put(shopBrT(r).slice(2, -1), 48, y + 60, "400 22px", "#6b6b70", 520); if (r.a) { put(r.a.p, 640, y + 39, "700 29px", "#1c1c1e", 0, "right"); put(r.a.u + (r.a.sale ? " · " + r.a.sale : ""), 662, y + 39, "400 24px", r.a.sale ? "#0d7a69" : "#6b6b70", W - 48 - 662); } y += 73; x.fillStyle = "#e5e5ea"; x.fillRect(48, y, W - 96, 1); y += 1; }); y += 30; });
+    g.L.forEach(r => { put(r.item, 48, y + 34, "400 29px", "#1c1c1e", 455); if (shopBrT(r)) put(shopBrT(r).slice(2, -1).split(",")[0], 48, y + 60, "400 22px", "#6b6b70", 520); if (r.a) { put(r.a.p, 640, y + 39, "700 29px", "#1c1c1e", 0, "right"); put(r.a.u + (r.a.sale ? " · " + r.a.sale : ""), 662, y + 39, "400 24px", r.a.sale ? "#0d7a69" : "#6b6b70", W - 48 - 662); } y += 73; x.fillStyle = "#e5e5ea"; x.fillRect(48, y, W - 96, 1); y += 1; }); y += 30; });
   put("Prices for " + shopD(TODAY) + ". Blank means no price found. Store prices can differ.", 48, y + 36, "400 26px", "#6b6b70"); return c;
 }
 function shopHash() { if (!SHOP_GO) return; SHOP_GO = false; setTimeout(() => { let d = document.getElementById("shopBox"); if (!d) return; const b = d; while (d) { if (d.tagName === "DETAILS") d.open = true; d = d.parentElement; } b.style.scrollMarginTop = "90px"; b.scrollIntoView({ block: "start" }); }, 150); }
