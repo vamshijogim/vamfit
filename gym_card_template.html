@@ -244,7 +244,7 @@ main select, main input:not([type=checkbox]):not([type=radio]):not([type=file]):
 <script src="moves.js?v=5"></script><script src="gym.js?v=2"></script><script src="/learn-hub/send.js?v=3"></script><script src="/learn-hub/textsize.js?v=1"></script>
 <script src="../mana-illu/addons/brands.js?v=2"></script>
 <script src="cook.js?v=5"></script>
-<script src="pref.js?v=1"></script>
+<script src="pref.js?v=2"></script>
 <script>
 const DATA = /*__DATA__*/null;
 try { const th = localStorage.getItem("fdTheme"); if (th === "dark" || th === "light") document.documentElement.dataset.theme = th; } catch (e) {} // same light or dark choice as Mana Illu
@@ -582,6 +582,7 @@ function foodDay(t) {
   const n = Math.round(t / DAY);
   const b = mpChange(t, "b", foodPick("breakfast", n, t, "b")), l = mpChange(t, "l", foodPick("lunch", n, t, "l")), d = mpChange(t, "d", supPick(t));
   const s = DATA.food.snacks[((n % 3) + 3) % 3], sum = k => DATA.food.fixed[k] + b.n[k] + l.n[k] + d.n[k] + s.n[k];
+  if (window.PLATE) [b, l, d].forEach(x => { x.buy = PLATE.buy(x.name, x.plate, x.buy || ""); x.plate = PLATE.plate(x.name, x.plate); });
   return { b, l, d, s, kcal: Math.round(sum(0)), p: Math.round(sum(1)), type: d.type || "Veg" };
 }
 function shopList(t) { const set = new Set(); for (let k = 0; k < 7; k++) { const f = foodDay(t + k * DAY); for (const x of [f.b, f.l, f.d]) x.buy.split(", ").filter(Boolean).forEach(y => set.add(y.trim().replace(/^./, c => c.toUpperCase()))); } return [...set].sort(); }
