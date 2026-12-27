@@ -214,6 +214,16 @@ main select, main input:not([type=checkbox]):not([type=radio]):not([type=file]):
   #printArea .ptool { display: none !important } #printArea { position: static !important; overflow: visible !important; padding: 0 !important }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact }
 }
+/* 12/27: four tabs instead of one long page (Vamshi: "Vamfit needs redesign") */
+#main.tabs { grid-template-columns: minmax(0, 1fr) !important } #main .tb { display: grid; gap: 14px; min-width: 0 } #main .tb[hidden] { display: none } #main .tb .col { display: grid; gap: 14px; min-width: 0; align-content: start }
+@media (min-width: 1000px) { #main .tb { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: start } #main .tb .col { gap: 16px } }
+.vt { display: flex; gap: 4px; z-index: 7 } .vt button { flex: 1; min-height: 46px; border: 0; background: none; border-radius: 12px; font: inherit; font-size: .95rem; font-weight: 600; color: var(--muted); display: flex; align-items: center; justify-content: center; gap: 8px } .vt svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none }
+.vt button[aria-pressed="true"] { color: var(--accent) } .vt i { width: 8px; height: 8px; border-radius: 50%; background: #c2410c; margin-left: -4px; align-self: flex-start; margin-top: 8px } .vt i[hidden] { display: none }
+@media (max-width: 899px) { .vt { position: fixed; left: 0; right: 0; bottom: 0; padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)); background: var(--panel); border-top: 1px solid var(--line) } .vt button { flex-direction: column; gap: 1px; font-size: .78rem; min-height: 50px } .vt i { position: absolute; margin: 4px 0 0 26px; align-self: center; transform: translateY(-2px) } .hb { bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important } body { padding-bottom: 150px !important } }
+@media (min-width: 900px) { .vt { background: var(--panel); border-radius: 16px; padding: 5px; margin: 4px 0 2px; max-width: 620px } .vt button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink) } }
+.nxt { background: var(--accent); color: var(--accent-ink); border: 0; padding: 18px } .nxt small { font-size: .9rem; font-weight: 600; opacity: .92 } .nxt b { font-size: clamp(1.35rem, 5.4vw, 1.7rem); line-height: 1.2; letter-spacing: -.02em; overflow-wrap: anywhere } .nxt p { margin: 0; font-size: .98rem; line-height: 1.45 }
+.phrc { display: grid; gap: 8px; margin: 10px 0 } .phrc:empty { display: none } .phr { display: grid; gap: 2px; border: 1px solid var(--line); border-left: 4px solid #15803d; border-radius: 12px; padding: 10px 12px } .phr.w { border-left-color: #b45309 } .phr.x { border-left-color: #b91c1c } .phr small { color: var(--muted); font-size: .88rem }
+.tls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px } .tl { display: grid; gap: 3px; text-align: left; align-content: start; background: var(--panel); border: 0; border-radius: 18px; padding: 14px; min-height: 96px; font: inherit; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.04) } .tl small { color: var(--muted); font-size: .85rem } .tl b { font-size: 1.05rem; line-height: 1.25; overflow-wrap: anywhere } .tl span { font-size: .9rem; color: var(--accent); font-weight: 600 } .tl .mt { height: 6px; border-radius: 9px; background: var(--soft); overflow: hidden; margin-top: 4px } .tl .mt i { display: block; height: 100%; background: var(--accent) }
 #wn { max-width: 760px; margin: 0 auto } .card.wn { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; border-left: 4px solid #c2410c; margin: 10px 0 } .wn div { flex: 1 1 220px; min-width: 0 } .wn b, .wn span { display: block } .wn span { font-size: 14px; line-height: 1.4 } .wn button { font: 600 15px/1 inherit; font-family: inherit; min-height: 44px; padding: 0 16px; border-radius: 99px; border: 0; background: #c2410c; color: #fff; cursor: pointer } .wn button.q { background: none; color: inherit; border: 1px solid var(--line) }
 </style>
 
@@ -231,6 +241,7 @@ main select, main input:not([type=checkbox]):not([type=radio]):not([type=file]):
     <button id="hbToday" hidden>Back to today</button>
     <div class="score" id="score"></div>
   </header>
+  <nav class="vt" id="vt" aria-label="VamFit sections"><button type="button" data-tab="today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>Today</button><button type="button" data-tab="train"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg>Train</button><button type="button" data-tab="food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0ZM9 8c-1-1.500 1-2.500 0-4M14 8c-1-1.500 1-2.500 0-4"/></svg>Food</button><button type="button" data-tab="me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20c.8-4 3.500-6 7-6s6.200 2 7 6"/></svg>Me<i id="vtDot" hidden></i></button></nav>
   <main class="wrap" id="main"></main>
   <div class="hb"><a id="hbMana" hidden>‹ Mana Illu</a></div>
 </div>
@@ -502,7 +513,7 @@ function loadWx() {
   fetch(u).then(r => r.json()).then(d => {
     if (!d || !d.daily) return; WX = d;
     try { localStorage.setItem("wxCache", JSON.stringify({ key: wxKey(), at: Date.now(), data: d })); } catch (e) {}
-    const g = document.getElementById("guide"); if (g && view === "day") g.outerHTML = guideHtml(cur);
+    const g = document.getElementById("guide"); if (g && view === "day") g.outerHTML = guideHtml(cur); const nx = document.getElementById("nextC"); if (nx && view === "day") nx.outerHTML = nextCard(cur);
   }).catch(() => {});
 }
 const hmOf = s => toMin(String(s).slice(11, 16));
@@ -727,7 +738,7 @@ function guideHtml(t) {
     .concat([{ m: toMin(R0.wake) + 40, label: lf.h === 36 ? "36-hour fast · no food today; first food tomorrow morning" : "24-hour fast · first food is dinner tonight", type: "food", note: "Water, saunf water, black coffee or plain tea. Dizzy or shaky: eat. BP 160/100 or higher: skip the fast." }]).sort((a, b) => a.m - b.m), dw = wxDay(t);
   let open = true; try { open = localStorage.getItem("guideOpen") !== "0"; } catch (e) {}
   const nowM = t === TODAY ? (() => { const p = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date()); return +p.find(x => x.type === "hour").value * 60 + +p.find(x => x.type === "minute").value; })() : -1;
-  let nowIdx = -1; items.forEach((x, k) => { if (x.m <= nowM) nowIdx = k; });
+  let nowIdx = -1; items.forEach((x, k) => { if (x.m <= nowM) nowIdx = k; }); if (t === TODAY) GNOW = { items, nowM, nowIdx };
   const wx = dw ? `☀ ${t12(dw.rise)} · 🌙 ${t12(dw.set)} · ${dw.hi}°/${dw.lo}°F · rain ${dw.rain}% · ${esc(S.location.label)}` : (WX ? "No forecast for this date (forecasts cover the next 16 days)." : performance.now() > 9000 ? "" : "Weather loading…");
   return `<section class="card" id="guide"><details${open ? " open" : ""} id="guideD"><summary>Hour by hour <small>${fmt(t, { weekday: "short", month: "short", day: "numeric" })}</small></summary>
     <p class="wx">${wx}</p><ol class="guide${GUIDE_ALL || nowM < 0 ? " all" : ""}">${items.map((x, k) => `<li class="t-${x.type}${k === nowIdx ? " now" : ""}${k < Math.min(nowIdx, items.length - 4) || k > Math.max(nowIdx, 0) + 3 ? " far" : ""}"><span class="gt">${t12(x.m)}</span><span>${x.label}${x.note ? `<small>${x.note}</small>` : ""}</span></li>`).join("")}</ol>${nowM < 0 ? "" : `<button type="button" class="gmore" id="gMore">${GUIDE_ALL ? "Show less" : "Show the whole day"}</button>`}</details></section>`;
@@ -1360,16 +1371,18 @@ async function phShrink(file) { // -> JPEG Blob, longest side 1280 px; the origi
     const s = Math.min(1, 1280 / Math.max(w, h)), c = document.createElement("canvas"); c.width = Math.round(w * s); c.height = Math.round(h * s);
     const g = c.getContext("2d"); if (!g) return file; g.drawImage(img, 0, 0, c.width, c.height);
     const b = await new Promise(res => c.toBlob(x => res(x), "image/jpeg", 0.82)); return b && b.size ? b : file;
-  } catch (e) { return file; } finally { if (url) URL.revokeObjectURL(url); } }
+  } catch (e) { if (e && e.message === "img" && !(await phHeic(file))) throw new Error("notphoto"); return file; } finally { if (url) URL.revokeObjectURL(url); } }
+// iPhone photo files (HEIC) are real photos that some browsers cannot draw; anything else that cannot be drawn is broken and must never replace a good photo
+async function phHeic(f) { try { const t = String.fromCharCode(...new Uint8Array(await f.slice(4, 12).arrayBuffer())); return f.size > 10000 && /^ftyp(he|mi|ms|av)/.test(t); } catch (e) { return false; } }
 let PH_OPEN = false;
 document.getElementById("main").addEventListener("toggle", e => { const p = e.target.parentNode; if (p && p.id === "phCard") PH_OPEN = e.target.open; }, true);
 function photoCard(t) {
   const sun = dow(TODAY) === 6, f = FOCUS && FOCUS.by === "me" && focusOn(TODAY) ? FOCUS.areas : [];
-  return `<section class="card" id="phCard"><details${sun || PH_OPEN ? " open" : ""}><summary>📸 Progress photos <small id="phCount"></small></summary>
+  return `<section class="card" id="phCard"><details open><summary>📸 Progress photos <small id="phCount"></small></summary>
     <p class="note">${sun ? "Sunday: front and side, same spot, same light." : "Best on Sundays: front and side, same spot, same light."} </p><div id="phSteps" aria-live="polite"></div>
     <div class="chips" id="phPoses">${PH_POSES.map(p => `<button type="button" class="chip${p === PH_POSE ? " on" : ""}" data-phpose="${p}">${p}</button>`).join("")}</div>
     <p class="${PH_PC ? "phdrop" : ""}"><label class="phadd">${esc(phAddTxt())}<input type="file" accept="image/*" multiple id="phIn"></label>${PH_PC ? "<span>or drop your photos here</span>" : ""}</p>
-    <p><button type="button" class="phadd" id="phSend" hidden></button></p><p class="note" id="phMsg" aria-live="polite"></p><p class="note" id="phDir"></p>
+    <div id="phProof" class="phrc" role="status"></div><p><button type="button" class="phadd" id="phSend" hidden></button></p><p class="note" id="phMsg" aria-live="polite"></p><p class="note" id="phDir"></p>
     <div id="odBox"></div><details id="phSee"><summary>See and compare my photos</summary><p class="note">Hidden until you open this. They are only on this ${PH_DEV}, for comparing week to week. Tap one to see it bigger.</p><div class="phcmp" id="phCmp"></div><div class="phgrid" id="phGrid"></div><div class="phview" id="phView" hidden></div></details>
     <p class="sec">Focus for the next 5 weeks (pick 1 or 2)</p>
     <div class="chips" id="phAreas">${PH_AREAS.map(a => `<button type="button" class="chip${f.includes(a) ? " on" : ""}" data-pharea="${a}">${a}</button>`).join("")}</div>
@@ -1380,11 +1393,21 @@ function phSteps(wk) {
   const el = document.getElementById("phSteps"); if (!el) return;
   const got = PH_POSES.filter(p => wk[p]), need = ["Front", "Side"].filter(p => !wk[p]), log = loadLog(), last = log[log.length - 1], num = !!last && TODAY - last.t < 6 * DAY;
   const S = [[!need.length, "Photos", got.length ? `${got.join(", ")} added${need.length ? `. Still to add: ${need.join(", ").toLowerCase()}` : ""}` : "Add front and side below. Back is optional", ""],
-    [got.length > 0 && !PH_NEW.length, "Copy in OneDrive", !got.length ? "After you add photos" : PH_NEW.length ? (OD === "on" && !OD_STOP ? "Saving by itself…" : "Tap Save to OneDrive below") : got.every(p => wk[p].od) ? "Saved by itself" : got.every(p => wk[p].dir) ? `Saved in the folder ${wk[got[0]].dir}` : `Sent from this ${PH_DEV}`, ""],
+    [got.length > 0 && !PH_NEW.length, "Copy in OneDrive", !got.length ? "After you add photos" : PH_NEW.length ? (OD === "on" && !OD_STOP ? "Saving by itself…" : "Tap Save to OneDrive below") : got.every(p => wk[p].od) ? (OD_RELAY ? "Sent. Your laptop files them in 07. Body-Check" : "Saved by itself") : got.every(p => wk[p].dir) ? `Saved in the folder ${wk[got[0]].dir}` : `Sent from this ${PH_DEV}`, ""],
     [num, "Your numbers", num ? `Waist ${last.waist} in, saved ${last.d}` : "Waist, blood pressure and energy: this is what updates your plan", num ? "" : `<button type="button" class="chip on" id="phNums">Enter my numbers</button>`]];
   const n = S.filter(x => x[0]).length, nx = S.findIndex(x => !x[0]), sun = new Date(TODAY + ((6 - dow(TODAY)) || 7) * DAY), when = sun.toLocaleDateString("en-US", { timeZone: "UTC", weekday: "long", month: "short", day: "numeric" });
   const res = !num ? "" : PLAN.pending ? `<p><b>This week's change:</b> ${esc(PLAN.pending.text)} ${PLAN.pending.apply ? "Accept or skip it in Sunday body check below." : ""}</p>` : `<p><b>Your plan now:</b> ${esc(planLine())}</p>`;
   el.innerHTML = `<div class="phst"><p><b>${n === 3 ? "✅ This week's check is done" : `This week's check: ${n} of 3 done`}</b></p><ol>${S.map((x, i) => `<li class="${x[0] ? "ok" : i === nx ? "nx" : ""}"><span aria-hidden="true">${x[0] ? "✅" : i === nx ? "👉" : "⚪"}</span><div><b>${x[1]}</b>${x[0] ? "" : i === nx ? " · next" : ""}<br><small>${esc(x[2])}</small>${x[3] ? `<br>${x[3]}` : ""}</div></li>`).join("")}</ol>${res}<p class="note">${n === 3 ? `${PLAN.pending && PLAN.pending.apply ? "👉 Last thing: accept or skip the change below." : "Nothing more to do."} Next check: ${when}. If you want, pick a focus area below.` : "Photos do not change your plan by themselves; they are for you to compare. Your numbers and your focus pick do."}</p></div>`;
+}
+// One line per photo (12/27: "there is no confirmation on if the photo i uploaded is in the app"): when it was added, its size, and where it is now.
+const PH_UP = {}; let PH_WK = {}, OD_NOW = "", OD_RELAY = false;
+const phWhen = t => `${new Date(t).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}, ${new Date(t).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`;
+const phSize = b => b.size > 1e6 ? `${(b.size / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(b.size / 1000))} KB`;
+function phProof(wk = PH_WK) {
+  PH_WK = wk; const el = document.getElementById("phProof"); if (!el) return;
+  const L = PH_POSES.filter(p => wk[p] || PH_UP[p]), last = PH_POSES.map(p => wk[p]).filter(Boolean).sort((a, b) => b.at - a.at)[0];
+  const st = (p, r) => PH_UP[p] ? PH_UP[p] : OD_NOW === r.id ? ["w", "⏳ In the app. Sending to OneDrive…"] : r.od ? ["", `✅ In the app. Sent ${phWhen(r.sent)}`] : r.dir ? ["", `✅ In the app. Saved in ${esc(r.dir)} ${phWhen(r.sent)}`] : r.sent && OD !== "on" ? ["", `✅ In the app. Handed over ${phWhen(r.sent)}`] : OD_STOP && OD === "on" ? ["x", "❌ In the app, but not sent. It tries again when you open the app"] : ["", "✅ Uploaded: it is in the app. Not in OneDrive yet"];
+  el.innerHTML = L.length ? `${last ? `<b>Last photo: ${esc(last.pose)}, ${phWhen(last.at)}</b>` : ""}${L.map(p => { const r = wk[p], s = st(p, r); return `<div class="phr ${s[0]}"><b>${esc(p)}</b>${r ? `<small>Uploaded ${phWhen(r.at)} · ${phSize(r.b)}</small>` : ""}<span>${s[1]}</span></div>`; }).join("")}` : "";
 }
 async function phFill() {
   const grid = document.getElementById("phGrid"); if (!grid) return;
@@ -1393,7 +1416,7 @@ async function phFill() {
   if (!document.getElementById("phGrid")) return;
   const u = r => { const x = URL.createObjectURL(r.b); PH_URLS.push(x); return x; };
   const wk = {}; all.forEach(r => { if (Date.now() - r.at < 6 * DAY && (!wk[r.pose] || wk[r.pose].at < r.at)) wk[r.pose] = r; });
-  PH_NEW = PH_POSES.map(p => wk[p]).filter(r => r && !r.sent);
+  PH_NEW = PH_POSES.map(p => wk[p]).filter(r => r && (OD === "on" ? !r.od && !r.dir : !r.sent)); phProof(wk);
   phSteps(wk); phDirNote();
   const sb = document.getElementById("phSend"); sb.hidden = !PH_NEW.length || (OD === "on" && !OD_STOP); sb.textContent = `Save ${PH_NEW.length === 1 ? "1 photo" : PH_NEW.length + " photos"} to OneDrive`;
   document.getElementById("phCount").textContent = all.length ? `· ${all.length} saved` : "";
@@ -1412,16 +1435,16 @@ async function phShow(id) {
 let OD = "off", OD_BUSY = false, OD_STOP = "", OD_ASK = 0, OD_NEW = ""; // off = backend has no such step yet, setup = needs his one-time Microsoft yes, on = automatic
 async function odCall(a) { const k = fitKey() || manaK(); if (!k) throw new Error("no key");
   const j = await (await fetch(FIT_EXEC, { method: "POST", body: JSON.stringify({ k, fn: "od", a }) })).json(); if (!j || j.err || !j.ok) throw new Error((j && j.err) || "no answer"); return j.ok; }
-async function odCheck() { try { const o = await odCall({ act: "status" }); if (o.v) { OD = o.on ? "on" : "setup"; OD_NEW = o.app ? "" : "1"; if (!OD_BUSY) OD_STOP = ""; if (o.pend && !o.on && !OD_ASK) { OD_ASK = Date.now(); odWait(OD_ASK, 5, () => {}); } } } catch (e) {} odPaint(); if (OD === "on") phFill(); }
+async function odCheck() { try { const o = await odCall({ act: "status" }); if (o.v) { OD = o.on ? "on" : "setup"; OD_RELAY = !!o.relay; OD_NEW = o.app ? "" : "1"; if (!OD_BUSY) OD_STOP = ""; if (o.pend && !o.on && !OD_ASK) { OD_ASK = Date.now(); odWait(OD_ASK, 5, () => {}); } } } catch (e) {} odPaint(); if (OD === "on") phFill(); }
 const odB64 = b => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1] || ""); r.onerror = () => no(r.error); r.readAsDataURL(b); });
 async function odSend() {
   if (OD !== "on" || OD_BUSY || OD_STOP) return; OD_BUSY = true; const m = t => { const x = document.getElementById("phMsg"); if (x) x.textContent = t; };
-  try { while (PH_NEW.length) { const r = PH_NEW[0]; m(`Saving ${r.pose.toLowerCase()} to OneDrive…`); const o = await odCall({ act: "put", name: phName(r), b64: await odB64(r.b) });
-      if (!o.saved) { OD_STOP = o.bad || "x"; if (o.bad === "signin") OD = "setup"; break; } await phPut({ ...r, sent: Date.now(), od: 1 }); m(`✅ ${r.pose} is in your OneDrive.`); await phFill(); } }
+  try { while (PH_NEW.length) { const r = PH_NEW[0]; OD_NOW = r.id; phProof(); m(`Sending ${r.pose.toLowerCase()} to OneDrive…`); const o = await odCall({ act: "put", name: phName(r), b64: await odB64(r.b) });
+      if (!o.saved) { OD_STOP = o.bad || "x"; if (o.bad === "signin") OD = "setup"; break; } await phPut({ ...r, sent: Date.now(), od: 1 }); OD_NOW = ""; m(OD_RELAY ? `✅ ${r.pose} sent. Your laptop files it the next time Mana Illu is open there.` : `✅ ${r.pose} is in your OneDrive.`); await phFill(); } }
   catch (e) { OD_STOP = "net"; }
-  OD_BUSY = false; if (OD_STOP) { m(OD_STOP === "signin" ? "OneDrive needs your OK again: open Automatic save below." : OD_STOP === "full" ? "Your OneDrive is full. The photo is safe on this device." : "Couldn't reach OneDrive. The photo is safe on this device; it tries again next time you open the app."); odPaint(); await phFill(); }
+  OD_BUSY = false; OD_NOW = ""; if (OD_STOP) { m(OD_STOP === "signin" ? "OneDrive needs your OK again: open Automatic save below." : OD_STOP === "full" ? "Your OneDrive is full. The photo is safe on this device." : "Couldn't reach OneDrive. The photo is safe on this device; it tries again next time you open the app."); odPaint(); await phFill(); }
 }
-function odPaint() { const el = document.getElementById("odBox"); if (!el) return; if (OD !== "setup") { el.innerHTML = OD === "on" ? '<p class="note">☁️ Automatic save is on: photos go to OneDrive › Apps by themselves.</p>' : ""; return; } if (OD_ASK) return;
+function odPaint() { const el = document.getElementById("odBox"); if (!el) return; if (OD !== "setup") { el.innerHTML = OD === "on" ? `<p class="note">☁️ Automatic save is on: ${OD_RELAY ? "you only upload. Your laptop puts the photos in 05. Health › 07. Body-Check the next time Mana Illu is open there." : "photos go to OneDrive › Apps by themselves."}</p>` : ""; return; } if (OD_ASK) return;
   el.innerHTML = `<details><summary>Automatic save to OneDrive</summary><p class="note">One-time setup. Microsoft asks you to allow one folder only.</p>${OD_NEW ? '<label>Application (client) ID <input id="odId" autocomplete="off" autocapitalize="off" spellcheck="false"></label>' : ""}<p><button type="button" class="chip on" id="odGo">Connect OneDrive</button></p><p class="note" id="odMsg" aria-live="polite"></p></details>`; }
 async function odWait(mine, every, say) { // also picks up again if the iPhone closed the app while he was on Microsoft's page
   while (OD_ASK === mine) { await new Promise(r => setTimeout(r, every * 1000)); let q; try { q = await odCall({ act: "poll" }); } catch (e) { continue; } if (q.wait) continue; OD_ASK = 0;
@@ -1450,13 +1473,13 @@ async function phShare(id) {
 // One or several photos: the picked pose first, then the ones still missing.
 async function phAdd(files) {
   const say = t => { const x = document.getElementById("phMsg"); if (x) x.textContent = t; }, L = [...(files || [])].filter(f => !f.type || /^image\//.test(f.type)); if (!L.length) { say("That isn't a photo."); return; }
-  say("Saving…");
+  say("Uploading…"); let on1 = PH_POSE; PH_UP[on1] = ["w", "⏳ Uploading…"]; phProof();
   try { const have = (await phAll()).filter(r => Date.now() - r.at < 6 * DAY).map(r => r.pose), d = isoDay(TODAY), O = [PH_POSE, ...PH_POSES.filter(p => p !== PH_POSE && !have.includes(p)), ...PH_POSES.filter(p => p !== PH_POSE && have.includes(p))], done = O.slice(0, Math.min(3, L.length));
-    for (let i = 0; i < done.length; i++) await phPut({ id: d + "-" + done[i] + "-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7), d, pose: done[i], b: await phShrink(L[i]), at: Date.now() });
+    for (let i = 0; i < done.length; i++) { delete PH_UP[on1]; on1 = done[i]; PH_UP[on1] = ["w", "⏳ Uploading…"]; phProof(); const id = d + "-" + on1 + "-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7), b = await phShrink(L[i]); await phPut({ id, d, pose: on1, b, at: Date.now() }); const back = (await phAll()).find(r => r.id === id); if (!back || !back.b || back.b.size !== b.size) throw new Error("not kept"); delete PH_UP[on1]; } // read back before saying it is in
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (x) {}
     const nx = PH_POSES.find(p => !have.includes(p) && !done.includes(p)); if (nx) { PH_POSE = nx; phLabel(); } await phFill(); if (OD === "on") return;
-    say(`${done.join(", ")} added.${L.length > 3 ? " Used the first 3 photos." : ""} ${nx ? `Next: ${nx.toLowerCase()}, or save now.` : `${PH_PC ? "Click" : "Tap"} Save to OneDrive.`}`);
-  } catch (err) { say(`Couldn't keep the photo on this ${PH_DEV} (storage full or private mode).`); }
+    say(`✅ ${done.join(", ")} uploaded.${L.length > 3 ? " Used the first 3 photos." : ""} ${nx ? `Next: ${nx.toLowerCase()}, or save now.` : `${PH_PC ? "Click" : "Tap"} Save to OneDrive.`}`);
+  } catch (err) { const np = err && err.message === "notphoto"; PH_UP[on1] = ["x", np ? `❌ Failed ${phWhen(Date.now())}. This file cannot be opened as a photo. Pick another one` : `❌ Failed ${phWhen(Date.now())}. The photo is not in the app. Tap Add photo to try again`]; phProof(); if (np) { say("That file is broken or not a photo. Your earlier photo is safe."); return; } say(`Couldn't keep the photo on this ${PH_DEV} (storage full or private mode).`); }
 }
 document.getElementById("main").addEventListener("change", e => { if (!e.target || e.target.id !== "phIn") return; const f = [...(e.target.files || [])]; e.target.value = ""; if (f.length) phAdd(f); });
 if (PH_PC) { const M = document.getElementById("main"), card = e => e.target.closest && e.target.closest("#phCard"), off = () => { const c = document.getElementById("phCard"); if (c) c.classList.remove("drag"); };
@@ -1560,6 +1583,24 @@ document.addEventListener("vfhelp", () => { if (view === "day") render(); });
 document.getElementById("main").addEventListener("submit", e => { if (e.target.id !== "vhAsk") return; e.preventDefault(); const t = e.target.querySelector("textarea"), q = t.value.trim(); if (!q) { t.focus(); return; } t.blur(); if (window.VFHELP) VFHELP.open("", q); });
 document.getElementById("main").addEventListener("keydown", e => { if (e.target.id === "vhT0" && e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); e.target.form.requestSubmit(); } });
 document.getElementById("main").addEventListener("click", e => { if (e.target.id === "vhOpen" && window.VFHELP) { const a = VFHELP.active(); VFHELP.open(a ? a.id : ""); } });
+// ---- Four tabs (12/27): everything stays in the page, only one tab shows. Any jump to a card opens its tab first.
+let TAB = "today", GNOW = null;
+function setTab(k, top) { if (!/^(today|train|food|me)$/.test(k)) return; TAB = k; document.querySelectorAll("#main .tb").forEach(x => { x.hidden = x.dataset.tab !== k; }); tabPaint(); if (top) window.scrollTo(0, 0); }
+function tabPaint() { document.querySelectorAll("#vt button").forEach(b => b.setAttribute("aria-pressed", String(view === "day" && b.dataset.tab === TAB))); const w = document.getElementById("wn"); if (w) w.style.display = view === "day" && TAB === "today" ? "" : "none"; }
+function tabFor(el) { const b = el && el.closest && el.closest("#main .tb"); if (b && b.hidden) setTab(b.dataset.tab); }
+{ const go = Element.prototype.scrollIntoView; Element.prototype.scrollIntoView = function () { tabFor(this); return go.apply(this, arguments); }; }
+document.getElementById("vt").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (view !== "day") { view = "day"; TAB = b.dataset.tab; render(); window.scrollTo(0, 0); return; } setTab(b.dataset.tab, true); });
+document.getElementById("main").addEventListener("click", e => { const b = e.target.closest("[data-gotab]"); if (!b) return; setTab(b.dataset.gotab, !b.dataset.goto); if (b.dataset.goto) { const x = document.getElementById(b.dataset.goto); if (x) { const d = x.querySelector("details"); if (d) d.open = true; x.style.scrollMarginTop = "80px"; x.scrollIntoView({ block: "start" }); } } });
+function nextCard(t) { // the one thing that comes next, from the same list as Hour by hour
+  if (t !== TODAY || !GNOW) return ""; const { items, nowM, nowIdx } = GNOW, x = items[nowIdx + 1], n = items[nowIdx], d = x ? x.m - nowM : 0, inT = d < 60 ? `in ${d} min` : `in ${Math.floor(d / 60)} h${d % 60 ? ` ${d % 60} min` : ""}`;
+  return `<section class="card nxt" id="nextC" aria-label="What comes next">${x ? `<small>Next · ${t12(x.m)} · ${inT}</small><b>${x.label}</b>${x.note ? `<p>${x.note}</p>` : ""}` : `<b>That was the last thing for today.</b>`}${n && x ? `<small>On the plan now: ${n.label}</small>` : ""}</section>`;
+}
+function tilesHtml(t) {
+  const w = dayData(t), aw = awayOn(t), all = w.sections.reduce((n, s) => n + s.moves.length, 0), did = Math.min(all, loadDone(t).length), m = foodDay(t), R = RT(), nowM = t === TODAY && GNOW ? GNOW.nowM : 0, f = longFast(t), fast = f && !f.skip && !f.hiBP && !f.loBP;
+  const meal = [["Breakfast", m.b.name, toMin(R.breakfast)], ["Lunch", m.l.name, toMin(R.lunch)], ["Dinner", m.d.name, toMin(R.dinner)]].find(x => x[2] + 45 > nowM), H = hpDay(t).list, ht = hpTicks(t), hd = H.filter(x => ht.includes(x.m[0])).length, log = loadLog(), last = log[log.length - 1], due = t === TODAY && (dow(t) === 6 || (last && Math.round((TODAY - last.t) / DAY) >= 7)) && !(last && last.t === TODAY);
+  const tile = (k, s, b, x, pct, id) => `<button type="button" class="tl" data-gotab="${k}"${id ? ` data-goto="${id}"` : ""}><small>${s}</small><b>${b}</b><span>${x}</span>${pct == null ? "" : `<div class="mt"><i style="width:${pct}%"></i></div>`}</button>`;
+  return `<div class="tls">${aw ? tile("train", "Workout", "Travel day", "20 min in the room") : tile("train", "Workout", esc(w.title.split(" - ")[0].toLowerCase().replace(/^./, c => c.toUpperCase())), `${did} of ${all} done`, all ? did / all * 100 : 0)}${tile("train", "Home practice", `About ${dow(t) >= 5 ? 20 : 15} minutes`, `${hd} of ${H.length} done`, H.length ? hd / H.length * 100 : 0, "hpCard")}${tile("food", fast ? "Fasting" : meal ? meal[0] : "Food", fast ? `${f.h}-hour fast today` : meal ? esc(meal[1]) : "Meals are over for today", fast ? "What is allowed" : "How to make it")}${tile("me", "Body check", due ? "Due today" : "Next on Sunday", due ? "Photos and 1 minute of numbers" : "Photos and numbers", null, "phCard")}</div>`;
+}
 function render() {
   const wk = weekOf(cur), di = dow(cur), monday = cur - di * DAY;
   document.getElementById("dateText").textContent = fmt(cur, { weekday: "short", month: "short", day: "numeric" });
@@ -1570,12 +1611,18 @@ function render() {
   }).join("");
   document.getElementById("score").innerHTML = scoreHtml(monday) + officeMonthHtml(cur);
   document.getElementById("hbToday").hidden = view === "day" && cur === TODAY;
+  document.getElementById("main").classList.remove("tabs"); if (view !== "day") tabPaint();
   if (view === "settings") { document.getElementById("main").innerHTML = settingsHtml(); return; }
   if (view === "month") { document.getElementById("main").innerHTML = monthHtml(); return; }
-  const aw = awayOn(cur), S = (n, h) => h ? `<div class="sc" style="order:${n}">${h}</div>` : "";
-  // Phone: one column in the order of the numbers. Laptop: two columns, the day on the left, training and body check on the right. Body check comes first only on Sunday or when something needs an answer.
-  const top = cur === TODAY && (di === 6 || !!(PLAN.pending && PLAN.pending.urgent)) ? 0 : 8;
-  document.getElementById("main").innerHTML = `<div class="col">${S(1, gymToggleHtml(cur)) + S(2, guideHtml(cur)) + S(4, sparkHtml(cur) + coachCard(cur) + fastCard(cur)) + S(5, shaolinCard(cur)) + (aw ? "" : S(7, foodCard(cur, di >= 5))) + S(6, window.VFHELP ? helpCard() : "") + S(8, cur === TODAY ? tipsCard() : "")}</div><div class="col">${S(top, photoCard(cur) + bodyCard(cur)) + S(3, aw ? travelCard(cur) : workoutCard(cur) + gymTools()) + S(9, rulesCard())}</div>`;
+  const aw = awayOn(cur);
+  // One tab at a time (12/27). Laptop: two columns inside a tab. Phone: one column.
+  const guide = guideHtml(cur), bx = (k, a, b) => `<div class="tb" data-tab="${k}"${k === TAB ? "" : " hidden"}><div class="col">${a}</div><div class="col">${b}</div></div>`;
+  document.getElementById("main").classList.add("tabs");
+  document.getElementById("main").innerHTML = bx("today", nextCard(cur) + tilesHtml(cur) + gymToggleHtml(cur), guide + sparkHtml(cur) + coachCard(cur))
+    + bx("train", aw ? travelCard(cur) : workoutCard(cur), shaolinCard(cur) + gymTools())
+    + bx("food", aw ? "" : foodCard(cur, true), fastCard(cur))
+    + bx("me", photoCard(cur) + bodyCard(cur), (window.VFHELP ? helpCard() : "") + (cur === TODAY ? tipsCard() : "") + rulesCard());
+  document.getElementById("vtDot").hidden = !(cur === TODAY && (di === 6 || !!(PLAN.pending && PLAN.pending.urgent))); tabPaint();
   updateProgress(); phFill();
   try { history.replaceState(null, "", "#d" + key(cur)); } catch (e) {}
 }
@@ -1681,11 +1728,11 @@ document.getElementById("main").addEventListener("change", e => {
 // ---- New signal (12/22): whatsnew.json in this app, opened items kept on this device ----
 (function () {
   const get = () => { try { return JSON.parse(localStorage.getItem("wn.seen")) || {}; } catch (e) { return {}; } };
-  const goTo = (id, first) => { let n = 0; const t = setInterval(() => { const e = document.getElementById(id); if (e || ++n > 20) { clearInterval(t); const see = () => { const x = document.getElementById(id), d = x && x.closest("details:not([open])"); if (d) d.open = true; if (x && Math.abs(x.getBoundingClientRect().top) > 80) x.scrollIntoView({ block: "start" }); }; setTimeout(see, 500); if (first) setTimeout(see, 1600); } }, 150); };
+  const goTo = (id, first) => { let n = 0; const t = setInterval(() => { const e = document.getElementById(id); if (e || ++n > 20) { clearInterval(t); const see = () => { const x = document.getElementById(id), d = x && x.closest("details:not([open])"); tabFor(x); if (d) d.open = true; if (x && Math.abs(x.getBoundingClientRect().top) > 80) x.scrollIntoView({ block: "start" }); }; setTimeout(see, 500); if (first) setTimeout(see, 1600); } }, 150); };
   fetch("whatsnew.json?" + Math.floor(Date.now() / 6e5), { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => {
     if (!j) return; if (NEW_GO) goTo(NEW_GO, 1);
     const fresh = () => j.items.filter(x => !get()[x.id] && Date.now() - new Date(x.d + "T12:00") < 45 * 864e5), box = document.createElement("div"); box.id = "wn"; document.querySelector("header").after(box);
-    const draw = () => { const F = fresh(); box.hidden = !F.length; box.innerHTML = F.map(x => `<div class="card wn"><div><b>New: ${esc(x.t)}</b><span>${esc(x.w)}</span></div><button data-i="${esc(x.id)}" data-g="${esc(x.go)}">Show me</button><button class="q" data-i="${esc(x.id)}">Got it</button></div>`).join(""); };
+    const draw = () => { const F = fresh().slice(0, 1); box.hidden = !F.length; box.innerHTML = F.map(x => `<div class="card wn"><div><b>New: ${esc(x.t)}</b><span>${esc(x.w)}</span></div><button data-i="${esc(x.id)}" data-g="${esc(x.go)}">Show me</button><button class="q" data-i="${esc(x.id)}">Got it</button></div>`).join(""); };
     box.onclick = e => { const b = e.target.closest("button"); if (!b) return; const s = get(); s[b.dataset.i] = 1; try { localStorage.setItem("wn.seen", JSON.stringify(s)); } catch (x) {} draw(); if (b.dataset.g) goTo(b.dataset.g); }; draw();
   }).catch(() => {});
 })();

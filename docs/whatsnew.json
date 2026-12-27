@@ -2,6 +2,14 @@
  "app": "VamFit",
  "items": [
   {
+   "id": "vf-tabs",
+   "d": "2026-12-27",
+   "t": "VamFit has a new, simple look",
+   "w": "Four tabs: Today, Train, Food, Me. A green Next card says what to do now. Body photos show the date, time and size, and say uploaded only when they really are.",
+   "go": "",
+   "kids": "no: adult training and doses; the girls keep their own fitness pages"
+  },
+  {
    "id": "vf-moves2",
    "d": "2026-12-23",
    "t": "Watch every move on YouTube",
