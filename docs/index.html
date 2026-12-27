@@ -125,6 +125,8 @@ details[open] > summary::after { content: "−" }
 .set label { display: grid; gap: 4px; font-size: .9rem; color: var(--muted) }
 .set input, .set select, .set textarea { font: inherit; color: var(--ink); background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 10px; width: 100%; min-height: 44px }
 .set textarea { min-height: 88px; font-family: var(--mono); font-size: .8rem }
+@media (min-width: 1000px) { #main:has(> .card.set) { grid-template-columns: minmax(0, 1fr) } #main > .card.set { grid-template-columns: 1fr 1fr; gap: 14px 28px; align-items: start; grid-column: 1 / -1 } #main > .card.set > h2, #main > .card.set > .note, #main > .card.set > .saved, #main > .card.set > .btnrow { grid-column: 1 / -1 } }
+.set > .saved { min-height: 1.3em; margin: 0 }
 .set .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
 .set .wk { display: flex; flex-wrap: wrap; gap: 6px }
 .set .wk label { display: flex; align-items: center; gap: 4px; color: var(--ink); min-height: 44px; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px }
@@ -250,7 +252,7 @@ main select, main input:not([type=checkbox]):not([type=radio]):not([type=file]):
 <div id="printPick" hidden></div><div id="printArea"></div>
 <script src="help.js?v=3"></script>
 <script src="videos.js"></script>
-<script src="moves.js?v=5"></script><script src="gym.js?v=2"></script><script src="/learn-hub/textsize.js?v=1"></script>
+<script src="moves.js?v=5"></script><script src="gym.js?v=2"></script><script src="/learn-hub/send.js?v=1"></script><script src="/learn-hub/textsize.js?v=1"></script>
 <script src="../mana-illu/addons/brands.js?v=2"></script>
 <script src="cook.js?v=5"></script>
 <script src="pref.js?v=1"></script>
@@ -778,7 +780,7 @@ function settingsHtml() {
   const dates = (p, label) => `<label>${label}<textarea data-p="${p}" data-kind="dates" placeholder="2026-11-10, 2026-11-12, …">${esc(p.split(".").reduce((o, k) => o[k], S).join(", "))}</textarea></label>`;
   const wd = S.office.weekdays;
   return `<section class="card set"><h2>Settings</h2>
-    <p class="note">Saved on this device only. Use Export to back up, and Import on your other device. Changing settings updates this app. To update the Google Calendar reminders, ask Claude.</p>
+    <p class="note">Saved on this device. Export makes a backup; Import brings it to your other device.</p>
     <p class="saved" id="saved"></p>
     <details open><summary>${esc(S.kid1.name)}: school run</summary><div class="set">
       ${text("kid1.name", "Name")}
