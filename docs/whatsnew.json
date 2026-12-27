@@ -2,6 +2,14 @@
  "app": "VamFit",
  "items": [
   {
+   "id": "vf-save",
+   "d": "2026-12-27",
+   "t": "Save my numbers now shows what happened",
+   "w": "A big Save button, then: saved with the time, and one line each for exercise, food and fasting: Changed or Same. Your phone links to your laptop by itself.",
+   "go": "",
+   "kids": "no: this form is adult blood pressure and fasting"
+  },
+  {
    "id": "vf-tabs",
    "d": "2026-12-27",
    "t": "VamFit has a new, simple look",

@@ -120,6 +120,7 @@ details[open] > summary::after { content: "−" }
 .phgrid figcaption, .phcmp figcaption { font-size: .75rem; color: var(--muted); text-align: center } .phcmp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px } .phcmp img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; display: block }
 #main .col { display: contents } #main .sc { display: grid; gap: 12px; min-width: 0 } @media (min-width: 1100px) { #main { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; gap: 16px; padding: 0 !important } #main .col { display: grid; gap: 16px; min-width: 0; align-content: start } #main .sc { gap: 16px } }
 #phCard.drag { outline: 3px dashed var(--accent); outline-offset: -6px } .phdrop { border: 1.5px dashed var(--muted); border-radius: 14px; padding: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px }
+.bcf .phadd { justify-content: center; min-height: 50px } .bcf .phadd[disabled] { opacity: .7 } .bcf input.bad { border: 2px solid var(--crit, #b3261e) !important } #bcMsg { scroll-margin-top: 110px; grid-column: 1 / -1; margin: 0; padding: 10px 12px; border-radius: 12px; background: #fde8e6; color: #8c1d18; font-weight: 600 } #bcMsg[hidden] { display: none } .chg { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 8px } .chg li { display: flex; gap: 10px } .chg em { font-style: normal; font-size: .8rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--soft) } .chg em.y { background: var(--accent); color: var(--accent-ink) } .chg em.w { background: #ffe9c7; color: #6b3d00 } @media (min-width: 900px) { .chg { grid-template-columns: repeat(3, 1fr) } }
 .phadd { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-weight: 700; cursor: pointer } .phst { border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; margin: 8px 0 12px } .phst p { margin: 4px 0 } .phst ol { list-style: none; margin: 6px 0; padding: 0 } .phst li { display: flex; gap: 10px; padding: 6px 0 } .phst small { color: var(--muted); font-size: .85rem } .phst .nx small { color: inherit } #phSee { margin: 8px 0 }
 button.phadd { border: 0; font: inherit; font-weight: 700 } .phadd[hidden] { display: none } .phadd input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none }
 .phview { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 10px } .phview img { width: 100%; max-height: 70vh; object-fit: contain; border-radius: 12px }
@@ -254,7 +255,7 @@ function chicagoToday() {
 }
 const TODAY = chicagoToday();
 const MANA = (() => { const ok = /^[\w-]{40,90}$/; let v = (/^#m=([\w-]+)$/.exec(location.hash || "") || [])[1]; try { if (v && ok.test(v)) localStorage.setItem("manaId", v); else v = localStorage.getItem("manaId"); } catch (e) {} return v && ok.test(v) ? "https://vamshijogim.github.io/mana-illu/" : ""; })(); // Mana Illu moved to GitHub Pages 12/2026; the device keeps its own key
-const NEW_GO = (/^#new-(\w+)$/.exec(location.hash) || [])[1]; let SHOP_GO = location.hash === "#shop"; // "Open the table" link from Mana Illu Deals
+const NEW_GO = (/^#new-(\w+)$/.exec(location.hash) || [])[1]; const CHECK_GO = location.hash === "#checkin"; let SHOP_GO = location.hash === "#shop"; // "Open the table" link from Mana Illu Deals
 const fromHash = () => { const m = /^#d(\d{4})(\d{2})(\d{2})$/.exec(location.hash || ""); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : null; };
 let cur = fromHash() ?? TODAY;
 const dow = t => (new Date(t).getUTCDay() + 6) % 7;
@@ -964,9 +965,9 @@ async function fitSync() {
   fitBusy = false;
   const a = document.activeElement, typing = a && a.closest && a.closest(".body .bcf");
   if (view === "day" && !typing && snap() !== before) render(); else { const s = document.getElementById("fitState"); if (s) s.innerHTML = fitStateHtml(); }
-  if (fitAgain) { fitAgain = false; fitSync(); }
+  bcPaint(); if (fitAgain) { fitAgain = false; await fitSync(); }
 }
-const fitStateHtml = () => FIT_STATE === "ok" ? "☁️ Synced with your Google account (phone + laptop)." + manaStateHtml() : FIT_STATE === "err" ? "☁️ Couldn't reach your Google account just now; saved on this device, will sync next time." + manaStateHtml() : FIT_STATE === "wait" ? "☁️ Syncing…" : manaStateHtml() + ` ☁️ This device isn't linked yet. <button type="button" class="chip on" id="lnkOpen">Link this device</button><span id="lnkBox" hidden><br>1) Gmail → Drafts → FAMILY APP LINKS. 2) Press and hold the link under VAMFIT SYNC → Copy. 3) Paste it here:<br><input id="lnkIn" placeholder="Paste the VamFit sync link" autocomplete="off" style="width:100%;min-height:40px"><button type="button" class="chip on" id="lnkSave">Save</button></span>`;
+const fitStateHtml = () => FIT_STATE === "ok" ? "☁️ Synced with your Google account (phone + laptop)." + manaStateHtml() : FIT_STATE === "err" ? "☁️ Couldn't reach your Google account just now; saved on this device, will sync next time." + manaStateHtml() : FIT_STATE === "wait" ? "☁️ Syncing…" : manaStateHtml() + ` ☁️ This device isn't linked yet. ${manaK() ? `It links by itself: open VamFit once on your ${PH_PC ? "phone" : "laptop"}, then come back here. Nothing to type.` : ""}<button type="button" class="chip on" id="lnkOpen"${manaK() ? " hidden" : ""}>Link this device</button><span id="lnkBox" hidden><br>1) Gmail → Drafts → FAMILY APP LINKS. 2) Press and hold the link under VAMFIT SYNC → Copy. 3) Paste it here:<br><input id="lnkIn" placeholder="Paste the VamFit sync link" autocomplete="off" style="width:100%;min-height:40px"><button type="button" class="chip on" id="lnkSave">Save</button></span>`;
 
 // Travel days (Vamshi 12/15): dates he enters on the phone (kept in his own Google account, never in this public page).
 // Those days swap the gym and home dishes for a 20-min room workout, a 30-min walk and an eating-out guide. Fasting window stays.
@@ -1022,12 +1023,14 @@ function bodyRules(e, log, p) {
   const last = log[log.length - 1], twoAgo = log[log.length - 2];
   const F = i => FAST[Math.max(0, Math.min(3, i))].label;
   if (e.sys >= 180 || e.dia >= 120) return { urgent: 1, text: "Get care today: BP is 180/120 or higher.", why: "Your BP rule. Call Dr. Modi's office now, or urgent care. Chest pain, bad headache, weakness or trouble speaking: call 911.", apply: null };
-  if (e.dizzy || e.sys < 100 || e.dia < 60) return p.fast > 0
+  const noBP = e.sys == null || e.dia == null, blank = [[noBP, "blood pressure"], [e.fastDays == null, "fasting days"], [e.energy == null, "energy"], [e.hunger == null, "hunger"]].filter(x => x[0]).map(x => x[1]);
+  if (e.dizzy || !noBP && (e.sys < 100 || e.dia < 60)) return p.fast > 0
     ? { text: `Shorter fast: ${F(p.fast - 1)}.`, why: e.dizzy ? "You felt dizzy or light-headed this week. Fasting plus BP medicine can drop BP." : `BP ${e.sys}/${e.dia} is low.`, apply: { fast: p.fast - 1 } }
     : { text: "Keep the plan and tell Dr. Modi about the dizziness or low BP this week.", why: "You're already on the shortest fast.", apply: null };
   if (e.sys >= 160 || e.dia >= 100) return { text: "This week: walk + stretch only, no lifting. No fasting change.", why: `BP ${e.sys}/${e.dia} is at or above 160/100 (your rule). Recheck BP each morning.`, apply: { light: 2 } };
+  if (blank.length) return { text: "No change yet.", why: `Left blank: ${blank.join(", ")}. Add ${blank.length > 1 ? "them" : "it"} and save again to let the plan change.`, apply: null };
   if (e.gym < 4 || e.fastDays < 5) return { text: "No change this week: first get to 5 gym days and 5 fasting days.", why: `This week: ${e.gym} gym days, ${e.fastDays} fasting days. A change now wouldn't show what works.`, apply: null };
-  if (e.energy <= 2 && last && last.energy <= 2) return p.kcal < 0
+  if (e.energy <= 2 && last && last.energy != null && last.energy <= 2) return p.kcal < 0
     ? { text: "Add back 150 calories (cancel last cut).", why: "Energy was 2 or lower two weeks in a row.", apply: { kcal: p.kcal + 150 } }
     : { text: "Light week: same exercises, 2 sets instead of 3, about 10% less weight.", why: "Energy was 2 or lower two weeks in a row.", apply: { light: 1 } };
   if (p.fast < 2 && e.energy >= 3 && e.hunger <= 4) return { text: `Longer fast: ${F(p.fast + 1)}.`, why: "5+ fasting days, energy 3 or more, no dizziness: next step toward 16:8.", apply: { fast: p.fast + 1 } };
@@ -1040,22 +1043,32 @@ function bodyRules(e, log, p) {
   return { text: "Keep the plan. Tick \"ready for a longer daily fast\" below when you want the next step.", why: "Waist flat for 2 weeks and calories are already 300 lower. The next step is your call (tick the box below).", apply: null };
 }
 const planLine = () => `${FAST[PLAN.fast].label}${PLAN.kcal ? ` · ${PLAN.kcal > 0 ? "+" : "−"}${Math.abs(PLAN.kcal)} kcal` : ""}${PLAN.light === 2 ? " · walk + stretch week" : PLAN.light === 1 ? " · light week" : ""}`;
+// What the check-in changed (Vamshi 12/27: "how do i know... new exercise routine, food has been changed ? there is no indication"): saved when, on which devices, and one line each for exercise, food and fasting.
+const resNow = () => { const R = PLAN.res; return R && typeof R === "object" && R.t && TODAY - R.t < 7 * DAY ? R : null; };
+function changeRows(R) { const a = R.apply || {}, yes = R.st === "yes", tag = on => !on ? ["", "Same"] : yes ? ["y", "Changed"] : R.st === "ask" ? ["w", "If you accept"] : ["", "Same"], fo = focusOn(TODAY) ? `, +1 set for ${FOCUS.areas.join(" and ")}` : "";
+  const on = k => R.st !== "no" && a[k] != null, L = [["🏋️", "Exercise", on("light"), a.light === 2 ? "Walk and stretch only this week, no lifting" : "Light week: 2 sets, 10% less weight", "Usual routine" + fo],
+    ["🍽️", "Food", on("kcal"), a.kcal < (R.kcal || 0) ? "½ cup less rice or 1 roti less at dinner (150 calories)" : "150 calories more a day", "Usual menu"], ["⏰", "Fasting", on("fast"), a.fast != null && FAST[a.fast] ? FAST[a.fast].label : "", FAST[PLAN.fast].label]];
+  return `<ul class="chg">${L.map(x => { const g = tag(x[2]); return `<li><span aria-hidden="true">${x[0]}</span><div><b>${x[1]}</b> <em class="${g[0]}">${g[1]}</em><br><small>${esc(x[2] ? x[3] : x[4])}</small></div></li>`; }).join("")}</ul>`; }
+const bcSyncTxt = () => FIT_STATE === "ok" ? "✅ On your phone and laptop" : FIT_STATE === "err" ? `❌ Saved on this ${PH_DEV} only. It tries again by itself` : FIT_STATE === "off" ? `✅ Saved on this ${PH_DEV}` : "⏳ Sending to your other devices…";
+function resHtml() { const R = resNow(); if (!R) return ""; return `<div class="prop" id="bcRes" role="status"><p><b>✅ Numbers saved ${esc(phWhen(R.at))}</b><br><small id="bcSync">${bcSyncTxt()}</small></p>
+    <p><b>${R.urgent ? "⚠️ " : ""}${R.st === "yes" ? "Plan changed: " : R.st === "no" ? "You skipped: " : R.st === "ask" ? "New this week: " : ""}${esc(R.text)}</b><br><small>${esc(R.why)}</small></p>${R.urgent ? "" : changeRows(R)}
+    ${R.st === "ask" ? `<div class="chips"><button type="button" class="phadd" id="bcYes">Accept the change</button><button type="button" class="chip" id="bcNo">Skip</button></div>` : R.st === "yes" ? "<p>✅ Your days now follow the new plan.</p>" : ""}</div>`; }
 function bodyCard(t) {
   if (t !== TODAY) return "";
-  const log = loadLog(), last = log[log.length - 1], days = last ? Math.round((TODAY - last.t) / DAY) : 99, due = dow(t) === 6 || (last && days >= 7), p = PLAN.pending;
+  const log = loadLog(), last = log[log.length - 1], days = last ? Math.round((TODAY - last.t) / DAY) : 99, due = days > 0 && (dow(t) === 6 || (last && days >= 7)), p = resNow() ? null : PLAN.pending;
   const bw = bpWeek(t), lw = wtLast(), num = (id, label, a, v = "") => `<label>${label}<input type="number" id="${id}" ${a} value="${v}"></label>`;
-  const hist = log.slice(-6).reverse().map(x => `<tr><td>${esc(x.d)}</td><td>${x.waist} in</td><td>${x.wt ? x.wt + " lb" : "–"}</td><td>${x.sys}/${x.dia}</td><td>${x.gym} gym · ${x.fastDays} fast</td></tr>`).join("");
-  return `<section class="card body${p && p.urgent ? " urgent" : ""}"><h2>Sunday body check</h2><p class="note">Plan now: <b>${esc(planLine())}</b></p>
+  const hist = log.slice(-6).reverse().map(x => `<tr><td>${esc(x.d)}</td><td>${x.waist} in</td><td>${x.wt ? x.wt + " lb" : "–"}</td><td>${x.sys ? x.sys + "/" + x.dia : "–"}</td><td>${x.gym} gym · ${x.fastDays == null ? "–" : x.fastDays} fast</td></tr>`).join("");
+  return `<section class="card body${p && p.urgent ? " urgent" : ""}"><h2>Sunday body check</h2><p class="note">Plan now: <b>${esc(planLine())}</b></p>${resHtml()}
     ${p ? `<div class="prop"><p><b>${p.urgent ? "⚠️ " : "This week's change: "}${esc(p.text)}</b></p><p class="note">Why: ${esc(p.why)}</p>
       <div class="chips">${p.apply ? `<button type="button" class="chip on" id="bcYes">Accept</button><button type="button" class="chip" id="bcNo">Skip</button>` : `<button type="button" class="chip on" id="bcNo">OK</button>`}</div></div>` : ""}
-    <details${due && !p ? " open" : ""}><summary>${due ? "Check-in due: about 1 minute" : last ? `Last check ${esc(last.d)} · next on Sunday` : "First check-in: this Sunday (you can do it now too)"}</summary>
-      <div class="set bcf">${num("bcW", waistNear(t) ? "Waist (in; from Mana Illu Body check)" : "Waist at the belly button (in)", 'step="0.25" min="20" max="70" inputmode="decimal"', waistNear(t))}${num("bcLb", lw ? "Weight (lb; last one in Mana Illu)" : "Weight (lb, optional)", 'step="0.1" min="80" max="400" inputmode="decimal"', lw)}
+    <details${due && !p ? " open" : ""}><summary>${due ? "Check-in due: about 1 minute" : days === 0 ? "Saved today. Correct a number" : last ? `Last check ${esc(last.d)} · next on Sunday` : "First check-in: this Sunday (you can do it now too)"}</summary>
+      <div class="set bcf"><p id="bcMsg" role="alert" hidden></p><p class="note">Waist and gym days are enough to save. The rest lets the plan change.</p>${num("bcW", waistNear(t) ? "Waist (in; from Mana Illu Body check)" : "Waist at the belly button (in)", 'step="0.25" min="20" max="70" inputmode="decimal"', waistNear(t))}${num("bcLb", lw ? "Weight (lb; last one in Mana Illu)" : "Weight (lb, optional)", 'step="0.1" min="80" max="400" inputmode="decimal"', lw)}
       ${num("bcS", bw ? `BP top (7-day average of ${bw[2]} in Mana Illu)` : "BP top number", 'min="60" max="260" inputmode="numeric"', bw ? bw[0] : "")}${num("bcD", bw ? "BP bottom (average)" : "BP bottom number", 'min="30" max="160" inputmode="numeric"', bw ? bw[1] : "")}
       ${num("bcG", `Gym days this week (your ✅ taps say ${gymWeek(t)})`, 'min="0" max="7" inputmode="numeric"', gymWeek(t))}${num("bcF", "Fasting days kept (0–7)", 'min="0" max="7" inputmode="numeric"')}
       ${num("bcE", "Energy 1 (drained) – 5 (great)", 'min="1" max="5" inputmode="numeric"')}${num("bcH", "Hunger 1 (fine) – 5 (very hungry)", 'min="1" max="5" inputmode="numeric"')}
       ${num("bcP", "Pull-ups in one go (optional)", 'min="0" max="50" inputmode="numeric"')}
       <label class="ck"><input type="checkbox" id="bcZ"> I felt dizzy or light-headed this week</label>
-      <button type="button" class="chip on" id="bcSave">Save and get this week's change</button><p class="note" id="bcMsg"></p></div></details>
+      <button type="button" class="phadd" id="bcSave">✓ Save my numbers</button></div></details>
     <label class="ck"><input type="checkbox" id="bcDoc"${PLAN.docOK ? " checked" : ""}> I'm ready for a longer daily fast (17–18 hours)</label>
     ${awayHtml()}
     ${hist ? `<details><summary>Your recent checks</summary><table><tbody>${hist}</tbody></table></details>` : ""}
@@ -1066,16 +1079,22 @@ document.getElementById("main").addEventListener("click", e => {
   if (id === "bcSave") {
     const g = i => { const v = document.getElementById(i).value.trim(); return v === "" ? null : +v; }, msg = document.getElementById("bcMsg");
     const x = { t: TODAY, d: fmt(TODAY, { month: "short", day: "numeric" }), waist: g("bcW"), wt: g("bcLb"), sys: g("bcS"), dia: g("bcD"), gym: g("bcG"), fastDays: g("bcF"), energy: g("bcE"), hunger: g("bcH"), pull: g("bcP"), dizzy: document.getElementById("bcZ").checked };
-    const bad = [["waist", 20, 70], ["sys", 60, 260], ["dia", 30, 160], ["gym", 0, 7], ["fastDays", 0, 7], ["energy", 1, 5], ["hunger", 1, 5]].find(([k, a, b]) => x[k] == null || isNaN(x[k]) || x[k] < a || x[k] > b);
-    if (bad) { msg.textContent = "Please fill in: waist, BP (both numbers), gym days, fasting days, energy and hunger."; return; }
-    const log = loadLog().filter(y => y.t !== TODAY), r = bodyRules(x, log, PLAN);
-    log.push(x); saveLog(log); PLAN.light = 0; PLAN.pending = { ...r, d: x.d }; savePlan(); render(); window.scrollTo(0, 0); fitSync();
+    const F = [["waist", 20, 70, "bcW", "waist", 1], ["sys", 60, 260, "bcS", "BP top number", x.dia != null], ["dia", 30, 160, "bcD", "BP bottom number", x.sys != null], ["gym", 0, 7, "bcG", "gym days", 1], ["fastDays", 0, 7, "bcF", "fasting days"], ["energy", 1, 5, "bcE", "energy"], ["hunger", 1, 5, "bcH", "hunger"], ["wt", 80, 400, "bcLb", "weight"], ["pull", 0, 50, "bcP", "pull-ups"]];
+    const bad = F.filter(([k, a, b, , , need]) => x[k] == null ? need : isNaN(x[k]) || x[k] < a || x[k] > b); F.forEach(y => document.getElementById(y[3]).classList.toggle("bad", bad.includes(y)));
+    msg.hidden = !bad.length; if (bad.length) { msg.textContent = `❌ Not saved. Check: ${bad.map(y => `${y[4]}${x[y[0]] == null ? " is empty" : ` must be ${y[1]} to ${y[2]}`}`).join(", ")}.`; document.getElementById(bad[0][3]).focus({ preventScroll: true }); msg.scrollIntoView({ block: "center" }); return; }
+    const btn = e.target; btn.disabled = true; btn.textContent = "⏳ Saving…";
+    setTimeout(() => { const log = loadLog().filter(y => y.t !== TODAY); PLAN.light = 0; const r = bodyRules(x, log, PLAN);
+      log.push(x); saveLog(log); if (!loadLog().some(y => y.t === TODAY && y.waist === x.waist)) { btn.disabled = false; btn.textContent = "✓ Save my numbers"; msg.hidden = false; msg.textContent = "❌ Not saved. This browser does not keep data (private mode?)."; return; }
+      PLAN.pending = r.apply || r.urgent ? { ...r, d: x.d } : null; PLAN.res = { ...r, t: TODAY, at: Date.now(), d: x.d, kcal: PLAN.kcal, st: r.apply ? "ask" : "none" }; savePlan(); if (FIT_STATE !== "off") FIT_STATE = "wait"; document.activeElement && document.activeElement.blur(); bcShow(); fitSync().then(bcPaint); }, 350);
   } else if (id === "bcYes" || id === "bcNo") {
     const p = PLAN.pending; if (!p) return;
     if (id === "bcYes" && p.apply) Object.assign(PLAN, p.apply);
-    PLAN.hist = (PLAN.hist || []).concat({ d: p.d, text: p.text, ok: id === "bcYes" }).slice(-52); PLAN.pending = null; savePlan(); render(); fitSync();
+    PLAN.hist = (PLAN.hist || []).concat({ d: p.d, text: p.text, ok: id === "bcYes" }).slice(-52); PLAN.pending = null; if (PLAN.res) PLAN.res.st = id === "bcYes" ? "yes" : "no"; savePlan(); if (FIT_STATE !== "off") FIT_STATE = "wait"; bcShow(); fitSync().then(bcPaint);
   }
 });
+const bcPaint = () => { const s = document.getElementById("bcSync"); if (s) s.textContent = bcSyncTxt(); };
+function bcShow() { render(); const b = document.getElementById("bcRes"); if (b) b.scrollIntoView({ block: "center" }); }
+document.getElementById("main").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.closest && e.target.closest(".bcf") && e.target.type === "number") { e.preventDefault(); document.getElementById("bcSave").click(); } });
 document.getElementById("main").addEventListener("change", e => { if (e.target.id === "bcDoc") { PLAN.docOK = e.target.checked; savePlan(); fitSync(); } });
 // ---- Fasting plan (Vamshi 12/16): weekly longer fasts on top of the daily window, after Dr. Jason Fung's published approach
 // (start with a daily window, then 24-hour dinner-to-dinner fasts, then at most a 36-hour fast). Vamshi's own limit: 36 hours.
@@ -1382,10 +1401,10 @@ function phSteps(wk) {
   const got = PH_POSES.filter(p => wk[p]), need = ["Front", "Side"].filter(p => !wk[p]), log = loadLog(), last = log[log.length - 1], num = !!last && TODAY - last.t < 6 * DAY;
   const S = [[!need.length, "Photos", got.length ? `${got.join(", ")} added${need.length ? `. Still to add: ${need.join(", ").toLowerCase()}` : ""}` : "Add front and side below. Back is optional", ""],
     [got.length > 0 && !PH_NEW.length, "Copy in OneDrive", !got.length ? "After you add photos" : PH_NEW.length ? (OD === "on" && !OD_STOP ? "Saving by itself…" : "Tap Save to OneDrive below") : got.every(p => wk[p].od) ? (OD_RELAY ? "Sent. Your laptop files them in 07. Body-Check" : "Saved by itself") : got.every(p => wk[p].dir) ? `Saved in the folder ${wk[got[0]].dir}` : `Sent from this ${PH_DEV}`, ""],
-    [num, "Your numbers", num ? `Waist ${last.waist} in, saved ${last.d}` : "Waist, blood pressure and energy: this is what updates your plan", num ? "" : `<button type="button" class="chip on" id="phNums">Enter my numbers</button>`]];
+    [num, "Your numbers", num ? `Waist ${last.waist} in, saved ${last.d}` : "Waist, blood pressure and energy: this is what updates your plan", num ? "" : `<button type="button" class="phadd" id="phNums">Enter my numbers</button>`]];
   const n = S.filter(x => x[0]).length, nx = S.findIndex(x => !x[0]), sun = new Date(TODAY + ((6 - dow(TODAY)) || 7) * DAY), when = sun.toLocaleDateString("en-US", { timeZone: "UTC", weekday: "long", month: "short", day: "numeric" });
-  const res = !num ? "" : PLAN.pending ? `<p><b>This week's change:</b> ${esc(PLAN.pending.text)} ${PLAN.pending.apply ? "Accept or skip it in Sunday body check below." : ""}</p>` : `<p><b>Your plan now:</b> ${esc(planLine())}</p>`;
-  el.innerHTML = `<div class="phst"><p><b>${n === 3 ? "✅ This week's check is done" : `This week's check: ${n} of 3 done`}</b></p><ol>${S.map((x, i) => `<li class="${x[0] ? "ok" : i === nx ? "nx" : ""}"><span aria-hidden="true">${x[0] ? "✅" : i === nx ? "👉" : "⚪"}</span><div><b>${x[1]}</b>${x[0] ? "" : i === nx ? " · next" : ""}<br><small>${esc(x[2])}</small>${x[3] ? `<br>${x[3]}` : ""}</div></li>`).join("")}</ol>${res}<p class="note">${n === 3 ? `${PLAN.pending && PLAN.pending.apply ? "👉 Last thing: accept or skip the change below." : "Nothing more to do."} Next check: ${when}. If you want, pick a focus area below.` : "Photos do not change your plan by themselves; they are for you to compare. Your numbers and your focus pick do."}</p></div>`;
+  const res = !num ? "" : resNow() ? `<p><b>This week: ${esc(resNow().text)}</b></p>${changeRows(resNow())}` : PLAN.pending ? `<p><b>This week's change:</b> ${esc(PLAN.pending.text)} ${PLAN.pending.apply ? "Accept or skip it in Sunday body check below." : ""}</p>` : `<p><b>Your plan now:</b> ${esc(planLine())}</p>`;
+  el.innerHTML = `<div class="phst"><p><b>${n === 3 ? "✅ This week's check is done" : `This week's check: ${n} of 3 done`}</b></p><ol>${S.map((x, i) => `<li class="${x[0] ? "ok" : i === nx ? "nx" : ""}"><span aria-hidden="true">${x[0] ? "✅" : i === nx ? "👉" : "⚪"}</span><div><b>${x[1]}</b>${x[0] ? "" : i === nx ? " · next" : ""}<br><small>${esc(x[2])}</small>${x[3] ? `<br>${x[3]}` : ""}</div></li>`).join("")}</ol>${res}<p class="note">${n === 3 ? `${PLAN.pending && PLAN.pending.apply ? "👉 Last thing: accept or skip the change below." : "Nothing more to do."} Next check: ${when}. If you want, pick a focus area below.` : "Your numbers change exercise and food. Photos are for you to compare."}</p></div>`;
 }
 // One line per photo (12/27: "there is no confirmation on if the photo i uploaded is in the app"): when it was added, its size, and where it is now.
 const PH_UP = {}; let PH_WK = {}, OD_NOW = "", OD_RELAY = false;
@@ -1492,6 +1511,16 @@ document.getElementById("main").addEventListener("click", e => { const t = e.tar
 // in VamFit came back on the next sync. Both apps are on the same site, so when Mana Illu is set up in this app VamFit reads
 // Mana Illu's gym ticks and writes its own taps back there (only the gym tick of that day changes). Un-ticked days are remembered.
 const manaK = () => { try { const k = localStorage.getItem("mana.k") || ""; return /^[\w-]{20,80}$/.test(k) ? k : ""; } catch (e) { return ""; } };
+// The link passes itself on (Vamshi 12/27: "yes please, make it automatic"): a linked device leaves VamFit's key in his own Google account, locked with the Mana Illu key (AES-GCM);
+// his other device has that same Mana Illu key, unlocks it and is linked. Nothing readable is stored and nothing is typed.
+const lkKey = async () => crypto.subtle.importKey("raw", await crypto.subtle.digest("SHA-256", new TextEncoder().encode("vamfit-link:" + manaK())), "AES-GCM", false, ["encrypt", "decrypt"]);
+const lkOpen = async v => { const b = Uint8Array.from(atob(v), c => c.charCodeAt(0)), t = new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b.slice(0, 12) }, await lkKey(), b.slice(12))); return /^[\w-]{43}$/.test(t) ? t : ""; };
+let lkBusy = false;
+async function linkAuto() { if (lkBusy || !manaK() || !(window.crypto && crypto.subtle)) return; const mine = fitKey(); if (mine && FIT_STATE !== "ok") return; lkBusy = true;
+  try { if (manaBusy) try { await manaBusy; } catch (x) {} const job = (async () => { const e = await manaEdits(), it = e.add.find(a => a && a.kind === "vfkey"); let k = ""; if (it) try { k = await lkOpen(String(it.v)); } catch (x) {}
+      if (!mine) { if (k) { localStorage.setItem("fitKey", k); FIT_STATE = "wait"; await fitSync(); if (view === "day") render(); } return; } if (k === mine) return;
+      const iv = crypto.getRandomValues(new Uint8Array(12)), ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await lkKey(), new TextEncoder().encode(mine)));
+      e.add = e.add.filter(a => a && a.kind !== "vfkey").concat({ id: "vfkey", kind: "vfkey", t: "VamFit link", v: btoa(String.fromCharCode(...iv, ...ct)) }); const s = JSON.stringify(e); if (s.length > 100000) return; await manaCall("saveEdits", s); })(); manaBusy = job; await job; } catch (e) {} finally { lkBusy = false; } }
 const gymOff = () => { try { const o = JSON.parse(localStorage.getItem("gymOff") || "{}"); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; } };
 function setGymOff(t, on) { const o = gymOff(), now = Date.now(); if (on) delete o[key(t)]; else o[key(t)] = now;
   Object.keys(o).forEach(k => { if (!(now - o[k] < 120 * DAY)) delete o[k]; }); try { localStorage.setItem("gymOff", JSON.stringify(o)); } catch (e) {} }
@@ -1609,8 +1638,8 @@ function render() {
   document.getElementById("main").innerHTML = bx("today", nextCard(cur) + tilesHtml(cur) + gymToggleHtml(cur), guide + sparkHtml(cur) + coachCard(cur))
     + bx("train", aw ? travelCard(cur) : workoutCard(cur), shaolinCard(cur) + gymTools())
     + bx("food", aw ? "" : foodCard(cur, true), fastCard(cur))
-    + bx("me", photoCard(cur) + bodyCard(cur), (window.VFHELP ? helpCard() : "") + (cur === TODAY ? tipsCard() : "") + rulesCard());
-  document.getElementById("vtDot").hidden = !(cur === TODAY && (di === 6 || !!(PLAN.pending && PLAN.pending.urgent))); tabPaint();
+    + bx("me", photoCard(cur), bodyCard(cur) + (window.VFHELP ? helpCard() : "") + (cur === TODAY ? tipsCard() : "") + rulesCard());
+  document.getElementById("vtDot").hidden = !(cur === TODAY && (di === 6 && !(resNow() && resNow().t === TODAY && resNow().st !== "ask") || !!(PLAN.pending && PLAN.pending.urgent))); tabPaint();
   updateProgress(); phFill();
   try { history.replaceState(null, "", "#d" + key(cur)); } catch (e) {}
 }
@@ -1880,9 +1909,10 @@ async function syncSettings() {
   } catch (e) {}
 }
 syncSettings();
-document.addEventListener("visibilitychange", () => { if (!document.hidden) { syncSettings(); fitSync(); odCheck(); loadFocus(); manaRetry().then(manaPull).then(ch => { if (ch && view === "day") render(); }); } });
-fitSync(); odCheck(); loadFocus(); manaRetry().then(manaPull).then(ch => { if (ch && view === "day") render(); else { const s = document.getElementById("fitState"); if (s) s.innerHTML = fitStateHtml(); } });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { syncSettings(); const fsy = fitSync(); odCheck(); loadFocus(); manaRetry().then(manaPull).then(async ch => { await fsy; await linkAuto(); return ch; }).then(ch => { if (ch && view === "day") render(); }); } });
+const fsy = fitSync(); odCheck(); loadFocus(); manaRetry().then(manaPull).then(async ch => { await fsy; await linkAuto(); return ch; }).then(ch => { if (ch && view === "day") render(); else { const s = document.getElementById("fitState"); if (s) s.innerHTML = fitStateHtml(); } });
 if (MANA || (() => { try { return !!localStorage.getItem("mana.k"); } catch (e) { return false; } })()) { const a = document.getElementById("hbMana"); a.href = MANA || "https://vamshijogim.github.io/mana-illu/"; a.target = "_top"; a.hidden = false; }
 document.getElementById("hbToday").addEventListener("click", () => { cur = TODAY; view = "day"; render(); window.scrollTo(0, 0); });
-render();
+if (CHECK_GO) TAB = "me";
+render(); if (CHECK_GO) setTimeout(() => { const w = document.getElementById(resNow() ? "bcRes" : "bcW"), d = w && w.closest("details"); if (d) d.open = true; if (w) w.scrollIntoView({ block: "center" }); }, 500); // Mana Illu Health > Enter my numbers
 </script>
