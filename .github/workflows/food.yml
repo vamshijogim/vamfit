@@ -17,7 +17,7 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     continue-on-error: true # a failed run never emails him; the app shows it
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       # Plain git and python only: no third-party action whose version can be retired.
       - env:
@@ -31,6 +31,7 @@ jobs:
           timeout 420 python3 read_lists.py || true   # every day (asked 12/24): a dish added to a playlist reaches the menu by itself
           python3 new_dishes.py || true
           timeout 200 python3 pick_videos.py all 100 || true   # a video for every new dish or exercise
+          timeout 400 python3 pick_videos.py short 330 || true  # moves get short videos; ends in a second when all have one
           timeout 120 python3 pick_videos.py || true           # and 25 old choices checked: a video that was taken down is replaced
           if [ "$(date +%u)" = 1 ]; then timeout 150 python3 tools/build_lib.py && python3 -c "import json;assert len(json.load(open('docs/lib/index.json'))['L'])>900" || git checkout docs/lib; fi   # the health library, once a week
           echo "$TODAY" > docs/ran.txt
