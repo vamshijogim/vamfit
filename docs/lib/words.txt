@@ -1,0 +1,138 @@
+# everyday words, a tab, then the NIH topics that fit, best first. c: is one of the app's own answers. Add a line any time.
+\b(temper|outburst|anger|angry|rage|furious|irritated|irritable|snap(ping|ped)?|shout(ing|ed)?|yell(ing|ed)?|short.?fuse|lose control|los(e|es|ing|t) (my |his |her |their )?(cool|control|temper|patience)|patience|blow(s|ing)? up|blew up|(get|getting|so) mad|frustrat\w*)\b	c:temper howtoimprovementalhealth stress mooddisorders hyperthyroidism healthysleep
+(wak(e|ing|es)|woke|morning|get(ting)? up).*(head|groggy|foggy)|(head|groggy|foggy).*(wak(e|ing)|woke|morning|get(ting)? up)|heavy.?head|head.*(heavy|heaviness)|hang ?over	c:wake sleepapnea highbloodpressure headache dehydration sinusitis healthysleep neckinjuriesanddisorders caffeine
+(wak(e|ing|es)|woke|morning|get(ting)? up).*(tired|exhaust|unrefresh|no energy)|(tired|exhaust).*(morning|wak)	sleepapnea fatigue healthysleep anemia hypothyroidism vitaminddeficiency c:tire
+(wak(e|ing)|woke).*(sweat)|night sweat|sweat.*(night|sleep)	sweat menopause hyperthyroidism infectiousdiseases sleepapnea
+(wak(e|ing)|woke).*(\d|night|middle|early)	c:sleep insomnia sleepdisorders stress
+\bsweat(y|ing|s)?\b|body odou?r|smelly (arm|under)	sweat hyperthyroidism
+(hand|finger|feet|foot|leg|arm|toe)s?.*(numb|tingl|pins|asleep)|(numb|tingl|pins and needles).*	carpaltunnelsyndrome peripheralnervedisorders diabeticnerveproblems bvitamins sciatica
+(hand|finger)s?.*(shak|trembl)|tremor|shaky|trembl	tremor hypoglycemia hyperthyroidism anxiety caffeine
+(leg|foot|feet|ankle|hand|face)s?.*(swell|swollen|puffy)|(swell|swollen|puffy).*(leg|foot|feet|ankle|hand|face)	edema heartfailure kidneydiseases deepveinthrombosis varicoseveins
+legs?.*(restless|crawl|jump|twitch)	restlesslegs musclecramps iron
+(twitch|flutter).*(eye|lid)|(eye|lid).*(twitch|flutter)	eyeliddisorders fatigue caffeine stress
+(feet|foot|hand)s?.*(burn)|burning (feet|foot|hands)	peripheralnervedisorders diabeticnerveproblems athletesfoot bvitamins
+(hand|feet|foot|finger|toe)s?.*(cold|white|blue)|cold (hand|feet|foot|finger|toe)	raynaudphenomenon peripheralarterialdisease anemia hypothyroidism
+cold all the time|always (feel(ing)? )?cold|feel(ing)? cold	hypothyroidism anemia raynaudphenomenon
+(hot|heat) (flash|flush)|flush(ed|ing)	menopause rosacea hyperthyroidism
+(dizz|giddi|vertigo|spinning|light.?head|head.*spin|room.*spin|off balance|unsteady)	dizzinessandvertigo lowbloodpressure dehydration anemia menieresdisease balanceproblems hypoglycemia
+(stand(ing)?|get(ting)? up).*(dizz|black|dark|faint|light)	lowbloodpressure dizzinessandvertigo dehydration anemia
+(forget|memory|absent.?minded|brain ?fog|can.?t (focus|concentrate|think)|focus|concentrat)	memory healthysleep stress attentiondeficithyperactivitydisorder hypothyroidism mildcognitiveimpairment
+(heart|chest).*(rac|pound|flutter|skip|fast|palpit|miss)|(rac|pound|flutter|skip|miss).*(heart|beat)|palpitation	arrhythmia anxiety hyperthyroidism caffeine anemia atrialfibrillation
+\b(sad|sadness|empty inside|hopeless|cry(ing)?|lonely|unhappy|lazy|depress\w*|(low|bad) mood|(feel(ing)?|so|very) low|no (interest|motivation|joy))\b	depression howtoimprovementalhealth seasonalaffectivedisorder fatigue c:stress
+mood ?swing|moody	mooddisorders premenstrualsyndrome bipolardisorder healthysleep c:temper
+\b(panic\w*|fear\w*|scared|phobia|nervous)\b	panicdisorder anxiety phobias c:stress
+(overthink|racing (mind|thought)|anxious|anxiety|worr(y|ied)|tension\b)	c:stress anxiety stress insomnia
+grief|griev|lost my (mother|father|wife|husband|friend|dad|mom)|passed away|death of	bereavement depression
+(motion|gas|loose|water).*(stool|motion)|loose motion|runny (tummy|stomach)|diarrh|upset (stomach|tummy)	diarrhea foodborneillness gastroenteritis dehydration irritablebowelsyndrome
+(blood|black).*(stool|poop|motion|toilet)|(stool|poop|motion).*(blood|black)	gastrointestinalbleeding hemorrhoids colorectalcancer analdisorders
+(piles|hemorrhoid|haemorrhoid|bottom|anus|anal|rectal).*	hemorrhoids analdisorders constipation
+(blood|red|pink|brown|dark|foam|froth|cloud).*(urine|pee)|(urine|pee).*(blood|red|pink|brown|dark|foam|froth|cloud|smell)	urineandurination kidneystones urinarytractinfections kidneydiseases dehydration
+(burn|pain|sting).*(urin|pee)|(urin|pee).*(burn|pain|sting)|\buti\b	urinarytractinfections kidneystones sexuallytransmittedinfections
+(pee|urinat|toilet|bathroom).*(often|night|frequent|many|lot|every)|(often|frequent|many).*(pee|urinat|toilet)	overactivebladder enlargedprostatebph diabetes urinarytractinfections
+(leak).*(urine|pee|cough|sneeze)	urinaryincontinence pelvicfloordisorders overactivebladder
+(thirst|dry mouth|mouth.*dry)	drymouth diabetes dehydration
+(mouth|tongue|lip|cheek).*(ulcer|sore|blister)|(ulcer|sore).*(mouth|tongue|lip)	c:ulcer cankersores coldsores mouthdisorders bvitamins
+(gum).*(bleed|swell|sore|pain)|bleed.*gum	gumdisease dentalhealth vitaminc
+(tooth|teeth).*(ache|pain|hurt|sensitiv|cold)|toothache	toothdecay toothdisorders gumdisease temporomandibulardisorders
+(grind|clench).*(teeth|jaw)|jaw.*(pain|click|lock|clench|hurt)	temporomandibulardisorders jawinjuriesanddisorders stress
+bad breath|mouth.*smell|breath.*smell	c:breath badbreath gumdisease drymouth
+(bitter|metal|no|lost|losing).*(taste|smell)|(taste|smell).*(lost|gone|bitter|metal)	tasteandsmelldisorders gerd sinusitis
+(acid|sour|burp|belch|heart ?burn|reflux|gerd)	c:acid gerd heartburn indigestion hiatalhernia
+(stomach|tummy|belly|abdom).*(pain|ache|hurt|cramp|burn)|(pain|ache|hurt|cramp).*(stomach|tummy|belly|abdom)	abdominalpain indigestion pepticulcer gastroenteritis appendicitis gallstones irritablebowelsyndrome
+(gas|bloat|fart|flatul)	c:bloat gas lactoseintolerance irritablebowelsyndrome celiacdisease
+(constipat|can.?t (poop|go)|hard (stool|motion))	c:cons constipation dietaryfiber hypothyroidism
+(nause|vomit|throw(ing)? up|puk|queas|sick to (my )?stomach)	nauseaandvomiting foodborneillness gastroenteritis motionsickness pregnancy
+(no|loss of|lost|poor).*(appetite)|not hungry	digestivediseases depression medicines
+(always|very|constant).*(hungry|hunger)|crav(e|ing)|binge	eatingdisorders diabetes hypoglycemia weightcontrol healthysleep
+(hiccup|hichki)	hiccups gerd
+(swallow|lump in (my )?throat|food.*stuck)	swallowingdisorders gerd throatdisorders thyroiddiseases
+(sore|pain|itch|scratch|burn).*throat|throat.*(sore|pain|itch|scratch|burn|hurt)	sorethroat streptococcalinfections tonsillitis gerd commoncold
+(hoarse|lost (my )?voice|voice.*(gone|crack|weak))	voicedisorders gerd throatdisorders
+(snor)	snoring sleepapnea obesity
+(block|stuff|stuffy|congest|runny).*nose|nose.*(block|stuff|run|drip)|sneez|sinus	sinusitis hayfever commoncold c:alrg
+nose ?bleed|(nose|nostril).*bleed|bleed.*nose	noseinjuriesanddisorders highbloodpressure bloodthinners
+(phlegm|mucus|post.?nasal|cough)	cough commoncold asthma gerd acutebronchitis hayfever
+(wheez|whistl.*breath)	asthma copd breathingproblems
+\bears?\b.*(pain|ache|block|full|pop|itch|wax|hurt)	earinfections eardisorders barotrauma
+(ring|buzz|hum|noise).*\bears?\b|\bears?\b.*(ring|buzz|hum)	tinnitus hearingdisordersanddeafness menieresdisease
+(hear(ing)?).*(loss|less|hard|can.?t|trouble)|can.?t hear	hearingdisordersanddeafness eardisorders hearingaids
+\b(red|pink|itch\w*|water\w*|gritty|sticky|discharge)\b.*\beye|\beyes?\b.*\b(red|pink|itch|water|gritty|sticky|discharge)	pinkeye c:eye eyediseases hayfever tears
+(blur|double|floater|spots?|flash).*(vision|eye|sight)|(vision|sight|eye).*(blur|double|floater|spot|flash)|floaters	c:sight retinaldetachment refractiveerrors cataract diabeticeyeproblems
+(neck|shoulder).*(stiff|pain|hurt|ache|tight)|stiff neck	c:neck neckinjuriesanddisorders shoulderinjuriesanddisorders guidetogoodposture ergonomics
+shoulder	shoulderinjuriesanddisorders rotatorcuffinjuries bursitis tendinitis
+(elbow)	elbowinjuriesanddisorders tendinitis sportsinjuries
+(wrist|thumb|finger|hand).*(pain|hurt|ache|stiff|swell|lock|click)	wristinjuriesanddisorders carpaltunnelsyndrome handinjuriesanddisorders fingerinjuriesanddisorders arthritis tendinitis
+\bhip\b	hipinjuriesanddisorders osteoarthritis bursitis sciatica
+(shin|calf|thigh|hamstring|groin|leg).*(pain|hurt|ache|pull|sore|tight)	leginjuriesanddisorders sprainsandstrains musclecramps deepveinthrombosis sciatica sportsinjuries
+(ankle).*(twist|sprain|pain|hurt|roll)|(twist|sprain|roll).*ankle	ankleinjuriesanddisorders sprainsandstrains
+(joint).*(pain|ache|stiff|crack|swell|hurt)	jointdisorders osteoarthritis rheumatoidarthritis gout arthritis
+(big toe|uric)	gout toeinjuriesanddisorders
+(crack|pop).*(joint|knuckle|knee|neck|bone)	jointdisorders osteoarthritis
+\b(body|muscles?|all over)\b.*(ache|pain|sore|hurt|weak)	muscledisorders flu fibromyalgia vitaminddeficiency sprainsandstrains
+(sciatic|shooting.*leg|back.*leg)	sciatica herniateddisk c:back
+(tail ?bone|coccyx)	tailbonedisorders
+slouch|posture|hunch|at (my |a )?desk	guidetogoodposture ergonomics neckinjuriesanddisorders
+(rash|red (spot|patch)|bumps?)	rashes eczema hives poisonivyoakandsumac fungalinfections
+(scalp|head).*\bitch|\bitch\w* (scalp|head)	c:dand dandruffcradlecapandotherscalpconditions headlice eczema
+\bitch	itching eczema hives scabies fungalinfections c:dry
+(boil|pus|abscess|infected (skin|cut|wound))	abscess skininfections cellulitis
+(ring ?worm|jock|fung|between (my )?toes)	tineainfections athletesfoot fungalinfections yeastinfections
+(white|dark|brown|light).*(patch|spot|mark)|pigment|melasma|sun ?tan	skinpigmentationdisorders vitiligo moles sunexposure
+(mole).*	moles melanoma skincancer
+(wrinkl|aging skin|sagging)	skinaging sunexposure
+(nail)s?.*(break|brittle|yellow|ridge|split|bite)	naildiseases fungalinfections iron
+(gr[ae]y|white|premature).*hair|hair.*(gr[ae]y|white|dry|frizz|break|split)	hairproblems bvitamins
+\blice\b	headlice
+(bruis)	bruises plateletdisorders bloodthinners
+(cut|wound|bleed(ing)?\b|stitch)	woundsandinjuries bleeding firstaid
+(burn(t|ed)?|scald).*(hand|finger|oil|water|stove|kitchen|skin)|(hot (oil|water)|stove).*	burns firstaid
+(bite|sting|stung|bitten).*	insectbitesandstings tickbites spiderbites animalbites mosquitobites
+(fever|temperature|chill|shiver)	fever flu covid19coronavirusdisease2019 infectiousdiseases
+(food poison|ate.*(bad|outside|stale))	foodborneillness diarrhea dehydration
+\b(late|irregular|miss(ed)?|heavy|no|skip\w*)\b.*period|period.*(late|irregular|miss|heavy|stop)	menstruation vaginalbleeding polycysticovarysyndrome thyroiddiseases uterinefibroids
+(period).*(pain|cramp)|(cramp).*period	periodpain menstruation endometriosis premenstrualsyndrome
+(before (my )?period|\bpms\b)	premenstrualsyndrome menstruation
+(hot flash|menopaus|perimenopaus)	menopause sweat osteoporosis
+(erect|\bed\b|libido|sex drive|low testosterone)	erectiledysfunction sexualproblemsinmen menshealth hormones sexualproblemsinwomen
+(thyroid)	thyroiddiseases hypothyroidism hyperthyroidism thyroidtests
+(gain|putting on).*(weight|fat)|(belly|stomach) fat	c:weight weightcontrol metabolicsyndrome hypothyroidism
+(los(e|ing)|lost).*weight.*(no reason|without|sudden|not trying)	bodyweight hyperthyroidism diabetes cancer digestivediseases
+fatty liver	steatoticliverdisease liverdiseases metabolicsyndrome
+(liver)	liverdiseases steatoticliverdisease hepatitis
+(kidney|flank|side).*(pain|stone)	kidneystones kidneydiseases kidneytests
+(sugar).*(low|drop)|(low|drop).*sugar	hypoglycemia diabetes
+^(?!.*\b(low|drop|pregnan)).*(prediabet|sugar|a1c|diabet)	c:sugar prediabetes diabetestype2 a1c howtopreventdiabetes
+(low).*(bp|blood pressure|pressure)	lowbloodpressure dizzinessandvertigo dehydration
+^(?!.*\blow\b).*(\bbp\b|blood pressure)	c:bp highbloodpressure howtopreventhighbloodpressure dasheatingplan
+(cholest|ldl|triglycerid)	c:chol howtolowercholesterol triglycerides cholesterollevelswhatyouneedtoknow
+cramp	c:cramp musclecramps potassium dehydration
+(jet ?lag|night shift|shift work)	sleepdisorders travelershealth healthysleep
+(drink|alcohol).*(stop|quit|less|too much)|(stop|quit).*(drink|alcohol)	alcoholusedisorderaudtreatment alcohol alcoholusedisorderaud
+(smok|cigar|vap|tobacco|gutka)	quittingsmoking ecigarettes smokelesstobacco
+(gambl)	compulsivegambling
+(stammer|stutter)	stuttering
+(travel|car|bus|boat|flight).*(sick|vomit|nause)	motionsickness travelershealth
+(sun ?burn|sun ?stroke|heat ?stroke|too hot)	heatillness sunexposure burns
+(tired|fatigue|exhaust|no energy|weak(ness)?\b|sleepy|drained)	c:tire fatigue anemia healthysleep hypothyroidism vitaminddeficiency sleepapnea
+(can.?t|cannot|not|no|trouble|hard).*sleep|insomnia|sleepless	c:sleep insomnia sleepdisorders healthysleep
+(nightmare|sleep ?walk|sleep ?talk|bad dream)	sleepdisorders stress posttraumaticstressdisorder
+(dehydrat|water.*less|not drinking)	dehydration fluidandelectrolytebalance
+vaccin|\b(flu|booster|tetanus) shot|immuni[sz]	vaccines flushot travelershealth
+\b(fell|falling down|fall down|had a fall)\b	falls headinjuries fractures sprainsandstrains
+(hit|bump|bang).*head|head injury|concuss	concussion headinjuries traumaticbraininjury
+relationship|fight(ing)? with|argu(e|ing|ment)|marriage|in.?laws?\b	familyissues stress howtoimprovementalhealth c:temper
+(burn(t|ed)? ?out|overwork|work.*stress|stress.*work|too much work)	c:stress stress howtoimprovementalhealth healthysleep
+yellow (eye|skin)|(eye|skin)s?.*yellow|jaundice	jaundice liverdiseases hepatitis gallstones
+(smell|stink|odou?r).*(feet|foot|shoe)|(feet|foot).*(smell|stink|odou?r)	athletesfoot sweat foothealth fungalinfections
+gall ?(stone|bladder)	gallstones gallbladderdiseases
+(weak|los\w*).*grip|grip.*(weak|los)|drop(ping)? things	carpaltunnelsyndrome peripheralnervedisorders handinjuriesanddisorders neckinjuriesanddisorders muscledisorders
+(stiff|lock).*(finger|hand)	arthritis rheumatoidarthritis osteoarthritis fingerinjuriesanddisorders tendinitis
+(ear|ears).*wax	eardisorders hearingdisordersanddeafness
+(frozen|lock).*shoulder	shoulderinjuriesanddisorders rotatorcuffinjuries
+pregnan\w*.*(sugar|diabet)|(sugar|diabet).*pregnan	diabetesandpregnancy
+\b(bored|boredom|unmotivated|procrastinat\w*|stuck)\b	howtoimprovementalhealth stress depression fatigue
+(chest).*(burn|acid|gas)	gerd heartburn chestpain
+(side|rib)s?.*(pain|hurt|stitch)	chestinjuriesanddisorders kidneystones gallstones musclecramps
+\b(puffy|swollen).*(face|eyes?)	eyeliddisorders allergy hypothyroidism kidneydiseases healthysleep
+dry (skin|lips?|hands?)|chapped	c:dry skinconditions eczema dehydration
+dry cough	cough gerd asthma hayfever bloodpressuremedicines

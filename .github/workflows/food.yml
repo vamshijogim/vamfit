@@ -32,10 +32,11 @@ jobs:
           python3 new_dishes.py || true
           timeout 200 python3 pick_videos.py all 100 || true   # a video for every new dish or exercise
           timeout 120 python3 pick_videos.py || true           # and 25 old choices checked: a video that was taken down is replaced
+          if [ "$(date +%u)" = 1 ]; then timeout 150 python3 tools/build_lib.py && python3 -c "import json;assert len(json.load(open('docs/lib/index.json'))['L'])>900" || git checkout docs/lib; fi   # the health library, once a week
           echo "$TODAY" > docs/ran.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for f in food lists added follow; do [ -f docs/$f.json ] && git add docs/$f.json; done
-          git add docs/ran.txt; [ -f docs/videos.js ] && git add docs/videos.js
+          git add docs/ran.txt docs/lib; [ -f docs/videos.js ] && git add docs/videos.js
           git diff --cached --quiet || git commit -m "Daily food refresh"
           git push || { git pull --rebase && git push; }
