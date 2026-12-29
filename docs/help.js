@@ -13,7 +13,7 @@
   function get(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
   function set(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
   function out(u, t, c) { return '<a class="' + (c == null ? 'vh-b' : c) + '" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t) + '</a>'; }
-  function load() { return D ? Promise.resolve(D) : fetch(BASE + 'help.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { D = j; keep(); try { document.dispatchEvent(new Event('vfhelp')); } catch (e) {} return j; }); }
+  function load() { return D ? Promise.resolve(D) : fetch(BASE + 'help.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { if (!j || !Array.isArray(j.probs) || !j.probs.length || !j.docs) throw 0; D = j; keep(); try { document.dispatchEvent(new Event('vfhelp')); } catch (e) {} return j; }); }
   function by(id) { return D && D.probs.find(function (p) { return p.id === id; }); }
   function day(s) { var p = String(s).split('-'); return new Date(+p[0], p[1] - 1, +p[2]).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
   // ---- search: any words, small spelling slips allowed
@@ -28,7 +28,7 @@
     LIB.W = a[1].split('\n').filter(function (x) { return x && x[0] !== '#'; }).map(function (x) { var p = x.split('\t'); return [new RegExp(p[0], 'i'), p[1].split(' ')]; });
     fetch(BASE + 'lib/pages.json').then(function (r) { return r.json(); }).then(function (P) { P.forEach(function (p) { p.w = stems(p[0]); }); LIB.P = P; if (OV && LQ && OV.querySelector('#vhPg')) OV.querySelector('#vhPg').innerHTML = pagesHtml(LQ); }).catch(function () {}); return LIB; }).catch(function (e) { LP = null; throw e; })); }
   function stem(x) { return x.length < 4 ? x : x.replace(/(ings?|ness|ed|es|s|ly|y|e)$/, '').replace(/([bdgmnprt])\1$/, '$1'); }
-  function stems(t) { return String(t).toLowerCase().replace(/[\u2019']/g, '').split(/[^a-z0-9]+/).filter(function (x) { return x && STOP.indexOf(x) < 0; }).map(stem); }
+  function stems(t) { return String(t).toLowerCase().replace(/[\u2019']/g, '').replace(/\bhurt(s|ing)?\b/g, 'pain').split(/[^a-z0-9]+/).filter(function (x) { return x && STOP.indexOf(x) < 0; }).map(stem); }
   // {own: our own answers named by the words, L: library topics, best first, sure: the words were understood}
   function look(q) { var S = {}, own = [], sure = false, w = stems(q), N = LIB.L.length, used = 0;
     LIB.W.forEach(function (p) { var m = p[0].exec(q); if (!m) return; sure = true; var k = 14 + Math.min(10, m[0].length / 3); p[1].forEach(function (s, i) { if (s.slice(0, 2) === 'c:') { if (by(s.slice(2))) own.push([k - i, s.slice(2)]); } else if (LIB.by[s]) S[s] = Math.max(S[s] || 0, 0) + k * (1 - i * .1); }); });
@@ -44,6 +44,8 @@
   function found(q, r) { BACK = null; LQ = q; var own = r.own.map(by);
     shell('What it can be', '<section class="vh-card">' + askForm(q) + (r.L.length || own.length ? '<h3>' + (r.L.length > 1 ? 'Best match first. Tap one to read it here.' : 'Tap it to read it here.') + '</h3>' : '<h3>I do not know these words yet.</h3><p>Try the body part and what you feel, like \u201cburning feet at night\u201d. Or use one of these:</p><div class="vh-acts">' + out(nih(q), 'Search the NIH website') + '<button type="button" data-a="copyq">Copy a question</button></div>') + (own.length ? grid(own) : '') + topics(r.L) + '<div id="vhPg" class="vh-pg">' + pagesHtml(q) + '</div></section>' +
       '<section class="vh-card"><h3>Not getting better?</h3><button type="button" data-a="main">Show family doctors</button><div id="vhMain"></div><p class="vh-mu">From MedlinePlus, the US National Library of Medicine (NIH), copy of ' + esc(LIB.v) + '. These are topics that fit your words, not a diagnosis. Your words stay on this device.</p></section>'); }
+  // is this about the body or the mood at all? (12/28: “passport” in the top search opened the health page)
+  function knows(q) { return Promise.all([load(), library()]).then(function () { var w = stems(q), r = pick(q), x = r.L[0]; return !!(URGENT.test(q) || r.sure || r.own.length || x && w.filter(function (y) { return x.w[0].indexOf(y) >= 0 || x.w[1].indexOf(y) >= 0; }).length >= Math.ceil(w.length * .6) && w.length); }); }
   function askForm(q) { return '<form class="vh-q"><input id="vhQ" type="search" autocomplete="off" maxlength="300" value="' + esc(q || '') + '" placeholder="Example: my eyes are blurry and dry" aria-label="Describe the problem"><button class="go" type="submit">Go</button></form>'; }
   function topic(s) { return library().then(function () { var x = LIB.by[s]; if (!x) return; var f = x.n % 20; return (TEXT[f] ? Promise.resolve(TEXT[f]) : fetch(BASE + 'lib/' + f + '.json').then(function (r) { if (!r.ok) throw 0; return r.json(); })).then(function (j) { if (!OV) return; TEXT[f] = j; var b = j[s], sp = D.docs[x.sp] ? x.sp : 'main'; BACK = null;
     shell(x.t, (LQ ? '<div><button type="button" data-a="again">\u2039 Back to the matches</button></div>' : '') + '<section class="vh-card vh-txt">' + b[0] + '</section>' + (b[1].length ? '<section class="vh-card"><h3>What to do and read next</h3>' + b[1].map(function (y) { return '<div class="vh-row">' + out(y[1], y[0], 'vh-lk') + '<span class="vh-mu">' + esc(y[2]) + '</span></div>'; }).join('') + '</section>' : '') +
@@ -178,7 +180,7 @@
   function close() { if (!OV) return; var o = OV, pushed = o.pushed; OV = null; document.documentElement.style.overflow = o.was || ''; document.removeEventListener('keydown', key, true); o.remove(); if (pushed) try { history.back(); } catch (e) {} try { if (FROM && FROM.isConnected) FROM.focus({ preventScroll: true }); } catch (e) {} }
   var CSS = null; // read as text and put in a <style>, because Mana Illu only allows inline styles
   function css() { return CSS || (CSS = fetch(BASE + 'help.css', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) { var s = document.createElement('style'); s.textContent = t; document.head.appendChild(s); }).catch(function (e) { CSS = null; throw e; })); }
-  window.VFHELP = { open: open, close: close, load: load, active: active, addon: addon, addonHtml: addonHtml, kcal: kcal, plan: plan, planHtml: planHtml, wants: wants, foody: function (t) { return FOODY.test(t); }, pop: pop, find: function (q) { return find(q).map(function (p) { return p.id; }); } };
+  window.VFHELP = { open: open, close: close, load: load, active: active, addon: addon, addonHtml: addonHtml, kcal: kcal, plan: plan, planHtml: planHtml, wants: wants, foody: function (t) { return FOODY.test(t); }, pop: pop, knows: knows, find: function (q) { return find(q).map(function (p) { return p.id; }); } };
   window.addEventListener('popstate', pop);
   load().catch(function () {});
 })();

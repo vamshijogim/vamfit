@@ -219,6 +219,9 @@ main select, main input:not([type=checkbox]):not([type=radio]):not([type=file]):
 @media (max-width: 420px) { #main .tb:not([hidden]), #main .col, #vhCard { grid-template-columns: minmax(0, 1fr) } #main, #main > *, .tb, .col, #main .card, .pht, #vhAsk > * { min-width: 0 !important; max-width: 100% } .pha { white-space: normal } #main { overflow-wrap: anywhere } #main textarea, #main input { max-width: 100% } }
 </style>
 
+<style>html.boot:not(.gated) body>*{visibility:hidden!important}html.boot:not(.gated) body::before{content:"";position:fixed;left:50%;top:42%;width:34px;height:34px;margin:-17px;border-radius:50%;border:3px solid rgba(128,128,128,.28);border-top-color:rgba(128,128,128,.9);animation:bootspin .9s linear infinite;pointer-events:none}@keyframes bootspin{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){html.boot body::before{animation:none}}</style><script>/* the first screen appears once, finished: nothing moves under a finger while the page loads. Shown when it has been still for a third of a second, after five seconds at the latest */
+(function(){var h=document.documentElement,n=0,was='',at=0;h.classList.add('boot');var sig=function(){var b=document.body,s=b.children.length+'|'+b.scrollHeight,L=document.querySelectorAll('.wrap>*,#main>*,#wn,.tb:not([hidden]),.col');for(var i=0;i<L.length&&i<60;i++){var r=L[i].getBoundingClientRect();s+='|'+Math.round(r.top)+','+Math.round(r.height)}return s};
+var iv=setInterval(function(){var s;n++;try{s=sig()}catch(e){s=''}if(s!==was){was=s;at=n}if(n>100||(document.readyState==='complete'&&n-at>=7)){clearInterval(iv);h.classList.remove('boot')}},50)})()</script>
 <div class="wrap">
   <div class="hb"><a id="hbMana" hidden>‹ Mana Illu</a></div>
   <div class="bar">
@@ -239,7 +242,7 @@ main select, main input:not([type=checkbox]):not([type=radio]):not([type=file]):
 </div>
 
 <div id="printPick" hidden></div><div id="printArea"></div>
-<script src="help.js?v=4"></script>
+<script src="help.js?v=5"></script>
 <script src="videos.js"></script>
 <script src="moves.js?v=5"></script><script src="gym.js?v=2"></script><script src="/learn-hub/send.js?v=3"></script><script src="/learn-hub/textsize.js?v=1"></script>
 <script src="../mana-illu/addons/brands.js?v=2"></script>
