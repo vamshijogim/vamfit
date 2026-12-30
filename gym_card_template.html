@@ -242,10 +242,10 @@ var iv=setInterval(function(){var s;n++;try{s=sig()}catch(e){s=''}if(s!==was){wa
 </div>
 
 <div id="printPick" hidden></div><div id="printArea"></div>
-<script src="help.js?v=5"></script>
+<script src="help.js?v=6"></script>
 <script src="videos.js"></script>
 <script src="moves.js?v=5"></script><script src="gym.js?v=2"></script><script src="/learn-hub/send.js?v=3"></script><script src="/learn-hub/textsize.js?v=1"></script>
-<script src="../mana-illu/addons/brands.js?v=2"></script>
+<script src="../mana-illu/addons/brands.js?v=3"></script>
 <script src="cook.js?v=5"></script>
 <script src="pref.js?v=2"></script>
 <script>
@@ -608,6 +608,8 @@ function shopRow(item) {
   let paid = []; try { paid = JSON.parse(localStorage.getItem("mana.paid.v1") || "[]").filter(x => x && x.g === (G && G.g) && x.p > 0 && SHOPD.stores[x.st] && TODAY - shopDay(x.d) <= 90 * DAY && TODAY >= shopDay(x.d) - DAY).sort((x, y) => shopDay(y.d) - shopDay(x.d)).map(x => ({ st: x.st, p: +x.p, u: String(x.u || "").slice(0, 30), n: "You paid this " + shopD(shopDay(x.d)) })); } catch (e) {}
   if (paid.length) { const old = o.splice(0); o.push(...old.filter(x => x.e), ...paid, ...old.filter(x => !x.e && !paid.some(q => q.st === x.st))); }
   const f = x => ({ st: SHOPD.stores[x.st].n, p: "$" + x.p.toFixed(2), n: x.p, u: x.u || "", sale: x.e ? "sale to " + shopD(shopDay(x.e)) : "", note: /^Brand: /.test(x.n || "") ? "" : x.n || "" }), B = window.BRANDS, k = !o.length && B && B.main(item);
+  const F = B && B.first(item), fs = F && F.p && SHOPD && SHOPD.stores[F.st]; // Bobby's pick is the row; any other price stands under it
+  if (fs) { const z = o[0]; return { item, a: { st: fs.n, p: "$" + F.p.toFixed(2), n: F.p, u: F.u || "one pack", sale: "", note: "seen in " + new Date(F.c + "T12:00").toLocaleDateString("en-US", { month: "short" }) }, b: null, x: false, by: F.b, br: [["y", F.b]].concat(z && !(z.st === F.st && z.p === F.p) ? [["b", `Other price, not his pick: $${z.p.toFixed(2)}${z.u ? (/^per/.test(z.u) ? " " : " for ") + z.u : ""} at ${SHOPD.stores[z.st].n}`]] : []) }; }
   if (k && SHOPD && SHOPD.stores[k.st]) return { item, a: { st: SHOPD.stores[k.st].n, p: "$" + k.p.toFixed(2), n: k.p, u: k.u, sale: "", note: "Usual price" }, b: null, x: true, br: B.lines(item, k.st, k.u, "") };
   return { item, a: o[0] ? f(o[0]) : null, b: (z => z ? f(z) : null)(o.find(x => x.st !== o[0].st)), x: !!(G && G.x), br: B ? B.lines(item, o[0] ? o[0].st : "", o[0] ? o[0].u : "", o[0] ? o[0].n : "") : [] };
 }
@@ -618,7 +620,7 @@ function shopRows(list) {
   return Object.entries(by).sort((x, y) => (x[0] === "Also on your list") - (y[0] === "Also on your list") || y[1].length - x[1].length).map(([st, L]) => ({ st, L: L.sort((x, y) => x.item.localeCompare(y.item)), sum: L.reduce((n, r) => n + (r.a && !r.x ? r.a.n : 0), 0) }));
 }
 // brand, Bobby's pick or what to look for (mana-illu/addons/brands.js, the same lines as on the Food page)
-const shopBr = r => (r.br || []).map(x => `<br><span class="note"${x[0] === "b" ? "" : x[0] === "y" ? ' style="color:var(--accent);font-weight:600"' : ""}>${(x[0] === "y" && !x[1].startsWith("or ")) || x[2] ? "✓ Bobby pick: " : ""}${esc(x[1])}</span>`).join(""), shopBrT = r => (r.br || []).filter(x => x[0] === "b" || x[0] === "l").map(x => " (" + x[1].replace(/ \(.*\)$/, "").replace("Brand to look for: ", "") + ")").join("");
+const shopBr = r => (r.br || []).map(x => `<br><span class="note"${x[0] === "b" ? "" : x[0] === "y" ? ' style="color:var(--accent);font-weight:600"' : ""}>${(x[0] === "y" && !x[1].startsWith("or ")) || x[2] ? "✓ Bobby pick: " : ""}${esc(x[1])}</span>`).join(""), shopBrT = r => r.by ? " (" + r.by + ")" : (r.br || []).filter(x => x[0] === "b" || x[0] === "l").map(x => " (" + x[1].replace(/ \(.*\)$/, "").replace("Brand to look for: ", "") + ")").join("");
 const shopSum = g => "$" + g.sum.toFixed(2), shopTot = R => "$" + R.reduce((n, g) => n + g.sum, 0).toFixed(2);
 const shopWhen = t => `${shopD(t)} to ${shopD(t + 6 * DAY)}`;
 const shopText = t => { const R = shopRows(shopList(t)); return `Shopping ${shopWhen(t)}\n` + R.map(g => `\n${g.st.toUpperCase()}${g.sum ? " (" + shopSum(g) + ")" : ""}\n` + g.L.map(r => "☐ " + r.item + shopBrT(r) + (r.a ? `: ${r.a.p}, ${r.a.u}${r.a.sale ? " (" + r.a.sale + ")" : ""}` : "")).join("\n")).join("\n") + `\n\nOne pack of each: about ${shopTot(R)}. Prices for ${shopD(TODAY)}; the store's price counts.`; };
@@ -889,7 +891,7 @@ function workoutCard(t) {
 function foodCard(t, open) {
   const i = dow(t), m = foodDay(t), isGym = GYM_DAYS.includes(i), x = foodDay(t + DAY), R = RT(), cut = kcalCut(m);
   const row = (when, label, slot, f) => `<tr><td>${when}</td><td><b>${label}: ${esc(f.name)}</b><br>
-    ${window.VFCOOK ? `<button type="button" class="swap" ${VFCOOK.attr({ name: f.name, kind: f.kind, how: f.how, note: f.note, plate: f.plate, buy: f.buy, url: f.url })}>▶ How to make it</button> ` : ""}${f.url ? `<a class="ytb" href="${esc(f.url)}" target="_blank" rel="noopener" aria-label="${esc(f.name)} on YouTube">YouTube ↗</a><br>` : ""}<span class="src">${esc(f.ch)}</span> · your plate: ${esc(f.plate)}${f.how ? `<br><b>How:</b> ${esc(f.how)}.` : ""}${f.note ? `<br><b>Change:</b> ${esc(f.note)}.` : ""}${window.VFHELP ? VFHELP.addonHtml(slot, f.name + " " + (f.buy || "")) : ""} <button type="button" class="swap" data-t="${t}" data-slot="${slot}" aria-label="Swap ${label.toLowerCase()} for another dish">↻ swap</button></td></tr>`;
+    ${window.VFCOOK ? `<button type="button" class="swap" ${VFCOOK.attr({ name: f.name, kind: f.kind, how: f.how, note: f.note, plate: f.plate, buy: f.buy, url: f.url })}>▶ How to make it</button> ` : ""}${f.url ? `<a class="ytb" href="${esc(f.url)}" target="_blank" rel="noopener" aria-label="${esc(f.name)} on YouTube">YouTube ↗</a><br>` : ""}<span class="src">${esc(f.ch)}</span> · your plate: ${esc(f.plate)}${f.how ? `<br><b>How:</b> ${esc(f.how)}.` : ""}${f.note ? `<br><b>Change:</b> ${esc(f.note)}.` : ""}${window.BRANDS && BRANDS.tips(f.name + ", " + (f.buy || "")).length ? `<br><span style="color:var(--accent);font-weight:600">✓ Bobby pick: ${esc(BRANDS.tip(f.name + ", " + (f.buy || "")))}</span>` : ""}${window.VFHELP ? VFHELP.addonHtml(slot, f.name + " " + (f.buy || "")) : ""} <button type="button" class="swap" data-t="${t}" data-slot="${slot}" aria-label="Swap ${label.toLowerCase()} for another dish">↻ swap</button></td></tr>`;
   const news = FOOD.new.slice(0, 8).map(v => `<li><a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">${esc(v.t)}</a><br><span class="src">${esc(DATA.food.ch[v.ch] || "")} · ${esc(v.meal)} · ${esc(v.days)}</span></li>`).join("");
   return `<section class="card"><details${open ? " open" : ""}><summary>${window.VFHELP && VFHELP.plan() ? "🌿 " : ""}Food · ${esc(m.type)} · ~${(m.kcal + (window.VFHELP ? VFHELP.kcal() : 0)).toLocaleString()} kcal / ${m.p} g</summary>${window.VFHELP ? VFHELP.planHtml() : ""}<table><tbody>
     ${i === 4 ? `<tr><td>5:10 AM</td><td>Optional weigh-in</td></tr>` : ""}
