@@ -1925,7 +1925,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) { sy
 const fsy = fitSync(); odCheck(); loadFocus(); manaRetry().then(manaPull).then(async ch => { await fsy; await linkAuto(); return ch; }).then(ch => { if (ch && view === "day") render(); else { const s = document.getElementById("fitState"); if (s) s.innerHTML = fitStateHtml(); } });
 if (MANA || (() => { try { return !!localStorage.getItem("mana.k"); } catch (e) { return false; } })()) { const a = document.getElementById("hbMana"); a.href = MANA || "https://vamshijogim.github.io/mana-illu/"; a.target = "_top"; a.hidden = false; }
 document.getElementById("hbToday").addEventListener("click", () => { cur = TODAY; view = "day"; render(); window.scrollTo(0, 0); });
-if (CHECK_GO) TAB = "me";
-render(); if (CHECK_GO) setTimeout(() => { const w = document.getElementById(resNow() ? "bcRes" : "bcW"), d = w && w.closest("details"); if (d) d.open = true; if (w) w.scrollIntoView({ block: "center" }); }, 500); // Mana Illu Health > Enter my numbers
+if (CHECK_GO) TAB = "me"; const GYM_GO = location.hash === "#gym"; if (GYM_GO) TAB = "train"; // Mana Illu, My ideas: opens Gym tools itself (12/31)
+render(); if (GYM_GO) { let n = 0; const iv = setInterval(() => { const h = [...document.querySelectorAll("h2,h3")].find(x => /^Gym tools/.test(x.textContent.trim()) && x.offsetParent); if (h) h.scrollIntoView({ block: "start" }); if (h && n > 4 || ++n > 20) clearInterval(iv); }, 250); } if (CHECK_GO) setTimeout(() => { const w = document.getElementById(resNow() ? "bcRes" : "bcW"), d = w && w.closest("details"); if (d) d.open = true; if (w) w.scrollIntoView({ block: "center" }); }, 500); // Mana Illu Health > Enter my numbers
 </script>
 <script src="/learn-hub/sync.js?v=1"></script><script>if(window.SYNC)SYNC.start("F")</script>
